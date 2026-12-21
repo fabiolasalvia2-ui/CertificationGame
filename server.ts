@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
+import { mountMultiplayerRoutes } from './server/multiplayerRooms';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -864,6 +865,17 @@ async function startServer() {
     res.json({ totalAnswers, hardestQuestions, categoryErrorRates });
   });
 
+  // Real-time Multiplayer Rooms (PvP & Co-op via REST + SSE) & GAIL Empires route
+  mountMultiplayerRoutes(app);
+  app.get(['/empires', '/empires/'], (_req, res) => {
+    const empiresFile = path.join(__dirname, 'artifacts', 'gail_empires_aoe_preview.html');
+    if (fs.existsSync(empiresFile)) {
+      res.sendFile(empiresFile);
+      return;
+    }
+    res.status(404).send('Build artifacts/gail_empires_aoe_preview.html not found.');
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -872,14 +884,18 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+    if (fs.existsSync(path.join(distPath, 'index.html'))) {
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
+    } else {
+      app.get('/', (_req, res) => res.redirect('/empires'));
+    }
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`GAIL Quest War Room server running on http://localhost:${PORT}`);
+    console.log(`GAIL Empires & War Room server running on http://localhost:${PORT} (Empires Multiplayer: /empires)`);
   });
 }
 

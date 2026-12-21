@@ -252,6 +252,7 @@
         <button id="btn-sfx" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Efeitos sonoros de batalha">🔊 Som: ON</button>
         <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
         <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Hub Multi-Certificação: Google Cloud & Anthropic Claude">🌍 Reinos (12)</button>
+        <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multiplayer: Salas Online ao Vivo, Duelo vs Rival IA e Desafio por Código">⚔️ Multiplayer</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
         <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
       </div>
@@ -294,7 +295,29 @@
       </div>
 
       <!-- Floating Dramatic Era / Victory / Combat Banner -->
-      <div id="event-banner" class="pointer-events-none hidden absolute top-12 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
+      <div id="event-banner" class="pointer-events-none hidden absolute top-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
+
+      <!-- Floating Bottom-Center Live Multiplayer Scoreboard & Co-op Boss HUD (sits cleanly over the open valley beneath the bridge) -->
+      <aside id="mp-hud" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-[310px] rts-panel rounded-md border border-[#a78bfa] px-2.5 py-1.5 space-y-1 text-[11px] shadow-2xl">
+        <div class="flex items-center justify-between gap-1.5 border-b border-[#5a4321] pb-1">
+          <div class="min-w-0">
+            <div id="mp-hud-title" class="font-extrabold text-[#ddd6fe] truncate">⚔️ ARENA MULTIPLAYER</div>
+            <div id="mp-hud-sub" class="text-[10px] font-mono text-[#bfa984] truncate">PvP · Sala —</div>
+          </div>
+          <div id="mp-hud-timer" class="px-1.5 py-0.5 rounded bg-[#140e09] border border-[#b98a35] font-mono font-black text-xs text-[#fde68a] tabular-nums shrink-0">45s</div>
+        </div>
+        <div id="mp-hud-coop-box" class="hidden space-y-0.5">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-bold text-[#fca5a5]">🐉 Chefe Co-op</span>
+            <span id="mp-hud-coop-pct" class="font-mono font-bold text-[#fde68a]">100%</span>
+          </div>
+          <div class="h-1.5 w-full rounded bg-[#0c0907] border border-[#7c5f2d] overflow-hidden">
+            <div id="mp-hud-coop-bar" class="h-full bg-gradient-to-r from-[#dc2626] via-[#f97316] to-[#facc15] transition-all duration-300" style="width:100%"></div>
+          </div>
+        </div>
+        <div id="mp-hud-board" class="space-y-1 max-h-[84px] overflow-y-auto rts-scroll"></div>
+        <div id="mp-hud-feed" class="text-[10px] text-[#86efac] truncate border-t border-[#4c3a1d] pt-1">⚔️ Arena sincronizada!</div>
+      </aside>
 
       <!-- Floating Bottom-Right Shortcuts Hint -->
       <div class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-black/62 border border-[#7c5f2d]/80 text-[#e2cfa9]">
@@ -351,8 +374,11 @@
             <button id="btn-start-simulado" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova (sem pausas de briefing)">
               🎓 Simulado Oficial (45)
             </button>
+            <button id="btn-title-mp" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]" title="Salas Online ao Vivo (PvP/Co-op), Duelo vs Rival IA e Desafio por Código">
+              ⚔️ Multiplayer
+            </button>
             <button id="btn-title-hub" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fdba74]" title="Explorar as 12 certificações (7 Google Cloud + 5 Anthropic Claude)">
-              🌍 Reinos (Google &amp; Anthropic)
+              🌍 Reinos (12)
             </button>
             <button id="btn-start-weak" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]" title="Treinar suas questões erradas recentemente">
               🛡️ Revisar Erros
@@ -462,6 +488,233 @@
         </div>
       </div>
 
+      <!-- MULTIPLAYER ARENA MODAL (ONLINE LIVE ROOMS + RIVAL DUEL + SERVERLESS CHALLENGE CODE) -->
+      <div id="mp-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-3">
+        <div class="rts-panel max-w-4xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#a78bfa] overflow-hidden">
+          <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-sm gold-text tracking-wide">⚔️ ARENA MULTIPLAYER · GAIL EMPIRES</span>
+              <span id="mp-server-pill" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#cbd5e1]">⚪ Verificando servidor...</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="mp-tab-online" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]">🌐 Sala Online</button>
+              <button id="mp-tab-rival" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🤖 Duelo vs Rival</button>
+              <button id="mp-tab-code" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🔗 Desafio por Código</button>
+              <button id="btn-close-mp" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3 space-y-3 text-xs">
+            <!-- Commander Profile Strip (shared across all 3 multiplayer modes) -->
+            <div class="rts-scroll-box rounded-md p-2.5 border border-[#5a4321] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="mp-player-name" class="font-bold text-[#fde68a]">Comandante:</label>
+                <input id="mp-player-name" type="text" maxlength="24" placeholder="Seu nome..." class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762] w-44" />
+              </div>
+              <div class="flex items-center gap-1" id="mp-avatar-row">
+                <span class="text-[#bfa984] mr-1">Brasão:</span>
+                <button type="button" data-mp-av="🛡️" class="rts-btn rts-btn-active px-2 py-0.5 rounded text-sm">🛡️</button>
+                <button type="button" data-mp-av="⚔️" class="rts-btn px-2 py-0.5 rounded text-sm">⚔️</button>
+                <button type="button" data-mp-av="🧙‍♂️" class="rts-btn px-2 py-0.5 rounded text-sm">🧙‍♂️</button>
+                <button type="button" data-mp-av="👑" class="rts-btn px-2 py-0.5 rounded text-sm">👑</button>
+                <button type="button" data-mp-av="🐉" class="rts-btn px-2 py-0.5 rounded text-sm">🐉</button>
+                <button type="button" data-mp-av="🦅" class="rts-btn px-2 py-0.5 rounded text-sm">🦅</button>
+              </div>
+            </div>
+
+            <!-- TAB 1: ONLINE LIVE ROOMS (EXPRESS + SSE) -->
+            <div id="mp-panel-online" class="space-y-3">
+              <!-- Server URL config strip -->
+              <div class="rts-scroll-box rounded p-2 border border-[#4c3a1d] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+                  <span class="font-bold text-[#93c5fd] shrink-0">Servidor da Arena:</span>
+                  <input id="mp-server-url" type="text" placeholder="http://localhost:3000 (ou URL hospedada)" class="flex-1 rounded bg-[#0d0a07] border border-[#5a4321] px-2 py-1 font-mono text-[11px] text-[#e5d5b7]" />
+                  <button id="btn-mp-ping" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🔄 Conectar</button>
+                </div>
+                <span id="mp-online-hint" class="text-[11px] text-[#bfa984]"></span>
+              </div>
+
+              <!-- Create / Join Split (hidden while inside a lobby) -->
+              <div id="mp-online-setup" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2.5">
+                  <div class="font-extrabold text-sm gold-text">🏰 Criar Nova Sala ao Vivo</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <div class="text-[11px] text-[#bfa984] mb-1">Modo de Batalha</div>
+                      <select id="mp-create-mode" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-xs text-[#fef3c7]">
+                        <option value="pvp">⚔️ PvP · Duelo de Castelos</option>
+                        <option value="coop">🛡️ Co-op · Cerco em Equipe</option>
+                      </select>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-[#bfa984] mb-1">Ondas</div>
+                      <select id="mp-create-waves" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-xs text-[#fef3c7]">
+                        <option value="5">5 ondas (Relâmpago)</option>
+                        <option value="10" selected>10 ondas (Duelo Clássico)</option>
+                        <option value="14">14 ondas (Campanha)</option>
+                        <option value="45">45 ondas (Simulado)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-[#bfa984] mb-1">Tempo por Onda</div>
+                      <select id="mp-create-timer" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-xs text-[#fef3c7]">
+                        <option value="30">30s (Frenético)</option>
+                        <option value="45" selected>45s (Padrão)</option>
+                        <option value="60">60s (Estratégico)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-[#bfa984] mb-1">Certificação</div>
+                      <select id="mp-create-cert" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-xs text-[#fef3c7]">
+                        <option value="gail">GAIL v2026.2 (96 Qs)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button id="btn-mp-create" class="rts-btn-gold w-full py-2 rounded text-xs font-extrabold tracking-wide">🏰 CRIAR SALA ONLINE</button>
+                </div>
+
+                <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2.5 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="font-extrabold text-sm text-[#c4b5fd]">🎺 Entrar em uma Sala</div>
+                    <div class="flex gap-1.5">
+                      <input id="mp-join-code" type="text" maxlength="12" placeholder="Código (ex: GAIL-7K3M)" class="flex-1 rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 font-mono uppercase text-xs text-[#fef3c7]" />
+                      <button id="btn-mp-join" class="rts-btn-gold px-4 py-1.5 rounded text-xs font-extrabold">Entrar</button>
+                    </div>
+                    <div class="pt-1 border-t border-[#4c3a1d]">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-bold text-[#bfa984]">Salas Abertas Agora</span>
+                        <button id="btn-mp-refresh-rooms" class="rts-btn px-2 py-0.5 rounded text-[10px]">↻ Atualizar</button>
+                      </div>
+                      <div id="mp-public-rooms" class="space-y-1 max-h-[115px] overflow-y-auto rts-scroll text-[11px] text-[#a89574]">
+                        Nenhuma sala pública ativa no momento.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Online Room Lobby (shown while waiting inside a room) -->
+              <div id="mp-online-lobby" class="hidden rts-scroll-box rounded-md p-3.5 border-2 border-[#f5c762] space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#5a4321]">
+                  <div>
+                    <div class="text-[11px] font-mono text-[#bfa984]">CÓDIGO DA SALA · COMPARTILHE COM A EQUIPE</div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                      <span id="mp-lobby-code" class="text-xl font-mono font-black gold-text tracking-widest">GAIL-XXXX</span>
+                      <span id="mp-lobby-badge" class="px-2 py-0.5 rounded bg-[#2a1d0f] border border-[#b98a35] text-[11px] font-bold text-[#fde68a]"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button id="btn-mp-copy-code" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">📋 Copiar Código</button>
+                    <button id="btn-mp-copy-link" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔗 Copiar Link</button>
+                    <button id="btn-mp-leave" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]">🚪 Sair</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#fde68a]">👥 Comandantes Conectados (<span id="mp-lobby-count">0</span>/30)</div>
+                    <div id="mp-lobby-players" class="space-y-1 max-h-[160px] overflow-y-auto rts-scroll"></div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#93c5fd]">📜 Diário da Sala</div>
+                    <div id="mp-lobby-feed" class="space-y-1 max-h-[160px] overflow-y-auto rts-scroll text-[11px] text-[#d6c29f]"></div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#5a4321]">
+                  <span id="mp-lobby-status" class="text-xs text-[#86efac] font-semibold">Aguardando jogadores...</span>
+                  <button id="btn-mp-start-match" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm font-extrabold">⚔️ INICIAR BATALHA AGORA</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: INSTANT RIVAL AI DUEL (WORKS 100% OFFLINE & ONLINE!) -->
+            <div id="mp-panel-rival" class="hidden space-y-3">
+              <div class="rts-scroll-box rounded-md p-3.5 border border-[#6e5428] space-y-3">
+                <div>
+                  <div class="font-extrabold text-sm gold-text">🤖 Duelo Instantâneo contra Rival IA (PvP ou Co-op)</div>
+                  <p class="text-[#d6c29f] mt-0.5">Funciona <strong>100% offline</strong> no arquivo standalone — dispute velocidade e precisão onda a onda contra um Rival IA ou lute lado a lado no modo Co-op contra o Mega-Chefe!</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <div class="text-[11px] text-[#bfa984] mb-1">Formato da Arena</div>
+                    <select id="mp-rival-mode" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7]">
+                      <option value="pvp">⚔️ PvP · Duelo de Castelos</option>
+                      <option value="coop">🛡️ Co-op · Cerco em Equipe</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-[#bfa984] mb-1">Nível do Rival / Aliado</div>
+                    <select id="mp-rival-tier" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7]">
+                      <option value="squire">🛡️ Escudeiro Cloud (65% · ~11s)</option>
+                      <option value="knight" selected>⚔️ Cavaleiro Vertex (80% · ~8s)</option>
+                      <option value="imperial">👑 Arquiteto Imperial (92% · ~6s)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-[#bfa984] mb-1">Ondas da Partida</div>
+                    <select id="mp-rival-waves" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7]">
+                      <option value="5">5 ondas (Relâmpago)</option>
+                      <option value="10" selected>10 ondas (Duelo Clássico)</option>
+                      <option value="14">14 ondas (Campanha)</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="btn-mp-start-rival" class="rts-btn-gold w-full py-2 rounded text-sm font-extrabold tracking-wide">⚔️ INICIAR DUELO CONTRA RIVAL AGORA</button>
+              </div>
+            </div>
+
+            <!-- TAB 3: SERVERLESS CHALLENGE CODE (ASYNC GHOST DUEL OVER WHATSAPP/SLACK!) -->
+            <div id="mp-panel-code" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2.5">
+                <div class="font-extrabold text-sm text-[#86efac]">🏁 Criar Desafio Assíncrono (Sem Servidor)</div>
+                <p class="text-[#d6c29f] leading-relaxed">Jogue uma sequência cronometrada e receba um <strong>Código de Desafio</strong> no final. Envie pelo WhatsApp/Slack — quem colar o código joga as <strong>mesmas questões</strong> contra o seu fantasma de tempo!</p>
+                <div>
+                  <div class="text-[11px] text-[#bfa984] mb-1">Quantidade de Ondas</div>
+                  <select id="mp-code-waves" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1.5 text-xs text-[#fef3c7]">
+                    <option value="5">5 ondas (Sprint)</option>
+                    <option value="10" selected>10 ondas (Clássico)</option>
+                    <option value="14">14 ondas (Completo)</option>
+                  </select>
+                </div>
+                <button id="btn-mp-create-challenge" class="rts-btn-gold w-full py-2 rounded text-xs font-extrabold">🏁 JOGAR &amp; GERAR CÓDIGO DE DESAFIO</button>
+              </div>
+
+              <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2.5">
+                <div class="font-extrabold text-sm text-[#fde68a]">👻 Aceitar Desafio de um Colega</div>
+                <p class="text-[#d6c29f] leading-relaxed">Cole abaixo um código <code class="text-[#86efac]">GAILCH1-...</code> recebido de outro jogador para disputar onda a onda contra o desempenho real dele:</p>
+                <textarea id="mp-challenge-input" rows="3" placeholder="Cole aqui o código GAILCH1-..." class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] p-2 font-mono text-[11px] text-[#fef3c7]"></textarea>
+                <div id="mp-challenge-preview" class="hidden rounded bg-[#140e09] border border-[#34d399]/60 p-2 text-[11px] text-[#86efac]"></div>
+                <button id="btn-mp-accept-challenge" class="rts-btn-gold w-full py-2 rounded text-xs font-extrabold">⚔️ ACEITAR CORRIDA FANTASMA</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTIPLAYER PODIUM & CHALLENGE SHARE MODAL -->
+      <div id="mp-podium-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/86 backdrop-blur-[2px] p-3">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#f5c762] p-4 sm:p-5 space-y-3 text-xs">
+          <div class="text-center space-y-1">
+            <div id="mp-pod-badge" class="inline-block px-3 py-0.5 rounded-full border border-[#e2b659] bg-[#2f210e] text-xs font-extrabold gold-text">🏆 PÓDIO DA ARENA</div>
+            <h2 id="mp-pod-title" class="text-xl sm:text-2xl font-black gold-text leading-tight">Resultado do Duelo</h2>
+            <p id="mp-pod-sub" class="text-xs sm:text-sm text-[#d9c7a8]"></p>
+          </div>
+          <div id="mp-pod-list" class="space-y-1.5"></div>
+          <div id="mp-pod-sections" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="mp-pod-share-box" class="hidden rts-scroll-box rounded p-2.5 border border-[#34d399]/60 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[#86efac]">🔗 Código do seu Desafio Assíncrono (envie para um colega!)</span>
+              <button id="btn-mp-copy-challenge" class="rts-btn px-2.5 py-0.5 rounded text-xs font-bold text-[#fde68a]">📋 Copiar Código</button>
+            </div>
+            <textarea id="mp-pod-share-code" readonly rows="2" class="w-full rounded bg-[#0d0a07] border border-[#5a4321] p-1.5 font-mono text-[10px] text-[#e5d5b7]"></textarea>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <button id="btn-mp-rematch" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm font-extrabold">🔁 Revanche</button>
+            <button id="btn-mp-open-arena" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]">⚔️ Nova Sala / Modo</button>
+            <button id="btn-mp-back-solo" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold">🏠 Voltar ao Solo</button>
+          </div>
+        </div>
+      </div>
+
       <!-- CAMPAIGN VICTORY / AUDIT MODAL -->
       <div id="summary-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-[2px] p-3">
         <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3">
@@ -495,7 +748,7 @@
             <span class="font-bold gold-text tracking-wide">🗺️ MAPA DO IMPÉRIO</span>
             <span id="map-conquered-txt" class="font-mono text-[#a3e635] font-bold">0/7</span>
           </div>
-          <div class="relative flex-1 min-h-[120px] rounded overflow-hidden border border-[#8e6d32] bg-[#0a1822] shadow-inner">
+          <div class="relative flex-1 min-h-[120px] max-h-[155px] rounded overflow-hidden border border-[#8e6d32] bg-[#0a1822] shadow-inner">
             <canvas id="minimap-canvas" class="block w-full h-full cursor-pointer"></canvas>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
@@ -914,12 +1167,21 @@
         stopBgm(0.3);
         return;
       }
+      const podOpen = !document.getElementById('mp-podium-modal').classList.contains('hidden');
+      if (podOpen) {
+        switchBgm('vitoria', false);
+        return;
+      }
       const sumOpen = !document.getElementById('summary-modal').classList.contains('hidden');
       if (sumOpen) {
         const ok = state.answers.filter(a => a.ok).length;
         const score1000 = Math.round((ok / Math.max(1, state.answers.length)) * 1000);
         if (score1000 >= 700) { switchBgm('vitoria', false); return; }
         switchBgm(state.mode === 'simulado' ? 'simulado' : 'campanha', true);
+        return;
+      }
+      if (state.mode === 'mp') {
+        switchBgm(typeof mp !== 'undefined' && mp.mode === 'coop' ? 'cerco' : 'simulado', true);
         return;
       }
       if (state.mode === 'simulado') {
@@ -2430,6 +2692,9 @@
         showToast('Nenhuma questão encontrada para este modo.');
         return;
       }
+      if (mode !== 'mp' && typeof mpResetRuntime === 'function') {
+        mpResetRuntime(true);
+      }
       stopMasterVoice();
       state.started = true;
       state.mode = mode;
@@ -2449,6 +2714,7 @@
       document.getElementById('title-overlay').classList.add('hidden');
       document.getElementById('summary-modal').classList.add('hidden');
       document.getElementById('codex-modal').classList.add('hidden');
+      document.getElementById('mp-podium-modal').classList.add('hidden');
       resetWaveVisuals();
       syncBriefingDom();
       renderHud();
@@ -2460,6 +2726,9 @@
       } else if (mode === 'simulado') {
         sfxWarHorn(true);
         showBanner(`🎓 SIMULADO OFICIAL (${ids.length} ONDAS · PESOS 30/35/20/15%)!`);
+        syncDesiredBgm();
+      } else if (mode === 'mp') {
+        sfxWarHorn(true);
         syncDesiredBgm();
       } else {
         sfxWarHorn(mode === 'siege');
@@ -2552,12 +2821,20 @@
         }, leveledUp ? 1150 : 780);
       }
 
+      if (state.mode === 'mp' && typeof mpOnLocalAnswer === 'function') {
+        mpOnLocalAnswer(q, isOk, oc, [...state.selected]);
+      }
+
       syncDesiredBgm();
       renderHud();
     }
 
     function nextWave() {
       stopMasterVoice();
+      if (state.mode === 'mp' && typeof mpAdvanceWave === 'function') {
+        mpAdvanceWave();
+        return;
+      }
       if (state.idx + 1 < state.qIds.length) {
         state.idx += 1;
         resetWaveVisuals();
@@ -2772,7 +3049,9 @@
       }).join('');
 
       // Wave crest & minimap count
-      const modeTag = state.mode === 'simulado' ? 'SIMULADO · ' : state.mode === 'review' ? 'REVISÃO · ' : '';
+      const modeTag = state.mode === 'mp'
+        ? (typeof mp !== 'undefined' && mp.mode === 'coop' ? 'CO-OP · ' : 'ARENA MP · ')
+        : state.mode === 'simulado' ? 'SIMULADO · ' : state.mode === 'review' ? 'REVISÃO · ' : '';
       document.getElementById('wave-crest').textContent =
         `⚔️ ${modeTag}ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
       const mc = document.getElementById('map-conquered-txt');
@@ -2875,7 +3154,26 @@
       if (state.submitted) {
         btnFire.classList.add('hidden');
         btnNext.classList.remove('hidden');
-        btnNext.textContent = state.idx + 1 < state.qIds.length ? '➡️ PRÓXIMA ONDA [Enter]' : '🏆 VEREDICTO DO IMPÉRIO [Enter]';
+        if (state.mode === 'mp' && typeof mp !== 'undefined' && mp.kind === 'online' && mp.room) {
+          const isHost = mp.room.hostId === mp.playerId;
+          const isLast = mp.room.currentWaveIdx + 1 >= mp.room.waveCount;
+          if (isHost) {
+            btnNext.disabled = false;
+            btnNext.textContent = mp.room.allAnswered
+              ? (isLast ? '🏆 REVELAR PÓDIO [Enter]' : '➡️ TODOS PRONTOS · PRÓXIMA ONDA [Enter]')
+              : `➡️ AVANÇAR (${mp.room.answeredThisWave}/${mp.room.totalPlayers} prontos)`;
+          } else {
+            btnNext.disabled = true;
+            btnNext.textContent = mp.room.allAnswered
+              ? '⏳ Aguardando Anfitrião avançar...'
+              : `⏳ Aguardando equipe (${mp.room.answeredThisWave}/${mp.room.totalPlayers})...`;
+          }
+        } else {
+          btnNext.disabled = false;
+          btnNext.textContent = state.idx + 1 < state.qIds.length
+            ? '➡️ PRÓXIMA ONDA [Enter]'
+            : (state.mode === 'mp' ? '🏆 VER PÓDIO DA ARENA [Enter]' : '🏆 VEREDICTO DO IMPÉRIO [Enter]');
+        }
       } else {
         btnFire.classList.remove('hidden');
         btnNext.classList.add('hidden');
@@ -3342,7 +3640,1003 @@
       state.isFullscreen = Boolean(document.fullscreenElement); updateTopControls();
     });
 
+    // =========================================================================
+    // MULTIPLAYER ENGINE: ONLINE LIVE ROOMS (SSE) + RIVAL AI + CHALLENGE CODES
+    // =========================================================================
+    const MP_NAME_KEY = 'gail_mp_player_name_v1';
+    const MP_AVATAR_KEY = 'gail_mp_player_avatar_v1';
+    const MP_SERVER_KEY = 'gail_mp_server_url_v1';
+
+    const RIVAL_PROFILES = {
+      squire:   { name: 'Escudeiro Cloud',    avatar: '🛡️', acc: 0.65, minMs: 7500, maxMs: 14500 },
+      knight:   { name: 'Cavaleiro Vertex',   avatar: '⚔️', acc: 0.80, minMs: 5200, maxMs: 10800 },
+      imperial: { name: 'Arquiteto Imperial', avatar: '👑', acc: 0.92, minMs: 3600, maxMs: 8200 },
+    };
+
+    function mpDefaultServerUrl() {
+      try {
+        const saved = localStorage.getItem(MP_SERVER_KEY);
+        if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
+      } catch {}
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return window.location.origin.replace(/\/+$/, '');
+      }
+      return 'http://localhost:3000';
+    }
+
+    const mp = {
+      tab: 'online',
+      kind: null, // null | 'online' | 'rival' | 'challenge' | 'ghost'
+      mode: 'pvp', // 'pvp' | 'coop'
+      serverOnline: false,
+      serverUrl: mpDefaultServerUrl(),
+      playerName: (() => { try { return localStorage.getItem(MP_NAME_KEY) || 'Comandante'; } catch { return 'Comandante'; } })(),
+      playerAvatar: (() => { try { return localStorage.getItem(MP_AVATAR_KEY) || '🛡️'; } catch { return '🛡️'; } })(),
+      // Online state
+      roomCode: null,
+      playerId: null,
+      playerToken: null,
+      room: null,
+      es: null,
+      lastOnlineWaveIdx: -1,
+      // Local / Rival / Ghost state
+      timeLimitSec: 45,
+      waveStartedAt: 0,
+      timerInterval: null,
+      rivalTimeout: null,
+      rivalTier: 'knight',
+      localMe: null,
+      localRival: null,
+      ghostData: null,
+      localAnswers: [],
+      bossHp: 1000,
+      bossMaxHp: 1000,
+      lastFeed: '⚔️ Arena sincronizada!',
+    };
+
+    function mpClearTimers() {
+      if (mp.timerInterval) { clearInterval(mp.timerInterval); mp.timerInterval = null; }
+      if (mp.rivalTimeout) { clearTimeout(mp.rivalTimeout); mp.rivalTimeout = null; }
+    }
+
+    function mpCloseStream() {
+      if (mp.es) { try { mp.es.close(); } catch {} mp.es = null; }
+    }
+
+    function mpResetRuntime(hideHud = true) {
+      mpClearTimers();
+      mpCloseStream();
+      mp.kind = null;
+      mp.roomCode = null;
+      mp.playerId = null;
+      mp.playerToken = null;
+      mp.room = null;
+      mp.lastOnlineWaveIdx = -1;
+      mp.localMe = null;
+      mp.localRival = null;
+      mp.ghostData = null;
+      mp.localAnswers = [];
+      if (hideHud) {
+        document.getElementById('mp-hud')?.classList.add('hidden');
+        document.getElementById('mp-podium-modal')?.classList.add('hidden');
+      }
+      mpSyncLobbyDom();
+    }
+
+    function mpSaveProfile() {
+      const nameEl = document.getElementById('mp-player-name');
+      if (nameEl) mp.playerName = (nameEl.value || '').trim().slice(0, 24) || 'Comandante';
+      try {
+        localStorage.setItem(MP_NAME_KEY, mp.playerName);
+        localStorage.setItem(MP_AVATAR_KEY, mp.playerAvatar);
+      } catch {}
+    }
+
+    function mpSyncProfileInputs() {
+      const nameEl = document.getElementById('mp-player-name');
+      if (nameEl && !nameEl.value) nameEl.value = mp.playerName;
+      document.querySelectorAll('[data-mp-av]').forEach(btn => {
+        btn.classList.toggle('rts-btn-active', btn.getAttribute('data-mp-av') === mp.playerAvatar);
+      });
+      const srvEl = document.getElementById('mp-server-url');
+      if (srvEl) srvEl.value = mp.serverUrl;
+    }
+
+    function mpSwitchTab(tab) {
+      mp.tab = tab;
+      ['online', 'rival', 'code'].forEach(t => {
+        document.getElementById('mp-tab-' + t)?.classList.toggle('rts-btn-active', t === tab);
+        document.getElementById('mp-panel-' + t)?.classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function openMpModal(initialTab = null) {
+      sfxClick();
+      mpSyncProfileInputs();
+      document.getElementById('mp-modal').classList.remove('hidden');
+      mpSwitchTab(initialTab || mp.tab || 'online');
+      mpSyncLobbyDom();
+      mpPingServer(false);
+    }
+
+    function closeMpModal() {
+      sfxClick();
+      document.getElementById('mp-modal').classList.add('hidden');
+    }
+
+    async function mpApiFetch(path, opts = {}) {
+      const base = (mp.serverUrl || '').replace(/\/+$/, '');
+      if (!base) throw new Error('URL do servidor não configurada.');
+      const res = await fetch(base + path, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function mpPingServer(showFeedback = false) {
+      const srvEl = document.getElementById('mp-server-url');
+      if (srvEl && srvEl.value.trim()) {
+        mp.serverUrl = srvEl.value.trim().replace(/\/+$/, '');
+        try { localStorage.setItem(MP_SERVER_KEY, mp.serverUrl); } catch {}
+      }
+      const pill = document.getElementById('mp-server-pill');
+      const hint = document.getElementById('mp-online-hint');
+      try {
+        const h = await mpApiFetch('/api/mp/health', { method: 'GET' });
+        mp.serverOnline = Boolean(h && h.ok);
+        if (pill) {
+          pill.textContent = `🟢 Online · ${h.activeRooms || 0} sala(s) · ${h.totalPlayers || 0} jogador(es)`;
+          pill.className = 'px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/70 text-[11px] font-mono text-[#86efac]';
+        }
+        if (hint) hint.textContent = `Pronto! ${h.defaultCert || 'GAIL'} v${h.examVersion || '2026.2'} (${h.questionCount || QUESTIONS.length} Qs)`;
+        mpRefreshPublicRooms();
+        if (showFeedback) showToast('🟢 Conectado ao servidor Multiplayer da Arena!');
+      } catch {
+        mp.serverOnline = false;
+        if (pill) {
+          pill.textContent = '⚪ Offline (use Duelo vs Rival ou Código)';
+          pill.className = 'px-2 py-0.5 rounded bg-[#1f160c] border border-[#a17830] text-[11px] font-mono text-[#fcd34d]';
+        }
+        if (hint) hint.textContent = 'Sem servidor ativo nesta URL — abas Duelo vs Rival e Desafio por Código funcionam 100% offline!';
+        const pub = document.getElementById('mp-public-rooms');
+        if (pub) pub.textContent = 'Servidor offline nesta URL. Inicie `npm run dev` ou informe a URL hospedada.';
+        if (showFeedback) showToast('Servidor não respondeu nesta URL. Você pode jogar offline nas abas Duelo vs Rival ou Desafio por Código!');
+      }
+    }
+
+    async function mpRefreshPublicRooms() {
+      const box = document.getElementById('mp-public-rooms');
+      if (!box || !mp.serverOnline) return;
+      try {
+        const { rooms } = await mpApiFetch('/api/mp/rooms', { method: 'GET' });
+        if (!rooms || !rooms.length) {
+          box.textContent = 'Nenhuma sala pública ativa no momento. Crie a primeira!';
+          return;
+        }
+        box.innerHTML = '';
+        rooms.forEach(r => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 rounded bg-[#140e09] border border-[#5a4321] px-2 py-1';
+          row.innerHTML = `
+            <div class="min-w-0 truncate">
+              <span class="font-mono font-bold text-[#fde68a]">${escHtml(r.code)}</span>
+              <span class="text-[#c5b394] ml-1">${r.mode === 'coop' ? '🛡️ Co-op' : '⚔️ PvP'} · ${escHtml(r.hostName)} (${r.playerCount}p · ${r.waveCount} ondas)</span>
+            </div>
+            <button data-join-code="${escHtml(r.code)}" class="rts-btn px-2 py-0.5 rounded text-[10px] font-bold text-[#86efac] shrink-0">Entrar</button>
+          `;
+          row.querySelector('[data-join-code]').addEventListener('click', () => mpJoinOnlineRoom(r.code));
+          box.appendChild(row);
+        });
+      } catch {}
+    }
+
+    function mpSyncLobbyDom() {
+      const setup = document.getElementById('mp-online-setup');
+      const lobby = document.getElementById('mp-online-lobby');
+      if (!setup || !lobby) return;
+      const inWaitingLobby = mp.kind === 'online' && mp.room && mp.room.status === 'waiting';
+      setup.classList.toggle('hidden', inWaitingLobby);
+      lobby.classList.toggle('hidden', !inWaitingLobby);
+      if (!inWaitingLobby) return;
+
+      const r = mp.room;
+      document.getElementById('mp-lobby-code').textContent = r.code;
+      document.getElementById('mp-lobby-badge').textContent =
+        `${r.mode === 'coop' ? '🛡️ Co-op' : '⚔️ PvP'} · ${r.waveCount} ondas · ${r.timeLimitSec}s · ${r.certCode}`;
+      document.getElementById('mp-lobby-count').textContent = String(r.totalPlayers);
+
+      document.getElementById('mp-lobby-players').innerHTML = (r.players || []).map(p => `
+        <div class="flex items-center justify-between gap-2 rounded bg-[#140e09] border ${p.id === mp.playerId ? 'border-[#f5c762]' : 'border-[#5a4321]'} px-2.5 py-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span>${escHtml(p.avatar)}</span>
+            <span class="font-bold text-[#fef3c7] truncate">${escHtml(p.name)}</span>
+            ${p.id === mp.playerId ? '<span class="text-[10px] text-[#86efac] font-mono">(você)</span>' : ''}
+          </div>
+          ${p.isHost ? '<span class="px-1.5 py-0.5 rounded bg-[#3a260e] border border-[#f5c762] text-[10px] font-bold text-[#fde68a]">👑 Anfitrião</span>' : '<span class="text-[10px] text-[#93c5fd] font-mono">Pronto</span>'}
+        </div>
+      `).join('');
+
+      document.getElementById('mp-lobby-feed').innerHTML = (r.feed || []).map(ev =>
+        `<div class="rounded bg-[#120d08]/80 border border-[#4c3a1d]/70 px-2 py-1">${escHtml(ev.text)}</div>`
+      ).join('');
+
+      const isHost = r.hostId === mp.playerId;
+      const startBtn = document.getElementById('btn-mp-start-match');
+      const statusEl = document.getElementById('mp-lobby-status');
+      if (startBtn) startBtn.classList.toggle('hidden', !isHost);
+      if (statusEl) {
+        statusEl.textContent = isHost
+          ? (r.totalPlayers >= 2 ? `✅ ${r.totalPlayers} comandantes prontos! Clique para iniciar.` : 'Compartilhe o código ou já inicie para testar a arena!')
+          : '⏳ Aguardando o Anfitrião iniciar a batalha...';
+      }
+    }
+
+    function mpSubscribeOnlineRoom(code) {
+      mpCloseStream();
+      const url = `${mp.serverUrl.replace(/\/+$/, '')}/api/mp/rooms/${encodeURIComponent(code)}/stream`;
+      const es = new EventSource(url);
+      mp.es = es;
+      es.addEventListener('room_state', e => {
+        try {
+          const room = JSON.parse(e.data);
+          mpApplyOnlineRoomState(room);
+        } catch {}
+      });
+      es.onerror = () => {
+        // Fallback polling if SSE drops
+        if (mp.kind === 'online' && mp.roomCode) {
+          mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}`).then(d => {
+            if (d && d.room) mpApplyOnlineRoomState(d.room);
+          }).catch(() => {});
+        }
+      };
+    }
+
+    async function mpCreateOnlineRoom() {
+      mpSaveProfile();
+      if (!mp.serverOnline) await mpPingServer(false);
+      if (!mp.serverOnline) {
+        showToast('Servidor online indisponível nesta URL. Use as abas 🤖 Duelo vs Rival ou 🔗 Desafio por Código!');
+        return;
+      }
+      try {
+        const payload = {
+          hostName: mp.playerName,
+          avatar: mp.playerAvatar,
+          mode: document.getElementById('mp-create-mode').value,
+          waveCount: Number(document.getElementById('mp-create-waves').value || 10),
+          timeLimitSec: Number(document.getElementById('mp-create-timer').value || 45),
+          certId: document.getElementById('mp-create-cert').value || 'gail',
+          isPublic: true,
+        };
+        const data = await mpApiFetch('/api/mp/rooms', { method: 'POST', body: JSON.stringify(payload) });
+        mp.kind = 'online';
+        mp.mode = data.room.mode;
+        mp.roomCode = data.room.code;
+        mp.playerId = data.playerId;
+        mp.playerToken = data.playerToken;
+        mp.room = data.room;
+        mp.lastOnlineWaveIdx = -1;
+        sfxWarHorn(false);
+        mpSubscribeOnlineRoom(data.room.code);
+        mpSyncLobbyDom();
+        showToast(`🏰 Sala ${data.room.code} criada! Compartilhe o código com seus colegas.`);
+      } catch (err) {
+        showToast(`Erro ao criar sala: ${err.message}`);
+      }
+    }
+
+    async function mpJoinOnlineRoom(codeInput) {
+      mpSaveProfile();
+      const code = (codeInput || document.getElementById('mp-join-code').value || '').trim().toUpperCase();
+      if (!code) { showToast('Digite o código da sala (ex: GAIL-7K3M).'); return; }
+      if (!mp.serverOnline) await mpPingServer(false);
+      if (!mp.serverOnline) {
+        showToast('Servidor online indisponível nesta URL.');
+        return;
+      }
+      try {
+        const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(code)}/join`, {
+          method: 'POST',
+          body: JSON.stringify({ playerName: mp.playerName, avatar: mp.playerAvatar }),
+        });
+        mp.kind = 'online';
+        mp.mode = data.room.mode;
+        mp.roomCode = data.room.code;
+        mp.playerId = data.playerId;
+        mp.playerToken = data.playerToken;
+        mp.room = data.room;
+        mp.lastOnlineWaveIdx = -1;
+        sfxClick();
+        mpSubscribeOnlineRoom(data.room.code);
+        mpSyncLobbyDom();
+        if (data.room.status === 'playing') {
+          mpApplyOnlineRoomState(data.room);
+        } else {
+          showToast(`🎺 Você entrou na sala ${data.room.code}!`);
+        }
+      } catch (err) {
+        showToast(`Não foi possível entrar: ${err.message}`);
+      }
+    }
+
+    async function mpStartOnlineMatch() {
+      if (!mp.roomCode || !mp.playerId) return;
+      try {
+        const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/start`, {
+          method: 'POST',
+          body: JSON.stringify({ playerId: mp.playerId, playerToken: mp.playerToken }),
+        });
+        if (data && data.room) mpApplyOnlineRoomState(data.room);
+      } catch (err) {
+        showToast(`Erro ao iniciar batalha: ${err.message}`);
+      }
+    }
+
+    function mpApplyOnlineRoomState(room) {
+      mp.room = room;
+      mp.mode = room.mode;
+      mp.timeLimitSec = room.timeLimitSec || 45;
+
+      if (room.status === 'waiting') {
+        mpSyncLobbyDom();
+        return;
+      }
+
+      if (room.status === 'playing') {
+        document.getElementById('mp-modal').classList.add('hidden');
+        document.getElementById('mp-podium-modal').classList.add('hidden');
+
+        // Start or sync to the authoritative server wave index!
+        if (state.mode !== 'mp' || mp.lastOnlineWaveIdx !== room.currentWaveIdx) {
+          mp.lastOnlineWaveIdx = room.currentWaveIdx;
+          const qId = room.currentQId;
+          const waveList = new Array(room.waveCount).fill(qId);
+          if (state.mode !== 'mp' || room.currentWaveIdx === 0 && !state.answers.length) {
+            startMode('mp', waveList);
+          } else {
+            state.qIds = waveList;
+          }
+          state.idx = room.currentWaveIdx;
+          state.qIds[room.currentWaveIdx] = qId;
+          resetWaveVisuals();
+          const skewMs = room.serverNow ? (Date.now() - room.serverNow) : 0;
+          mp.waveStartedAt = (room.waveStartedAt || Date.now()) + skewMs;
+          mpStartWaveCountdown();
+          showBanner(
+            room.mode === 'coop'
+              ? `🛡️ CO-OP · ONDA ${room.currentWaveIdx + 1}/${room.waveCount} · DERRUBEM O CHEFE!`
+              : `⚔️ DUELO AO VIVO · ONDA ${room.currentWaveIdx + 1}/${room.waveCount}!`
+          );
+          renderHud();
+        } else {
+          // Live update within same wave (other player answered!)
+          renderHud();
+        }
+        mpRenderLiveHud();
+        return;
+      }
+
+      if (room.status === 'finished') {
+        mpClearTimers();
+        mpRenderLiveHud();
+        mpOpenPodium();
+      }
+    }
+
+    async function mpOnlineRequestNext() {
+      if (!mp.room || mp.room.hostId !== mp.playerId) return;
+      try {
+        const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/next`, {
+          method: 'POST',
+          body: JSON.stringify({ playerId: mp.playerId, playerToken: mp.playerToken }),
+        });
+        if (data && data.room) mpApplyOnlineRoomState(data.room);
+      } catch (err) {
+        showToast(`Erro ao avançar onda: ${err.message}`);
+      }
+    }
+
+    async function mpOnlineRematch() {
+      if (!mp.room || mp.room.hostId !== mp.playerId) {
+        showToast('Aguardando o Anfitrião iniciar a revanche.');
+        return;
+      }
+      try {
+        mp.lastOnlineWaveIdx = -1;
+        state.answers = [];
+        const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/rematch`, {
+          method: 'POST',
+          body: JSON.stringify({ playerId: mp.playerId, playerToken: mp.playerToken }),
+        });
+        if (data && data.room) mpApplyOnlineRoomState(data.room);
+      } catch (err) {
+        showToast(`Erro na revanche: ${err.message}`);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // SERVERLESS CHALLENGE CODE ENCODING / DECODING (BASE64URL UTF-8)
+    // -------------------------------------------------------------------------
+    function encodeChallengeToken(payload) {
+      const json = JSON.stringify(payload);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return 'GAILCH1-' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(raw) {
+      const cleaned = (raw || '').trim();
+      if (!cleaned.startsWith('GAILCH1-')) return null;
+      try {
+        let b64 = cleaned.slice(8).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const obj = JSON.parse(new TextDecoder().decode(bytes));
+        if (!obj || obj.v !== 1 || !Array.isArray(obj.w) || !obj.w.length) return null;
+        if (!obj.w.every(id => Boolean(Q_BY_ID[id]))) return null;
+        return obj;
+      } catch {
+        return null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickBalancedMpWaveIds(count) {
+      const targets = {
+        1: Math.max(1, Math.round(count * 0.30)),
+        2: Math.max(1, Math.round(count * 0.35)),
+        3: Math.max(1, Math.round(count * 0.20)),
+      };
+      targets[4] = Math.max(1, count - targets[1] - targets[2] - targets[3]);
+      const chosen = [];
+      const used = new Set();
+      [1, 2, 3, 4].forEach(sec => {
+        const pool = shuffleArray(QUESTIONS.filter(q => q.sectionNumber === sec));
+        pool.slice(0, targets[sec]).forEach(q => { chosen.push(q.id); used.add(q.id); });
+      });
+      if (chosen.length < count) {
+        shuffleArray(QUESTIONS).forEach(q => {
+          if (chosen.length < count && !used.has(q.id)) { chosen.push(q.id); used.add(q.id); }
+        });
+      }
+      return shuffleArray(chosen).slice(0, count);
+    }
+
+    function mpStartRivalMatch(opts = {}) {
+      mpSaveProfile();
+      mpResetRuntime(false);
+      mp.kind = 'rival';
+      mp.mode = opts.mode || document.getElementById('mp-rival-mode').value || 'pvp';
+      mp.rivalTier = opts.tier || document.getElementById('mp-rival-tier').value || 'knight';
+      const count = Number(opts.waves || document.getElementById('mp-rival-waves').value || 10);
+      const prof = RIVAL_PROFILES[mp.rivalTier] || RIVAL_PROFILES.knight;
+      const ids = pickBalancedMpWaveIds(count);
+
+      mp.timeLimitSec = 45;
+      mp.bossMaxHp = count * 200;
+      mp.bossHp = mp.bossMaxHp;
+      mp.localAnswers = [];
+      mp.localMe = { id: 'me', name: mp.playerName, avatar: mp.playerAvatar, xp: 0, ok: 0, ans: 0, streak: 0, bestStreak: 0, totalMs: 0, doneWave: false };
+      mp.localRival = { id: 'rival', name: prof.name, avatar: prof.avatar, xp: 0, ok: 0, ans: 0, streak: 0, bestStreak: 0, totalMs: 0, doneWave: false, acc: prof.acc, minMs: prof.minMs, maxMs: prof.maxMs };
+      mp.lastFeed = mp.mode === 'coop'
+        ? `🛡️ Aliança com ${prof.avatar} ${prof.name} iniciada!`
+        : `⚔️ Duelo PvP contra ${prof.avatar} ${prof.name} iniciado!`;
+
+      document.getElementById('mp-modal').classList.add('hidden');
+      startMode('mp', ids);
+      mpBeginLocalWave();
+      showBanner(mp.mode === 'coop' ? `🛡️ CO-OP · VOCÊ + ${prof.name.toUpperCase()} (${count} ONDAS)!` : `⚔️ DUELO PVP · VOCÊ VS ${prof.name.toUpperCase()}!`);
+    }
+
+    function mpStartChallengeCreation() {
+      mpSaveProfile();
+      mpResetRuntime(false);
+      mp.kind = 'challenge';
+      mp.mode = 'pvp';
+      const count = Number(document.getElementById('mp-code-waves').value || 10);
+      const ids = pickBalancedMpWaveIds(count);
+      mp.timeLimitSec = 45;
+      mp.localAnswers = [];
+      mp.localMe = { id: 'me', name: mp.playerName, avatar: mp.playerAvatar, xp: 0, ok: 0, ans: 0, streak: 0, bestStreak: 0, totalMs: 0, doneWave: false };
+      mp.localRival = null;
+      mp.lastFeed = '🏁 Gravando seu desempenho para gerar Código de Desafio...';
+
+      document.getElementById('mp-modal').classList.add('hidden');
+      startMode('mp', ids);
+      mpBeginLocalWave();
+      showBanner(`🏁 GRAVANDO DESAFIO (${count} ONDAS) · RESPONDA RÁPIDO!`);
+    }
+
+    function mpStartGhostChallenge(rawToken) {
+      mpSaveProfile();
+      const parsed = decodeChallengeToken(rawToken || document.getElementById('mp-challenge-input').value);
+      if (!parsed) {
+        showToast('Código inválido! Cole um token completo começando com GAILCH1-');
+        return;
+      }
+      mpResetRuntime(false);
+      mp.kind = 'ghost';
+      mp.mode = 'pvp';
+      mp.ghostData = parsed;
+      mp.timeLimitSec = 45;
+      mp.localAnswers = [];
+      mp.localMe = { id: 'me', name: mp.playerName, avatar: mp.playerAvatar, xp: 0, ok: 0, ans: 0, streak: 0, bestStreak: 0, totalMs: 0, doneWave: false };
+      mp.localRival = { id: 'ghost', name: `${parsed.n || 'Desafiante'} (Fantasma)`, avatar: parsed.a || '👻', xp: 0, ok: 0, ans: 0, streak: 0, bestStreak: 0, totalMs: 0, doneWave: false };
+      mp.lastFeed = `👻 Corrida fantasma contra ${parsed.n || 'Desafiante'} (${parsed.w.length} ondas)!`;
+
+      document.getElementById('mp-modal').classList.add('hidden');
+      startMode('mp', parsed.w);
+      mpBeginLocalWave();
+      showBanner(`👻 CORRIDA FANTASMA VS ${(parsed.n || 'DESAFIANTE').toUpperCase()} (${parsed.w.length} ONDAS)!`);
+    }
+
+    function mpBeginLocalWave() {
+      mpClearTimers();
+      mp.waveStartedAt = Date.now();
+      if (mp.localMe) mp.localMe.doneWave = false;
+      if (mp.localRival) mp.localRival.doneWave = false;
+      mpStartWaveCountdown();
+      mpScheduleRivalOrGhost();
+      mpRenderLiveHud();
+    }
+
+    function mpScheduleRivalOrGhost() {
+      if (mp.rivalTimeout) { clearTimeout(mp.rivalTimeout); mp.rivalTimeout = null; }
+      const idx = state.idx;
+      if (mp.kind === 'rival' && mp.localRival) {
+        const rv = mp.localRival;
+        const delayMs = Math.round(rv.minMs + Math.random() * (rv.maxMs - rv.minMs));
+        mp.rivalTimeout = setTimeout(() => {
+          if (state.mode !== 'mp' || mp.kind !== 'rival' || state.idx !== idx) return;
+          const rvOk = Math.random() < rv.acc;
+          mpApplyRivalWaveResult(rvOk, delayMs);
+        }, delayMs);
+      } else if (mp.kind === 'ghost' && mp.localRival && mp.ghostData) {
+        const rec = (mp.ghostData.r || [])[idx];
+        if (!rec) return;
+        const [gOk, gMs, gXp] = rec;
+        const delayMs = Math.max(800, Math.min(mp.timeLimitSec * 1000, Number(gMs || 7000)));
+        mp.rivalTimeout = setTimeout(() => {
+          if (state.mode !== 'mp' || mp.kind !== 'ghost' || state.idx !== idx) return;
+          mpApplyRivalWaveResult(Boolean(gOk), delayMs, Number(gXp || 0));
+        }, delayMs);
+      }
+    }
+
+    function mpApplyRivalWaveResult(isOk, elapsedMs, presetXp = null) {
+      const rv = mp.localRival;
+      if (!rv || rv.doneWave) return;
+      rv.doneWave = true;
+      rv.ans += 1;
+      rv.totalMs += elapsedMs;
+      const sec = (elapsedMs / 1000).toFixed(1);
+      if (isOk) {
+        rv.ok += 1;
+        rv.streak += 1;
+        rv.bestStreak = Math.max(rv.bestStreak, rv.streak);
+        const speedBonus = Math.round(120 * Math.max(0, 1 - (elapsedMs / 1000) / mp.timeLimitSec));
+        const earned = presetXp !== null ? presetXp : (200 + speedBonus + Math.min(150, (rv.streak - 1) * 30));
+        rv.xp += earned;
+        if (mp.mode === 'coop') {
+          mp.bossHp = Math.max(0, mp.bossHp - 105);
+          mp.lastFeed = `⚡ ${rv.avatar} ${rv.name} acertou em ${sec}s (-105 HP no Chefe)!`;
+        } else {
+          mp.lastFeed = `⚡ ${rv.avatar} ${rv.name} respondeu em ${sec}s (+${earned} XP)!`;
+        }
+      } else {
+        rv.streak = 0;
+        mp.lastFeed = `🛡️ ${rv.avatar} ${rv.name} tropeçou na Onda ${state.idx + 1} (${sec}s)!`;
+      }
+      mpRenderLiveHud();
+    }
+
+    function mpStartWaveCountdown() {
+      if (mp.timerInterval) { clearInterval(mp.timerInterval); mp.timerInterval = null; }
+      const tick = () => {
+        const el = document.getElementById('mp-hud-timer');
+        if (!el || state.mode !== 'mp') return;
+        const elapsed = (Date.now() - mp.waveStartedAt) / 1000;
+        const left = Math.max(0, Math.ceil(mp.timeLimitSec - elapsed));
+        el.textContent = `${left}s`;
+        el.style.color = left <= 10 ? '#fb7185' : '#fde68a';
+        el.style.borderColor = left <= 10 ? '#f43f5e' : '#b98a35';
+      };
+      tick();
+      mp.timerInterval = setInterval(tick, 250);
+    }
+
+    function mpOnLocalAnswer(q, isOk, oc, selectedIds) {
+      const elapsedMs = Math.max(400, Date.now() - (mp.waveStartedAt || Date.now()));
+      const speedBonus = isOk ? Math.round(120 * Math.max(0, 1 - (elapsedMs / 1000) / mp.timeLimitSec)) : 0;
+
+      if (mp.kind === 'online' && mp.roomCode && mp.playerId) {
+        mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/answer`, {
+          method: 'POST',
+          body: JSON.stringify({
+            playerId: mp.playerId,
+            playerToken: mp.playerToken,
+            selectedIds,
+            overclock: oc,
+          }),
+        }).then(data => {
+          if (data && data.room) mpApplyOnlineRoomState(data.room);
+        }).catch(err => showToast(`Falha ao enviar resposta: ${err.message}`));
+        return;
+      }
+
+      if (mp.localMe) {
+        mp.localMe.doneWave = true;
+        mp.localMe.ans += 1;
+        mp.localMe.totalMs += elapsedMs;
+        let earned = 0;
+        if (isOk) {
+          mp.localMe.ok += 1;
+          mp.localMe.streak += 1;
+          mp.localMe.bestStreak = Math.max(mp.localMe.bestStreak, mp.localMe.streak);
+          earned = (oc ? 320 : 200) + speedBonus + Math.min(150, (mp.localMe.streak - 1) * 30);
+          mp.localMe.xp += earned;
+          if (mp.mode === 'coop') {
+            const dmg = oc ? 145 : 105;
+            mp.bossHp = Math.max(0, mp.bossHp - dmg);
+            mp.lastFeed = `⚔️ Você cravou em ${(elapsedMs / 1000).toFixed(1)}s (+${earned} XP · -${dmg} HP no Chefe)!`;
+          } else {
+            mp.lastFeed = `⚔️ Você cravou em ${(elapsedMs / 1000).toFixed(1)}s (+${earned} XP · bônus +${speedBonus})!`;
+          }
+        } else {
+          mp.localMe.streak = 0;
+          mp.lastFeed = `🛡️ Cerco atingiu sua muralha (${(elapsedMs / 1000).toFixed(1)}s).`;
+        }
+        mp.localAnswers.push([isOk ? 1 : 0, Math.round(elapsedMs), earned]);
+        // Resolve rival/ghost immediately if it hadn't answered yet so player sees wave standings
+        if (mp.localRival && !mp.localRival.doneWave) {
+          if (mp.rivalTimeout) { clearTimeout(mp.rivalTimeout); mp.rivalTimeout = null; }
+          if (mp.kind === 'rival') {
+            const delayMs = Math.round(mp.localRival.minMs + Math.random() * (mp.localRival.maxMs - mp.localRival.minMs));
+            mpApplyRivalWaveResult(Math.random() < mp.localRival.acc, delayMs);
+          } else if (mp.kind === 'ghost' && mp.ghostData) {
+            const rec = (mp.ghostData.r || [])[state.idx];
+            if (rec) mpApplyRivalWaveResult(Boolean(rec[0]), Number(rec[1] || 7000), Number(rec[2] || 0));
+          }
+        }
+        mpRenderLiveHud();
+      }
+    }
+
+    function mpAdvanceWave() {
+      if (mp.kind === 'online') {
+        if (mp.room && mp.room.hostId === mp.playerId) {
+          mpOnlineRequestNext();
+        } else {
+          showToast('Aguardando o Anfitrião avançar para a próxima onda.');
+        }
+        return;
+      }
+      if (state.idx + 1 < state.qIds.length) {
+        state.idx += 1;
+        resetWaveVisuals();
+        sfxClick();
+        mpBeginLocalWave();
+        renderHud();
+      } else {
+        mpClearTimers();
+        mpOpenPodium();
+      }
+    }
+
+    function mpRenderLiveHud() {
+      const hud = document.getElementById('mp-hud');
+      if (!hud) return;
+      if (state.mode !== 'mp' || !mp.kind) {
+        hud.classList.add('hidden');
+        return;
+      }
+      hud.classList.remove('hidden');
+
+      const titleEl = document.getElementById('mp-hud-title');
+      const subEl = document.getElementById('mp-hud-sub');
+      const coopBox = document.getElementById('mp-hud-coop-box');
+      const coopBar = document.getElementById('mp-hud-coop-bar');
+      const coopPct = document.getElementById('mp-hud-coop-pct');
+      const boardEl = document.getElementById('mp-hud-board');
+      const feedEl = document.getElementById('mp-hud-feed');
+
+      let rows = [];
+      if (mp.kind === 'online' && mp.room) {
+        const r = mp.room;
+        titleEl.textContent = `🌐 SALA ${r.code}`;
+        subEl.textContent = `${r.mode === 'coop' ? '🛡️ Co-op' : '⚔️ PvP'} · ${r.answeredThisWave}/${r.totalPlayers} resp.`;
+        coopBox.classList.toggle('hidden', r.mode !== 'coop');
+        if (r.mode === 'coop') {
+          coopBar.style.width = `${r.bossHpPct}%`;
+          coopPct.textContent = `${r.bossHpPct}%`;
+        }
+        rows = (r.players || []).slice(0, 6).map(p => ({
+          me: p.id === mp.playerId,
+          avatar: p.avatar,
+          name: p.name,
+          xp: p.xp,
+          ok: p.correctCount,
+          done: p.answeredCurrentWave,
+        }));
+        feedEl.textContent = (r.feed && r.feed[0]) ? r.feed[0].text : '⚔️ Arena sincronizada!';
+      } else {
+        const isCoop = mp.mode === 'coop';
+        titleEl.textContent = mp.kind === 'ghost' ? '👻 CORRIDA FANTASMA' : mp.kind === 'challenge' ? '🏁 GRAVANDO DESAFIO' : (isCoop ? '🛡️ CO-OP COM ALIADO' : '🤖 DUELO VS RIVAL');
+        subEl.textContent = `Onda ${state.idx + 1}/${state.qIds.length} · ${isCoop ? 'Cerco em Equipe' : 'PvP Velocidade'}`;
+        coopBox.classList.toggle('hidden', !isCoop);
+        if (isCoop) {
+          const pct = Math.max(0, Math.round((mp.bossHp / Math.max(1, mp.bossMaxHp)) * 100));
+          coopBar.style.width = `${pct}%`;
+          coopPct.textContent = `${pct}%`;
+        }
+        const list = [mp.localMe, mp.localRival].filter(Boolean).sort((a, b) => b.xp - a.xp || b.ok - a.ok);
+        rows = list.map(p => ({
+          me: p.id === 'me',
+          avatar: p.avatar,
+          name: p.name,
+          xp: p.xp,
+          ok: p.ok,
+          done: p.doneWave,
+        }));
+        feedEl.textContent = mp.lastFeed || '⚔️ Arena ativa!';
+      }
+
+      boardEl.innerHTML = rows.map((p, idx) => `
+        <div class="flex items-center justify-between gap-1.5 rounded px-1.5 py-1 ${p.me ? 'bg-[#2a1d11] border border-[#f5c762]/70' : 'bg-[#120d08]/85 border border-[#4c3a1d]/70'}">
+          <div class="flex items-center gap-1 min-w-0">
+            <span class="font-mono text-[10px] font-bold text-[#fbbf24]">${idx + 1}º</span>
+            <span>${escHtml(p.avatar)}</span>
+            <span class="truncate font-bold ${p.me ? 'text-[#fef3c7]' : 'text-[#d6c29f]'}">${escHtml(p.name)}</span>
+          </div>
+          <div class="flex items-center gap-1 font-mono text-[10px] shrink-0">
+            <span class="text-[#86efac] font-bold">${p.xp}</span>
+            <span>${p.done ? '✅' : '⏳'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function mpOpenPodium() {
+      stopMasterVoice();
+      sfxEraAdvance();
+      const modal = document.getElementById('mp-podium-modal');
+      const badge = document.getElementById('mp-pod-badge');
+      const title = document.getElementById('mp-pod-title');
+      const sub = document.getElementById('mp-pod-sub');
+      const listEl = document.getElementById('mp-pod-list');
+      const secEl = document.getElementById('mp-pod-sections');
+      const shareBox = document.getElementById('mp-pod-share-box');
+      const shareCodeEl = document.getElementById('mp-pod-share-code');
+      const rematchBtn = document.getElementById('btn-mp-rematch');
+
+      let ranked = [];
+      let isCoop = mp.mode === 'coop';
+      let bossPctLeft = 0;
+
+      if (mp.kind === 'online' && mp.room) {
+        ranked = (mp.room.players || []).map(p => ({
+          me: p.id === mp.playerId,
+          name: p.name,
+          avatar: p.avatar,
+          xp: p.xp,
+          ok: p.correctCount,
+          total: mp.room.waveCount,
+          avgSec: p.avgTimeSec,
+          streak: p.bestStreak,
+        }));
+        bossPctLeft = mp.room.bossHpPct;
+        badge.textContent = `🌐 SALA ${mp.room.code} · ${isCoop ? 'CO-OP' : 'PVP'}`;
+        rematchBtn.classList.toggle('hidden', mp.room.hostId !== mp.playerId);
+      } else {
+        const list = [mp.localMe, mp.localRival].filter(Boolean).sort((a, b) => b.xp - a.xp || b.ok - a.ok);
+        ranked = list.map(p => ({
+          me: p.id === 'me',
+          name: p.name,
+          avatar: p.avatar,
+          xp: p.xp,
+          ok: p.ok,
+          total: state.qIds.length,
+          avgSec: p.ans > 0 ? Number((p.totalMs / p.ans / 1000).toFixed(1)) : 0,
+          streak: p.bestStreak,
+        }));
+        bossPctLeft = Math.max(0, Math.round((mp.bossHp / Math.max(1, mp.bossMaxHp)) * 100));
+        badge.textContent = mp.kind === 'ghost' ? '👻 CORRIDA FANTASMA' : mp.kind === 'challenge' ? '🏁 DESAFIO GRAVADO' : (isCoop ? '🛡️ CERCO CO-OP' : '🤖 DUELO VS RIVAL');
+        rematchBtn.classList.remove('hidden');
+      }
+
+      const top = ranked[0];
+      const iWon = top && top.me;
+      if (isCoop) {
+        const coopWon = bossPctLeft <= 30;
+        title.textContent = coopWon ? '🏆 Vitória da Aliança! Chefe Imperial Derrotado!' : '🛡️ Cerco Encerrado — Reforce a Aliança!';
+        sub.textContent = `A equipe reduziu o Chefe Co-op para ${bossPctLeft}% HP em ${state.qIds.length} ondas.`;
+      } else if (mp.kind === 'challenge') {
+        title.textContent = '🏁 Código de Desafio Pronto para Compartilhar!';
+        sub.textContent = `Você marcou ${top ? top.xp : 0} XP (${top ? top.ok : 0}/${state.qIds.length}). Envie o código abaixo para sua equipe tentar bater sua marca!`;
+      } else {
+        title.textContent = iWon ? `🏆 VITÓRIA! ${top.avatar} ${top.name} conquistou a Arena!` : `⚔️ ${top ? `${top.avatar} ${top.name}` : 'Rival'} venceu este duelo!`;
+        sub.textContent = `Partida concluída (${state.qIds.length} ondas) · Compare XP, precisão e velocidade média no pódio abaixo.`;
+      }
+
+      const medals = ['🥇', '🥈', '🥉'];
+      listEl.innerHTML = ranked.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 rounded-md p-2.5 border ${p.me ? 'bg-[#2a1d11] border-[#f5c762]' : 'bg-[#140e09] border-[#5a4321]'}">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">${medals[idx] || `#${idx + 1}`}</span>
+            <span class="text-base">${escHtml(p.avatar)}</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#fef3c7] truncate">${escHtml(p.name)} ${p.me ? '<span class="text-[#86efac] text-[10px] font-mono">(você)</span>' : ''}</div>
+              <div class="text-[10px] text-[#bfa984] font-mono">${p.ok}/${p.total} acertos · média ${p.avgSec}s · 🔥${p.streak}x</div>
+            </div>
+          </div>
+          <div class="text-right font-mono shrink-0">
+            <div class="text-sm font-black gold-text">${p.xp} XP</div>
+            <div class="text-[10px] text-[#86efac]">${Math.round((p.ok / Math.max(1, p.total)) * 100)}%</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Personal 4-Section Exam Readiness Breakdown
+      secEl.innerHTML = OFFICIAL_SECTIONS.map(sec => {
+        const items = state.answers.filter(a => Q_BY_ID[a.id]?.sectionNumber === sec.sectionNumber);
+        const ok = items.filter(a => a.ok).length;
+        const pct = items.length ? Math.round((ok / items.length) * 100) : null;
+        const col = pct === null ? '#64748b' : pct >= 70 ? '#34d399' : pct >= 50 ? '#fbbf24' : '#fb7185';
+        return `
+          <div class="rts-scroll-box rounded p-2 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-[#fef3c7]">Seção ${sec.sectionNumber} (${sec.weightPercent}%)</span>
+              <span class="font-mono font-bold" style="color:${col}">${pct === null ? '—' : `${ok}/${items.length} (${pct}%)`}</span>
+            </div>
+            <div class="h-1.5 rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+              <div class="h-full" style="width:${pct || 0}%;background:${col}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Generate serverless Challenge Token for local/rival/challenge/ghost runs!
+      if (mp.kind !== 'online' && mp.localAnswers.length === state.qIds.length) {
+        const token = encodeChallengeToken({
+          v: 1,
+          n: mp.playerName,
+          a: mp.playerAvatar,
+          c: EXAM_PACK.certCode || 'GAIL',
+          w: state.qIds,
+          r: mp.localAnswers,
+        });
+        shareCodeEl.value = token;
+        shareBox.classList.remove('hidden');
+      } else {
+        shareBox.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      syncDesiredBgm();
+    }
+
+    function mpCopyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
+      } else {
+        showToast(msg);
+      }
+    }
+
+    // Wire Multiplayer Modal & Controls
+    document.getElementById('btn-mp')?.addEventListener('click', () => openMpModal());
+    document.getElementById('btn-title-mp')?.addEventListener('click', () => openMpModal());
+    document.getElementById('btn-close-mp')?.addEventListener('click', closeMpModal);
+    document.getElementById('mp-tab-online')?.addEventListener('click', () => { sfxClick(); mpSwitchTab('online'); });
+    document.getElementById('mp-tab-rival')?.addEventListener('click', () => { sfxClick(); mpSwitchTab('rival'); });
+    document.getElementById('mp-tab-code')?.addEventListener('click', () => { sfxClick(); mpSwitchTab('code'); });
+
+    document.getElementById('mp-player-name')?.addEventListener('change', mpSaveProfile);
+    document.querySelectorAll('[data-mp-av]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        mp.playerAvatar = btn.getAttribute('data-mp-av') || '🛡️';
+        mpSaveProfile();
+        mpSyncProfileInputs();
+      });
+    });
+
+    document.getElementById('btn-mp-ping')?.addEventListener('click', () => mpPingServer(true));
+    document.getElementById('btn-mp-refresh-rooms')?.addEventListener('click', () => mpRefreshPublicRooms());
+    document.getElementById('btn-mp-create')?.addEventListener('click', mpCreateOnlineRoom);
+    document.getElementById('btn-mp-join')?.addEventListener('click', () => mpJoinOnlineRoom());
+    document.getElementById('btn-mp-start-match')?.addEventListener('click', mpStartOnlineMatch);
+    document.getElementById('btn-mp-leave')?.addEventListener('click', () => {
+      mpResetRuntime(true);
+      showToast('Você saiu da sala.');
+    });
+    document.getElementById('btn-mp-copy-code')?.addEventListener('click', () => {
+      if (mp.roomCode) mpCopyText(mp.roomCode, `📋 Código ${mp.roomCode} copiado!`);
+    });
+    document.getElementById('btn-mp-copy-link')?.addEventListener('click', () => {
+      if (!mp.roomCode) return;
+      const base = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? (window.location.origin + window.location.pathname)
+        : (mp.serverUrl + '/empires');
+      const link = `${base}?room=${encodeURIComponent(mp.roomCode)}`;
+      mpCopyText(link, `🔗 Link da sala ${mp.roomCode} copiado!`);
+    });
+
+    document.getElementById('btn-mp-start-rival')?.addEventListener('click', () => mpStartRivalMatch());
+    document.getElementById('btn-mp-create-challenge')?.addEventListener('click', mpStartChallengeCreation);
+    document.getElementById('btn-mp-accept-challenge')?.addEventListener('click', () => mpStartGhostChallenge());
+    document.getElementById('mp-challenge-input')?.addEventListener('input', e => {
+      const prev = document.getElementById('mp-challenge-preview');
+      const parsed = decodeChallengeToken(e.target.value);
+      if (parsed && prev) {
+        const ok = (parsed.r || []).filter(x => x[0]).length;
+        const xp = (parsed.r || []).reduce((s, x) => s + Number(x[2] || 0), 0);
+        prev.textContent = `✅ Desafio válido de ${parsed.a || '👻'} ${parsed.n || 'Colega'} · ${parsed.w.length} ondas · ${xp} XP (${ok}/${parsed.w.length} acertos)`;
+        prev.classList.remove('hidden');
+      } else if (prev) {
+        prev.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('btn-mp-copy-challenge')?.addEventListener('click', () => {
+      const code = document.getElementById('mp-pod-share-code')?.value || '';
+      if (code) mpCopyText(code, '📋 Código do Desafio copiado! Cole no WhatsApp ou Slack.');
+    });
+    document.getElementById('btn-mp-rematch')?.addEventListener('click', () => {
+      document.getElementById('mp-podium-modal').classList.add('hidden');
+      if (mp.kind === 'online') mpOnlineRematch();
+      else if (mp.kind === 'rival') mpStartRivalMatch({ mode: mp.mode, tier: mp.rivalTier, waves: state.qIds.length });
+      else if (mp.kind === 'ghost' && mp.ghostData) mpStartGhostChallenge(encodeChallengeToken(mp.ghostData));
+      else mpStartChallengeCreation();
+    });
+    document.getElementById('btn-mp-open-arena')?.addEventListener('click', () => {
+      document.getElementById('mp-podium-modal').classList.add('hidden');
+      openMpModal();
+    });
+    document.getElementById('btn-mp-back-solo')?.addEventListener('click', () => {
+      mpResetRuntime(true);
+      document.getElementById('title-overlay').classList.remove('hidden');
+      state.started = false;
+      syncDesiredBgm();
+    });
+
+    function mpInitFromUrl() {
+      mpSyncProfileInputs();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = (params.get('room') || '').trim().toUpperCase();
+        if (roomParam) {
+          const inp = document.getElementById('mp-join-code');
+          if (inp) inp.value = roomParam;
+          openMpModal('online');
+        }
+      } catch {}
+    }
+
     window.addEventListener('keydown', e => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (!document.getElementById('mp-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeMpModal();
+        return;
+      }
+      if (!document.getElementById('mp-podium-modal').classList.contains('hidden')) {
+        return;
+      }
       if (!document.getElementById('hub-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') closeHub();
         return;
@@ -3376,6 +4670,7 @@
     });
 
     hydrateStaticArt();
+    mpInitFromUrl();
     resizeCanvases();
     renderHud();
     requestAnimationFrame(renderWorld);
