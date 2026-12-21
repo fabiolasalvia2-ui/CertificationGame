@@ -1,0 +1,100 @@
+{
+  "s1-ml-approaches": {
+    "audioFile": "public/audio/schedar/s1-ml-approaches.mp3",
+    "terr": "fundamentos",
+    "headline": "Os 3 Caminhos do Machine Learning",
+    "scriptHash": "8ce236482808",
+    "updatedAt": "2026-12-21"
+  },
+  "s1-data-quality": {
+    "audioFile": "public/audio/schedar/s1-data-quality.mp3",
+    "terr": "fundamentos",
+    "headline": "Qualidade dos Dados e Ciclo de Vida de ML",
+    "scriptHash": "52421f9dff5d",
+    "updatedAt": "2026-12-21"
+  },
+  "s2-limitations": {
+    "audioFile": "public/audio/schedar/s2-limitations.mp3",
+    "terr": "modelos",
+    "headline": "Alucinações e Limite de Conhecimento",
+    "scriptHash": "8b6f77eba6e9",
+    "updatedAt": "2026-12-21"
+  },
+  "s2-pantheon": {
+    "audioFile": "public/audio/schedar/s2-pantheon.mp3",
+    "terr": "modelos",
+    "headline": "Gemini, Gemma, Imagen e Veo",
+    "scriptHash": "392f1ce36b1e",
+    "updatedAt": "2026-12-21"
+  },
+  "s3-prompting": {
+    "audioFile": "public/audio/schedar/s3-prompting.mp3",
+    "terr": "prompts_workspace",
+    "headline": "Zero-Shot, Personas e Temperatura",
+    "scriptHash": "d920f7ed27bf",
+    "updatedAt": "2026-12-21"
+  },
+  "s3-workspace-gems": {
+    "audioFile": "public/audio/schedar/s3-workspace-gems.mp3",
+    "terr": "prompts_workspace",
+    "headline": "Gems, Informações Salvas e Google Workspace",
+    "scriptHash": "d6ff71342ec1",
+    "updatedAt": "2026-12-21"
+  },
+  "s4-rag-grounding": {
+    "audioFile": "public/audio/schedar/s4-rag-grounding.mp3",
+    "terr": "rag_embasamento",
+    "headline": "Como RAG e Embasamento Eliminam Alucinações",
+    "scriptHash": "1aa44821de9b",
+    "updatedAt": "2026-12-21"
+  },
+  "s4-notebooklm": {
+    "audioFile": "public/audio/schedar/s4-notebooklm.mp3",
+    "terr": "rag_embasamento",
+    "headline": "NotebookLM para Síntese com Citações",
+    "scriptHash": "194e0fa29030",
+    "updatedAt": "2026-12-21"
+  },
+  "s5-agent-loop": {
+    "audioFile": "public/audio/schedar/s5-agent-loop.mp3",
+    "terr": "agentes",
+    "headline": "Anatomia de um Agente Autônomo",
+    "scriptHash": "ff7b73c91afb",
+    "updatedAt": "2026-12-21"
+  },
+  "s5-five-layers": {
+    "audioFile": "public/audio/schedar/s5-five-layers.mp3",
+    "terr": "agentes",
+    "headline": "As 5 Camadas da IA Generativa",
+    "scriptHash": "57e341020e36",
+    "updatedAt": "2026-12-21"
+  },
+  "s6-vertex-platform": {
+    "audioFile": "public/audio/schedar/s6-vertex-platform.mp3",
+    "terr": "cloud_mlops",
+    "headline": "Vertex AI, Model Garden, AutoML e TPUs",
+    "scriptHash": "e6535f7faf8e",
+    "updatedAt": "2026-12-21"
+  },
+  "s6-ccaas-strategy": {
+    "audioFile": "public/audio/schedar/s6-ccaas-strategy.mp3",
+    "terr": "cloud_mlops",
+    "headline": "Atendimento (CCaaS) e Estratégia Top-Down + Bottom-Up",
+    "scriptHash": "301851c44fe3",
+    "updatedAt": "2026-12-21"
+  },
+  "s7-explainable-bias": {
+    "audioFile": "public/audio/schedar/s7-explainable-bias.mp3",
+    "terr": "etica_seguranca",
+    "headline": "IA Explicável (XAI), Vieses e Supervisão Humana",
+    "scriptHash": "0d1ac74f65c3",
+    "updatedAt": "2026-12-21"
+  },
+  "s7-saif-security": {
+    "audioFile": "public/audio/schedar/s7-saif-security.mp3",
+    "terr": "etica_seguranca",
+    "headline": "Framework de IA Segura (SAIF)",
+    "scriptHash": "80b57c4280df",
+    "updatedAt": "2026-12-21"
+  }
+}

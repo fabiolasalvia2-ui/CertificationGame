@@ -297,7 +297,7 @@
 
       <!-- Floating Bottom-Right Shortcuts Hint -->
       <div class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-black/62 border border-[#7c5f2d]/80 text-[#e2cfa9]">
-        Atalhos: [1-4] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
+        Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
       <!-- TITLE / CAMPAIGN START OVERLAY -->
@@ -309,12 +309,17 @@
               <img id="title-orion-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
             </div>
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#b99042] bg-[#2a1d0f]/90 text-[11px] font-bold tracking-widest gold-text">
-                ⚔️ CAMPANHA DO ARQUIPÉLAGO GAIL · EDIÇÃO DEFINITIVA
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#b99042] bg-[#2a1d0f]/90 text-[11px] font-bold tracking-widest gold-text">
+                  ⚔️ ARQUIPÉLAGO GAIL · EDIÇÃO DEFINITIVA
+                </span>
+                <span id="title-pack-badge" class="inline-flex items-center px-2 py-0.5 rounded-full border border-[#34d399]/60 bg-[#0d241b]/90 text-[11px] font-bold text-[#86efac]">
+                  📚 88 questões · v2026.1
+                </span>
               </div>
               <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-text leading-none">GAIL EMPIRES</h1>
               <p class="text-xs sm:text-sm text-[#e5d5b7]">
-                Ouça os ensinamentos do <strong>Mestre Orion</strong> antes de cada território, comande a defesa da sua <strong>Cidadela</strong> e conquiste as sete ilhas do arquipélago.
+                Ouça os ensinamentos do <strong>Mestre Orion</strong> antes de cada ilha, enfrente ondas inéditas adaptadas ao seu domínio e conquiste a certificação.
               </p>
             </div>
           </div>
@@ -325,22 +330,28 @@
               <div class="text-[#c5b394] mt-0.5 leading-snug">Antes de cada ilha, o Mestre explica os conceitos da batalha.</div>
             </div>
             <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#34d399]">
-              <div class="font-bold text-[#34d399]">🏰 Evolua o Castelo</div>
-              <div class="text-[#c5b394] mt-0.5 leading-snug">Acerte as ordens para repelir o cerco e evoluir pelas 4 Eras.</div>
+              <div class="font-bold text-[#34d399]">🧠 Adaptativo</div>
+              <div class="text-[#c5b394] mt-0.5 leading-snug">Prioriza questões inéditas e reforça automaticamente seus erros.</div>
             </div>
             <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#fbbf24]">
               <div class="font-bold text-[#fbbf24]">💡 Peça Ajuda</div>
               <div class="text-[#c5b394] mt-0.5 leading-snug">Em dúvida no combate? Chame o Mestre para uma dica sem spoiler.</div>
             </div>
             <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#38bdf8]">
-              <div class="font-bold text-[#38bdf8]">🗺️ 7 Ilhas Épicas</div>
-              <div class="text-[#c5b394] mt-0.5 leading-snug">Domine os 7 biomas e colete todas as Relíquias da jornada.</div>
+              <div class="font-bold text-[#38bdf8]">📊 Raio-X Real</div>
+              <div class="text-[#c5b394] mt-0.5 leading-snug">Acompanhe sua nota por seção oficial (30 / 35 / 20 / 15%).</div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
-            <button id="btn-start-campaign" class="rts-btn-gold px-7 py-2.5 rounded text-sm tracking-wider shadow-xl">
-              ⚔️ INICIAR CAMPANHA
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+            <button id="btn-start-campaign" class="rts-btn-gold px-6 py-2 rounded text-sm tracking-wide shadow-xl">
+              ⚔️ INICIAR CAMPANHA (14 ONDAS)
+            </button>
+            <button id="btn-start-simulado" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova (sem pausas de briefing)">
+              🎓 Simulado Oficial (45)
+            </button>
+            <button id="btn-start-weak" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]" title="Treinar suas questões erradas recentemente">
+              🛡️ Revisar Erros
             </button>
           </div>
         </div>
@@ -403,24 +414,31 @@
         </div>
       </div>
 
-      <!-- CODEX / RELICS MODAL (Recreated Collector Cards · Anti-Spoiler) -->
+      <!-- CODEX / RELICS & EXAM READINESS X-RAY MODAL -->
       <div id="codex-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/78 backdrop-blur-[2px] p-3">
         <div class="rts-panel max-w-4xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
-          <div class="rts-bar shrink-0 px-4 py-2 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">📜 SALÃO DAS RELÍQUIAS & BESTIÁRIO DO CERCO</span>
+          <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-sm gold-text tracking-wide">📜 SALÃO DAS RELÍQUIAS & RAIO-X</span>
+              <span id="codex-pack-meta" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#86efac]"></span>
             </div>
-            <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+            <div class="flex items-center gap-1.5">
+              <button id="tab-codex-bestiary" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">👹 Bestiário (10)</button>
+              <button id="tab-codex-xray" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">📊 Raio-X (4 Seções)</button>
+              <button id="btn-export-flags" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fda4af]" title="Baixar JSON com questões sinalizadas como desatualizadas">🚩 Flags</button>
+              <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+            </div>
           </div>
           <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
             <div id="codex-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+            <div id="codex-xray" class="hidden space-y-2.5 text-xs"></div>
           </div>
         </div>
       </div>
 
       <!-- CAMPAIGN VICTORY / AUDIT MODAL -->
       <div id="summary-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-[2px] p-3">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3.5">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3">
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
             <div class="relative h-20 w-20 shrink-0 rounded-lg border-2 border-[#e2b659] bg-gradient-to-b from-[#2c2115] to-[#130d09] p-1 flex items-center justify-center shadow-xl">
               <img id="sum-castle-img" alt="Cidadela Evoluída" class="w-full h-full object-contain drop-shadow-lg" />
@@ -432,9 +450,10 @@
             </div>
           </div>
           <div id="sum-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
+          <div id="sum-sections" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
           <div id="sum-review" class="space-y-1.5 text-xs"></div>
           <div class="flex flex-wrap justify-center gap-2 pt-1">
-            <button id="btn-replay-all" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm">⚔️ Jogar Nova Campanha</button>
+            <button id="btn-replay-all" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm">⚔️ Nova Campanha Adaptativa</button>
             <button id="btn-replay-missed" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm hidden">🛡️ Contra-Atacar Erros</button>
           </div>
         </div>
@@ -454,12 +473,13 @@
             <canvas id="minimap-canvas" class="block w-full h-full cursor-pointer"></canvas>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
-            <button id="mode-campaign" class="rts-btn flex-1 py-1 rounded text-xs font-bold">Campanha</button>
-            <button id="mode-siege" class="rts-btn flex-1 py-1 rounded text-xs font-bold">Cerco 5x</button>
+            <button id="mode-campaign" class="rts-btn flex-1 py-1 rounded text-xs font-bold" title="14 ondas adaptativas (2 por ilha) priorizando questões inéditas e erros">Campanha</button>
+            <button id="mode-siege" class="rts-btn flex-1 py-1 rounded text-xs font-bold" title="5 ondas rápidas focadas nos seus pontos fracos">Cerco 5x</button>
+            <button id="mode-simulado" class="rts-btn flex-1 py-1 rounded text-xs font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova">Simulado</button>
           </div>
         </div>
 
-        <!-- CENTER PANEL: TACTICAL COMMAND SCROLL & 4 COMMAND BUTTONS -->
+        <!-- CENTER PANEL: TACTICAL COMMAND SCROLL & 4-5 COMMAND BUTTONS -->
         <div class="lg:col-span-6 rts-panel rounded p-2.5 flex flex-col justify-between gap-2">
           <!-- Anti-Spoiler Waiting Notice while Pre-Battle Briefing is open -->
           <div id="briefing-dock-notice" class="hidden flex-1 flex flex-col items-center justify-center text-center p-4 rts-scroll-box rounded space-y-1.5">
@@ -476,6 +496,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 text-xs mb-1">
                   <span id="q-dept" class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[#fbbf24]"></span>
                   <span id="q-island-tag" class="text-[#c5b08c] font-semibold"></span>
+                  <span id="q-req-badge" class="hidden px-1.5 py-0.5 rounded bg-[#3b1f47] border border-[#d946ef] text-[11px] font-bold text-[#f5d0fe]">Selecione 2 opções</span>
                 </div>
                 <p id="q-prompt" class="text-xs sm:text-[13px] leading-snug text-[#f7ebd4] font-medium"></p>
               </div>
@@ -1128,342 +1149,199 @@
     }
 
     // =========================================================================
-    // 2. GAME DATA (7 TERRITORIES, BRIEFINGS, 4 AGES, 10 AUTHENTIC GAIL ENCOUNTERS)
+    // 2. VERSIONED EXAM CONTENT PACK (88 QUESTIONS + 4 OFFICIAL EXAM SECTIONS)
     // =========================================================================
-    const TERRITORIES = [
-      { id: 'fundamentos', num: 1, name: 'Ilha da Gênese', short: 'Dados & ML', col: '#38bdf8', mx: 0.15, my: 0.78, cx: 0.17, cy: 0.56, ex: 0.80, ey: 0.56 },
-      { id: 'modelos', num: 2, name: 'Pico das Quimeras', short: 'Modelos', col: '#f472b6', mx: 0.22, my: 0.57, cx: 0.16, cy: 0.60, ex: 0.81, ey: 0.58 },
-      { id: 'prompts_workspace', num: 3, name: 'Oráculo dos Prompts', short: 'Prompts', col: '#fbbf24', mx: 0.34, my: 0.45, cx: 0.17, cy: 0.56, ex: 0.81, ey: 0.57 },
-      { id: 'rag_embasamento', num: 4, name: 'Porto das Âncoras', short: 'RAG', col: '#34d399', mx: 0.48, my: 0.44, cx: 0.18, cy: 0.57, ex: 0.81, ey: 0.60 },
-      { id: 'agentes', num: 5, name: 'Cidadela Autônoma', short: 'Agentes', col: '#ec4899', mx: 0.64, my: 0.34, cx: 0.16, cy: 0.57, ex: 0.81, ey: 0.58 },
-      { id: 'cloud_mlops', num: 6, name: 'Núcleo de Tensores', short: 'Vertex/TPU', col: '#60a5fa', mx: 0.78, my: 0.26, cx: 0.16, cy: 0.56, ex: 0.81, ey: 0.55 },
-      { id: 'etica_seguranca', num: 7, name: 'Fortaleza SAIF', short: 'Ética SAIF', col: '#14b8a6', mx: 0.90, my: 0.44, cx: 0.15, cy: 0.58, ex: 0.81, ey: 0.56 },
-    ];
+    const EXAM_PACK = __EXAM_PACK_JSON__;
+    const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
+    const TERRITORIES = EXAM_PACK.territories || [];
     const TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
-
-    const TERRITORY_BRIEFINGS = {
-      fundamentos: {
-        sectionBadge: 'Seção 1 · 30% da Prova',
-        hintAudioId: 'hint_fundamentos',
-        lessons: [
-          {
-            audioId: 's1-ml-approaches',
-            tabLabel: '1. Caminhos do ML',
-            headline: 'Os 3 Caminhos do Machine Learning',
-            script: 'Comandante... escute com atenção. Na Ilha da Gênese, domine os três caminhos do Machine Learning: dados com rótulo são Supervisionado... sem rótulo, Não Supervisionado... e tentativa, erro e recompensa... é Aprendizado por Reforço.',
-            rule: 'Regra de Ouro: Rótulo = Supervisionado · Sem rótulo (grupos) = Não Supervisionado · Recompensa/Erro = Reforço.'
-          },
-          {
-            audioId: 's1-data-quality',
-            tabLabel: '2. Ciclo de ML & Dados',
-            headline: 'Qualidade dos Dados e Ciclo de Vida de ML',
-            script: 'Lembre-se do ciclo sagrado do Machine Learning... tudo começa na ingestão e preparação dos dados. Só depois vêm o treinamento, a implantação em produção... e o gerenciamento contínuo.',
-            rule: 'Ordem da Esteira: 1. Ingestão & Preparação → 2. Treinamento → 3. Implantação → 4. Gerenciamento.'
-          }
-        ]
-      },
-      modelos: {
-        sectionBadge: 'Seção 1 · 30% da Prova',
-        hintAudioId: 'hint_modelos',
-        lessons: [
-          {
-            audioId: 's2-limitations',
-            tabLabel: '1. Alucinações & Limites',
-            headline: 'Alucinações e Limite de Conhecimento',
-            script: 'Cuidado com a Quimera... Quando a IA inventa fatos ou citações com total convicção, isso é Alucinação. E sem fontes externas... ela fica presa ao limite de conhecimento do seu treinamento.',
-            rule: 'Regra de Ouro: Fato inventado com confiança = Alucinação · Congelado na data do treino = Limite de Conhecimento.'
-          },
-          {
-            audioId: 's2-pantheon',
-            tabLabel: '2. Quarteto Google',
-            headline: 'Gemini, Gemma, Imagen e Veo',
-            script: 'Conheça o quarteto de fundação do Google... Gemini é multimodal... Gemma traz pesos abertos... Imagen cria fotos fotorrealistas por difusão... e Veo gera vídeos cinematográficos.',
-            rule: 'Quarteto: Gemini (Multimodal) · Gemma (Pesos Abertos) · Imagen (Fotos/Difusão) · Veo (Vídeo).'
-          }
-        ]
-      },
-      prompts_workspace: {
-        sectionBadge: 'Seção 3 · 20% da Prova',
-        hintAudioId: 'hint_prompts_workspace',
-        lessons: [
-          {
-            audioId: 's3-prompting',
-            tabLabel: '1. Prompts & Temperatura',
-            headline: 'Zero-Shot, Personas e Temperatura',
-            script: 'No Oráculo dos Prompts, a temperatura comanda o destino... perto de zero, é gelo previsível... alta, é fogo criativo. E guarde bem: Zero-Shot significa zero exemplos no comando.',
-            rule: 'Regra de Ouro: Temperatura 0 = Factual/Previsível · Alta = Criativo · Zero-Shot = 0 exemplos.'
-          },
-          {
-            audioId: 's3-workspace-gems',
-            tabLabel: '2. Gems & Workspace',
-            headline: 'Gems, Informações Salvas e Google Workspace',
-            script: 'Para tarefas recorrentes, crie um especialista chamado Gem. Já as Informações Salvas guardam suas preferências fixas... enquanto o Gemini no Workspace acelera Documentos, Gmail, Planilhas e Meet.',
-            rule: 'Atalho: Gems = Especialista para tarefa recorrente · Informações Salvas = Preferências fixas.'
-          }
-        ]
-      },
-      rag_embasamento: {
-        sectionBadge: 'Seção 3 · 20% da Prova',
-        hintAudioId: 'hint_rag_embasamento',
-        lessons: [
-          {
-            audioId: 's4-rag-grounding',
-            tabLabel: '1. RAG & Embasamento',
-            headline: 'Como RAG e Embasamento Eliminam Alucinações',
-            script: 'A arma definitiva contra alucinações chegou... Quando precisar de dados novos da empresa sem gastar retreinando o modelo... lance a âncora dourada do RAG... e do embasamento.',
-            rule: 'Regra de Ouro: Dados atualizados SEM retreinar o modelo = RAG (Geração Aumentada por Recuperação).'
-          },
-          {
-            audioId: 's4-notebooklm',
-            tabLabel: '2. NotebookLM',
-            headline: 'NotebookLM para Síntese com Citações',
-            script: 'Diante de dezenas de relatórios e PDFs extensos... abra o NotebookLM. Ele conecta suas fontes carregadas, cria sínteses precisas com citações rastreáveis... e gera até resumos em áudio.',
-            rule: 'Atalho: Cruzar vários documentos carregados com citações rastreáveis = NotebookLM.'
-          }
-        ]
-      },
-      agentes: {
-        sectionBadge: 'Seção 2 · 35% da Prova',
-        hintAudioId: 'hint_agentes',
-        lessons: [
-          {
-            audioId: 's5-agent-loop',
-            tabLabel: '1. Loop & Ferramentas',
-            headline: 'Anatomia de um Agente Autônomo',
-            script: 'Entramos na Seção Dois... trinta e cinco por cento da prova. Um Agente de IA une três forças: modelo de fundação, loop de raciocínio... e ferramentas para agir com autonomia.',
-            rule: 'Fórmula do Agente: Modelo (Cérebro) + Loop de Raciocínio + Ferramentas (Extensões, Funções, Dados).'
-          },
-          {
-            audioId: 's5-five-layers',
-            tabLabel: '2. As 5 Camadas',
-            headline: 'As 5 Camadas da IA Generativa',
-            script: 'Grave a torre das cinco camadas da IA generativa, da base ao topo... Infraestrutura... Modelos... Plataformas... Agentes... e, lá no alto, os Aplicativos finais.',
-            rule: 'Torre de Base ao Topo: 1. Infraestrutura → 2. Modelos → 3. Plataformas → 4. Agentes → 5. Aplicativos.'
-          }
-        ]
-      },
-      cloud_mlops: {
-        sectionBadge: 'Seção 2 · 35% da Prova',
-        hintAudioId: 'hint_cloud_mlops',
-        lessons: [
-          {
-            audioId: 's6-vertex-platform',
-            tabLabel: '1. Vertex AI & TPUs',
-            headline: 'Vertex AI, Model Garden, AutoML e TPUs',
-            script: 'Na Cidadela Vertex AI você unifica treino, implantação e monitoramento. Dentro dela, o Model Garden reúne os modelos, o AutoML dispensa código complexo... e as TPUs aceleram tensores em paralelo.',
-            rule: 'Ecossistema: Vertex AI (Plataforma MLOps) · Model Garden (Catálogo) · AutoML (Sem código) · TPUs (Hardware IA).'
-          },
-          {
-            audioId: 's6-ccaas-strategy',
-            tabLabel: '2. CCaaS & Estratégia',
-            headline: 'Atendimento (CCaaS) e Estratégia Top-Down + Bottom-Up',
-            script: 'No atendimento ao cliente, combine Conversational Agents para autoatendimento, Agent Assist apoiando o humano... e Insights nas análises — unindo liderança Top-Down com experimentação Bottom-Up.',
-            rule: 'CCaaS: Conversational Agents (Bot) + Agent Assist (Copiloto Humano) + Insights (Análise).'
-          }
-        ]
-      },
-      etica_seguranca: {
-        sectionBadge: 'Seção 4 · 15% da Prova',
-        hintAudioId: 'hint_etica_seguranca',
-        lessons: [
-          {
-            audioId: 's7-explainable-bias',
-            tabLabel: '1. IA Explicável & HITL',
-            headline: 'IA Explicável (XAI), Vieses e Supervisão Humana',
-            script: 'Na Fortaleza SAIF, transparência é lei. Se a IA exclui candidatos sem explicar o porquê... aplique IA Explicável, dados diversos, auditorias contínuas... e supervisão humana, o Human-in-the-Loop.',
-            rule: 'Regra de Ouro: Abrir a Caixa-Preta = IA Explicável (XAI) + Auditorias + Human-in-the-Loop (HITL).'
-          },
-          {
-            audioId: 's7-saif-security',
-            tabLabel: '2. Escudo SAIF',
-            headline: 'Framework de IA Segura (SAIF)',
-            script: 'Ergam o Escudo SAIF! O Framework de IA Segura do Google protege seus pipelines contra injeção de comando, envenenamento de dados e vazamentos... do início ao fim do ciclo.',
-            rule: 'Escudo SAIF: Proteção ponta a ponta contra Prompt Injection, Envenenamento de Dados e Exfiltração.'
-          }
-        ]
-      }
-    };
+    const TERRITORY_BRIEFINGS = EXAM_PACK.briefings || {};
+    const BOSS_ROSTER = EXAM_PACK.bossRoster || [];
+    const QUESTIONS = EXAM_PACK.questions || [];
+    const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 
     const AGES = [
-      { id: 1, name: 'Era I · Dados Brutos', minWins: 0, badge: 'Paliçada de Madeira' },
-      { id: 2, name: 'Era II · Modelos de Pedra', minWins: 2, badge: 'Castelo Fortificado' },
-      { id: 3, name: 'Era III · Cidadela dos Agentes', minWins: 5, badge: 'Torres Arcanas & TPUs' },
-      { id: 4, name: 'Era IV · Império Vertex & SAIF', minWins: 8, badge: 'Maravilha Imperial' },
+      { id: 1, name: 'Era I · Dados Brutos', minRatio: 0, badge: 'Paliçada de Madeira' },
+      { id: 2, name: 'Era II · Modelos de Pedra', minRatio: 0.2, badge: 'Castelo Fortificado' },
+      { id: 3, name: 'Era III · Cidadela dos Agentes', minRatio: 0.48, badge: 'Torres Arcanas & TPUs' },
+      { id: 4, name: 'Era IV · Império Vertex & SAIF', minRatio: 0.76, badge: 'Maravilha Imperial' },
     ];
 
-    const QUESTIONS = [
-      {
-        id: 'q3', terr: 'fundamentos', dept: 'SEÇÃO 1 · FUNDAMENTOS ML', primary: 'accuracy', secondary: 'velocity',
-        weapon: 'lightning', sig: 'horn', move: 'Choque de Recompensa por Reforço',
-        audioId: 's1-ml-approaches', audioTitle: 'Os 3 Caminhos do Machine Learning',
-        enemy: { name: 'Aríete de Rotas Cegas', role: 'Cerco de Dados Brutos', kind: 'ram', col: '#38bdf8' },
-        prompt: 'Um robô aprende rotas de entrega recebendo avaliações positivas por rapidez e negativas por atrasos, ajustando suas ações por tentativa e erro. Qual tipo de ML é esse?',
-        hint: 'Recompensas positivas + penalidades negativas interagindo com o ambiente.',
-        exp: 'Aprendizado por Reforço (RL): um agente interage com o ambiente e maximiza recompensas ao longo do tempo.',
-        relic: 'Robô + Recompensa/Penalidade no ambiente = Aprendizado por Reforço!',
-        opts: [
-          { id: 'a', t: 'Aprendizado supervisionado', ok: false },
-          { id: 'b', t: 'Aprendizado profundo', ok: false },
-          { id: 'c', t: 'Aprendizado não supervisionado', ok: false },
-          { id: 'd', t: 'Aprendizado por reforço', ok: true }
-        ]
-      },
-      {
-        id: 'q39', terr: 'fundamentos', dept: 'SEÇÃO 1 · CICLO DE ML', primary: 'finops', secondary: 'accuracy',
-        weapon: 'trebuchet', sig: 'anvil', move: 'Barragem da Esteira de ML',
-        audioId: 's1-data-quality', audioTitle: 'Qualidade dos Dados e Ciclo de ML',
-        enemy: { name: 'Colosso de Dados Brutos', role: 'Sabotador do Pipeline', kind: 'golem', col: '#0ea5e9' },
-        prompt: 'Qual é a ordem cronológica correta das 4 etapas do ciclo de vida de Machine Learning?',
-        hint: 'Comece sempre limpando/ingerindo dados e termine gerenciando em produção.',
-        exp: 'O ciclo segue: Ingestão e preparação de dados → Treinamento → Implantação (deploy) → Gerenciamento contínuo.',
-        relic: 'Esteira de ML: 1. Preparar Dados → 2. Treinar → 3. Implantar → 4. Gerenciar.',
-        opts: [
-          { id: 'a', t: 'Treino > Ingestão/Preparação > Implantação > Gerenciamento', ok: false },
-          { id: 'b', t: 'Ingestão/Preparação > Treino > Gerenciamento > Implantação', ok: false },
-          { id: 'c', t: 'Ingestão/Preparação > Treino > Implantação > Gerenciamento', ok: true },
-          { id: 'd', t: 'Treino > Implantação > Gerenciamento > Ingestão/Preparação', ok: false }
-        ]
-      },
-      {
-        id: 'q11', terr: 'modelos', dept: 'SEÇÃO 1 · CONFIABILIDADE', primary: 'accuracy', secondary: 'ethics',
-        weapon: 'arrows', sig: 'monk', move: 'Saraivada Dissipadora de Miragens',
-        audioId: 's2-limitations', audioTitle: 'Alucinações e Limitações de LLMs',
-        enemy: { name: 'Quimera das Alucinações', role: 'Falsificadora de Relatórios', kind: 'chimera', col: '#f472b6' },
-        prompt: 'Um modelo afirma com total confiança um valor de receita de uma startup e cita um comunicado de imprensa que nunca existiu. Qual limitação de IA é essa?',
-        hint: 'Quando a IA fabrica fatos ou referências plausíveis, porém falsas.',
-        exp: 'Alucinações ocorrem quando a IA gera afirmações convincentes, mas factualmente inventadas.',
-        relic: 'IA inventou fato ou citação com cara de verdade? ALUCINAÇÃO! (Combata com RAG).',
-        opts: [
-          { id: 'a', t: 'Viés algorítmico', ok: false },
-          { id: 'b', t: 'Limite de conhecimento', ok: false },
-          { id: 'c', t: 'Dependência de dados', ok: false },
-          { id: 'd', t: 'Alucinações', ok: true }
-        ]
-      },
-      {
-        id: 'q5', terr: 'modelos', dept: 'SEÇÃO 1 · MÍDIA GENERATIVA', primary: 'velocity', secondary: 'finops',
-        weapon: 'arrows', sig: 'horn', move: 'Salva Fotorrealista do Imagen',
-        audioId: 's2-pantheon', audioTitle: 'Gemini, Gemma, Imagen e Veo',
-        enemy: { name: 'Barão do Estúdio Lento', role: 'Mercenário das Fotos Caras', kind: 'catapult', col: '#ec4899' },
-        prompt: 'Uma agência precisa gerar rapidamente imagens fotorrealistas a partir de descrições de texto para campanhas. Qual modelo de fundação do Google deve escolher?',
-        hint: 'Veo = Vídeo, Gemma = Pesos abertos, e qual é especialista em Imagem?',
-        exp: 'Imagen é o modelo de difusão texto-para-imagem do Google focado em imagens fotorrealistas.',
-        relic: 'Texto → Foto fotorrealista = Imagen (Difusão) | Vídeo = Veo | Aberto = Gemma.',
-        opts: [
-          { id: 'a', t: 'Gemini', ok: false },
-          { id: 'b', t: 'Gemma', ok: false },
-          { id: 'c', t: 'Veo', ok: false },
-          { id: 'd', t: 'Imagen', ok: true }
-        ]
-      },
-      {
-        id: 'q78', terr: 'prompts_workspace', dept: 'SEÇÃO 3 · AI STUDIO', primary: 'velocity', secondary: 'accuracy',
-        weapon: 'trebuchet', sig: 'anvil', move: 'Disparo Térmico Calibrado',
-        audioId: 's3-prompting', audioTitle: 'Zero-Shot, Personas e Temperatura',
-        enemy: { name: 'Catapulta do Oráculo Instável', role: 'Caos de Criatividade', kind: 'catapult', col: '#f59e0b' },
-        prompt: 'Qual parâmetro no Google AI Studio controla diretamente a aleatoriedade e a criatividade das respostas geradas pelo Gemini?',
-        hint: 'Nome emprestado da termodinâmica: 0 é gelo previsível, alto é fogo criativo.',
-        exp: 'A Temperatura ajusta a probabilidade de escolha dos tokens: baixa = determinístico; alta = criativo.',
-        relic: 'Temperatura 0 = Gelo previsível | Temperatura alta = Fogo criativo!',
-        opts: [
-          { id: 'a', t: 'Configurações de segurança', ok: false },
-          { id: 'b', t: 'Contagem de tokens', ok: false },
-          { id: 'c', t: 'Temperatura', ok: true },
-          { id: 'd', t: 'Comprimento da saída', ok: false }
-        ]
-      },
-      {
-        id: 'q10', terr: 'rag_embasamento', dept: 'SEÇÃO 3 · EMBASAMENTO', primary: 'accuracy', secondary: 'finops',
-        weapon: 'monk', sig: 'monk', move: 'Conversão Dourada da RAG',
-        audioId: 's4-rag-grounding', audioTitle: 'Como RAG e Embasamento Funcionam',
-        enemy: { name: 'Golem do Manual Velho', role: 'Congelado no Treino Antigo', kind: 'golem', col: '#10b981' },
-        prompt: 'Um chatbot precisa responder sobre recursos recém-lançados consultando a documentação mais recente SEM treinar o modelo novamente. Qual técnica usar?',
-        hint: 'Buscar trechos externos atualizados na hora da pergunta antes de responder.',
-        exp: 'RAG (Geração Aumentada por Recuperação) consulta bases atualizadas em tempo real sem retreinamento.',
-        relic: 'Dados novos SEM retreinar o modelo? Puxe a Âncora Dourada da RAG!',
-        opts: [
-          { id: 'a', t: 'Ajuste fino (fine-tuning)', ok: false },
-          { id: 'b', t: 'Engenharia de comando', ok: false },
-          { id: 'c', t: 'Geração aumentada por recuperação (RAG)', ok: true },
-          { id: 'd', t: 'Human-in-the-loop (HITL)', ok: false }
-        ]
-      },
-      {
-        id: 'q7', terr: 'rag_embasamento', dept: 'SEÇÃO 3 · PESQUISA', primary: 'accuracy', secondary: 'velocity',
-        weapon: 'monk', sig: 'monk', move: 'Selo Sintetizador do NotebookLM',
-        audioId: 's4-notebooklm', audioTitle: 'NotebookLM e Busca Corporativa',
-        enemy: { name: 'Espectro dos 100 PDFs', role: 'Soterrador de Consultores', kind: 'chimera', col: '#34d399' },
-        prompt: 'Uma consultoria precisa cruzar diversos relatórios extensos de clientes, conectar tendências entre fontes e organizar sínteses fundamentadas. Qual produto usar?',
-        hint: 'Um caderno interativo fundamentado exatamente nos documentos carregados.',
-        exp: 'Gemini Notebook (NotebookLM) sintetiza múltiplos documentos carregados com citações rastreáveis.',
-        relic: 'Cruzar vários PDFs longos e gerar sínteses com citações = NotebookLM!',
-        opts: [
-          { id: 'a', t: 'Gemini Notebook (NotebookLM)', ok: true },
-          { id: 'b', t: 'App do Gemini', ok: false },
-          { id: 'c', t: 'Vertex AI para Pesquisa', ok: false },
-          { id: 'd', t: 'Gemini para Workspace', ok: false }
-        ]
-      },
-      {
-        id: 'q4', terr: 'agentes', dept: 'SEÇÃO 2 · AGENTES (35%)', primary: 'velocity', secondary: 'finops',
-        weapon: 'arrows', sig: 'horn', move: 'Investida do Loop Autônomo',
-        audioId: 's5-agent-loop', audioTitle: 'Loop de Raciocínio e Agentes',
-        enemy: { name: 'Arconte da Inércia', role: 'Guardião da Cidadela Autônoma', kind: 'archon', col: '#ec4899' },
-        prompt: 'Em um sistema empresarial de IA generativa, qual é o papel principal de um Agente de IA?',
-        hint: 'Diferente de um chat passivo ou banco de dados: observar, raciocinar e agir com ferramentas.',
-        exp: 'Um agente combina modelo de fundação, loop de raciocínio e ferramentas para decidir e executar ações.',
-        relic: 'Agente = Cérebro (Modelo) + Loop de Raciocínio + Ferramentas nas mãos!',
-        opts: [
-          { id: 'a', t: 'Fornecer GPUs e capacidade de computação', ok: false },
-          { id: 'b', t: 'Servir apenas como interface de chat passiva', ok: false },
-          { id: 'c', t: 'Analisar, usar ferramentas e tomar decisões para atingir metas', ok: true },
-          { id: 'd', t: 'Armazenar dados como um banco central', ok: false }
-        ]
-      },
-      {
-        id: 'q9', terr: 'cloud_mlops', dept: 'SEÇÃO 2 · CLOUD & MLOPS', primary: 'finops', secondary: 'velocity',
-        weapon: 'lightning', sig: 'lightning', move: 'Tempestade Unificada Vertex AI',
-        audioId: 's6-vertex-platform', audioTitle: 'Vertex AI, Model Garden e TPUs',
-        enemy: { name: 'Colosso dos Silos de ML', role: 'Torre de Retrabalho', kind: 'colossus', col: '#3b82f6' },
-        prompt: 'Equipes separadas usam ferramentas incompatíveis de ML gerando retrabalho. Qual plataforma central do Google Cloud unifica desenvolvimento, deploy e monitoramento?',
-        hint: 'A cidadela unificada de ponta a ponta para ML e IA generativa no Google Cloud.',
-        exp: 'A Vertex AI centraliza preparação de dados, Model Garden, treinamento, implantação e monitoramento.',
-        relic: 'Plataforma unificada de ML no Google Cloud = Vertex AI!',
-        opts: [
-          { id: 'a', t: 'Cloud Functions', ok: false },
-          { id: 'b', t: 'Vertex AI', ok: true },
-          { id: 'c', t: 'Gemini Enterprise', ok: false },
-          { id: 'd', t: 'BigQuery', ok: false }
-        ]
-      },
-      {
-        id: 'q1', terr: 'etica_seguranca', dept: 'SEÇÃO 4 · IA RESPONSÁVEL', primary: 'ethics', secondary: 'accuracy',
-        weapon: 'trebuchet', sig: 'shield', move: 'Julgamento Cristalino SAIF',
-        audioId: 's7-explainable-bias', audioTitle: 'IA Explicável, Viés e HITL',
-        enemy: { name: 'Sentinela da Caixa-Preta', role: 'Inquisidora Opaca de RH', kind: 'archon', col: '#14b8a6' },
-        prompt: 'Uma IA de RH descarta candidatos qualificados sem explicar o motivo. A empresa precisa corrigir essa falta de transparência nas decisões. O que deve aplicar?',
-        hint: 'O foco específico da pergunta é tornar o processo decisório compreensível e transparente.',
-        exp: 'IA Explicável (Explainable AI) esclarece os fatores usados pelo modelo em cada decisão.',
-        relic: 'Falta de transparência nas decisões da IA? Aplique IA Explicável!',
-        opts: [
-          { id: 'a', t: 'Apenas aumentar o volume de dados', ok: false },
-          { id: 'b', t: 'Implementar técnicas de IA explicável', ok: true },
-          { id: 'c', t: 'Substituir por regras fixas sem ML', ok: false },
-          { id: 'd', t: 'Reduzir a taxa de aprendizado', ok: false }
-        ]
+    // =========================================================================
+    // 2B. ADAPTIVE LEARNING & SPACED REPETITION STORE (PERSISTENT LOCALSTORAGE)
+    // =========================================================================
+    const MASTERY_KEY = 'gail_empires_mastery_v1';
+    const FLAGS_KEY = 'gail_empires_flags_v1';
+
+    function safeReadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
       }
-    ];
-    const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+    }
+    function safeWriteJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const masteryStore = safeReadJson(MASTERY_KEY, {});
+    const flagStore = safeReadJson(FLAGS_KEY, {});
+
+    function recordQuestionResult(qId, ok, usedHint) {
+      const prev = masteryStore[qId] || { seen: 0, ok: 0, wrong: 0, hintUsed: 0, streak: 0, lastOk: null, lastSeen: 0 };
+      masteryStore[qId] = {
+        seen: prev.seen + 1,
+        ok: prev.ok + (ok ? 1 : 0),
+        wrong: prev.wrong + (ok ? 0 : 1),
+        hintUsed: prev.hintUsed + (usedHint ? 1 : 0),
+        streak: ok ? (usedHint ? Math.max(1, prev.streak) : prev.streak + 1) : 0,
+        lastOk: ok,
+        lastSeen: Date.now(),
+      };
+      safeWriteJson(MASTERY_KEY, masteryStore);
+    }
+
+    function isQuestionMastered(qId) {
+      const m = masteryStore[qId];
+      return Boolean(m && m.ok > 0 && m.lastOk === true);
+    }
+
+    function getMasteredCount() {
+      return QUESTIONS.filter(q => isQuestionMastered(q.id)).length;
+    }
+
+    function getWeakQuestionIds() {
+      return QUESTIONS
+        .filter(q => {
+          const m = masteryStore[q.id];
+          return m && m.wrong > 0 && (m.lastOk === false || m.wrong >= m.ok);
+        })
+        .sort((a, b) => (masteryStore[b.id].wrong - masteryStore[a.id].wrong) || (masteryStore[a.id].lastSeen - masteryStore[b.id].lastSeen))
+        .map(q => q.id);
+    }
+
+    function toggleFlagQuestion(qId, reason = 'Revisar alinhamento com a prova oficial') {
+      if (flagStore[qId]) {
+        delete flagStore[qId];
+        safeWriteJson(FLAGS_KEY, flagStore);
+        showToast(`Sinalização removida da questão ${qId.toUpperCase()}.`);
+      } else {
+        flagStore[qId] = {
+          id: qId,
+          reason,
+          packVersion: EXAM_PACK.examVersion,
+          flaggedAt: new Date().toISOString(),
+        };
+        safeWriteJson(FLAGS_KEY, flagStore);
+        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada! Exporte as flags no Salão das Relíquias para atualizar o pack.`);
+      }
+      renderHud();
+    }
+
+    function exportFlagsJson() {
+      const entries = Object.values(flagStore);
+      if (!entries.length) {
+        showToast('Nenhuma questão sinalizada até o momento.');
+        return;
+      }
+      const payload = {
+        certCode: EXAM_PACK.certCode,
+        examVersion: EXAM_PACK.examVersion,
+        exportedAt: new Date().toISOString(),
+        flaggedQuestions: entries.map(e => ({
+          ...e,
+          terr: Q_BY_ID[e.id]?.terr,
+          prompt: Q_BY_ID[e.id]?.prompt,
+        })),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `gail-flagged-questions-v${EXAM_PACK.examVersion}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`Exportadas ${entries.length} questão(ões) sinalizadas para revisão no auditor de prova!`);
+    }
+
+    function priorityScore(qId) {
+      const m = masteryStore[qId];
+      const jitter = Math.random() * 14;
+      if (!m || m.seen === 0) return 85 + jitter;
+      if (m.lastOk === false) return 115 + Math.min(20, m.wrong * 5) + jitter;
+      if (m.wrong > 0 && m.streak < 2) return 70 + jitter;
+      if (m.hintUsed > 0 && m.streak < 2) return 58 + jitter;
+      const ageHours = Math.min(48, (Date.now() - (m.lastSeen || 0)) / 3600000);
+      return 20 + ageHours * 0.5 + jitter;
+    }
+
+    function pickTopAdaptive(pool, count) {
+      return [...pool]
+        .sort((a, b) => priorityScore(b.id) - priorityScore(a.id))
+        .slice(0, count);
+    }
+
+    function pickAdaptiveCampaignIds() {
+      const ids = [];
+      for (const terr of TERRITORIES) {
+        const pool = QUESTIONS.filter(q => q.terr === terr.id);
+        if (terr.id === 'fundamentos' && Object.keys(masteryStore).length === 0) {
+          const iconic = ['q3', 'q39'].filter(id => Q_BY_ID[id]);
+          if (iconic.length === 2) { ids.push(...iconic); continue; }
+        }
+        const picked = pickTopAdaptive(pool, 2);
+        ids.push(...picked.map(q => q.id));
+      }
+      return ids;
+    }
+
+    function pickAdaptiveSiegeIds(count = 5) {
+      const ranked = [...QUESTIONS].sort((a, b) => priorityScore(b.id) - priorityScore(a.id));
+      const picked = [];
+      const usedTerr = new Set();
+      for (const q of ranked) {
+        if (picked.length >= count) break;
+        if (!usedTerr.has(q.terr)) {
+          picked.push(q.id);
+          usedTerr.add(q.terr);
+        }
+      }
+      for (const q of ranked) {
+        if (picked.length >= count) break;
+        if (!picked.includes(q.id)) picked.push(q.id);
+      }
+      return picked;
+    }
+
+    function pickOfficialSimuladoIds() {
+      const quotas = [
+        { sec: 1, n: 14 },
+        { sec: 2, n: 16 },
+        { sec: 3, n: 9 },
+        { sec: 4, n: 6 },
+      ];
+      const chosen = [];
+      for (const { sec, n } of quotas) {
+        const pool = QUESTIONS.filter(q => q.sectionNumber === sec);
+        chosen.push(...pickTopAdaptive(pool, Math.min(n, pool.length)).map(q => q.id));
+      }
+      for (let i = chosen.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
+      }
+      return chosen;
+    }
 
     // =========================================================================
     // 3. GAME STATE
     // =========================================================================
     const state = {
       started: false,
-      mode: 'campaign', // 'campaign' | 'siege' | 'review'
-      qIds: QUESTIONS.map(q => q.id),
+      mode: 'campaign', // 'campaign' | 'siege' | 'simulado' | 'review'
+      qIds: pickAdaptiveCampaignIds(),
       idx: 0,
-      selected: null,
+      selected: [],
       submitted: null, // { ok, shielded, overclock, pts }
       usedHint: false,
       overclock: false,
@@ -1472,11 +1350,11 @@
       bestStreak: 0,
       hearts: 3,
       shields: 1,
-      meters: { ethics: 72, finops: 72, velocity: 72, accuracy: 72 }, // 0..100
+      meters: { ethics: 72, finops: 72, velocity: 72, accuracy: 72 },
       answers: [],
-      conqueredTerrs: new Set(),
-      unlockedRelics: new Set(),
-      missedIds: [],
+      conqueredTerrs: new Set(TERRITORIES.filter(t => QUESTIONS.some(q => q.terr === t.id && isQuestionMastered(q.id))).map(t => t.id)),
+      unlockedRelics: new Set(QUESTIONS.filter(q => isQuestionMastered(q.id)).map(q => q.id)),
+      missedIds: getWeakQuestionIds(),
       age: 1,
       enemyHp: 100,
       castleFireIntensity: 0,
@@ -1486,6 +1364,7 @@
       briefingTerrId: null,
       briefingLessonIdx: 0,
       briefedTerrs: new Set(),
+      codexTab: 'bestiary',
     };
 
     const RES_META = [
@@ -1498,9 +1377,11 @@
     function clamp(v, a = 0, b = 100) { return Math.max(a, Math.min(b, Math.round(v))); }
     function currentQ() { return Q_BY_ID[state.qIds[state.idx]]; }
     function computeAge() {
+      const total = Math.max(4, state.qIds.length);
       const wins = state.answers.filter(a => a.ok).length;
+      const ratio = wins / total;
       let age = 1;
-      for (const a of AGES) if (wins >= a.minWins) age = a.id;
+      for (const a of AGES) if (ratio >= a.minRatio) age = a.id;
       return age;
     }
 
@@ -1809,7 +1690,7 @@
       const ep = getEnemyPos();
       const x = ep.x, y = ep.y, spriteH = ep.h;
       const en = q.enemy;
-      const bossKey = `boss_${q.id}`;
+      const bossKey = q.bossKey || `boss_${q.id}`;
       const img = artImg(bossKey);
       const isFloating = en.kind === 'chimera' || en.kind === 'archon';
       const bob = isFloating
@@ -2342,7 +2223,7 @@
     }
 
     function resetWaveVisuals() {
-      state.selected = null;
+      state.selected = [];
       state.submitted = null;
       state.usedHint = false;
       state.overclock = false;
@@ -2350,6 +2231,26 @@
       world.enemyX = 1.06; // Enemy marches in from East!
       world.enemyDead = false;
       world.enemyDeadT = 0;
+    }
+
+    function toggleOptionSelection(optId) {
+      const q = currentQ();
+      if (!q || state.submitted) return;
+      const req = q.requiredSelections || 1;
+      sfxClick();
+      if (req <= 1) {
+        state.selected = [optId];
+      } else {
+        const idx = state.selected.indexOf(optId);
+        if (idx >= 0) {
+          state.selected = state.selected.filter(id => id !== optId);
+        } else if (state.selected.length < req) {
+          state.selected = [...state.selected, optId];
+        } else {
+          state.selected = [...state.selected.slice(1), optId];
+        }
+      }
+      renderHud();
     }
 
     function syncBriefingDom() {
@@ -2466,7 +2367,6 @@
       syncDesiredBgm();
       renderHud();
 
-      // Play final wave callout when entering the last battle of the campaign
       const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1 && !state.submitted;
       if (isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
         setTimeout(() => {
@@ -2494,6 +2394,10 @@
     }
 
     function startMode(mode, ids) {
+      if (!ids || !ids.length) {
+        showToast('Nenhuma questão encontrada para este modo.');
+        return;
+      }
       stopMasterVoice();
       state.started = true;
       state.mode = mode;
@@ -2519,26 +2423,34 @@
 
       const q0 = currentQ();
       if (mode === 'campaign' && q0) {
-        showBanner('⚔️ CAMPANHA INICIADA · OUÇA O MESTRE ORION!');
+        showBanner(`⚔️ CAMPANHA ADAPTATIVA (${ids.length} ONDAS) · OUÇA O MESTRE ORION!`);
         openTerritoryBriefing(q0.terr, { playIntro: true, autoPlay: true });
+      } else if (mode === 'simulado') {
+        sfxWarHorn(true);
+        showBanner(`🎓 SIMULADO OFICIAL (${ids.length} ONDAS · PESOS 30/35/20/15%)!`);
+        syncDesiredBgm();
       } else {
         sfxWarHorn(mode === 'siege');
-        showBanner(mode === 'siege' ? '🔥 CERCO RÁPIDO (5 ONDAS) INICIADO!' : '🛡️ CONTRA-ATAQUE INICIADO!');
+        showBanner(mode === 'siege' ? `🔥 CERCO ADAPTATIVO (${ids.length} ONDAS) INICIADO!` : `🛡️ CONTRA-ATAQUE (${ids.length} ERROS) INICIADO!`);
         syncDesiredBgm();
       }
     }
 
     function executeOrder() {
       const q = currentQ();
-      if (!q || !state.selected || state.submitted || state.briefingOpen) return;
+      const req = q ? (q.requiredSelections || 1) : 1;
+      if (!q || state.selected.length !== req || state.submitted || state.briefingOpen) return;
       // Stop any lingering on-demand hint so the attack SFX plays completely clean!
       stopMasterVoice();
 
-      const opt = q.opts.find(o => o.id === state.selected);
-      const isOk = Boolean(opt && opt.ok);
+      const correctIds = q.opts.filter(o => o.ok).map(o => o.id);
+      const isOk = state.selected.length === correctIds.length && correctIds.every(id => state.selected.includes(id));
       const oc = state.overclock;
       let shielded = false;
       let pts = 0;
+
+      // Persist Spaced Repetition mastery immediately!
+      recordQuestionResult(q.id, isOk, state.usedHint);
 
       if (isOk) {
         state.streak += 1;
@@ -2658,13 +2570,13 @@
       document.getElementById('sum-title').textContent = won
         ? 'Império GAIL Conquistado com Êxito!'
         : 'A Muralha Resistiu, mas Precisa de Reforço!';
-      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} ondas com ${pct}% de precisão (${score1000}/1000 pontos) e saúde média do império em ${avgRes}%.`;
+      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} ondas com ${pct}% de precisão (${score1000}/1000 pontos) · Domínio total do banco: ${getMasteredCount()}/${QUESTIONS.length} questões.`;
 
       document.getElementById('sum-stats').innerHTML = [
         ['Nota GAIL', `${score1000}/1000`, won ? '#34d399' : '#fbbf24'],
         ['XP Imperial', `${state.xp}`, '#fbbf24'],
         ['Maior Combo', `${state.bestStreak}x`, '#fb923c'],
-        ['Territórios', `${state.conqueredTerrs.size}/7`, '#38bdf8'],
+        ['Banco Dominado', `${getMasteredCount()}/${QUESTIONS.length}`, '#38bdf8'],
       ].map(([k, v, c]) => `
         <div class="rts-scroll-box rounded p-2">
           <div class="text-[#bfa984]">${k}</div>
@@ -2672,9 +2584,44 @@
         </div>
       `).join('');
 
+      // Official Exam Section Breakdown (30% / 35% / 20% / 15%)
+      const secEl = document.getElementById('sum-sections');
+      if (secEl) {
+        secEl.innerHTML = OFFICIAL_SECTIONS.map(sec => {
+          const runItems = state.answers.filter(a => Q_BY_ID[a.id]?.sectionNumber === sec.sectionNumber);
+          const runOk = runItems.filter(a => a.ok).length;
+          const runPct = runItems.length ? Math.round((runOk / runItems.length) * 100) : null;
+          const barCol = runPct === null ? '#64748b' : runPct >= 70 ? '#34d399' : runPct >= 50 ? '#fbbf24' : '#fb7185';
+          const firstTerr = sec.categoryIds[0] || 'fundamentos';
+          return `
+            <div class="rts-scroll-box rounded p-2 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-bold text-[#fef3c7] truncate">Seção ${sec.sectionNumber} (${sec.weightPercent}%)</span>
+                <span class="font-mono font-bold shrink-0" style="color:${barCol}">${runPct === null ? '—' : `${runOk}/${runItems.length} (${runPct}%)`}</span>
+              </div>
+              <div class="h-1.5 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+                <div class="h-full" style="width:${runPct || 0}%;background:${barCol}"></div>
+              </div>
+              <div class="flex items-center justify-between gap-1 text-[11px] text-[#bfa984]">
+                <span class="truncate">${sec.title.replace(/^Seção \d+:\s*/, '')}</span>
+                ${runPct !== null && runPct < 70
+                  ? `<button data-sum-brief="${firstTerr}" class="rts-btn px-1.5 py-0.5 rounded text-[10px] text-[#86efac] shrink-0">📖 Revisar</button>`
+                  : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        secEl.querySelectorAll('[data-sum-brief]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('summary-modal').classList.add('hidden');
+            openTerritoryBriefing(btn.getAttribute('data-sum-brief'), { playIntro: false, autoPlay: true });
+          });
+        });
+      }
+
       document.getElementById('sum-review').innerHTML = state.answers.map((a, i) => {
         const q = Q_BY_ID[a.id];
-        const bossSrc = artDataUrl('boss_' + q.id);
+        const bossSrc = artDataUrl(q.bossKey || ('boss_' + q.id));
         const arenaSrc = artDataUrl('arena_' + q.terr);
         return `
           <div class="rts-scroll-box rounded px-2 py-1.5 flex items-center justify-between gap-2">
@@ -2683,7 +2630,7 @@
                 <img src="${bossSrc}" alt="${q.enemy.name}" class="relative z-10 max-h-full max-w-full object-contain drop-shadow" />
               </div>
               <div class="min-w-0">
-                <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1}:</span>
+                <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1} (${q.id.toUpperCase()}):</span>
                 <span class="text-[#f3e8d2] ml-1">${q.relic}</span>
               </div>
             </div>
@@ -2702,10 +2649,11 @@
         b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-chime')));
       });
 
+      const weakIds = getWeakQuestionIds();
       const missedBtn = document.getElementById('btn-replay-missed');
-      if (state.missedIds.length > 0) {
+      if (weakIds.length > 0) {
         missedBtn.classList.remove('hidden');
-        missedBtn.textContent = `🛡️ Contra-Atacar ${state.missedIds.length} Erro(s)`;
+        missedBtn.textContent = `🛡️ Contra-Atacar ${weakIds.length} Erro(s)`;
       } else {
         missedBtn.classList.add('hidden');
       }
@@ -2741,8 +2689,26 @@
 
       const mcBtn = document.getElementById('mode-campaign');
       const msBtn = document.getElementById('mode-siege');
+      const msimBtn = document.getElementById('mode-simulado');
       if (mcBtn) mcBtn.className = state.mode === 'campaign' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
       if (msBtn) msBtn.className = state.mode === 'siege' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
+      if (msimBtn) msimBtn.className = state.mode === 'simulado' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold text-[#fde68a]' : 'rts-btn flex-1 py-1 rounded text-xs font-bold text-[#fde68a]';
+
+      // Title screen pack & weak spot badges
+      const tBadge = document.getElementById('title-pack-badge');
+      if (tBadge) {
+        tBadge.textContent = `📚 ${QUESTIONS.length} questões · v${EXAM_PACK.examVersion} · ${getMasteredCount()}/${QUESTIONS.length} dominadas`;
+      }
+      const weakBtn = document.getElementById('btn-start-weak');
+      const weakIds = getWeakQuestionIds();
+      if (weakBtn) {
+        if (weakIds.length > 0) {
+          weakBtn.classList.remove('hidden');
+          weakBtn.textContent = `🛡️ Revisar ${weakIds.length} Erro(s)`;
+        } else {
+          weakBtn.classList.add('hidden');
+        }
+      }
 
       updateVoiceBtnState();
     }
@@ -2752,6 +2718,7 @@
       if (!q) return;
       const terr = TERR_BY_ID[q.terr];
       const ageObj = AGES[state.age - 1];
+      const req = q.requiredSelections || 1;
 
       // Top bar
       document.getElementById('era-label').textContent = `${ageObj.name} (${ageObj.badge})`;
@@ -2773,14 +2740,24 @@
       }).join('');
 
       // Wave crest & minimap count
+      const modeTag = state.mode === 'simulado' ? 'SIMULADO · ' : state.mode === 'review' ? 'REVISÃO · ' : '';
       document.getElementById('wave-crest').textContent =
-        `⚔️ ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
+        `⚔️ ${modeTag}ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
       const mc = document.getElementById('map-conquered-txt');
-      if (mc) mc.textContent = `${state.conqueredTerrs.size}/7 Territórios`;
+      if (mc) mc.textContent = `${state.conqueredTerrs.size}/7 · ${getMasteredCount()}/${QUESTIONS.length}`;
 
       // Center Command Panel
       document.getElementById('q-dept').textContent = q.dept;
-      document.getElementById('q-island-tag').textContent = `· ${terr.name}`;
+      document.getElementById('q-island-tag').textContent = `· ${terr.name} · ${q.id.toUpperCase()}`;
+      const reqBadge = document.getElementById('q-req-badge');
+      if (reqBadge) {
+        if (req > 1) {
+          reqBadge.classList.remove('hidden');
+          reqBadge.textContent = `Selecione ${req} opções (${state.selected.length}/${req})`;
+        } else {
+          reqBadge.classList.add('hidden');
+        }
+      }
       document.getElementById('q-prompt').textContent = q.prompt;
 
       const hb = document.getElementById('hint-box');
@@ -2794,11 +2771,13 @@
 
       const og = document.getElementById('options-grid');
       og.innerHTML = q.opts.map((o, i) => {
+        const isPicked = state.selected.includes(o.id);
         let cls = 'rts-opt rounded px-2.5 py-1.5 flex items-start gap-2 text-xs';
+        if (q.opts.length === 5 && i === 4) cls += ' sm:col-span-2';
         if (state.submitted) {
           if (o.ok) cls += ' correct';
-          else if (state.selected === o.id) cls += ' wrong';
-        } else if (state.selected === o.id) {
+          else if (isPicked) cls += ' wrong';
+        } else if (isPicked) {
           cls += ' selected';
         }
         return `
@@ -2810,15 +2789,10 @@
       }).join('');
 
       og.querySelectorAll('[data-opt]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (state.submitted) return;
-          sfxClick();
-          state.selected = btn.getAttribute('data-opt');
-          renderHud();
-        });
+        btn.addEventListener('click', () => toggleOptionSelection(btn.getAttribute('data-opt')));
       });
 
-      // Debrief box
+      // Debrief box with rich wrongReason distractor explanation + Outdated Flag Radar!
       const db = document.getElementById('debrief-box');
       if (state.submitted) {
         db.classList.remove('hidden');
@@ -2827,7 +2801,27 @@
           : state.submitted.shielded
           ? `<span class="text-[#38bdf8] font-extrabold">🛡️ ESCUDO AEGIS REFLETIU O CERCO!</span>`
           : `<span class="text-[#fb7185] font-extrabold">💥 A MURALHA SOFREU DANO!</span>`;
-        db.innerHTML = `${tag} <span class="text-[#e8d9bd]">${q.exp}</span>`;
+
+        const wrongReasons = !state.submitted.ok
+          ? q.opts
+              .filter(o => state.selected.includes(o.id) && !o.ok && o.why)
+              .map(o => `<div class="text-[#fda4af] mt-1 leading-snug"><strong>Por que "${o.t.slice(0, 48)}${o.t.length > 48 ? '...' : ''}" errou:</strong> ${o.why}</div>`)
+              .join('')
+          : '';
+
+        const isFlagged = Boolean(flagStore[q.id]);
+        db.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 leading-snug">
+              ${tag} <span class="text-[#e8d9bd]">${q.exp}</span>
+              ${wrongReasons}
+            </div>
+            <button id="btn-flag-q" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold shrink-0 whitespace-nowrap ${isFlagged ? 'text-[#fda4af] border-[#f43f5e]' : 'text-[#bfa984]'}" title="Sinalizar esta questão se notar mudança no exame oficial">
+              ${isFlagged ? '🚩 Sinalizada' : '🚩 Desatualizada?'}
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-flag-q')?.addEventListener('click', () => toggleFlagQuestion(q.id));
       } else {
         db.classList.add('hidden');
       }
@@ -2853,7 +2847,7 @@
       } else {
         btnFire.classList.remove('hidden');
         btnNext.classList.add('hidden');
-        btnFire.disabled = !state.selected;
+        btnFire.disabled = state.selected.length !== req;
       }
 
       // Right Epic Boss Portrait Card & Relic Panel
@@ -2865,7 +2859,7 @@
       }
       const bossImgEl = document.getElementById('boss-card-img');
       if (bossImgEl) {
-        const bossUrl = artDataUrl('boss_' + q.id);
+        const bossUrl = artDataUrl(q.bossKey || ('boss_' + q.id));
         if (bossUrl && bossImgEl.src !== bossUrl) bossImgEl.src = bossUrl;
         bossImgEl.alt = q.enemy.name;
         bossImgEl.style.setProperty('--boss-glow', q.enemy.col + '88');
@@ -2892,52 +2886,162 @@
       updateTopControls();
     }
 
-    function openCodex() {
-      sfxClick();
-      document.getElementById('codex-list').innerHTML = QUESTIONS.map((q, idx) => {
-        const unlocked = state.unlockedRelics.has(q.id);
-        const t = TERR_BY_ID[q.terr];
-        const arenaUrl = artDataUrl('arena_' + q.terr);
-        const bossUrl = artDataUrl('boss_' + q.id);
-        return `
-          <div class="relic-collector-card ${unlocked ? 'unlocked' : ''} rounded-md flex items-stretch gap-2.5 p-2">
-            <!-- Illustrated Bestiary Boss Portrait -->
-            <div class="relic-thumb-stage w-[78px] shrink-0 rounded border ${unlocked ? 'border-[#e2b659]' : 'border-[#4a3a22]'} flex items-center justify-center p-1" style="background-image:url('${arenaUrl}')">
-              <img src="${bossUrl}" alt="${q.enemy.name}" class="relative z-10 max-h-[70px] max-w-[70px] object-contain ${unlocked ? 'epic-boss-sprite' : 'relic-silhouette'}" style="--boss-glow:${q.enemy.col}88" />
-              ${unlocked
-                ? `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#0c261a]/90 border border-[#34d399]/70 text-[10px] font-bold text-[#6ee7b7]">✓</span>`
-                : `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#14100b]/90 border border-[#7c5f2d] text-[10px]">🔒</span>`}
-            </div>
-            <!-- Relic Knowledge Plaque -->
-            <div class="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
-              <div>
-                <div class="flex items-start justify-between gap-1.5">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-mono uppercase tracking-wider text-[#b8a586]">Ilha 0${t.num} · ${t.name}</div>
-                    <div class="font-extrabold gold-text truncate leading-tight">${q.enemy.name}</div>
+    function renderCodexBody() {
+      const metaEl = document.getElementById('codex-pack-meta');
+      if (metaEl) {
+        metaEl.textContent = `Pack v${EXAM_PACK.examVersion} · ${getMasteredCount()}/${QUESTIONS.length} dominadas`;
+      }
+      const flagCount = Object.keys(flagStore).length;
+      const exportFlagsBtn = document.getElementById('btn-export-flags');
+      if (exportFlagsBtn) {
+        if (flagCount > 0) {
+          exportFlagsBtn.classList.remove('hidden');
+          exportFlagsBtn.textContent = `🚩 Flags (${flagCount})`;
+        } else {
+          exportFlagsBtn.classList.add('hidden');
+        }
+      }
+
+      const bestiaryTab = document.getElementById('tab-codex-bestiary');
+      const xrayTab = document.getElementById('tab-codex-xray');
+      const listEl = document.getElementById('codex-list');
+      const xrayEl = document.getElementById('codex-xray');
+
+      if (bestiaryTab) bestiaryTab.className = state.codexTab === 'bestiary' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold';
+      if (xrayTab) xrayTab.className = state.codexTab === 'xray' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold';
+
+      if (state.codexTab === 'bestiary') {
+        listEl.classList.remove('hidden');
+        xrayEl.classList.add('hidden');
+
+        listEl.innerHTML = BOSS_ROSTER.map((b, idx) => {
+          const bossQs = QUESTIONS.filter(q => (q.bossKey || ('boss_' + q.id)) === b.bossKey);
+          const bossWins = bossQs.filter(q => state.unlockedRelics.has(q.id) || isQuestionMastered(q.id)).length;
+          const unlocked = bossWins > 0;
+          const t = TERR_BY_ID[b.terr] || TERRITORIES[0];
+          const arenaUrl = artDataUrl('arena_' + b.terr);
+          const bossUrl = artDataUrl(b.bossKey);
+          return `
+            <div class="relic-collector-card ${unlocked ? 'unlocked' : ''} rounded-md flex items-stretch gap-2.5 p-2">
+              <div class="relic-thumb-stage w-[78px] shrink-0 rounded border ${unlocked ? 'border-[#e2b659]' : 'border-[#4a3a22]'} flex items-center justify-center p-1" style="background-image:url('${arenaUrl}')">
+                <img src="${bossUrl}" alt="${b.name}" class="relative z-10 max-h-[70px] max-w-[70px] object-contain ${unlocked ? 'epic-boss-sprite' : 'relic-silhouette'}" style="--boss-glow:${b.col}88" />
+                ${unlocked
+                  ? `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#0c261a]/90 border border-[#34d399]/70 text-[10px] font-bold text-[#6ee7b7]">${bossWins}/${bossQs.length}</span>`
+                  : `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#14100b]/90 border border-[#7c5f2d] text-[10px]">🔒</span>`}
+              </div>
+              <div class="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
+                <div>
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-mono uppercase tracking-wider text-[#b8a586]">Ilha 0${t.num} · ${t.name}</div>
+                      <div class="font-extrabold gold-text truncate leading-tight">${b.name}</div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button data-codex-voice="${b.audioId}" data-codex-title="${b.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>
+                      ${unlocked
+                        ? `<button data-codex-chime="${b.sig}" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047]" title="Ouvir assinatura sonora da Relíquia">🔔</button>`
+                        : ''}
+                    </div>
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button data-codex-voice="${q.audioId}" data-codex-title="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>
-                    ${unlocked
-                      ? `<button data-codex-chime="${q.sig}" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047]" title="Ouvir assinatura sonora da Relíquia">🔔</button>`
-                      : ''}
-                  </div>
+                  <div class="text-[#dfd0b4] leading-snug mt-1">${unlocked ? `<span class="text-[#fef08a] font-semibold">✨ ${b.relic}</span>` : `Vença uma onda na ${t.name} (#${idx + 1}) para revelar a Relíquia sem spoiler.`}</div>
                 </div>
-                <div class="text-[#dfd0b4] leading-snug mt-1">${unlocked ? `<span class="text-[#fef08a] font-semibold">✨ ${q.relic}</span>` : `Derrote a onda #${idx + 1} (${t.name}) para revelar a Relíquia sem spoiler.`}</div>
-              </div>
-              <div class="text-[11px] text-[#93c5fd]/90 truncate border-t border-[#4c3a1d]/70 pt-1">
-                ${unlocked ? `⚡ ${q.move}` : `🛡️ ${q.enemy.role}`}
+                <div class="text-[11px] text-[#93c5fd]/90 truncate border-t border-[#4c3a1d]/70 pt-1">
+                  ${unlocked ? `⚡ ${b.move}` : `🛡️ ${b.role} (${bossQs.length} ondas no banco)`}
+                </div>
               </div>
             </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-codex-voice]').forEach(b => {
+          b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-codex-voice'), b.getAttribute('data-codex-title'), 'Mestre Orion', false, { forceFloatingCard: true }));
+        });
+        listEl.querySelectorAll('[data-codex-chime]').forEach(b => {
+          b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-codex-chime')));
+        });
+      } else {
+        listEl.classList.add('hidden');
+        xrayEl.classList.remove('hidden');
+
+        const secCards = OFFICIAL_SECTIONS.map(sec => {
+          const secQs = QUESTIONS.filter(q => q.sectionNumber === sec.sectionNumber);
+          const mastered = secQs.filter(q => isQuestionMastered(q.id)).length;
+          const seen = secQs.filter(q => masteryStore[q.id]?.seen > 0).length;
+          const totalOk = secQs.reduce((s, q) => s + (masteryStore[q.id]?.ok || 0), 0);
+          const totalAttempts = secQs.reduce((s, q) => s + (masteryStore[q.id]?.seen || 0), 0);
+          const accPct = totalAttempts > 0 ? Math.round((totalOk / totalAttempts) * 100) : null;
+          const mastPct = Math.round((mastered / Math.max(1, secQs.length)) * 100);
+          const statusCol = accPct === null ? '#94a3b8' : accPct >= 75 ? '#34d399' : accPct >= 55 ? '#fbbf24' : '#fb7185';
+          const terrButtons = sec.categoryIds.map(cid => {
+            const t = TERR_BY_ID[cid];
+            return t ? `<button data-xray-brief="${cid}" class="rts-btn px-2 py-0.5 rounded text-[11px] text-[#86efac]">📖 ${t.name}</button>` : '';
+          }).join('');
+
+          return `
+            <div class="rts-scroll-box rounded-md p-3 space-y-2 border-l-4" style="border-left-color:${sec.accentHex}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold gold-text text-xs sm:text-sm">${sec.title}</div>
+                  <div class="text-[11px] text-[#bfa984]">Peso oficial: <strong>${sec.weightPercent}%</strong> · ${secQs.length} questões no pack · ${seen} vistas</div>
+                </div>
+                <div class="text-right font-mono">
+                  <div class="font-black text-sm" style="color:${statusCol}">${accPct === null ? 'Não avaliada' : `${accPct}% precisão`}</div>
+                  <div class="text-[11px] text-[#86efac]">${mastered}/${secQs.length} dominadas (${mastPct}%)</div>
+                </div>
+              </div>
+              <div class="h-2 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+                <div class="h-full transition-all" style="width:${mastPct}%;background:${sec.accentHex}"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <span class="text-[11px] text-[#d6c29f] flex-1 min-w-[200px]">${sec.summary}</span>
+                <div class="flex flex-wrap items-center gap-1 shrink-0">${terrButtons}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const flaggedList = Object.values(flagStore);
+        const flagBlock = flaggedList.length
+          ? `
+            <div class="rts-scroll-box rounded-md p-3 border border-[#f43f5e]/60 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-[#fda4af]">🚩 Questões Sinalizadas como Desatualizadas (${flaggedList.length})</span>
+                <button id="btn-xray-export-flags" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">⬇️ Exportar JSON para Auditor</button>
+              </div>
+              <div class="space-y-1">
+                ${flaggedList.map(f => `<div class="text-[11px] text-[#e8d9bd]">• <strong>${f.id.toUpperCase()}</strong>: ${(Q_BY_ID[f.id]?.prompt || '').slice(0, 110)}...</div>`).join('')}
+              </div>
+            </div>
+          `
+          : `<div class="rts-scroll-box rounded-md p-2.5 text-[11px] text-[#bfa984]">💡 Dica: Após responder qualquer onda, use o botão <strong>🚩 Desatualizada?</strong> caso encontre algum termo alterado na prova oficial para exportar direto para o script de auditoria.</div>`;
+
+        xrayEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 rts-scroll-box rounded-md p-2.5">
+            <div>
+              <div class="font-bold gold-text">📦 ${EXAM_PACK.certName} · Pack v${EXAM_PACK.examVersion} (${EXAM_PACK.updatedAt})</div>
+              <div class="text-[11px] text-[#bfa984]">Repetição Espaçada ativa: novas campanhas priorizam questões inéditas e seus pontos fracos.</div>
+            </div>
+            <button id="btn-xray-simulado" class="rts-btn-gold px-3 py-1.5 rounded text-xs font-bold">🎓 Iniciar Simulado Oficial (45)</button>
           </div>
+          ${secCards}
+          ${flagBlock}
         `;
-      }).join('');
-      document.querySelectorAll('[data-codex-voice]').forEach(b => {
-        b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-codex-voice'), b.getAttribute('data-codex-title'), 'Mestre Orion', false, { forceFloatingCard: true }));
-      });
-      document.querySelectorAll('[data-codex-chime]').forEach(b => {
-        b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-codex-chime')));
-      });
+
+        xrayEl.querySelectorAll('[data-xray-brief]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('codex-modal').classList.add('hidden');
+            openTerritoryBriefing(btn.getAttribute('data-xray-brief'), { playIntro: false, autoPlay: true });
+          });
+        });
+        document.getElementById('btn-xray-simulado')?.addEventListener('click', () => startMode('simulado', pickOfficialSimuladoIds()));
+        document.getElementById('btn-xray-export-flags')?.addEventListener('click', exportFlagsJson);
+      }
+    }
+
+    function openCodex(tab = 'bestiary') {
+      sfxClick();
+      state.codexTab = tab;
+      renderCodexBody();
       document.getElementById('codex-modal').classList.remove('hidden');
     }
 
@@ -2978,18 +3082,25 @@
       const a = document.createElement('a');
       a.href = url; a.download = 'gail-empires-aoe.html'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('gail-empires-aoe.html baixado com artes HD, trilha sonora e dublagem completa do Mestre Orion! Dê duplo clique para jogar.');
+      showToast('gail-empires-aoe.html baixado com 88 questões, artes HD, trilha sonora e dublagem completa do Mestre Orion!');
     }
 
     // =========================================================================
     // 8. WIRE EVENTS & START ANIMATION LOOP
     // =========================================================================
-    document.getElementById('btn-start-campaign').addEventListener('click', () => startMode('campaign', QUESTIONS.map(q => q.id)));
-    document.getElementById('mode-campaign')?.addEventListener('click', () => startMode('campaign', QUESTIONS.map(q => q.id)));
-    document.getElementById('mode-siege')?.addEventListener('click', () => startMode('siege', ['q3', 'q11', 'q10', 'q4', 'q1']));
-    document.getElementById('btn-replay-all').addEventListener('click', () => startMode('campaign', QUESTIONS.map(q => q.id)));
+    document.getElementById('btn-start-campaign').addEventListener('click', () => startMode('campaign', pickAdaptiveCampaignIds()));
+    document.getElementById('btn-start-simulado')?.addEventListener('click', () => startMode('simulado', pickOfficialSimuladoIds()));
+    document.getElementById('btn-start-weak')?.addEventListener('click', () => {
+      const weak = getWeakQuestionIds();
+      if (weak.length) startMode('review', weak);
+    });
+    document.getElementById('mode-campaign')?.addEventListener('click', () => startMode('campaign', pickAdaptiveCampaignIds()));
+    document.getElementById('mode-siege')?.addEventListener('click', () => startMode('siege', pickAdaptiveSiegeIds(5)));
+    document.getElementById('mode-simulado')?.addEventListener('click', () => startMode('simulado', pickOfficialSimuladoIds()));
+    document.getElementById('btn-replay-all').addEventListener('click', () => startMode('campaign', pickAdaptiveCampaignIds()));
     document.getElementById('btn-replay-missed').addEventListener('click', () => {
-      if (state.missedIds.length) startMode('review', [...state.missedIds]);
+      const weak = getWeakQuestionIds();
+      if (weak.length) startMode('review', weak);
     });
 
     function toggleOverclockAction() {
@@ -3042,7 +3153,10 @@
       if (q) sfxRelicSignature(q.sig);
     });
     document.getElementById('btn-sfx').addEventListener('click', () => { soundOn = !soundOn; updateTopControls(); });
-    document.getElementById('btn-codex').addEventListener('click', openCodex);
+    document.getElementById('btn-codex').addEventListener('click', () => openCodex('bestiary'));
+    document.getElementById('tab-codex-bestiary')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'bestiary'; renderCodexBody(); });
+    document.getElementById('tab-codex-xray')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'xray'; renderCodexBody(); });
+    document.getElementById('btn-export-flags')?.addEventListener('click', exportFlagsJson);
     document.getElementById('btn-close-codex').addEventListener('click', () => {
       sfxClick(); document.getElementById('codex-modal').classList.add('hidden');
     });
@@ -3069,15 +3183,16 @@
         return;
       }
       const q = currentQ(); if (!q) return;
-      if (e.key >= '1' && e.key <= '4' && !state.submitted) {
+      const req = q.requiredSelections || 1;
+      if (e.key >= '1' && e.key <= '5' && !state.submitted) {
         const o = q.opts[Number(e.key) - 1];
-        if (o) { sfxClick(); state.selected = o.id; renderHud(); }
+        if (o) toggleOptionSelection(o.id);
       } else if ((e.key === 'o' || e.key === 'O') && !state.submitted) {
         toggleOverclockAction();
       } else if ((e.key === 'h' || e.key === 'H') && !state.submitted) {
         requestMasterHelp();
       } else if (e.key === 'Enter') {
-        if (!state.submitted && state.selected) executeOrder();
+        if (!state.submitted && state.selected.length === req) executeOrder();
         else if (state.submitted) nextWave();
       }
     });

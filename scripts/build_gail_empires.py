@@ -2,16 +2,15 @@
 """Build self-contained artifacts/gail_empires_aoe_preview.html from the base64-free template.
 
 Injects:
+  - EXAM_PACK_JSON: Versioned single-source exam content pack from content/gail-pack.json
+      (88 official GAIL questions, 4 official exam sections, 7 territories,
+       14 hashed Mestre Orion briefings, 10 HD Boss roster)
   - ART_ASSETS_B64: 25 optimized WebP visual assets from public/assets/empires/
-      (7 isometric arenas, 4 evolving castles, 10 bosses, 2 ally units,
-       Mestre Orion portrait, hand-painted archipelago map)
   - BGM_AUDIO_B64: 3 Age of Empires instrumental loops from public/audio/bgm/
-      (campanha, cerco, vitoria)
-  - MASTER_AUDIO_B64: 14 Mestre Orion briefing lessons from public/audio/schedar/
-      + 7 spoiler-free territory hints & 5 campaign cues from public/audio/orion/
+  - MASTER_AUDIO_B64: 14 Mestre Orion briefing lessons + 7 hints + 5 campaign cues
 
-Keeping binary assets outside artifacts/gail_empires_template.html avoids huge single-line
-diffs and prevents LLM context bloat when editing the game UI/logic.
+Keeping content packs and binary assets outside artifacts/gail_empires_template.html
+makes question/exam updates zero-friction and prevents context bloat.
 """
 
 from __future__ import annotations
@@ -26,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = ROOT / "artifacts" / "gail_empires_template.html"
 DEFAULT_OUTPUT = ROOT / "artifacts" / "gail_empires_aoe_preview.html"
+DEFAULT_PACK = ROOT / "content" / "gail-pack.json"
 
 ART_DIR = ROOT / "public" / "assets" / "empires"
 
@@ -45,15 +45,24 @@ def encode_file(path: Path) -> str:
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def build(template_path: Path, output_paths: list[Path]) -> None:
+def build(template_path: Path, pack_path: Path, output_paths: list[Path]) -> None:
     if not template_path.is_file():
         raise FileNotFoundError(f"Missing template file: {template_path}")
+    if not pack_path.is_file():
+        raise FileNotFoundError(f"Missing exam pack file: {pack_path}")
 
     template = template_path.read_text(encoding="utf-8")
 
-    for placeholder in ("__ART_ASSETS_B64__", "__BGM_AUDIO_B64__", "__MASTER_AUDIO_B64__"):
+    for placeholder in ("__EXAM_PACK_JSON__", "__ART_ASSETS_B64__", "__BGM_AUDIO_B64__", "__MASTER_AUDIO_B64__"):
         if placeholder not in template:
             raise ValueError(f"Expected placeholder {placeholder} not found in {template_path}")
+
+    pack_data = json.loads(pack_path.read_text(encoding="utf-8"))
+    q_count = len(pack_data.get("questions", []))
+    if q_count < 10:
+        raise RuntimeError(f"Exam pack {pack_path} has unexpectedly few questions ({q_count})")
+    # Escape </script> defensively when embedding JSON inside a <script> tag
+    pack_json = json.dumps(pack_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     art_files = sorted(ART_DIR.glob("*.webp"))
     if len(art_files) < 25:
@@ -92,14 +101,15 @@ def build(template_path: Path, output_paths: list[Path]) -> None:
     master_json = json.dumps(master_map, ensure_ascii=True, separators=(",", ":"))
 
     html = (
-        template.replace("__ART_ASSETS_B64__", art_json, 1)
+        template.replace("__EXAM_PACK_JSON__", pack_json, 1)
+        .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
     )
 
-    leftover = re.findall(r"__[A-Z0-9_]*B64__", html)
+    leftover = re.findall(r"__[A-Z0-9_]*(?:B64|JSON)__", html)
     if leftover:
-        raise RuntimeError(f"Unresolved asset placeholders remain: {leftover}")
+        raise RuntimeError(f"Unresolved template placeholders remain: {leftover}")
 
     for out_path in output_paths:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +117,8 @@ def build(template_path: Path, output_paths: list[Path]) -> None:
         print(f"Wrote {out_path} ({out_path.stat().st_size / (1024 * 1024):.2f} MB)")
 
     print(
-        f"Embedded {len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
+        f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
+        f"({q_count} questions) + {len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
         f"({master_raw_bytes / 1024:.0f} KB raw)."
@@ -115,8 +126,9 @@ def build(template_path: Path, output_paths: list[Path]) -> None:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with embedded art & audio.")
+    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with exam pack, art & audio.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="Path to HTML template.")
+    parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Path to versioned exam pack JSON.")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="Primary output HTML path.")
     parser.add_argument(
         "--extra-out",
@@ -128,7 +140,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     outputs = [args.out, *args.extra_out]
-    build(args.template, outputs)
+    build(args.template, args.pack, outputs)
     return 0
 
 

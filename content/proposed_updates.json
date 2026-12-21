@@ -1,0 +1,1766 @@
+{
+  "packId": "gail-pt-br",
+  "baseExamVersion": "2026.1",
+  "generatedAt": "2026-12-21T21:19:36Z",
+  "model": "gemini-3.5-flash",
+  "referenceSource": "content/exam_reference_2026.md",
+  "playerFlagsCount": 0,
+  "gapSummary": [
+    "Subrepresentação da Seção 4 (IA Responsável & SAIF), contendo apenas 8 questões no banco (9,1% do total vs 15% do peso oficial do exame).",
+    "Ausência de cobertura sobre o Model Armor, tecnologia nativa do Google Cloud de proteção em tempo real contra prompt injection, jailbreaks e exfiltração de dados.",
+    "Falta de abordagem sobre a distinção entre Anonimização (irreversível) e Pseudonimização (reversível) no alinhamento de LLMs à LGPD/GDPR.",
+    "Falta de avaliação sobre a matriz decisória Comprar vs Configurar vs Construir (Buy vs Configure vs Build) e governança FinOps (Custo vs Latência vs Desempenho).",
+    "Falta de clareza na distinção comercial entre Gemini Enterprise (hub corporativo de colaboradores, antigo Agentspace) e Gemini Enterprise Agent Platform (plataforma técnica MLOps/Vertex AI).",
+    "Ausência da diferenciação entre Google AI Studio (prototipagem ágil rápida) e Agent Studio (ambiente corporativo de produção e governança).",
+    "Lacuna no tópico de IA na Borda / Edge AI (Gemini Nano + LiteRT) para execução local off-line e de ultrabaixa latência.",
+    "Falta de questões sobre o Customer Engagement Suite (evolução do Contact Center AI / Dialogflow CX) para automação e assistência de operadores no setor de atendimento."
+  ],
+  "summary": {
+    "totalQuestionsAudited": 88,
+    "questionUpdatesProposed": 15,
+    "briefingUpdatesProposed": 2,
+    "newQuestionsProposed": 8
+  },
+  "questionUpdates": [
+    {
+      "id": "q6",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Atualização da menção legacy detectada (Vertex AI) para os padrões de nomenclatura 2026 na lista de termos pré-detectados ou referências pedagógicas, mantendo o rigor conceitual do Google Cloud.",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Uma empresa planeja integrar IA generativa às operações, mas não quer ficar dependente de um único fornecedor de tecnologia. A empresa prioriza a capacidade de escolher e integrar diferentes ferramentas e plataformas de IA à medida que as necessidades evoluem. Qual característica do Google Cloud acabaria com essa preocupação?",
+        "hint": "Qual alternativa trata diretamente de evitar o aprisionamento (lock-in) e manter liberdade de escolha?",
+        "exp": "A abordagem aberta do Google Cloud (com suporte a modelos abertos, frameworks diversos e padrões interoperáveis) permite escolher a melhor tecnologia para cada caso e evita a dependência de um único fornecedor.",
+        "relic": "Modelos de Fundação / LLMs = Treinados em dados massivos e diversos, adaptáveis a múltiplas tarefas",
+        "opts": [
+          {
+            "id": "a",
+            "t": "A ênfase do Google Cloud em uma abordagem aberta nas soluções de IA",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "O compromisso do Google Cloud com soluções de IA próprias e altamente integradas",
+            "ok": false,
+            "why": "Depender apenas de tecnologias proprietárias fechadas aumentaria o risco de aprisionamento tecnológico (vendor lock-in), indo contra a flexibilidade desejada."
+          },
+          {
+            "id": "c",
+            "t": "A estratégia do Google Cloud com priorização de serviços de IA totalmente gerenciados que simplificam a experiência do usuário",
+            "ok": false,
+            "why": "Serviços totalmente gerenciados oferecem conveniência, mas não respondem diretamente à preocupação de portabilidade e liberdade de escolha entre fornecedores."
+          },
+          {
+            "id": "d",
+            "t": "O foco do Google Cloud em automação de fluxos de trabalho de IA",
+            "ok": false,
+            "why": "A automação agiliza processos operacionais, mas não resolve a dependência de fornecedor único nem garante padrões abertos de interoperabilidade."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Uma empresa planeja integrar IA generativa às operações, mas não quer ficar dependente de um único fornecedor de tecnologia. A empresa prioriza a capacidade de escolher e integrar diferentes ferramentas e plataformas de IA à medida que as necessidades evoluem. Qual característica do Google Cloud acabaria com essa preocupação?",
+        "hint": "Qual alternativa trata diretamente de evitar o aprisionamento (lock-in) e manter liberdade de escolha?",
+        "exp": "A abordagem aberta do Google Cloud (com suporte a modelos abertos, frameworks diversos e padrões interoperáveis) permite escolher a melhor tecnologia para cada caso e evita a dependência de um único fornecedor.",
+        "relic": "Abordagem Aberta no Google Cloud = Liberdade de escolha e portabilidade sem lock-in.",
+        "opts": [
+          {
+            "id": "a",
+            "t": "A ênfase do Google Cloud em uma abordagem aberta nas soluções de IA",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "b",
+            "t": "O compromisso do Google Cloud com soluções de IA próprias e altamente integradas",
+            "ok": false,
+            "why": "Depender apenas de tecnologias proprietárias fechadas aumentaria o risco de aprisionamento tecnológico (vendor lock-in), indo contra a flexibilidade desejada."
+          },
+          {
+            "id": "c",
+            "t": "A estratégia do Google Cloud com priorização de serviços de IA totalmente gerenciados que simplificam a experiência do usuário",
+            "ok": false,
+            "why": "Serviços totalmente gerenciados oferecem conveniência, mas não respondem diretamente à preocupação de portabilidade e liberdade de escolha entre fornecedores."
+          },
+          {
+            "id": "d",
+            "t": "O foco do Google Cloud em automação de fluxos de trabalho de IA",
+            "ok": false,
+            "why": "A automação agiliza processos operacionais, mas não resolve a dependência de fornecedor único nem garante padrões abertos de interoperabilidade."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q7",
+      "terr": "rag_embasamento",
+      "sectionNumber": 3,
+      "severity": "high",
+      "category": "product_rename",
+      "reason": "Atualização obrigatória de nomenclatura 2026: 'Vertex AI para Pesquisa' foi substituído por 'Agent Search' e 'NotebookLM' por 'Gemini Notebook'.",
+      "legacyTermsFound": [
+        "Vertex AI",
+        "NotebookLM"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "A equipe de pesquisa de uma empresa de consultoria precisa analisar diversos relatórios e documentos extensos para identificar tendências importantes e fazer recomendações aos clientes. A equipe precisa de um método para entender rapidamente as principais conclusões de cada documento, conectar informações de diferentes fontes e organizar as ideias para o relatório. Qual produto do Google Cloud deve ser usado?",
+        "hint": "A equipe precisa carregar vários relatórios, fazer perguntas baseadas neles e organizar notas de pesquisa.",
+        "exp": "O Gemini Notebook (NotebookLM) é um caderno assistido por IA fundamentado nas fontes carregadas pelo usuário, ideal para sintetizar relatórios extensos, conectar insights e manter rastreabilidade das citações.",
+        "relic": "Cruzar vários PDFs longos e gerar sínteses com citações = NotebookLM!",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Gemini Notebook",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "App do Gemini",
+            "ok": false,
+            "why": "O App do Gemini é um assistente conversacional de propósito geral, mas não foi projetado especificamente para gerenciar múltiplas fontes carregadas, gerar notas rastreáveis e cruzar documentos de pesquisa."
+          },
+          {
+            "id": "c",
+            "t": "Vertex AI para Pesquisa",
+            "ok": false,
+            "why": "O Vertex AI para Pesquisa serve para construir mecanismos de busca em aplicativos corporativos, não oferecendo a experiência interativa de caderno de pesquisa com resumos e notas por documento."
+          },
+          {
+            "id": "d",
+            "t": "Gemini para Google Workspace",
+            "ok": false,
+            "why": "Embora auxilie na produtividade dentro do Docs e Drive, não oferece o ambiente dedicado de análise cruzada de múltiplos documentos extensos e organização de insights em notas."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "A equipe de pesquisa de uma empresa de consultoria precisa analisar diversos relatórios e documentos extensos para identificar tendências importantes e fazer recomendações aos clientes. A equipe precisa de um método para entender rapidamente as principais conclusões de cada documento, conectar informações de diferentes fontes e organizar as ideias para o relatório. Qual produto do Google Cloud deve ser usado?",
+        "hint": "A equipe precisa carregar vários relatórios, fazer perguntas baseadas neles e organizar notas de pesquisa.",
+        "exp": "O Gemini Notebook (antigo NotebookLM) é um caderno assistido por IA fundamentado nas fontes carregadas pelo usuário, ideal para sintetizar relatórios extensos, conectar insights e manter rastreabilidade das citações.",
+        "relic": "Cruzar vários PDFs longos e gerar sínteses com citações = Gemini Notebook (antigo NotebookLM)!",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Gemini Notebook",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "b",
+            "t": "App do Gemini",
+            "ok": false,
+            "why": "O App do Gemini é um assistente conversacional de propósito geral, mas não foi projetado especificamente para gerenciar múltiplas fontes carregadas, gerar notas rastreáveis e cruzar documentos de pesquisa."
+          },
+          {
+            "id": "c",
+            "t": "Agent Search",
+            "ok": false,
+            "why": "O Agent Search (antigo Vertex AI Search) serve para construir mecanismos de busca em aplicativos corporativos e sites, não oferecendo a experiência interativa de caderno de pesquisa com resumos por documento."
+          },
+          {
+            "id": "d",
+            "t": "Gemini para Google Workspace",
+            "ok": false,
+            "why": "Embora auxilie na produtividade dentro do Docs e Drive, não oferece o ambiente dedicado de análise cruzada de múltiplos documentos extensos e organização de insights em notas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q8",
+      "terr": "agentes",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Substituição da menção legada a Vertex AI Search por Agent Search nas opções.",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Uma rede de supermercados tem dados em diversos sistemas internos, como vendas, estoque e marketing. Os funcionários perdem tempo procurando informações sobre desempenho de produtos, estoque e eficácia de campanhas. Eles precisam de uma maneira centralizada de acessar e compreender dados facilmente em todos esses sistemas para tomar decisões melhores e aumentar a eficiência. Qual produto do Google Cloud deve ser usado?",
+        "hint": "Pense na plataforma centralizada voltada para capacitar colaboradores internos com agentes conectados aos dados da empresa.",
+        "exp": "O Gemini Enterprise permite criar e organizar agentes de IA personalizados para funcionários acessarem, cruzarem e compreenderem dados armazenados em diferentes sistemas corporativos de forma centralizada.",
+        "relic": "Funcionários acessando dados espalhados em sistemas internos via agentes → Gemini Enterprise",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Gemini para Google Workspace",
+            "ok": false,
+            "why": "O Gemini para Google Workspace melhora o trabalho em Gmail, Docs e Planilhas, mas não centraliza agentes personalizados conectados a múltiplos sistemas internos distintos como ERP, estoque e vendas."
+          },
+          {
+            "id": "b",
+            "t": "Gemini Enterprise",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "Vertex AI para Pesquisa",
+            "ok": false,
+            "why": "Embora ajude a indexar e pesquisar dados, o Vertex AI para Pesquisa não entrega a plataforma completa de agentes personalizados que automatizam recuperação e insights proativos para equipes."
+          },
+          {
+            "id": "d",
+            "t": "Conversational Agents",
+            "ok": false,
+            "why": "Agentes de conversação são voltados principalmente a chatbots de atendimento ao cliente, não a centralizar o acesso interno dos funcionários aos sistemas corporativos."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Uma rede de supermercados tem dados em diversos sistemas internos, como vendas, estoque e marketing. Os funcionários perdem tempo procurando informações sobre desempenho de produtos, estoque e eficácia de campanhas. Eles precisam de uma maneira centralizada de acessar e compreender dados facilmente em todos esses sistemas para tomar decisões melhores e aumentar a eficiência. Qual produto do Google Cloud deve ser usado?",
+        "hint": "Pense na plataforma centralizada voltada para capacitar colaboradores internos com agentes conectados aos dados da empresa.",
+        "exp": "O Gemini Enterprise (antigo Agentspace) permite criar e organizar agentes de IA personalizados para funcionários acessarem, cruzarem e compreenderem dados armazenados em diferentes sistemas corporativos de forma centralizada.",
+        "relic": "Funcionários acessando dados espalhados em sistemas internos via agentes → Gemini Enterprise",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Gemini para Google Workspace",
+            "ok": false,
+            "why": "O Gemini para Google Workspace melhora o trabalho em Gmail, Docs e Planilhas, mas não centraliza agentes personalizados conectados a múltiplos sistemas internos distintos como ERP, estoque e vendas."
+          },
+          {
+            "id": "b",
+            "t": "Gemini Enterprise",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "Agent Search",
+            "ok": false,
+            "why": "Embora ajude a indexar e pesquisar dados, o Agent Search (antigo Vertex AI Search) não entrega a plataforma completa de agentes personalizados que automatizam recuperação e insights proativos para equipes."
+          },
+          {
+            "id": "d",
+            "t": "Customer Engagement Suite",
+            "ok": false,
+            "why": "O Customer Engagement Suite é voltado principalmente a atendimento ao cliente e canais CCaaS, não a centralizar o acesso interno dos funcionários aos sistemas corporativos."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q9",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "product_rename",
+      "reason": "Atualização obrigatória 2026: Vertex AI foi renomeada para Gemini Enterprise Agent Platform (ou Agent Platform).",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Uma empresa de tecnologia tem equipes separadas que usam diferentes ferramentas para projetos de machine learning, o que gera retrabalho e problemas de escalabilidade. A empresa precisa de uma plataforma central para gerenciar o desenvolvimento, a implantação e o monitoramento da IA de forma eficiente. Qual produto do Google Cloud deve ser usado?",
+        "hint": "Qual é a plataforma unificada de ponta a ponta para times de Ciência de Dados e ML no Google Cloud?",
+        "exp": "A Vertex AI é a plataforma unificada de ML e IA generativa do Google Cloud, reunindo preparação de dados, treinamento, avaliação, implantação e monitoramento em um só lugar.",
+        "relic": "Plataforma unificada de ML no Google Cloud = Vertex AI!",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Cloud Functions",
+            "ok": false,
+            "why": "Cloud Functions executa código serverless orientado a eventos. Pode compor um fluxo, mas não gerencia o ciclo de vida completo de machine learning (dados, treino, avaliação e monitoramento)."
+          },
+          {
+            "id": "b",
+            "t": "Vertex AI",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "Gemini Enterprise",
+            "ok": false,
+            "why": "O Gemini Enterprise foca em disponibilizar agentes corporativos para colaboradores acessarem dados da empresa, e não em ser a plataforma de engenharia para treinar e monitorar modelos de ML."
+          },
+          {
+            "id": "d",
+            "t": "BigQuery",
+            "ok": false,
+            "why": "O BigQuery é um data warehouse analítico serverless. Ele armazena e analisa dados usados por modelos, mas não gerencia todo o pipeline de desenvolvimento e implantação de ML."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Uma empresa de tecnologia tem equipes separadas que usam diferentes ferramentas para projetos de machine learning, o que gera retrabalho e problemas de escalabilidade. A empresa precisa de uma plataforma central para gerenciar o desenvolvimento, a implantação e o monitoramento da IA de forma eficiente. Qual produto do Google Cloud deve ser usado?",
+        "hint": "Qual é a plataforma unificada de ponta a ponta para equipes técnicas e de ML no Google Cloud?",
+        "exp": "A Gemini Enterprise Agent Platform (antiga Vertex AI) é a plataforma unificada de ML e IA generativa do Google Cloud, reunindo preparação de dados, treinamento, avaliação, implantação e monitoramento em um só lugar.",
+        "relic": "Plataforma unificada de ML no Google Cloud = Gemini Enterprise Agent Platform (antiga Vertex AI)!",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Cloud Functions",
+            "ok": false,
+            "why": "Cloud Functions executa código serverless orientado a eventos. Pode compor um fluxo, mas não gerencia o ciclo de vida completo de machine learning (dados, treino, avaliação e monitoramento)."
+          },
+          {
+            "id": "b",
+            "t": "Gemini Enterprise Agent Platform",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "Gemini Enterprise",
+            "ok": false,
+            "why": "O Gemini Enterprise foca em disponibilizar agentes corporativos para colaboradores acessarem dados da empresa, e não em ser a plataforma técnica de engenharia para treinar e monitorar modelos de ML."
+          },
+          {
+            "id": "d",
+            "t": "BigQuery",
+            "ok": false,
+            "why": "O BigQuery é um data warehouse analítico serverless. Ele armazena e analisa dados usados por modelos, mas não gerencia todo o pipeline de desenvolvimento e implantação de ML."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "product_rename",
+      "reason": "Atualização de termo legado corporativo CCaaS/Dialogflow para o nome oficial 2026: Customer Engagement Suite.",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Uma empresa varejista em crescimento, com suporte fragmentado por telefone, e-mail e chat básico no site, precisa de uma solução unificada em nuvem. A empresa precisa de canais de comunicação integrados, experiências consistentes para os clientes e suporte escalonável que garanta segurança e privacidade. Qual produto do Google Cloud deve ser usado?",
+        "hint": "A varejista precisa unificar atendimento telefônico, e-mail e chat em uma única solução de contact center na nuvem.",
+        "exp": "A Central de atendimento como serviço do Google Cloud (CCaaS) unifica canais (voz, chat, e-mail, SMS), oferece suporte omnichannel, integra-se a CRMs e escala com segurança gerenciada.",
+        "relic": "Unificar voz, chat e e-mail em nuvem com escala → Central de Atendimento como Serviço (CCaaS)",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Plataforma Vertex AI",
+            "ok": false,
+            "why": "A Vertex AI serve para criar e gerenciar modelos de ML, mas não entrega uma solução pronta de central de atendimento omnichannel com roteamento de agentes e telefonia."
+          },
+          {
+            "id": "b",
+            "t": "Central de atendimento como serviço do Google Cloud",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "IA de conversação",
+            "ok": false,
+            "why": "IA de conversação é um conceito/tecnologia mais ampla para chatbots, não a infraestrutura completa de contact center com integração de telefone, SMS, e-mail e CRM."
+          },
+          {
+            "id": "d",
+            "t": "Vertex AI para Pesquisa",
+            "ok": false,
+            "why": "Vertex AI para Pesquisa melhora a busca em documentos e autoatendimento, mas não gerencia canais integrados nem filas de atendentes."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Uma empresa varejista em crescimento, com suporte fragmentado por telefone, e-mail e chat básico no site, precisa de uma solução unificada em nuvem. A empresa precisa de canais de comunicação integrados, experiências consistentes para os clientes e suporte escalonável que garanta segurança e privacidade. Qual produto do Google Cloud deve ser usado?",
+        "hint": "A varejista precisa unificar atendimento telefônico, e-mail e chat em uma única suíte de contact center na nuvem baseada em Google Cloud CCaaS.",
+        "exp": "O Customer Engagement Suite (antigo Dialogflow CX / Contact Center AI) unifica canais (voz, chat, e-mail, SMS), oferece suporte omnichannel, integra-se a CRMs e escala com segurança gerenciada.",
+        "relic": "Unificar voz, chat e e-mail em nuvem com escala → Customer Engagement Suite",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Gemini Enterprise Agent Platform",
+            "ok": false,
+            "why": "A Gemini Enterprise Agent Platform (antiga Vertex AI) serve para criar e gerenciar modelos de ML, mas não entrega uma solução pronta de central de atendimento omnichannel com roteamento de agentes e telefonia."
+          },
+          {
+            "id": "b",
+            "t": "Customer Engagement Suite",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "Conversational Agents isolados",
+            "ok": false,
+            "why": "Agentes conversacionais avulsos são componentes, mas a suíte completa que integra telefone, SMS, e-mail e gestão de filas é o Customer Engagement Suite."
+          },
+          {
+            "id": "d",
+            "t": "Agent Search",
+            "ok": false,
+            "why": "Agent Search (antigo Vertex AI Search) melhora a busca em documentos e autoatendimento, mas não gerencia canais integrados nem filas de atendentes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "terr": "agentes",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Correção de ruído na relíquia que continha texto desconexo e substituição de Vertex AI pelo nome oficial 2026 na opção (Gemini Enterprise Agent Platform).",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Uma organização quer melhorar a forma como os funcionários acessam e usam informações internas espalhadas em diversos sistemas. Ela quer disponibilizar ferramentas que compreendam e aproveitem esses dados para aprimorar a produtividade e a tomada de decisões. Qual é o principal benefício de usar o Gemini Enterprise nesse cenário?",
+        "hint": "Relacione a necessidade de funcionários acessarem dados espalhados internamente com agentes personalizados.",
+        "exp": "O Gemini Enterprise conecta agentes de IA personalizados às fontes corporativas distribuídas, permitindo que equipes pesquisem, sintetizem informações e automatizem tarefas com segurança.",
+        "relic": "Zero-shot = ZERO exemplos no prompt; Comando de Papel = Máscara de Persona e Tom",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O foco do Gemini Enterprise é aprimorar o engajamento dos clientes externos usando chatbots com tecnologia de IA.",
+            "ok": false,
+            "why": "O Gemini Enterprise foi criado especificamente para colaboradores internos usarem o conhecimento corporativo, não para chatbots voltados a consumidores externos."
+          },
+          {
+            "id": "b",
+            "t": "O Gemini Enterprise gerencia a infraestrutura e o hardware necessários para o treinamento de modelos de IA.",
+            "ok": false,
+            "why": "Ele opera sobre a infraestrutura do Google Cloud; seu foco não é gerenciar hardware diretamente, mas criar e implantar agentes para o trabalho intelectual."
+          },
+          {
+            "id": "c",
+            "t": "Com o Gemini Enterprise, os funcionários podem encontrar e usar informações internas com mais facilidade, criando agentes de IA personalizados que acessam e compreendem dados de diversas fontes corporativas.",
+            "ok": true
+          },
+          {
+            "id": "d",
+            "t": "O Gemini Enterprise foi desenvolvido principalmente para criar e implantar modelos personalizados de machine learning para análise preditiva.",
+            "ok": false,
+            "why": "Criar modelos de ML personalizados do zero é papel da Vertex AI Platform; o Gemini Enterprise foca em agentes conectados aos dados corporativos."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Uma organização quer melhorar a forma como os funcionários acessam e usam informações internas espalhadas em diversos sistemas. Ela quer disponibilizar ferramentas que compreendam e aproveitem esses dados para aprimorar a produtividade e a tomada de decisões. Qual é o principal benefício de usar o Gemini Enterprise nesse cenário?",
+        "hint": "Relacione a necessidade de funcionários acessarem dados espalhados internamente com agentes personalizados.",
+        "exp": "O Gemini Enterprise conecta agentes de IA personalizados às fontes corporativas distribuídas, permitindo que equipes pesquisem, sintetizem informações e automatizem tarefas com segurança.",
+        "relic": "Colaboradores buscando dados corporativos internos via chat e agentes unificados → Gemini Enterprise",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O foco do Gemini Enterprise é aprimorar o engajamento dos clientes externos usando chatbots com tecnologia de IA.",
+            "ok": false,
+            "why": "O Gemini Enterprise foi criado especificamente para colaboradores internos usarem o conhecimento corporativo, não para chatbots voltados a consumidores externos."
+          },
+          {
+            "id": "b",
+            "t": "O Gemini Enterprise gerencia a infraestrutura e o hardware necessários para o treinamento de modelos de IA.",
+            "ok": false,
+            "why": "Ele opera sobre a infraestrutura do Google Cloud; seu foco não é gerenciar hardware diretamente, mas criar e implantar agentes para o trabalho intelectual."
+          },
+          {
+            "id": "c",
+            "t": "Com o Gemini Enterprise, os funcionários podem encontrar e usar informações internas com mais facilidade, criando agentes de IA personalizados que acessam e compreendem dados de diversas fontes corporativas.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "d",
+            "t": "O Gemini Enterprise foi desenvolvido principalmente para criar e implantar modelos personalizados de machine learning para análise preditiva.",
+            "ok": false,
+            "why": "Criar modelos de ML personalizados do zero é papel da Gemini Enterprise Agent Platform (antiga Vertex AI); o Gemini Enterprise foca em agentes conectados aos dados corporativos."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q56",
+      "terr": "agentes",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Atualizada menção legada para o nome oficial 2026 (Agent Studio / Gemini Enterprise Agent Platform, antigo Vertex AI) no distrator da questão.",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Um desenvolvedor de jogos quer criar personagens não jogáveis (NPCs) mais realistas e interativos. Qual camada do cenário de IA generativa seria MAIS crucial para definir os comportamentos e recursos desses NPCs com tecnologia de IA?",
+        "hint": "Qual camada do stack de IA é responsável por definir ações, metas e comportamentos autônomos?",
+        "exp": "Na arquitetura em camadas da IA generativa, a camada de Agentes define metas, comportamentos, uso de ferramentas e reações dinâmicas a eventos.",
+        "relic": "Agente = Modelo de Fundação (Cérebro) + Loop de Raciocínio + Ferramentas (Mãos)",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Plataformas",
+            "ok": false,
+            "why": "Plataformas (como a Vertex AI) fornecem ferramentas para construir e gerenciar modelos e agentes, mas não são a camada que define os comportamentos e metas dos NPCs."
+          },
+          {
+            "id": "b",
+            "t": "Agentes",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "Modelos",
+            "ok": false,
+            "why": "Os modelos fornecem inteligência e geração de linguagem, mas quem define as ações, reações ao ambiente e objetivos dos NPCs é a camada de agentes."
+          },
+          {
+            "id": "d",
+            "t": "Infraestrutura",
+            "ok": false,
+            "why": "A infraestrutura provê hardware, rede e armazenamento, não a lógica comportamental dos personagens."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Um desenvolvedor de jogos quer criar personagens não jogáveis (NPCs) mais realistas e interativos. Qual camada do cenário de IA generativa seria MAIS crucial para definir os comportamentos e recursos desses NPCs com tecnologia de IA?",
+        "hint": "Qual camada do stack de IA é responsável por definir ações, metas e comportamentos autônomos?",
+        "exp": "Na arquitetura em camadas da IA generativa, a camada de Agentes define metas, comportamentos, uso de ferramentas e reações dinâmicas a eventos.",
+        "relic": "Agente = Modelo de Fundação (Cérebro) + Loop de Raciocínio + Ferramentas (Mãos)",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Plataformas",
+            "ok": false,
+            "why": "Plataformas (como a Gemini Enterprise Agent Platform, antigo Vertex AI) fornecem ferramentas para construir e gerenciar modelos e agentes, mas não são a camada que define os comportamentos e metas dos NPCs."
+          },
+          {
+            "id": "b",
+            "t": "Agentes",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "Modelos",
+            "ok": false,
+            "why": "Os modelos fornecem inteligência e geração de linguagem, mas quem define as ações, reações ao ambiente e objetivos dos NPCs é a camada de agentes."
+          },
+          {
+            "id": "d",
+            "t": "Infraestrutura",
+            "ok": false,
+            "why": "A infraestrutura provê hardware, rede e armazenamento, não a lógica comportamental dos personagens."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q60",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "product_rename",
+      "reason": "Atualizado o enunciado para utilizar a nomenclatura oficial 2026 (Agent Platform, antigo Vertex AI).",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual é o papel das MLOps na Agent Platform?",
+        "hint": "Assim como DevOps no software, o que \"ML + Ops\" faz pelo ciclo de vida dos modelos?",
+        "exp": "MLOps na Agent Platform automatiza pipelines, padroniza testes, versiona modelos e garante monitoramento e melhoria contínua em colaboração entre equipes.",
+        "relic": "Modelos de Fundação / LLMs = Treinados em dados massivos e diversos, adaptáveis a múltiplas tarefas",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Fornecer o hardware físico para sistemas de IA.",
+            "ok": false,
+            "why": "Hardware físico pertence à infraestrutura; MLOps é um conjunto de práticas e ferramentas de engenharia e operação."
+          },
+          {
+            "id": "b",
+            "t": "Automatizar, padronizar e gerenciar o ciclo de vida do projeto de ML.",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "Permitir que os usuários interajam com os recursos de IA.",
+            "ok": false,
+            "why": "Permitir interação do usuário final é função das interfaces e aplicativos, não das ferramentas de MLOps."
+          },
+          {
+            "id": "d",
+            "t": "Aprender a alcançar uma meta com base em entradas e ferramentas.",
+            "ok": false,
+            "why": "Aprender a alcançar metas via interação com o ambiente descreve agentes ou aprendizado por reforço, não MLOps."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual é o papel das MLOps na Agent Platform (antigo Vertex AI)?",
+        "hint": "Assim como DevOps no software, o que \"ML + Ops\" faz pelo ciclo de vida dos modelos?",
+        "exp": "MLOps na Agent Platform (antigo Vertex AI) automatiza pipelines, padroniza testes, versiona modelos e garante monitoramento e melhoria contínua em colaboração entre equipes.",
+        "relic": "Modelos de Fundação / LLMs = Treinados em dados massivos e diversos, adaptáveis a múltiplas tarefas",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Fornecer o hardware físico para sistemas de IA.",
+            "ok": false,
+            "why": "Hardware físico pertence à infraestrutura; MLOps é um conjunto de práticas e ferramentas de engenharia e operação."
+          },
+          {
+            "id": "b",
+            "t": "Automatizar, padronizar e gerenciar o ciclo de vida do projeto de ML.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "Permitir que os usuários interajam com os recursos de IA.",
+            "ok": false,
+            "why": "Permitir interação do usuário final é função das interfaces e aplicativos, não das ferramentas de MLOps."
+          },
+          {
+            "id": "d",
+            "t": "Aprender a alcançar uma meta com base em entradas e ferramentas.",
+            "ok": false,
+            "why": "Aprender a alcançar metas via interação com o ambiente descreve agentes ou aprendizado por reforço, não MLOps."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q63",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Atualização para a nomenclatura oficial 2026: Model Garden na Agent Platform (antigo Vertex AI).",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual das seguintes afirmações melhor descreve o Model Garden na Agent Platform?",
+        "hint": "Procure a opção mais completa que inclui descobrir, personalizar e implantar.",
+        "exp": "O Model Garden funciona como um catálogo unificado onde equipes descobrem modelos próprios, abertos e de parceiros, personalizam conforme seu caso e os implantam facilmente.",
+        "relic": "Zero-shot = ZERO exemplos no prompt; Comando de Papel = Máscara de Persona e Tom",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Uma plataforma para gerenciar e monitorar a infraestrutura de IA.",
+            "ok": false,
+            "why": "O foco do Model Garden é o catálogo de modelos disponíveis, não a gestão de servidores ou infraestrutura física."
+          },
+          {
+            "id": "b",
+            "t": "Um serviço criado para encontrar e implantar modelos de IA pré-treinados.",
+            "ok": false,
+            "why": "Embora chegue perto, essa descrição omite uma capacidade fundamental do Model Garden: além de encontrar e implantar, ele também permite personalizar os modelos."
+          },
+          {
+            "id": "c",
+            "t": "Um serviço para descobrir, personalizar e implantar modelos de IA.",
+            "ok": true
+          },
+          {
+            "id": "d",
+            "t": "Uma plataforma para desenvolver modelos de IA do zero e fazer mais experimentos.",
+            "ok": false,
+            "why": "O objetivo do Model Garden é justamente acelerar projetos aproveitando modelos existentes do Google e parceiros, sem partir do zero."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual das seguintes afirmações melhor descreve o Model Garden na Agent Platform?",
+        "hint": "Procure a opção mais completa que inclui descobrir, personalizar e implantar.",
+        "exp": "O Model Garden funciona como um catálogo unificado na Agent Platform (antigo Vertex AI) onde equipes descobrem modelos próprios, abertos e de parceiros, personalizam conforme seu caso e os implantam facilmente.",
+        "relic": "Zero-shot = ZERO exemplos no prompt; Comando de Papel = Máscara de Persona e Tom",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Uma plataforma para gerenciar e monitorar a infraestrutura de IA.",
+            "ok": false,
+            "why": "O foco do Model Garden é o catálogo de modelos disponíveis, não a gestão de servidores ou infraestrutura física."
+          },
+          {
+            "id": "b",
+            "t": "Um serviço criado para encontrar e implantar modelos de IA pré-treinados.",
+            "ok": false,
+            "why": "Embora chegue perto, essa descrição omite uma capacidade fundamental do Model Garden: além de encontrar e implantar, ele também permite personalizar os modelos."
+          },
+          {
+            "id": "c",
+            "t": "Um serviço para descobrir, personalizar e implantar modelos de IA.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "d",
+            "t": "Uma plataforma para desenvolver modelos de IA do zero e fazer mais experimentos.",
+            "ok": false,
+            "why": "O objetivo do Model Garden é justamente acelerar projetos aproveitando modelos existentes do Google e parceiros, sem partir do zero."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q64",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Atualização para o nome oficial 2026: Agent Platform AutoML (antigo Vertex AI AutoML).",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual é a finalidade do AutoML da Agent Platform?",
+        "hint": "Como o AutoML ajuda a democratizar a criação de modelos personalizados?",
+        "exp": "O AutoML simplifica a seleção de arquitetura e o treinamento de modelos personalizados, democratizando o ML para usuários sem experiência profunda em programação.",
+        "relic": "Modelos de Fundação / LLMs = Treinados em dados massivos e diversos, adaptáveis a múltiplas tarefas",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Automatizar todo o fluxo de trabalho de ML, desde a preparação de dados até a implantação.",
+            "ok": false,
+            "why": "Embora automatize boa parte da modelagem, a preparação estratégica de dados e decisões de negócio ainda exigem supervisão; o propósito definidor do AutoML é a acessibilidade técnica."
+          },
+          {
+            "id": "b",
+            "t": "Permitir que os usuários criem e treinem modelos de IA com o mínimo de conhecimento técnico.",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "Fornecer modelos pré-treinados para vários casos de uso.",
+            "ok": false,
+            "why": "Fornecer modelos pré-treinados prontos é a função do Model Garden, não do AutoML."
+          },
+          {
+            "id": "d",
+            "t": "Gerenciar e monitorar o desempenho de modelos de IA implantados.",
+            "ok": false,
+            "why": "Gerenciar e monitorar modelos em produção é função das ferramentas de MLOps e monitoramento de modelos."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual é a finalidade do Agent Platform AutoML?",
+        "hint": "Como o AutoML ajuda a democratizar a criação de modelos personalizados?",
+        "exp": "O Agent Platform AutoML (antigo Vertex AI AutoML) simplifica a seleção de arquitetura e o treinamento de modelos personalizados, democratizando o ML para usuários sem experiência profunda em programação.",
+        "relic": "Modelos de Fundação / LLMs = Treinados em dados massivos e diversos, adaptáveis a múltiplas tarefas",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Automatizar todo o fluxo de trabalho de ML, desde a preparação de dados até a implantação.",
+            "ok": false,
+            "why": "Embora automatize boa parte da modelagem, a preparação estratégica de dados e decisões de negócio ainda exigem supervisão; o propósito definidor do AutoML é a acessibilidade técnica."
+          },
+          {
+            "id": "b",
+            "t": "Permitir que os usuários criem e treinem modelos de IA com o mínimo de conhecimento técnico.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "Fornecer modelos pré-treinados para vários casos de uso.",
+            "ok": false,
+            "why": "Fornecer modelos pré-treinados prontos é a função do Model Garden, não do AutoML."
+          },
+          {
+            "id": "d",
+            "t": "Gerenciar e monitorar o desempenho de modelos de IA implantados.",
+            "ok": false,
+            "why": "Gerenciar e monitorar modelos em produção é função das ferramentas de MLOps e monitoramento de modelos."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q70",
+      "terr": "rag_embasamento",
+      "sectionNumber": 3,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Atualização para a nomenclatura oficial 2026: Gemini Notebook (antigo NotebookLM).",
+      "legacyTermsFound": [
+        "NotebookLM"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Você é gerente de produtos e está se preparando para uma reunião sobre o lançamento de um novo produto. Você tem relatórios de pesquisa de mercado, análises de concorrentes e pesquisas com o feedback do cliente armazenados no Google Drive. Como o NotebookLM pode ajudar você a se preparar para essa reunião?",
+        "hint": "Qual opção descreve síntese e insights extraídos diretamente dos seus documentos?",
+        "exp": "O NotebookLM sintetiza relatórios, pesquisas e análises de concorrentes carregados como fontes, extraindo pontos-chave, riscos e tópicos de pauta ancorados nos seus dados.",
+        "relic": "Cruzar múltiplos relatórios extensos do usuário e gerar sínteses → NotebookLM",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O NotebookLM pode enviar convites automáticos da agenda para todos os participantes da reunião com uma pauta sugerida.",
+            "ok": false,
+            "why": "O NotebookLM é uma ferramenta de análise e síntese de documentos, não de envio de convites no Google Agenda."
+          },
+          {
+            "id": "b",
+            "t": "O NotebookLM pode gerar automaticamente uma apresentação com slides e pontos de discussão para sua reunião.",
+            "ok": false,
+            "why": "A geração automática completa de arquivos de apresentação em slides não é o foco principal do NotebookLM frente à síntese direta das fontes."
+          },
+          {
+            "id": "c",
+            "t": "O NotebookLM pode prever as perguntas que sua equipe vai fazer com base nos diferentes tipos de personalidade e preparar respostas com antecedência.",
+            "ok": false,
+            "why": "Ele não faz perfilamento psicológico de personalidade dos colegas, mas sim análise fundamentada dos documentos carregados."
+          },
+          {
+            "id": "d",
+            "t": "O NotebookLM pode resumir os principais pontos dos seus documentos, identificar possíveis desafios e fornecer pontos de discussão para ajudar você a liderar uma reunião produtiva.",
+            "ok": true
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Você é gerente de produtos e está se preparando para uma reunião sobre o lançamento de um novo produto. Você tem relatórios de pesquisa de mercado, análises de concorrentes e pesquisas com o feedback do cliente armazenados no Google Drive. Como o Gemini Notebook pode ajudar você a se preparar para essa reunião?",
+        "hint": "Qual opção descreve síntese e insights extraídos diretamente dos seus documentos?",
+        "exp": "O Gemini Notebook (antigo NotebookLM) sintetiza relatórios, pesquisas e análises de concorrentes carregados como fontes, extraindo pontos-chave, riscos e tópicos de pauta ancorados nos seus dados.",
+        "relic": "Cruzar múltiplos relatórios extensos do usuário e gerar sínteses → Gemini Notebook",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O Gemini Notebook pode enviar convites automáticos da agenda para todos os participantes da reunião com uma pauta sugerida.",
+            "ok": false,
+            "why": "O Gemini Notebook é uma ferramenta de análise e síntese de documentos, não de envio de convites no Google Agenda."
+          },
+          {
+            "id": "b",
+            "t": "O Gemini Notebook pode gerar automaticamente uma apresentação com slides e pontos de discussão para sua reunião.",
+            "ok": false,
+            "why": "A geração automática completa de arquivos de apresentação em slides não é o foco principal do Gemini Notebook frente à síntese direta das fontes."
+          },
+          {
+            "id": "c",
+            "t": "O Gemini Notebook pode prever as perguntas que sua equipe vai fazer com base nos diferentes tipos de personalidade e preparar respostas com antecedência.",
+            "ok": false,
+            "why": "Ele não faz perfilamento psicológico de personalidade dos colegas, mas sim análise fundamentada dos documentos carregados."
+          },
+          {
+            "id": "d",
+            "t": "O Gemini Notebook pode resumir os principais pontos dos seus documentos, identificar possíveis desafios e fornecer pontos de discussão para ajudar você a liderar uma reunião produtiva.",
+            "ok": true,
+            "why": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "q71",
+      "terr": "rag_embasamento",
+      "sectionNumber": 3,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Atualização para a nomenclatura oficial 2026: Gemini Notebook Enterprise (antigo NotebookLM Enterprise).",
+      "legacyTermsFound": [
+        "NotebookLM"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual é a principal vantagem de usar o NotebookLM Enterprise para projetos em equipe?",
+        "hint": "O que torna uma ferramenta segura para compartilhar documentos sensíveis em equipe?",
+        "exp": "O NotebookLM Enterprise foi projetado para organizações e equipes, permitindo governar quem pode visualizar ou editar cada notebook por meio de papéis de IAM.",
+        "relic": "Cruzar múltiplos relatórios extensos do usuário e gerar sínteses → NotebookLM",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O Google tem controle sobre seus dados no NotebookLM Enterprise.",
+            "ok": false,
+            "why": "Na versão corporativa, os dados permanecem sob controle e governança da organização cliente, não do Google."
+          },
+          {
+            "id": "b",
+            "t": "É possível gerenciar o acesso a notebooks usando papéis predefinidos de gerenciamento de identidade e acesso (IAM) no NotebookLM Enterprise.",
+            "ok": true
+          },
+          {
+            "id": "c",
+            "t": "O NotebookLM Enterprise é igual ao produto pessoal do NotebookLM.",
+            "ok": false,
+            "why": "A edição Enterprise acrescenta recursos essenciais de segurança corporativa, conformidade e controle de acesso IAM."
+          },
+          {
+            "id": "d",
+            "t": "O Google tem acesso a todos os seus dados no NotebookLM Enterprise.",
+            "ok": false,
+            "why": "Pelo contrário: o ambiente corporativo protege dados confidenciais contra acesso não autorizado e respeita o isolamento do cliente."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual é a principal vantagem de usar o Gemini Notebook Enterprise para projetos em equipe?",
+        "hint": "O que torna uma ferramenta segura para compartilhar documentos sensíveis em equipe?",
+        "exp": "O Gemini Notebook Enterprise (antigo NotebookLM Enterprise) foi projetado para organizações e equipes, permitindo governar quem pode visualizar ou editar cada notebook por meio de papéis de IAM.",
+        "relic": "Cruzar múltiplos relatórios extensos do usuário e gerar sínteses → Gemini Notebook",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O Google tem controle sobre seus dados no Gemini Notebook Enterprise.",
+            "ok": false,
+            "why": "Na versão corporativa, os dados permanecem sob controle e governança da organização cliente, não do Google."
+          },
+          {
+            "id": "b",
+            "t": "É possível gerenciar o acesso a notebooks usando papéis predefinidos de gerenciamento de identidade e acesso (IAM) no Gemini Notebook Enterprise.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "c",
+            "t": "O Gemini Notebook Enterprise é igual ao produto pessoal do Gemini Notebook.",
+            "ok": false,
+            "why": "A edição Enterprise acrescenta recursos essenciais de segurança corporativa, conformidade e controle de acesso IAM."
+          },
+          {
+            "id": "d",
+            "t": "O Google tem acesso a todos os seus dados no Gemini Notebook Enterprise.",
+            "ok": false,
+            "why": "Pelo contrário: o ambiente corporativo protege dados confidenciais contra acesso não autorizado e respeita o isolamento do cliente."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q79",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "product_rename",
+      "reason": "Atualizado de Vertex AI Studio para Agent Studio (antigo Vertex AI Studio), alinhando com a referência oficial 2026.",
+      "legacyTermsFound": [
+        "Vertex AI",
+        "Vertex AI Studio"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual é a principal diferença entre o Google AI Studio e o Vertex AI Studio em termos de usuários-alvo?",
+        "hint": "Compare prototipagem ágil/experimentação versus escala e governança de produção corporativa.",
+        "exp": "O Google AI Studio prioriza agilidade, facilidade de uso e experimentação rápida de prompts, enquanto o Vertex AI Studio integra governança, MLOps, ajuste avançado e escala corporativa.",
+        "relic": "Model Garden = Descobrir/Personalizar/Implantar; AutoML = Treinar sem código; Vertex AI = Plataforma unificada",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O Google AI Studio exige experiência em programação, enquanto o Vertex AI Studio oferece uma interface sem código para interagir com modelos.",
+            "ok": false,
+            "why": "Os papéis estão invertidos quanto à complexidade: o Google AI Studio é a porta de entrada mais rápida e simples para prototipagem, enquanto o Vertex AI Studio atende fluxos empresariais avançados."
+          },
+          {
+            "id": "b",
+            "t": "O Google AI Studio serve para criar modelos personalizados, enquanto o Vertex AI Studio serve para usar modelos pré-treinados.",
+            "ok": false,
+            "why": "Na verdade, o Vertex AI Studio inclui recursos completos de ajuste, governança e implantação corporativa em escala."
+          },
+          {
+            "id": "c",
+            "t": "O Google AI Studio é destinado a iniciantes e experimentos, enquanto o Vertex AI Studio atende profissionais e projetos de grande escala.",
+            "ok": true
+          },
+          {
+            "id": "d",
+            "t": "O Google AI Studio serve para acessar modelos de geração de imagens, enquanto o Vertex AI Studio serve para modelos baseados em texto.",
+            "ok": false,
+            "why": "Ambos suportam capacidades multimodais; a diferença chave está no perfil de uso (prototipagem rápida vs. produção empresarial escalável)."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual é a principal diferença entre o Google AI Studio e o Agent Studio (antigo Vertex AI Studio) em termos de usuários-alvo?",
+        "hint": "Compare prototipagem ágil/experimentação versus escala e governança de produção corporativa.",
+        "exp": "O Google AI Studio prioriza agilidade, facilidade de uso e experimentação rápida de prompts, enquanto o Agent Studio (antigo Vertex AI Studio) integra governança, MLOps, ajuste avançado e escala corporativa na plataforma Gemini Enterprise Agent Platform.",
+        "relic": "Model Garden = Descobrir/Personalizar/Implantar; AutoML = Treinar sem código; Agent Platform = Plataforma unificada",
+        "opts": [
+          {
+            "id": "a",
+            "t": "O Google AI Studio exige experiência em programação, enquanto o Agent Studio oferece uma interface sem código para interagir com modelos.",
+            "ok": false,
+            "why": "Os papéis estão invertidos quanto à complexidade: o Google AI Studio é a porta de entrada mais rápida e simples para prototipagem, enquanto o Agent Studio atende fluxos empresariais avançados."
+          },
+          {
+            "id": "b",
+            "t": "O Google AI Studio serve para criar modelos personalizados, enquanto o Agent Studio serve para usar modelos pré-treinados.",
+            "ok": false,
+            "why": "Na verdade, o Agent Studio inclui recursos completos de ajuste, governança e implantação corporativa em escala."
+          },
+          {
+            "id": "c",
+            "t": "O Google AI Studio é destinado a iniciantes e experimentos, enquanto o Agent Studio atende profissionais e projetos de grande escala.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "d",
+            "t": "O Google AI Studio serve para acessar modelos de geração de imagens, enquanto o Agent Studio serve para modelos baseados em texto.",
+            "ok": false,
+            "why": "Ambos suportam capacidades multimodais; a diferença chave está no perfil de uso (prototipagem rápida vs. produção empresarial escalável)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q86",
+      "terr": "rag_embasamento",
+      "sectionNumber": 3,
+      "severity": "high",
+      "category": "product_rename",
+      "reason": "Atualizado de Vertex AI para Agent Search (antigo Vertex AI Search), conforme a nomenclatura oficial de busca e RAG gerenciado em 2026.",
+      "legacyTermsFound": [
+        "Vertex AI"
+      ],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual recurso principal da Vertex AI para Pesquisa ajuda a mitigar o problema de alucinações na IA generativa, garantindo que os resultados da pesquisa sejam baseados em informações confiáveis?",
+        "hint": "Qual técnica ancora respostas generativas em dados reais verificáveis?",
+        "exp": "O embasamento (grounding) na Vertex AI para Pesquisa vincula as respostas sintetizadas a documentos e fontes factuais verificadas, reduzindo drasticamente alucinações.",
+        "relic": "Conectar a saída da IA a fontes oficiais verificáveis → Embasamento",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Embasamento",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Pesquisa multimodal",
+            "ok": false,
+            "why": "Pesquisa multimodal permite buscar usando texto e imagens juntos, mas o mecanismo que ancora as respostas em fatos confiáveis para evitar invenções é o embasamento."
+          },
+          {
+            "id": "c",
+            "t": "Controles de acesso granulares",
+            "ok": false,
+            "why": "Controles de acesso definem quem pode ver determinados documentos (segurança), não impedem o modelo de fabricar fatos."
+          },
+          {
+            "id": "d",
+            "t": "Análises avançadas",
+            "ok": false,
+            "why": "Análises avançadas medem métricas de uso e cliques na busca, não ancoram respostas generativas contra alucinações."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual recurso principal da Agent Search (antigo Vertex AI Search) ajuda a mitigar o problema de alucinações na IA generativa, garantindo que os resultados da pesquisa sejam baseados em informações confiáveis?",
+        "hint": "Qual técnica ancora respostas generativas em dados reais verificáveis?",
+        "exp": "O embasamento (grounding) na Agent Search (antigo Vertex AI Search) vincula as respostas sintetizadas a documentos e fontes factuais verificadas, reduzindo drasticamente alucinações.",
+        "relic": "Conectar a saída da IA a fontes oficiais verificáveis → Embasamento",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Embasamento",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "b",
+            "t": "Pesquisa multimodal",
+            "ok": false,
+            "why": "Pesquisa multimodal permite buscar usando texto e imagens juntos, mas o mecanismo que ancora as respostas em fatos confiáveis para evitar invenções é o embasamento."
+          },
+          {
+            "id": "c",
+            "t": "Controles de acesso granulares",
+            "ok": false,
+            "why": "Controles de acesso definem quem pode ver determinados documentos (segurança), não impedem o modelo de fabricar fatos."
+          },
+          {
+            "id": "d",
+            "t": "Análises avançadas",
+            "ok": false,
+            "why": "Análises avançadas medem métricas de uso e cliques na busca, não ancoram respostas generativas contra alucinações."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q87",
+      "terr": "agentes",
+      "sectionNumber": 2,
+      "severity": "medium",
+      "category": "product_rename",
+      "reason": "Substituição do termo legado de atendimento pelo nome oficial Customer Engagement Suite de 2026.",
+      "legacyTermsFound": [],
+      "playerFlagged": false,
+      "approved": false,
+      "before": {
+        "prompt": "Qual é uma das principais vantagens de usar uma abordagem híbrida (combinando IA determinista e generativa) ao criar agentes de conversação com o Pacote de engajamento do cliente do Google Cloud?",
+        "hint": "Por que juntar regras previsíveis (deterministas) com criatividade controlada (generativa)?",
+        "exp": "A abordagem híbrida une fluxos deterministas (regras rígidas para passos críticos como pagamentos ou conformidade) com a fluidez e flexibilidade da IA generativa em conversas naturais.",
+        "relic": "Agente = Modelo de Fundação (Cérebro) + Loop de Raciocínio + Ferramentas (Mãos)",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Permite um controle estrito sobre o comportamento do agente, aproveitando a flexibilidade da IA generativa.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Permite que os agentes lidem apenas com consultas de clientes simples e previsíveis.",
+            "ok": false,
+            "why": "Fluxos estritamente simples já são cobertos por regras deterministas; a parte generativa serve justamente para ampliar a flexibilidade em perguntas abertas."
+          },
+          {
+            "id": "c",
+            "t": "Elimina a necessidade de agentes humanos nas interações com o cliente.",
+            "ok": false,
+            "why": "Atendentes humanos continuam necessários para casos complexos, sensíveis ou escalonamentos."
+          },
+          {
+            "id": "d",
+            "t": "Restringe as respostas do agente a scripts predefinidos, garantindo consistência.",
+            "ok": false,
+            "why": "Se ficasse restrito apenas a scripts fixos, o agente perderia os benefícios da IA generativa."
+          }
+        ]
+      },
+      "after": {
+        "prompt": "Qual é uma das principais vantagens de usar uma abordagem híbrida (combinando IA determinista e generativa) ao criar agentes de conversação com o Customer Engagement Suite (antigo Dialogflow CX / CCAI) do Google Cloud?",
+        "hint": "Por que juntar regras previsíveis (deterministas) com criatividade controlada (generativa)?",
+        "exp": "A abordagem híbrida une fluxos deterministas (regras rígidas para passos críticos como pagamentos ou conformidade) com a fluidez e flexibilidade da IA generativa em conversas naturais no Customer Engagement Suite.",
+        "relic": "Agente = Modelo de Fundação (Cérebro) + Loop de Raciocínio + Ferramentas (Mãos)",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Permite um controle estrito sobre o comportamento do agente, aproveitando a flexibilidade da IA generativa.",
+            "ok": true,
+            "why": ""
+          },
+          {
+            "id": "b",
+            "t": "Permite que os agentes lidem apenas com consultas de clientes simples e previsíveis.",
+            "ok": false,
+            "why": "Fluxos estritamente simples já são cobertos por regras deterministas; a parte generativa serve justamente para ampliar a flexibilidade em perguntas abertas."
+          },
+          {
+            "id": "c",
+            "t": "Elimina a necessidade de agentes humanos nas interações com o cliente.",
+            "ok": false,
+            "why": "Atendentes humanos continuam necessários para casos complexos, sensíveis ou escalonamentos."
+          },
+          {
+            "id": "d",
+            "t": "Restringe as respostas do agente a scripts predefinidos, garantindo consistência.",
+            "ok": false,
+            "why": "Se ficasse restrito apenas a scripts fixos, o agente perderia os benefícios da IA generativa."
+          }
+        ]
+      }
+    }
+  ],
+  "briefingUpdates": [
+    {
+      "terr": "rag_embasamento",
+      "audioId": "s4-notebooklm",
+      "severity": "high",
+      "reason": "O script e os títulos utilizavam o nome legado 'NotebookLM', que foi renomeado para 'Gemini Notebook' em julho de 2026.",
+      "needsAudioRegen": true,
+      "approved": false,
+      "before": {
+        "tabLabel": "2. NotebookLM",
+        "headline": "NotebookLM para Síntese com Citações",
+        "script": "Diante de dezenas de relatórios e PDFs extensos... abra o NotebookLM. Ele conecta suas fontes carregadas, cria sínteses precisas com citações rastreáveis... e gera até resumos em áudio.",
+        "rule": "Atalho: Cruzar vários documentos carregados com citações rastreáveis = NotebookLM.",
+        "scriptHash": "194e0fa29030"
+      },
+      "after": {
+        "tabLabel": "2. Gemini Notebook",
+        "headline": "Gemini Notebook para Síntese com Citações",
+        "script": "Diante de relatórios e PDFs extensos... abra o Gemini Notebook, o antigo NotebookLM. Ele conecta suas fontes carregadas, cria sínteses com citações rastreáveis... e gera resumos em áudio.",
+        "rule": "Atalho: Cruzar vários documentos carregados com citações rastreáveis = Gemini Notebook (antigo NotebookLM).",
+        "scriptHash": "e687f5df14ca"
+      }
+    },
+    {
+      "terr": "cloud_mlops",
+      "audioId": "s6-vertex-platform",
+      "severity": "high",
+      "reason": "O script e os títulos utilizavam a marca legada 'Vertex AI', renomeada em 2026 para 'Gemini Enterprise Agent Platform' (ou 'Agent Platform').",
+      "needsAudioRegen": true,
+      "approved": false,
+      "before": {
+        "tabLabel": "1. Vertex AI & TPUs",
+        "headline": "Vertex AI, Model Garden, AutoML e TPUs",
+        "script": "Na Cidadela Vertex AI você unifica treino, implantação e monitoramento. Dentro dela, o Model Garden reúne os modelos, o AutoML dispensa código complexo... e as TPUs aceleram tensores em paralelo.",
+        "rule": "Ecossistema: Vertex AI (Plataforma MLOps) · Model Garden (Catálogo) · AutoML (Sem código) · TPUs (Hardware IA).",
+        "scriptHash": "e6535f7faf8e"
+      },
+      "after": {
+        "tabLabel": "1. Agent Platform & TPUs",
+        "headline": "Agent Platform, Model Garden, AutoML e TPUs",
+        "script": "Na Agent Platform, a evolução da Vertex AI... você unifica treino, implantação e monitoramento. O Model Garden reúne modelos, o Agent Platform AutoML dispensa código... e as TPUs aceleram em paralelo.",
+        "rule": "Ecossistema: Agent Platform (antiga Vertex AI) · Model Garden (Catálogo) · Agent Platform AutoML (Sem código) · TPUs (Hardware IA).",
+        "scriptHash": "268aa373af60"
+      }
+    }
+  ],
+  "newQuestions": [
+    {
+      "id": "q89",
+      "terr": "etica_seguranca",
+      "sectionNumber": 4,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Fecha lacuna crítica da Seção 4 sobre segurança em tempo real contra prompt injection e vazamento de dados usando a tecnologia oficial Model Armor do Google Cloud (2026).",
+      "approved": false,
+      "question": {
+        "id": "q89",
+        "terr": "etica_seguranca",
+        "sectionNumber": 4,
+        "dept": "SEÇÃO 4 · IA RESPONSÁVEL & SAIF",
+        "primary": "ethics",
+        "secondary": "accuracy",
+        "weapon": "trebuchet",
+        "sig": "shield",
+        "move": "Escudo Model Armor Ativo",
+        "audioId": "s7-saif-security",
+        "audioTitle": "Framework de IA Segura (SAIF)",
+        "bossKey": "boss_q1",
+        "enemy": {
+          "name": "Invasor de Prompts",
+          "role": "Sabotador de Contexto",
+          "kind": "archon",
+          "col": "#14b8a6"
+        },
+        "requiredSelections": 1,
+        "prompt": "Uma instituição financeira lançou um assistente de IA generativa para atender clientes no aplicativo móvel. Durante os testes de segurança, a equipe identificou tentativas de 'prompt injection' e 'jailbreak' projetadas para fazer a IA ignorar suas diretrizes e revelar segredos de negócios. Qual recurso nativo do Google Cloud deve ser implementado na camada de aplicação para sanitizar a entrada de dados e inspecionar a saída em tempo real contra exfiltração de dados e conteúdos tóxicos?",
+        "hint": "Procure a solução de segurança do Google Cloud específica para inspecionar e bloquear ataques de prompt e vazamento de informações em tempo real.",
+        "exp": "O Model Armor é a solução nativa do Google Cloud para proteção de aplicações de IA generativa em tempo real. Ele atua filtrando e sanitizando prompts de entrada (detectando jailbreaks e prompt injection) e inspecionando respostas geradas antes de chegarem ao usuário final, bloqueando toxicidade e vazamento acidental de dados sensíveis. O IAM cuida de acessos, mas não inspeciona conteúdo semântico.",
+        "relic": "O Model Armor é a blindagem em tempo real contra prompt injection e vazamento de dados em LLMs.",
+        "relicTitle": "Model Armor",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Implementar o Model Armor como camada de inspeção e mitigação de ameaças de IA em tempo real.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Aumentar o parâmetro de Temperatura no Agent Studio para tornar o modelo imune a manipulações.",
+            "ok": false,
+            "why": "Aumentar a temperatura apenas eleva a aleatoriedade e criatividade das respostas, o que pode aumentar a probabilidade de alucinações ou vazamentos."
+          },
+          {
+            "id": "c",
+            "t": "Utilizar exclusivamente o Cloud IAM para filtrar o texto digitado pelos usuários no aplicativo.",
+            "ok": false,
+            "why": "O IAM gerencia permissões de identidade e acesso a recursos, mas não possui capacidade de parsing e inspeção semântica de texto contra prompt injection."
+          },
+          {
+            "id": "d",
+            "t": "Treinar novamente o modelo de fundação base com aprendizado não supervisionado a cada tentativa de invasão.",
+            "ok": false,
+            "why": "Retreinar o modelo base a cada tentativa de ataque é financeiramente inviável e ineficiente para proteção em tempo real."
+          }
+        ],
+        "tags": [
+          "model_armor",
+          "saif",
+          "prompt_injection",
+          "etica_seguranca",
+          "section_4"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q90",
+      "terr": "etica_seguranca",
+      "sectionNumber": 4,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Aborda o requisito regulatório e ético de privacidade de dados exigido no syllabus de 2026 (Anonimização irreversível vs Pseudonimização reversível).",
+      "approved": false,
+      "question": {
+        "id": "q90",
+        "terr": "etica_seguranca",
+        "sectionNumber": 4,
+        "dept": "SEÇÃO 4 · PRIVACIDADE & CONFORMIDADE",
+        "primary": "ethics",
+        "secondary": "accuracy",
+        "weapon": "trebuchet",
+        "sig": "shield",
+        "move": "Transformação Irreversível",
+        "audioId": "s7-explainable-bias",
+        "audioTitle": "IA Explicável e Governança",
+        "bossKey": "boss_q1",
+        "enemy": {
+          "name": "Vazador de PII",
+          "role": "Expositor de Dados",
+          "kind": "archon",
+          "col": "#14b8a6"
+        },
+        "requiredSelections": 1,
+        "prompt": "Um hospital deseja utilizar históricos clínicos para ajustar (fine-tuning) um modelo Gemini para pesquisas médicas. O comitê de privacidade e conformidade exige que os dados dos pacientes sejam processados de modo que seja impossível reidentificar qualquer indivíduo, mesmo se o banco de dados for combinado com fontes externas no futuro, eliminando a exigência de chaves de reidentificação. Qual técnica de proteção de dados deve ser aplicada?",
+        "hint": "Considere a diferença entre tornar os dados definitivamente não identificáveis e manter uma chave de correspondência.",
+        "exp": "A Anonimização é um processo irreversível que remove ou altera dados de identificação pessoal (PII) de forma permanente, garantindo que o indivíduo não possa ser reidentificado por nenhum meio razoável. Em contraste, a Pseudonimização substitui identificadores por pseudônimos, mas mantém a possibilidade de reidentificação se uma chave secreta for utilizada.",
+        "relic": "Anonimização é definitiva e irreversível; Pseudonimização exige chave para reidentificação.",
+        "relicTitle": "Anonimização vs Pseudonimização",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Anonimização irreversível dos dados dos pacientes antes de alimentar o pipeline de treinamento.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Pseudonimização com armazenamento das chaves de reidentificação no próprio prompt do modelo.",
+            "ok": false,
+            "why": "A pseudonimização é reversível via chave e armazenar a chave em prompts expõe os dados a riscos de vazamento."
+          },
+          {
+            "id": "c",
+            "t": "Criptografia simétrica com chave mantida em texto claro na tabela de metadados do modelo.",
+            "ok": false,
+            "why": "Manter a chave em texto claro viola todos os padrões de segurança e não torna o dado anonimizado do ponto de vista regulatório."
+          },
+          {
+            "id": "d",
+            "t": "Executar o modelo em modo Zero-Shot sem qualquer sanitização nos documentos originais.",
+            "ok": false,
+            "why": "Enviar dados médicos brutos sem tratamento descumpre legislações de privacidade como LGPD e GDPR."
+          }
+        ],
+        "tags": [
+          "anonimizacao",
+          "pseudonimizacao",
+          "lgpd_gdpr",
+          "privacidade",
+          "section_4"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q91",
+      "terr": "etica_seguranca",
+      "sectionNumber": 4,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Testa a visão estratégica de negócios (FinOps e matriz Buy vs Configure vs Build) indispensável para a Seção 4 do exame de liderança.",
+      "approved": false,
+      "question": {
+        "id": "q91",
+        "terr": "etica_seguranca",
+        "sectionNumber": 4,
+        "dept": "SEÇÃO 4 · ESTRATÉGIA DE NEGÓCIOS & FINOPS",
+        "primary": "ethics",
+        "secondary": "accuracy",
+        "weapon": "trebuchet",
+        "sig": "shield",
+        "move": "Análise da Matriz de Decisão",
+        "audioId": "s7-saif-security",
+        "audioTitle": "Framework de IA Segura (SAIF)",
+        "bossKey": "boss_q1",
+        "enemy": {
+          "name": "Gastador de Nuvem",
+          "role": "Desperdiçador de Custo",
+          "kind": "archon",
+          "col": "#14b8a6"
+        },
+        "requiredSelections": 1,
+        "prompt": "Uma rede global de varejo precisa implementar um sistema de resumo de avaliações de produtos e busca em catálogo. A equipe técnica propôs treinar um modelo de linguagem do zero (Build) com infraestrutura própria. O diretor de tecnologia (CTO) rejeitou a proposta invocando boas práticas de FinOps e a matriz 'Comprar vs Configurar vs Construir'. Qual é a justificativa estratégica correta do CTO?",
+        "hint": "Avalie o custo, tempo de mercado e esforço entre criar um modelo base próprio versus usar modelos prontos com RAG.",
+        "exp": "A matriz 'Comprar vs Configurar vs Construir' orienta as empresas a reservarem a construção (Build) do zero apenas para casos onde haja diferenciação competitiva extrema e propriedade intelectual única. Para casos comuns como resumo e busca em catálogo, a abordagem recomendada é 'Configurar' (uso de modelos de fundação pré-treinados como Gemini combinados com embasamento/Agent Search), minimizando o TCO (Custo Total de Propriedade) e o tempo de lançamento no mercado.",
+        "relic": "Use 'Configurar' (Gemini + RAG) para agilidade e custo; reserve 'Construir' do zero apenas para diferenciação única.",
+        "relicTitle": "Comprar vs Configurar vs Construir",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Configurar modelos de fundação existentes (como Gemini) com RAG/Agent Search oferece menor tempo de lançamento e custo drasticamente reduzido comparado ao treinamento do zero.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Construir modelos do zero é sempre mais barato porque elimina a necessidade de consumo de APIs na nuvem no primeiro mês.",
+            "ok": false,
+            "why": "Treinar um LLM do zero exige milhões de dólares em poder computacional de GPUs/TPUs e equipes altamente especializadas."
+          },
+          {
+            "id": "c",
+            "t": "Comprar pacotes de software de terceiros pré-compilados impede o uso de dados corporativos em qualquer hipótese.",
+            "ok": false,
+            "why": "Soluções SaaS/SaaS configuráveis corporativas aceitam integração com dados privados com total conformidade."
+          },
+          {
+            "id": "d",
+            "t": "Treinar modelos próprios do zero elimina completamente o risco de alucinações e dispensaria o embasamento em dados.",
+            "ok": false,
+            "why": "Modelos treinados do zero também alucinam se não forem fundamentados com dados atualizados via RAG."
+          }
+        ],
+        "tags": [
+          "finops",
+          "buy_configure_build",
+          "estrategia",
+          "roi",
+          "section_4"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q92",
+      "terr": "etica_seguranca",
+      "sectionNumber": 4,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Aborda governança de segurança de IA corporativa com o Secure AI Framework (SAIF) e Security Command Center.",
+      "approved": false,
+      "question": {
+        "id": "q92",
+        "terr": "etica_seguranca",
+        "sectionNumber": 4,
+        "dept": "SEÇÃO 4 · IA RESPONSÁVEL & SAIF",
+        "primary": "ethics",
+        "secondary": "security",
+        "weapon": "trebuchet",
+        "sig": "shield",
+        "move": "Protocolo SAIF Integrado",
+        "audioId": "s7-saif-security",
+        "audioTitle": "Framework de IA Segura (SAIF)",
+        "bossKey": "boss_q1",
+        "enemy": {
+          "name": "Contaminador de Dados",
+          "role": "Poisoner de Treino",
+          "kind": "archon",
+          "col": "#14b8a6"
+        },
+        "requiredSelections": 1,
+        "prompt": "Sua empresa está adotando o Secure AI Framework (SAIF) do Google para estruturar a segurança de suas aplicações gerativas. A equipe de arquitetura quer garantir a proteção dos pipelines de dados contra envenenamento (data poisoning) e monitorar continuamente posturas de segurança na nuvem. Qual conjunto de ações alinha-se aos princípios fundamentais do SAIF?",
+        "hint": "Lembre-se dos pilares do SAIF: expandir proteções fortes de infraestrutura, automatizar defesas e monitorar continuamente o ecossistema de IA.",
+        "exp": "O SAIF (Secure AI Framework) estabelece seis princípios chave, incluindo a expansão de controles de segurança fortes para o ecossistema de IA (como sanitização de pipelines de dados contra envenenamento, governança via IAM) e a automação de defesas com visibilidade contínua (usando ferramentas como Security Command Center).",
+        "relic": "SAIF: Proteja a infraestrutura, higienize os pipelines de dados e automatize o monitoramento de ameaças de IA.",
+        "relicTitle": "Pilares do SAIF",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Aplicar controles rigorosos de controle de acesso (IAM) na ingestão de dados e usar o Security Command Center para visibilidade contínua e mitigação automatizada de riscos de IA.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Desativar o registro de logs de auditoria no Google Cloud para evitar que invasores visualizem o comportamento da IA.",
+            "ok": false,
+            "why": "Desativar logs destrói a rastreabilidade e fere os princípios básicos do SAIF e da governança."
+          },
+          {
+            "id": "c",
+            "t": "Confiar exclusivamente nos filtros de entrada do usuário final, ignorando a segurança da fonte de dados de treinamento.",
+            "ok": false,
+            "why": "O SAIF exige segurança de ponta a ponta, incluindo a integridade e validação dos dados de treinamento e RAG."
+          },
+          {
+            "id": "d",
+            "t": "Substituir todas as verificações de código por revisões manuais semanais executadas por estagiários.",
+            "ok": false,
+            "why": "O SAIF prega a automação contínua de defesas e a integração de controles automatizados na infraestrutura."
+          }
+        ],
+        "tags": [
+          "saif",
+          "security_command_center",
+          "data_poisoning",
+          "etica_seguranca",
+          "section_4"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q93",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Diferencia os dois principais produtos da marca Gemini 2026: Gemini Enterprise (para o usuário de negócio) vs Gemini Enterprise Agent Platform (para a equipe de engenharia e MLOps).",
+      "approved": false,
+      "question": {
+        "id": "q93",
+        "terr": "cloud_mlops",
+        "sectionNumber": 2,
+        "dept": "SEÇÃO 2 · OFERTAS GOOGLE CLOUD",
+        "primary": "cloud",
+        "secondary": "agents",
+        "weapon": "catapult",
+        "sig": "cloud",
+        "move": "Mapeamento do Hub Corporativo",
+        "audioId": "s6-vertex-platform",
+        "audioTitle": "Gemini Enterprise Agent Platform & MLOps",
+        "bossKey": "boss_q9",
+        "enemy": {
+          "name": "Confusor de Plataforma",
+          "role": "Desorientador de Produto",
+          "kind": "archon",
+          "col": "#0284c7"
+        },
+        "requiredSelections": 1,
+        "prompt": "Uma empresa de serviços financeiros precisa disponibilizar para 5.000 colaboradores não técnicos um ambiente centralizado onde possam pesquisar em documentos internos com busca multimodal, conversar de forma fundamentada e utilizar assistentes prontos. Ao mesmo tempo, a equipe de cientistas de dados precisa de uma plataforma para treinar, ajustar e monitorar agentes customizados com MLOps avançado. Quais produtos oficiais do Google Cloud (2026) atendem a cada um desses grupos, respectivamente?",
+        "hint": "Pense no hub de produtividade voltado a funcionários versus a plataforma técnica de desenvolvimento e MLOps.",
+        "exp": "O Gemini Enterprise (antigo Agentspace) é o hub corporativo voltado para os colaboradores finais realizarem buscas multimodais e interagirem com agentes de produtividade. Já a Gemini Enterprise Agent Platform (antiga Vertex AI) é a plataforma técnica unificada para engenheiros e cientistas de dados construírem, ajustarem e realizarem governança de MLOps de modelos e agentes.",
+        "relic": "Gemini Enterprise é para o usuário final de negócios; Gemini Enterprise Agent Platform é para a equipe técnica e MLOps.",
+        "relicTitle": "Gemini Enterprise vs Agent Platform",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Gemini Enterprise para os colaboradores não técnicos e Gemini Enterprise Agent Platform para a equipe de ciência de dados e MLOps.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Google AI Studio para todos os colaboradores e Gemini Notebook para a infraestrutura de MLOps.",
+            "ok": false,
+            "why": "O Google AI Studio é para prototipagem rápida e o Gemini Notebook é uma ferramenta individual de síntese de documentos."
+          },
+          {
+            "id": "c",
+            "t": "Gemini Nano para os colaboradores não técnicos e Dialogflow CX para a governança de modelos.",
+            "ok": false,
+            "why": "Gemini Nano é um modelo leve voltado para dispositivos locais (Edge) e Dialogflow CX evoluiu para o Customer Engagement Suite."
+          },
+          {
+            "id": "d",
+            "t": "Agentspace para cientistas de dados e Vertex AI para colaboradores não técnicos.",
+            "ok": false,
+            "why": "Além de inverter os papéis, esses são os nomes obsoletos descontinuados nas atualizações de 2025/2026."
+          }
+        ],
+        "tags": [
+          "gemini_enterprise",
+          "agent_platform",
+          "vertex_ai",
+          "cloud_mlops",
+          "section_2"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q94",
+      "terr": "cloud_mlops",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Clarifica a diferença de propósito e governança entre Google AI Studio (prototipagem) e Agent Studio (produção corporativa).",
+      "approved": false,
+      "question": {
+        "id": "q94",
+        "terr": "cloud_mlops",
+        "sectionNumber": 2,
+        "dept": "SEÇÃO 2 · OFERTAS GOOGLE CLOUD",
+        "primary": "cloud",
+        "secondary": "accuracy",
+        "weapon": "catapult",
+        "sig": "cloud",
+        "move": "Prototipagem vs Produção",
+        "audioId": "s6-vertex-platform",
+        "audioTitle": "Gemini Enterprise Agent Platform & MLOps",
+        "bossKey": "boss_q9",
+        "enemy": {
+          "name": "Prototipador Apressado",
+          "role": "Negligente de Governança",
+          "kind": "archon",
+          "col": "#0284c7"
+        },
+        "requiredSelections": 1,
+        "prompt": "Um gerente de inovação deseja experimentar rapidamente novos prompts e ajustar a Temperatura de um modelo Gemini para validar um conceito em poucas horas sem custos de infraestrutura. No entanto, o diretor de TI exige que a aplicação final seja implantada com governança corporativa, SLAs garantidos e integração com sistemas legados. Qual combinação de ambientes do Google Cloud é a mais adequada para essa jornada?",
+        "hint": "Um ambiente é focado em testes rápidos no navegador (AI Studio); o outro é o ambiente de produção gerenciado corporativo (Agent Studio).",
+        "exp": "O Google AI Studio é o ambiente baseado na web ideal para prototipagem rápida, experimentação de prompts e validação imediata de ideias sem necessidade de configuração de nuvem. Quando o projeto avança para a fase de produção corporativa com exigência de segurança, governança de dados, escalabilidade e MLOps, a solução recomendada é o Agent Studio (parte da Gemini Enterprise Agent Platform).",
+        "relic": "Prototipe rápido no Google AI Studio; escale e governe em produção no Agent Studio.",
+        "relicTitle": "Google AI Studio vs Agent Studio",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Usar o Google AI Studio para a prototipagem rápida e migrar para o Agent Studio para a implantação e governança em escala corporativa.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Usar o Agent Studio para experimentos de poucos minutos e implantar o código final no Google AI Studio para produção.",
+            "ok": false,
+            "why": "A ordem está invertida. O Google AI Studio é para prototipagem e o Agent Studio é para escala de produção e governança."
+          },
+          {
+            "id": "c",
+            "t": "Usar o Gemini Notebook para a validação de prompts e descartar o uso de plataformas de produção.",
+            "ok": false,
+            "why": "O Gemini Notebook é focado em análise e síntese de documentos carregados pelo usuário, não em implantação de aplicações corporativas."
+          },
+          {
+            "id": "d",
+            "t": "Desenvolver a aplicação inteira no Looker Studio e exportar as chaves de API diretamente para os clientes.",
+            "ok": false,
+            "why": "Looker Studio é uma ferramenta de visualização de dados de Business Intelligence, sem relação com desenvolvimento de LLMs."
+          }
+        ],
+        "tags": [
+          "google_ai_studio",
+          "agent_studio",
+          "prototipagem",
+          "cloud_mlops",
+          "section_2"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q95",
+      "terr": "modelos",
+      "sectionNumber": 1,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Cobre o tópico de IA na Borda (Edge AI) e o ecossistema LiteRT + Gemini Nano, presente no currículo oficial de 2026.",
+      "approved": false,
+      "question": {
+        "id": "q95",
+        "terr": "modelos",
+        "sectionNumber": 1,
+        "dept": "SEÇÃO 1 · FUNDAMENTOS DE IA GENERATIVA",
+        "primary": "models",
+        "secondary": "accuracy",
+        "weapon": "bow",
+        "sig": "sparkles",
+        "move": "Disparo de IA na Borda",
+        "audioId": "s2-pantheon",
+        "audioTitle": "Panteão de Modelos do Google",
+        "bossKey": "boss_q5",
+        "enemy": {
+          "name": "Latência da Nuvem",
+          "role": "Bloqueador Off-line",
+          "kind": "archon",
+          "col": "#a855f7"
+        },
+        "requiredSelections": 1,
+        "prompt": "Uma empresa de logística desenvolveu um aplicativo para seus motoristas realizarem a verificação de comprovantes de entrega em áreas rurais sem nenhuma conectividade com a internet. O aplicativo precisa analisar o texto das fotos das notas fiscais com resposta imediata (latência próxima a zero) e sem trafegar dados sensíveis para a nuvem. Qual solução do ecossistema Google atende a essa exigência de Edge AI?",
+        "hint": "Pense no modelo Gemini extremamente leve projetado para execução local em dispositivos móveis acoplado ao runtime de borda.",
+        "exp": "O Gemini Nano é o modelo mais eficiente da família Gemini, projetado especificamente para execução on-device (na borda / Edge AI). Ele roda diretamente nos chips do dispositivo móvel através do runtime LiteRT (evolução do TensorFlow Lite), garantindo funcionamento 100% off-line, baixíssima latência e máxima privacidade dos dados, sem depender de conexão de rede ou nuvem.",
+        "relic": "Gemini Nano com LiteRT entrega IA na borda (Edge AI): off-line, rápida e privada no próprio dispositivo.",
+        "relicTitle": "Edge AI com Gemini Nano",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Executar o Gemini Nano localmente no dispositivo móvel utilizando o runtime LiteRT.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Enviar requisições síncronas para o Gemini 1.5 Pro via Cloud Endpoints com cache local.",
+            "ok": false,
+            "why": "O Gemini 1.5 Pro roda na nuvem e exige conexão de rede ativa, falhando no cenário off-line de áreas rurais."
+          },
+          {
+            "id": "c",
+            "t": "Ajustar um modelo Gemma de 27 bilhões de parâmetros para rodar na memória RAM padrão do smartphone.",
+            "ok": false,
+            "why": "Modelos Gemma de grande porte exigem poder computacional de servidor/GPU e não rodam na memória restrita de smartphones."
+          },
+          {
+            "id": "d",
+            "t": "Utilizar o Agent Search para buscar os comprovantes em um repositório centralizado no Google Cloud.",
+            "ok": false,
+            "why": "O Agent Search depende de conectividade com a nuvem para consultar repositórios remotos."
+          }
+        ],
+        "tags": [
+          "gemini_nano",
+          "litert",
+          "edge_ai",
+          "modelos",
+          "section_1"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    },
+    {
+      "id": "q96",
+      "terr": "agentes",
+      "sectionNumber": 2,
+      "severity": "high",
+      "category": "new_syllabus_gap",
+      "reason": "Aborda a suíte especializada Customer Engagement Suite (evolução do Contact Center AI / Dialogflow CX no programa de 2026).",
+      "approved": false,
+      "question": {
+        "id": "q96",
+        "terr": "agentes",
+        "sectionNumber": 2,
+        "dept": "SEÇÃO 2 · OFERTAS GOOGLE CLOUD & AGENTES",
+        "primary": "agents",
+        "secondary": "cloud",
+        "weapon": "wand",
+        "sig": "bot",
+        "move": "Orquestração de Atendimento",
+        "audioId": "s6-ccaas-strategy",
+        "audioTitle": "Estratégia CCaaS & Customer Engagement",
+        "bossKey": "boss_q4",
+        "enemy": {
+          "name": "Operador Submerso",
+          "role": "Gargalo de Atendimento",
+          "kind": "archon",
+          "col": "#ec4899"
+        },
+        "requiredSelections": 1,
+        "prompt": "Uma grande operadora de telecomunicações quer modernizar suas centrais de atendimento telefônico e via chat. A meta é implementar agentes virtuais de voz e texto de alta fidelidade e, simultaneamente, oferecer aos atendentes humanos um assistente em tempo real que sugere respostas e analisa o sentimento das chamadas. Qual oferta do Google Cloud é a solução completa para esse caso de uso?",
+        "hint": "Identifique a suíte do Google Cloud voltada a Contact Center (CCaaS) que combina agentes conversacionais e assistência a operadores.",
+        "exp": "O Customer Engagement Suite do Google Cloud (que engloba Conversational Agents, Agent Assist e Conversational Insights sobre arquitetura CCaaS) é a solução especializada para centrais de atendimento. Ele permite automatizar interações com clientes via voz/chat e subsidiar operadores humanos com sugestões fundamentadas em tempo real durante o atendimento.",
+        "relic": "Customer Engagement Suite une agentes virtuais conversacionais e Agent Assist para a experiência de atendimento.",
+        "relicTitle": "Customer Engagement Suite",
+        "opts": [
+          {
+            "id": "a",
+            "t": "Implementar o Customer Engagement Suite, combinando Conversational Agents e Agent Assist.",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "t": "Criar um script em Python utilizando a API do Gemini Notebook para gerar arquivos de áudio estáticos.",
+            "ok": false,
+            "why": "O Gemini Notebook serve para síntese e estudo de documentos, não para automação de centrais de atendimento em tempo real."
+          },
+          {
+            "id": "c",
+            "t": "Utilizar o Google AI Studio para responder manualmente a cada cliente pelo navegador dos atendentes.",
+            "ok": false,
+            "why": "O AI Studio é um ambiente de prototipagem e não possui integração com telefonia ou recursos de Contact Center."
+          },
+          {
+            "id": "d",
+            "t": "Configurar o Agent Platform Feature Store para prever o cancelamento de chamadas sem agentes conversacionais.",
+            "ok": false,
+            "why": "O Feature Store gerencia atributos de ML para modelos descritivos, mas não disponibiliza interfaces conversacionais de voz ou chat."
+          }
+        ],
+        "tags": [
+          "customer_engagement_suite",
+          "agent_assist",
+          "conversational_agents",
+          "agentes",
+          "section_2"
+        ],
+        "status": "proposed",
+        "lastReviewed": "2026-12-21"
+      }
+    }
+  ]
+}
