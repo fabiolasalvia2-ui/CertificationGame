@@ -253,15 +253,16 @@
         <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
         <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Hub Multi-Certificação: Google Cloud & Anthropic Claude">🌍 Reinos (12)</button>
         <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multiplayer: Salas Online ao Vivo, Duelo vs Rival IA e Desafio por Código">⚔️ Multiplayer</button>
+        <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail/Senha para salvar sua campanha na nuvem e entrar no Ranking da Equipe">🔑 Entrar</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
         <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
       </div>
     </header>
 
     <!-- Optional Fullscreen / Action Toast Strip -->
-    <div id="toast-bar" class="hidden shrink-0 bg-[#3a260e] border-b border-[#b98a35] px-3 py-1.5 text-xs flex items-center justify-between gap-2 z-20">
+    <div id="toast-bar" class="hidden fixed top-2.5 left-1/2 -translate-x-1/2 z-[60] max-w-xl w-[92%] rounded-md bg-[#3a260e]/95 border border-[#f5c762] px-3.5 py-2 text-xs flex items-center justify-between gap-2 shadow-2xl backdrop-blur-sm">
       <span id="toast-msg" class="text-[#fde68a] font-medium"></span>
-      <button id="toast-close" class="rts-btn px-2 py-0.5 rounded text-xs">OK</button>
+      <button id="toast-close" class="rts-btn px-2 py-0.5 rounded text-xs shrink-0">OK</button>
     </div>
 
     <!-- CENTER LIVE 2.5D ISOMETRIC BATTLEFIELD VIEWPORT -->
@@ -325,9 +326,9 @@
       </div>
 
       <!-- TITLE / CAMPAIGN START OVERLAY -->
-      <div id="title-overlay" class="absolute inset-0 z-30 flex items-center justify-center p-3 bg-cover bg-center">
+      <div id="title-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-cover bg-center">
         <div class="absolute inset-0 bg-gradient-to-b from-[#090d12]/72 via-[#120d08]/78 to-[#090d12]/88 backdrop-blur-[2px]"></div>
-        <div class="relative rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg p-4 sm:p-5 text-center space-y-3 border-2 border-[#d9ae56]">
+        <div class="relative rts-panel era-glow max-w-2xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg p-4 sm:p-5 text-center space-y-3 border-2 border-[#d9ae56]">
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
             <div class="h-16 w-16 shrink-0 rounded-lg overflow-hidden border-2 border-[#f2c96b] shadow-xl bg-[#1a1410]">
               <img id="title-orion-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
@@ -367,6 +368,21 @@
             </div>
           </div>
 
+          <!-- Cloud Account & Campaign Sync Strip -->
+          <div id="title-auth-strip" class="rts-scroll-box rounded-md px-3 py-2 border border-[#38bdf8]/45 flex flex-wrap items-center justify-between gap-2 text-xs text-left">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="title-auth-avatar" class="text-base shrink-0">☁️</span>
+              <div class="min-w-0">
+                <div id="title-auth-main" class="font-bold text-[#e0f2fe] truncate">Modo Visitante · Salve sua campanha na nuvem com Google ou E-mail</div>
+                <div id="title-auth-sub" class="text-[11px] text-[#bfa984] truncate">Cada jogador tem sua própria campanha individual sincronizada entre dispositivos.</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-title-auth" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar / Conta</button>
+              <button id="btn-title-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏆 Ranking</button>
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
             <button id="btn-start-campaign" class="rts-btn-gold px-5 py-2 rounded text-sm tracking-wide shadow-xl">
               ⚔️ INICIAR CAMPANHA (14 ONDAS)
@@ -388,8 +404,8 @@
       </div>
 
       <!-- PRE-BATTLE ISLAND BRIEFING OVERLAY (Spoiler-Free Teaching Before Combat!) -->
-      <div id="briefing-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-[#090d12]/72 backdrop-blur-[3px] p-2">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+      <div id="briefing-overlay" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-[#090d12]/78 backdrop-blur-[3px] p-4">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-[90vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] overflow-hidden">
           <!-- Atmospheric Island Arena Banner Strip -->
           <div id="brief-hero-banner" class="brief-hero-strip px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="relative z-10 flex flex-wrap items-center gap-2">
@@ -445,8 +461,8 @@
       </div>
 
       <!-- CODEX / RELICS & EXAM READINESS X-RAY MODAL -->
-      <div id="codex-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/78 backdrop-blur-[2px] p-3">
-        <div class="rts-panel max-w-4xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+      <div id="codex-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/82 backdrop-blur-[2px] p-4">
+        <div class="rts-panel max-w-4xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-extrabold text-sm gold-text tracking-wide">📜 SALÃO DAS RELÍQUIAS & RAIO-X</span>
@@ -467,8 +483,8 @@
       </div>
 
       <!-- MULTI-VENDOR CERTIFICATION HUB MODAL (GOOGLE CLOUD + ANTHROPIC CLAUDE) -->
-      <div id="hub-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-3">
-        <div class="rts-panel max-w-5xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#d97757] overflow-hidden">
+      <div id="hub-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-4">
+        <div class="rts-panel max-w-5xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#d97757] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-extrabold text-sm gold-text tracking-wide">🌍 HUB DE REINOS · GOOGLE CLOUD &amp; ANTHROPIC CLAUDE</span>
@@ -489,8 +505,8 @@
       </div>
 
       <!-- MULTIPLAYER ARENA MODAL (ONLINE LIVE ROOMS + RIVAL DUEL + SERVERLESS CHALLENGE CODE) -->
-      <div id="mp-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-3">
-        <div class="rts-panel max-w-4xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#a78bfa] overflow-hidden">
+      <div id="mp-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-4">
+        <div class="rts-panel max-w-4xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#a78bfa] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-extrabold text-sm gold-text tracking-wide">⚔️ ARENA MULTIPLAYER · GAIL EMPIRES</span>
@@ -522,10 +538,22 @@
               </div>
             </div>
 
-            <!-- TAB 1: ONLINE LIVE ROOMS (EXPRESS + SSE) -->
+            <!-- TAB 1: ONLINE LIVE ROOMS (CLOUD FIRESTORE REAL-TIME OR EXPRESS SSE) -->
             <div id="mp-panel-online" class="space-y-3">
-              <!-- Server URL config strip -->
-              <div class="rts-scroll-box rounded p-2 border border-[#4c3a1d] flex flex-wrap items-center justify-between gap-2">
+              <!-- Cloud Firestore Live Transport Banner -->
+              <div id="mp-fb-banner" class="hidden rts-scroll-box rounded p-2.5 border border-[#34d399]/60 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-sm shrink-0">🔥</span>
+                  <div class="min-w-0">
+                    <div id="mp-fb-banner-title" class="font-bold text-[#86efac] truncate">Cloud Firestore Tempo Real · Sem servidor necessário</div>
+                    <div id="mp-fb-banner-sub" class="text-[11px] text-[#bfa984] truncate">Projeto jogodacertificacao · Salas sincronizadas instantaneamente entre todos os jogadores.</div>
+                  </div>
+                </div>
+                <button id="btn-mp-login-prompt" type="button" class="hidden rts-btn-gold px-3 py-1 rounded text-xs font-extrabold shrink-0">🔑 Entrar para Jogar Online</button>
+              </div>
+
+              <!-- Express Server URL config strip (shown only when not using Cloud Firestore) -->
+              <div id="mp-express-strip" class="rts-scroll-box rounded p-2 border border-[#4c3a1d] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-1 min-w-[220px]">
                   <span class="font-bold text-[#93c5fd] shrink-0">Servidor da Arena:</span>
                   <input id="mp-server-url" type="text" placeholder="http://localhost:3000 (ou URL hospedada)" class="flex-1 rounded bg-[#0d0a07] border border-[#5a4321] px-2 py-1 font-mono text-[11px] text-[#e5d5b7]" />
@@ -691,8 +719,8 @@
       </div>
 
       <!-- MULTIPLAYER PODIUM & CHALLENGE SHARE MODAL -->
-      <div id="mp-podium-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/86 backdrop-blur-[2px] p-3">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#f5c762] p-4 sm:p-5 space-y-3 text-xs">
+      <div id="mp-podium-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/86 backdrop-blur-[2px] p-4">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#f5c762] p-4 sm:p-5 space-y-3 text-xs">
           <div class="text-center space-y-1">
             <div id="mp-pod-badge" class="inline-block px-3 py-0.5 rounded-full border border-[#e2b659] bg-[#2f210e] text-xs font-extrabold gold-text">🏆 PÓDIO DA ARENA</div>
             <h2 id="mp-pod-title" class="text-xl sm:text-2xl font-black gold-text leading-tight">Resultado do Duelo</h2>
@@ -715,9 +743,206 @@
         </div>
       </div>
 
+      <!-- FIREBASE ACCOUNT, CLOUD CAMPAIGN & TEAM LEADERBOARD MODAL -->
+      <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[2px] p-4">
+        <div class="rts-panel max-w-3xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#38bdf8] overflow-hidden">
+          <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-sm gold-text tracking-wide">🔑 CONTA DO COMANDANTE · NUVEM FIREBASE</span>
+              <span id="auth-fb-pill" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#93c5fd]">🔥 Conectando Firebase...</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="auth-tab-account" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">👤 Minha Conta</button>
+              <button id="auth-tab-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏆 Ranking da Equipe</button>
+              <button id="auth-tab-setup" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🔥 Nuvem</button>
+              <button id="btn-close-auth" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3.5 space-y-3 text-xs">
+            <!-- TAB 1: ACCOUNT LOGIN / REGISTER OR SIGNED-IN DASHBOARD -->
+            <div id="auth-panel-account" class="space-y-3">
+              <!-- LOGGED-OUT VIEW -->
+              <div id="auth-guest-view" class="space-y-3">
+                <div id="auth-protocol-warn" class="hidden rounded-md p-2.5 bg-[#3b1f10]/85 border border-[#f59e0b] text-[#fde68a] leading-relaxed">
+                  ⚠️ Você abriu o arquivo direto do computador (<code>file://</code>). Por segurança do Google, o botão <strong>Entrar com Conta Google</strong> só funciona pela URL publicada (<code>https://jogodacertificacao.web.app</code>) ou <code>http://localhost:3000</code>.
+                </div>
+
+                <div id="auth-gate-note" class="rts-scroll-box rounded-md p-3 border border-[#38bdf8]/50 text-[#e0f2fe] flex items-start gap-2.5">
+                  <span class="text-lg shrink-0">☁️</span>
+                  <div class="space-y-0.5 leading-relaxed">
+                    <div class="font-extrabold text-[#93c5fd]">100% Nuvem · Cada jogador tem sua própria campanha</div>
+                    <div class="text-[#d6c29f]">Entre com sua <strong>Conta Google</strong> ou crie uma conta com <strong>E-mail e Senha</strong>. Todo o seu progresso (ilhas, questões dominadas, simulados, ranking e salas multiplayer) fica salvo no <strong>Cloud Firestore</strong> — nada se perde ao trocar de computador ou celular!</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <!-- Google Sign-In Column -->
+                  <div class="rts-scroll-box rounded-md p-3.5 border border-[#6e5428] flex flex-col justify-between gap-3">
+                    <div class="space-y-2">
+                      <div class="font-extrabold text-sm gold-text">🔵 Entrar com Conta Google</div>
+                      <p class="text-[#d6c29f] leading-relaxed">
+                        Acesso instantâneo em 1 clique — funciona com <strong>Gmail pessoal</strong> e <strong>Google Workspace corporativo</strong>. Seu nome e foto são sincronizados automaticamente.
+                      </p>
+                      <button id="btn-auth-google" type="button" class="w-full flex items-center justify-center gap-2.5 rounded-md bg-white hover:bg-[#f1f5f9] text-[#0f172a] font-extrabold text-xs sm:text-sm py-2.5 px-4 shadow-lg border border-[#cbd5e1] transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+                          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                        </svg>
+                        <span>Continuar com Conta Google</span>
+                      </button>
+                    </div>
+                    <div class="rounded bg-[#140e09] border border-[#4c3a1d] p-2.5 text-[11px] text-[#bfa984] space-y-1">
+                      <div class="font-bold text-[#86efac]">✅ O que fica salvo na sua conta:</div>
+                      <div>• Campanha individual &amp; revisão adaptativa (GAIL + futuras trilhas)</div>
+                      <div>• Histórico de simulados oficiais &amp; notas por seção</div>
+                      <div>• Posição no Ranking da Equipe &amp; salas Multiplayer ao vivo</div>
+                    </div>
+                  </div>
+
+                  <!-- Email + Password Column -->
+                  <div class="rts-scroll-box rounded-md p-3.5 border border-[#6e5428] space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-sm text-[#fde68a]">📧 E-mail e Senha</span>
+                      <div class="flex items-center gap-1">
+                        <button id="btn-auth-mode-login" type="button" class="rts-btn rts-btn-active px-2 py-0.5 rounded text-[11px] font-bold">Entrar</button>
+                        <button id="btn-auth-mode-register" type="button" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#86efac]">Criar Conta</button>
+                      </div>
+                    </div>
+
+                    <form id="auth-email-form" class="space-y-2">
+                      <div id="auth-register-fields" class="hidden space-y-2">
+                        <div>
+                          <label for="auth-input-name" class="block text-[11px] text-[#bfa984] mb-0.5">Nome de Comandante</label>
+                          <input id="auth-input-name" type="text" maxlength="32" placeholder="Ex.: Fabíola Silva" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-[11px] text-[#bfa984]">Brasão:</span>
+                          <div class="flex items-center gap-1">
+                            <button type="button" data-auth-av="🛡️" class="rts-btn rts-btn-active px-1.5 py-0.5 rounded text-sm">🛡️</button>
+                            <button type="button" data-auth-av="⚔️" class="rts-btn px-1.5 py-0.5 rounded text-sm">⚔️</button>
+                            <button type="button" data-auth-av="🧙‍♂️" class="rts-btn px-1.5 py-0.5 rounded text-sm">🧙‍♂️</button>
+                            <button type="button" data-auth-av="👑" class="rts-btn px-1.5 py-0.5 rounded text-sm">👑</button>
+                            <button type="button" data-auth-av="🐉" class="rts-btn px-1.5 py-0.5 rounded text-sm">🐉</button>
+                            <button type="button" data-auth-av="🦅" class="rts-btn px-1.5 py-0.5 rounded text-sm">🦅</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label for="auth-input-email" class="block text-[11px] text-[#bfa984] mb-0.5">E-mail</label>
+                        <input id="auth-input-email" type="email" autocomplete="email" required placeholder="voce@empresa.com" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                      </div>
+                      <div>
+                        <label for="auth-input-pass" class="block text-[11px] text-[#bfa984] mb-0.5">Senha (mín. 6 caracteres)</label>
+                        <input id="auth-input-pass" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                      </div>
+                      <div id="auth-pass2-wrap" class="hidden">
+                        <label for="auth-input-pass2" class="block text-[11px] text-[#bfa984] mb-0.5">Confirmar Senha</label>
+                        <input id="auth-input-pass2" type="password" autocomplete="new-password" minlength="6" placeholder="Repita a senha" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                      </div>
+
+                      <div id="auth-feedback" class="hidden rounded px-2.5 py-1.5 text-[11px] font-semibold"></div>
+
+                      <button id="btn-auth-submit" type="submit" class="rts-btn-gold w-full py-2 rounded text-xs font-extrabold tracking-wide">🔑 ENTRAR NA MINHA CAMPANHA</button>
+                    </form>
+
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#4c3a1d] text-[11px]">
+                      <button id="btn-auth-reset" type="button" class="text-[#93c5fd] hover:underline cursor-pointer">Esqueci minha senha</button>
+                      <button id="btn-auth-demo" type="button" class="text-[#a89574] hover:text-[#fde68a] cursor-pointer" title="Jogar sem salvar progresso na nuvem">Modo demonstração (sem salvar)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SIGNED-IN COMMANDER DASHBOARD -->
+              <div id="auth-user-view" class="hidden space-y-3">
+                <div class="rts-scroll-box rounded-md p-3.5 border border-[#34d399]/60 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div id="auth-user-avatar-box" class="h-12 w-12 rounded-lg border-2 border-[#f5c762] bg-[#1a130b] flex items-center justify-center text-2xl overflow-hidden shrink-0">🛡️</div>
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span id="auth-user-provider" class="px-1.5 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">🔵 Google</span>
+                        <span id="auth-sync-status" class="text-[11px] font-mono text-[#93c5fd]">☁️ Sincronizado na nuvem</span>
+                      </div>
+                      <div id="auth-user-email" class="text-xs font-mono text-[#d6c29f] truncate"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button id="btn-auth-sync-now" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🔄 Sincronizar</button>
+                    <button id="btn-auth-export-backup" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📥 Backup JSON</button>
+                    <button id="btn-auth-logout" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]">🚪 Sair da Conta</button>
+                  </div>
+                </div>
+
+                <!-- Editable Commander Name & Avatar -->
+                <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label for="auth-profile-name" class="font-bold text-[#fde68a]">Nome no Ranking &amp; Salas:</label>
+                    <input id="auth-profile-name" type="text" maxlength="32" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762] w-44" />
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" data-prof-av="🛡️" class="rts-btn px-1.5 py-0.5 rounded text-sm">🛡️</button>
+                    <button type="button" data-prof-av="⚔️" class="rts-btn px-1.5 py-0.5 rounded text-sm">⚔️</button>
+                    <button type="button" data-prof-av="🧙‍♂️" class="rts-btn px-1.5 py-0.5 rounded text-sm">🧙‍♂️</button>
+                    <button type="button" data-prof-av="👑" class="rts-btn px-1.5 py-0.5 rounded text-sm">👑</button>
+                    <button type="button" data-prof-av="🐉" class="rts-btn px-1.5 py-0.5 rounded text-sm">🐉</button>
+                    <button type="button" data-prof-av="🦅" class="rts-btn px-1.5 py-0.5 rounded text-sm">🦅</button>
+                    <button id="btn-auth-save-profile" type="button" class="rts-btn-gold px-3 py-1 rounded text-xs font-extrabold ml-1">💾 Salvar</button>
+                  </div>
+                </div>
+
+                <!-- Cloud Campaigns Summary -->
+                <div class="space-y-1.5">
+                  <div class="font-extrabold text-xs uppercase tracking-wider gold-text">🗺️ Minhas Campanhas Salvas na Nuvem</div>
+                  <div id="auth-campaigns-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Recent Completed Runs -->
+                <div class="space-y-1.5">
+                  <div class="font-extrabold text-xs uppercase tracking-wider text-[#93c5fd]">📜 Últimas Batalhas &amp; Simulados</div>
+                  <div id="auth-recent-runs" class="space-y-1 text-[11px] text-[#bfa984]">Nenhuma campanha concluída ainda nesta conta.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: LIVE TEAM LEADERBOARD FROM CLOUD FIRESTORE -->
+            <div id="auth-panel-rank" class="hidden space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-sm gold-text">🏆 Ranking Geral da Equipe (Cloud Firestore)</div>
+                  <div id="auth-rank-note" class="text-[11px] text-[#bfa984]">Classificação em tempo real por melhor nota oficial, domínio do banco e XP acumulado.</div>
+                </div>
+                <button id="btn-rank-refresh" type="button" class="rts-btn px-3 py-1 rounded text-xs font-bold text-[#86efac]">↻ Atualizar Ranking</button>
+              </div>
+              <div id="auth-rank-list" class="space-y-1.5"></div>
+            </div>
+
+            <!-- TAB 3: FIREBASE CLOUD STATUS & SECURITY RULES -->
+            <div id="auth-panel-setup" class="hidden space-y-3">
+              <div id="fb-setup-status" class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-1.5"></div>
+              <div class="rts-scroll-box rounded-md p-3 border border-[#5a4321] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-extrabold text-[#fde68a]">🔒 Regras de Segurança Firestore &amp; Troca de Projeto (Opcional)</span>
+                  <button id="btn-fb-copy-rules" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">📋 Copiar firestore.rules</button>
+                </div>
+                <p class="text-[11px] text-[#bfa984]">O projeto <code>jogodacertificacao</code> já vem pré-conectado. Só preencha abaixo se quiser apontar temporariamente para outro projeto Firebase:</p>
+                <textarea id="fb-config-input" rows="4" placeholder='Cole aqui const firebaseConfig = { apiKey: "...", projectId: "..." }' class="w-full rounded bg-[#0d0a07] border border-[#5a4321] p-2 font-mono text-[11px] text-[#fef3c7]"></textarea>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btn-fb-save-config" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">🔥 Aplicar Config Customizada</button>
+                  <button id="btn-fb-clear-config" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fda4af]">↩️ Restaurar Padrão</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- CAMPAIGN VICTORY / AUDIT MODAL -->
-      <div id="summary-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-[2px] p-3">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3">
+      <div id="summary-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/82 backdrop-blur-[2px] p-4">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3">
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
             <div class="relative h-20 w-20 shrink-0 rounded-lg border-2 border-[#e2b659] bg-gradient-to-b from-[#2c2115] to-[#130d09] p-1 flex items-center justify-center shadow-xl">
               <img id="sum-castle-img" alt="Cidadela Evoluída" class="w-full h-full object-contain drop-shadow-lg" />
@@ -1445,6 +1670,7 @@
     // =========================================================================
     const EXAM_PACK = __EXAM_PACK_JSON__;
     const CERT_CATALOG = __CERT_CATALOG_JSON__;
+    const EMBEDDED_FIREBASE_CONFIG = __FIREBASE_CONFIG_JSON__;
     const CERT_LIST = CERT_CATALOG.certifications || [];
     const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
     const TERRITORIES = EXAM_PACK.territories || [];
@@ -1462,25 +1688,18 @@
     ];
 
     // =========================================================================
-    // 2B. ADAPTIVE LEARNING & SPACED REPETITION STORE (PERSISTENT LOCALSTORAGE)
+    // 2B. ADAPTIVE LEARNING & SPACED REPETITION STORE (100% CLOUD FIRESTORE)
     // =========================================================================
-    const MASTERY_KEY = 'gail_empires_mastery_v1';
-    const FLAGS_KEY = 'gail_empires_flags_v1';
+    // Zero local campaign persistence: mastery & flags live strictly in Cloud
+    // Firestore under users/{uid}/campaigns/{certId} so every player has their
+    // own isolated campaign across any device.
+    let masteryStore = {};
+    let flagStore = {};
 
-    function safeReadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+    function resetCloudStoresInMemory() {
+      masteryStore = {};
+      flagStore = {};
     }
-    function safeWriteJson(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-    }
-
-    const masteryStore = safeReadJson(MASTERY_KEY, {});
-    const flagStore = safeReadJson(FLAGS_KEY, {});
 
     function recordQuestionResult(qId, ok, usedHint) {
       const prev = masteryStore[qId] || { seen: 0, ok: 0, wrong: 0, hintUsed: 0, streak: 0, lastOk: null, lastSeen: 0 };
@@ -1493,7 +1712,7 @@
         lastOk: ok,
         lastSeen: Date.now(),
       };
-      safeWriteJson(MASTERY_KEY, masteryStore);
+      if (typeof fbScheduleCampaignSync === 'function') fbScheduleCampaignSync('answer');
     }
 
     function isQuestionMastered(qId) {
@@ -1518,7 +1737,6 @@
     function toggleFlagQuestion(qId, reason = 'Revisar alinhamento com a prova oficial') {
       if (flagStore[qId]) {
         delete flagStore[qId];
-        safeWriteJson(FLAGS_KEY, flagStore);
         showToast(`Sinalização removida da questão ${qId.toUpperCase()}.`);
       } else {
         flagStore[qId] = {
@@ -1527,9 +1745,9 @@
           packVersion: EXAM_PACK.examVersion,
           flaggedAt: new Date().toISOString(),
         };
-        safeWriteJson(FLAGS_KEY, flagStore);
-        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada! Exporte as flags no Salão das Relíquias para atualizar o pack.`);
+        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada e salva na nuvem! Exporte as flags no Salão das Relíquias para atualizar o pack.`);
       }
+      if (typeof fbScheduleCampaignSync === 'function') fbScheduleCampaignSync('flag');
       renderHud();
     }
 
@@ -2870,6 +3088,20 @@
       const avgRes = Math.round((state.meters.ethics + state.meters.finops + state.meters.velocity + state.meters.accuracy) / 4);
       const won = score1000 >= 700;
 
+      if (typeof fbRecordCompletedRun === 'function') {
+        fbRecordCompletedRun({
+          mode: state.mode,
+          score1000,
+          pct,
+          ok,
+          total: state.answers.length,
+          xp: state.xp,
+          age: state.age,
+          bestStreak: state.bestStreak,
+          conqueredTerrs: Array.from(state.conqueredTerrs || []),
+        });
+      }
+
       sfxEraAdvance();
       const sumCastle = document.getElementById('sum-castle-img');
       if (sumCastle) sumCastle.src = artDataUrl('castle_era' + state.age);
@@ -3403,7 +3635,7 @@
       const clone = document.documentElement.cloneNode(true);
       clone.querySelector('#title-overlay')?.classList.remove('hidden');
       clone.querySelector('#battle-dock-content')?.classList.remove('hidden');
-      ['#briefing-overlay', '#briefing-dock-notice', '#codex-modal', '#summary-modal', '#toast-bar', '#event-banner', '#debrief-box', '#hint-box', '#narrator-card'].forEach(sel => {
+      ['#briefing-overlay', '#briefing-dock-notice', '#codex-modal', '#hub-modal', '#mp-modal', '#mp-podium-modal', '#auth-modal', '#summary-modal', '#toast-bar', '#event-banner', '#debrief-box', '#hint-box', '#narrator-card', '#mp-hud'].forEach(sel => {
         clone.querySelector(sel)?.classList.add('hidden');
       });
       const html = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -3412,26 +3644,26 @@
       const a = document.createElement('a');
       a.href = url; a.download = 'gail-empires-aoe.html'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('gail-empires-aoe.html baixado com 88 questões, artes HD, trilha sonora e dublagem completa do Mestre Orion!');
+      showToast(`gail-empires-aoe.html baixado com ${QUESTIONS.length} questões, artes HD, Firebase, Multiplayer e dublagem do Mestre Orion!`);
     }
 
     // =========================================================================
     // 8. WIRE EVENTS & START ANIMATION LOOP
     // =========================================================================
-    document.getElementById('btn-start-campaign').addEventListener('click', () => startMode('campaign', pickAdaptiveCampaignIds()));
-    document.getElementById('btn-start-simulado')?.addEventListener('click', () => startMode('simulado', pickOfficialSimuladoIds()));
-    document.getElementById('btn-start-weak')?.addEventListener('click', () => {
+    document.getElementById('btn-start-campaign').addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds())));
+    document.getElementById('btn-start-simulado')?.addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('simulado', pickOfficialSimuladoIds())));
+    document.getElementById('btn-start-weak')?.addEventListener('click', () => fbRequireAccountOrDemo(() => {
       const weak = getWeakQuestionIds();
       if (weak.length) startMode('review', weak);
-    });
-    document.getElementById('mode-campaign')?.addEventListener('click', () => startMode('campaign', pickAdaptiveCampaignIds()));
-    document.getElementById('mode-siege')?.addEventListener('click', () => startMode('siege', pickAdaptiveSiegeIds(5)));
-    document.getElementById('mode-simulado')?.addEventListener('click', () => startMode('simulado', pickOfficialSimuladoIds()));
-    document.getElementById('btn-replay-all').addEventListener('click', () => startMode('campaign', pickAdaptiveCampaignIds()));
-    document.getElementById('btn-replay-missed').addEventListener('click', () => {
+    }));
+    document.getElementById('mode-campaign')?.addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds())));
+    document.getElementById('mode-siege')?.addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('siege', pickAdaptiveSiegeIds(5))));
+    document.getElementById('mode-simulado')?.addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('simulado', pickOfficialSimuladoIds())));
+    document.getElementById('btn-replay-all').addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds())));
+    document.getElementById('btn-replay-missed').addEventListener('click', () => fbRequireAccountOrDemo(() => {
       const weak = getWeakQuestionIds();
       if (weak.length) startMode('review', weak);
-    });
+    }));
 
     function toggleOverclockAction() {
       if (state.submitted || state.briefingOpen) return;
@@ -3614,7 +3846,7 @@
       if (playBtn) {
         playBtn.addEventListener('click', () => {
           closeHub();
-          if (!state.started) startMode('campaign', pickAdaptiveCampaignIds());
+          if (!state.started) fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds()));
         });
       }
     }
@@ -3641,12 +3873,8 @@
     });
 
     // =========================================================================
-    // MULTIPLAYER ENGINE: ONLINE LIVE ROOMS (SSE) + RIVAL AI + CHALLENGE CODES
+    // MULTIPLAYER ENGINE: CLOUD FIRESTORE REAL-TIME + EXPRESS SSE + RIVAL + CODE
     // =========================================================================
-    const MP_NAME_KEY = 'gail_mp_player_name_v1';
-    const MP_AVATAR_KEY = 'gail_mp_player_avatar_v1';
-    const MP_SERVER_KEY = 'gail_mp_server_url_v1';
-
     const RIVAL_PROFILES = {
       squire:   { name: 'Escudeiro Cloud',    avatar: '🛡️', acc: 0.65, minMs: 7500, maxMs: 14500 },
       knight:   { name: 'Cavaleiro Vertex',   avatar: '⚔️', acc: 0.80, minMs: 5200, maxMs: 10800 },
@@ -3654,10 +3882,6 @@
     };
 
     function mpDefaultServerUrl() {
-      try {
-        const saved = localStorage.getItem(MP_SERVER_KEY);
-        if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
-      } catch {}
       if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         return window.location.origin.replace(/\/+$/, '');
       }
@@ -3667,18 +3891,22 @@
     const mp = {
       tab: 'online',
       kind: null, // null | 'online' | 'rival' | 'challenge' | 'ghost'
+      transport: 'firestore', // 'firestore' | 'express'
       mode: 'pvp', // 'pvp' | 'coop'
       serverOnline: false,
       serverUrl: mpDefaultServerUrl(),
-      playerName: (() => { try { return localStorage.getItem(MP_NAME_KEY) || 'Comandante'; } catch { return 'Comandante'; } })(),
-      playerAvatar: (() => { try { return localStorage.getItem(MP_AVATAR_KEY) || '🛡️'; } catch { return '🛡️'; } })(),
+      playerName: 'Comandante',
+      playerAvatar: '🛡️',
       // Online state
       roomCode: null,
       playerId: null,
       playerToken: null,
       room: null,
       es: null,
+      fsUnsub: null,
+      fsAdvanceTimer: null,
       lastOnlineWaveIdx: -1,
+      recordedPodiumKey: null,
       // Local / Rival / Ghost state
       timeLimitSec: 45,
       waveStartedAt: 0,
@@ -3697,10 +3925,12 @@
     function mpClearTimers() {
       if (mp.timerInterval) { clearInterval(mp.timerInterval); mp.timerInterval = null; }
       if (mp.rivalTimeout) { clearTimeout(mp.rivalTimeout); mp.rivalTimeout = null; }
+      if (mp.fsAdvanceTimer) { clearTimeout(mp.fsAdvanceTimer); mp.fsAdvanceTimer = null; }
     }
 
     function mpCloseStream() {
       if (mp.es) { try { mp.es.close(); } catch {} mp.es = null; }
+      if (mp.fsUnsub) { try { mp.fsUnsub(); } catch {} mp.fsUnsub = null; }
     }
 
     function mpResetRuntime(hideHud = true) {
@@ -3712,6 +3942,7 @@
       mp.playerToken = null;
       mp.room = null;
       mp.lastOnlineWaveIdx = -1;
+      mp.recordedPodiumKey = null;
       mp.localMe = null;
       mp.localRival = null;
       mp.ghostData = null;
@@ -3726,15 +3957,14 @@
     function mpSaveProfile() {
       const nameEl = document.getElementById('mp-player-name');
       if (nameEl) mp.playerName = (nameEl.value || '').trim().slice(0, 24) || 'Comandante';
-      try {
-        localStorage.setItem(MP_NAME_KEY, mp.playerName);
-        localStorage.setItem(MP_AVATAR_KEY, mp.playerAvatar);
-      } catch {}
+      if (typeof fbUpdateProfileNameAvatar === 'function' && typeof fb !== 'undefined' && fb.user) {
+        fbUpdateProfileNameAvatar(mp.playerName, mp.playerAvatar, true);
+      }
     }
 
     function mpSyncProfileInputs() {
       const nameEl = document.getElementById('mp-player-name');
-      if (nameEl && !nameEl.value) nameEl.value = mp.playerName;
+      if (nameEl) nameEl.value = mp.playerName;
       document.querySelectorAll('[data-mp-av]').forEach(btn => {
         btn.classList.toggle('rts-btn-active', btn.getAttribute('data-mp-av') === mp.playerAvatar);
       });
@@ -3776,14 +4006,118 @@
       return data;
     }
 
+    function fbUseFirestoreRooms() {
+      return typeof fb !== 'undefined' && fb.ready && Boolean(fb.db);
+    }
+
+    function fbGenRoomCode(certCode = 'GAIL') {
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const prefix = String(certCode || 'GAIL').replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 4) || 'GAIL';
+      let suffix = '';
+      for (let i = 0; i < 4; i++) suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
+      return `${prefix}-${suffix}`;
+    }
+
+    function fbNormalizeRoomDoc(raw) {
+      if (!raw) return null;
+      const pMap = raw.players || {};
+      const waveIdx = Number(raw.currentWaveIdx || 0);
+      const playersArr = Object.values(pMap).map(p => {
+        const ans = p.answersByWave || {};
+        const ansCount = Number(p.answeredCount || Object.keys(ans).length || 0);
+        const totalMs = Number(p.totalTimeMs || 0);
+        return {
+          id: p.id,
+          name: p.name || 'Comandante',
+          avatar: p.avatar || '🛡️',
+          isHost: Boolean(p.isHost || p.id === raw.hostId),
+          xp: Number(p.xp || 0),
+          correctCount: Number(p.correctCount || 0),
+          answeredCount: ansCount,
+          streak: Number(p.streak || 0),
+          bestStreak: Number(p.bestStreak || 0),
+          avgTimeSec: ansCount > 0 ? Number((totalMs / ansCount / 1000).toFixed(1)) : 0,
+          answeredCurrentWave: Boolean(ans[String(waveIdx)]),
+        };
+      }).sort((a, b) => b.xp - a.xp || b.correctCount - a.correctCount || a.avgTimeSec - b.avgTimeSec);
+
+      const waveIds = Array.isArray(raw.waveIds) ? raw.waveIds : [];
+      const bossMax = Math.max(1, Number(raw.bossMaxHp || 1000));
+      const bossHp = Math.max(0, Number(raw.bossHp ?? bossMax));
+      return {
+        code: raw.code,
+        certId: raw.certId || 'gail',
+        certCode: raw.certCode || 'GAIL',
+        examVersion: raw.examVersion || EXAM_PACK.examVersion || '2026.2',
+        mode: raw.mode === 'coop' ? 'coop' : 'pvp',
+        isPublic: raw.isPublic !== false,
+        status: raw.status || 'waiting',
+        hostId: raw.hostId,
+        waveCount: Number(raw.waveCount || waveIds.length || 10),
+        timeLimitSec: Number(raw.timeLimitSec || 45),
+        currentWaveIdx: waveIdx,
+        currentQId: waveIds[waveIdx] || waveIds[0] || QUESTIONS[0]?.id,
+        waveStartedAt: raw.waveStartedAt || Date.now(),
+        bossHp,
+        bossMaxHp: bossMax,
+        bossHpPct: Math.max(0, Math.round((bossHp / bossMax) * 100)),
+        totalPlayers: playersArr.length,
+        answeredThisWave: playersArr.filter(p => p.answeredCurrentWave).length,
+        players: playersArr,
+        feed: Array.isArray(raw.feed) ? raw.feed : [],
+        finishedAt: raw.finishedAt || null,
+      };
+    }
+
     async function mpPingServer(showFeedback = false) {
+      const pill = document.getElementById('mp-server-pill');
+      const hint = document.getElementById('mp-online-hint');
+      const fbBanner = document.getElementById('mp-fb-banner');
+      const fbTitle = document.getElementById('mp-fb-banner-title');
+      const fbSub = document.getElementById('mp-fb-banner-sub');
+      const fbLoginBtn = document.getElementById('btn-mp-login-prompt');
+      const expressStrip = document.getElementById('mp-express-strip');
+
+      // Prefer Cloud Firestore Real-Time Rooms whenever Firebase is ready!
+      if (fbUseFirestoreRooms()) {
+        mp.transport = 'firestore';
+        if (fbBanner) fbBanner.classList.remove('hidden');
+        if (expressStrip) expressStrip.classList.add('hidden');
+        if (fb.user) {
+          mp.serverOnline = true;
+          if (pill) {
+            pill.textContent = `🔥 Firebase Cloud · ${fb.config.projectId}`;
+            pill.className = 'px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/70 text-[11px] font-mono text-[#86efac]';
+          }
+          if (fbTitle) fbTitle.textContent = `🔥 Salas ao Vivo no Cloud Firestore (${fb.config.projectId})`;
+          if (fbSub) fbSub.textContent = `Conectado como ${fb.profile?.displayName || fb.user.email} · Sincronização instantânea sem precisar de servidor!`;
+          if (fbLoginBtn) fbLoginBtn.classList.add('hidden');
+          mpRefreshPublicRooms();
+          if (showFeedback) showToast('🔥 Conectado ao Multiplayer em Tempo Real no Cloud Firestore!');
+          return;
+        } else {
+          mp.serverOnline = false;
+          if (pill) {
+            pill.textContent = '🔑 Faça login para Salas Online';
+            pill.className = 'px-2 py-0.5 rounded bg-[#102033] border border-[#38bdf8]/70 text-[11px] font-mono text-[#93c5fd]';
+          }
+          if (fbTitle) fbTitle.textContent = '🔑 Entre com Google ou E-mail para criar ou entrar em Salas Online';
+          if (fbSub) fbSub.textContent = 'As salas ao vivo rodam no Cloud Firestore (jogodacertificacao) com proteção por conta.';
+          if (fbLoginBtn) fbLoginBtn.classList.remove('hidden');
+          const pub = document.getElementById('mp-public-rooms');
+          if (pub) pub.textContent = 'Faça login com Google ou E-mail/Senha para visualizar e entrar nas salas ao vivo.';
+          return;
+        }
+      }
+
+      // Fallback: Express SSE Server
+      mp.transport = 'express';
+      if (fbBanner) fbBanner.classList.add('hidden');
+      if (expressStrip) expressStrip.classList.remove('hidden');
       const srvEl = document.getElementById('mp-server-url');
       if (srvEl && srvEl.value.trim()) {
         mp.serverUrl = srvEl.value.trim().replace(/\/+$/, '');
-        try { localStorage.setItem(MP_SERVER_KEY, mp.serverUrl); } catch {}
       }
-      const pill = document.getElementById('mp-server-pill');
-      const hint = document.getElementById('mp-online-hint');
       try {
         const h = await mpApiFetch('/api/mp/health', { method: 'GET' });
         mp.serverOnline = Boolean(h && h.ok);
@@ -3800,10 +4134,10 @@
           pill.textContent = '⚪ Offline (use Duelo vs Rival ou Código)';
           pill.className = 'px-2 py-0.5 rounded bg-[#1f160c] border border-[#a17830] text-[11px] font-mono text-[#fcd34d]';
         }
-        if (hint) hint.textContent = 'Sem servidor ativo nesta URL — abas Duelo vs Rival e Desafio por Código funcionam 100% offline!';
+        if (hint) hint.textContent = 'Sem servidor ativo nesta URL — abas Duelo vs Rival e Desafio por Código funcionam offline!';
         const pub = document.getElementById('mp-public-rooms');
-        if (pub) pub.textContent = 'Servidor offline nesta URL. Inicie `npm run dev` ou informe a URL hospedada.';
-        if (showFeedback) showToast('Servidor não respondeu nesta URL. Você pode jogar offline nas abas Duelo vs Rival ou Desafio por Código!');
+        if (pub) pub.textContent = 'Sem sala online conectada nesta URL.';
+        if (showFeedback) showToast('Servidor não respondeu nesta URL.');
       }
     }
 
@@ -3811,8 +4145,29 @@
       const box = document.getElementById('mp-public-rooms');
       if (!box || !mp.serverOnline) return;
       try {
-        const { rooms } = await mpApiFetch('/api/mp/rooms', { method: 'GET' });
-        if (!rooms || !rooms.length) {
+        let rooms = [];
+        if (mp.transport === 'firestore' && fb.db && fb.user) {
+          const { collection, query, where, limit, getDocs } = fb.fs;
+          const qRef = query(collection(fb.db, 'mp_rooms'), where('status', '==', 'waiting'), limit(25));
+          const snap = await getDocs(qRef);
+          const now = Date.now();
+          rooms = snap.docs
+            .map(d => d.data())
+            .filter(r => r && r.isPublic !== false && (now - Number(r.updatedAt || r.createdAt || 0)) < 3600000)
+            .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0))
+            .map(r => ({
+              code: r.code,
+              mode: r.mode,
+              hostName: r.hostName || 'Anfitrião',
+              playerCount: Object.keys(r.players || {}).length,
+              waveCount: r.waveCount || 10,
+            }));
+        } else {
+          const res = await mpApiFetch('/api/mp/rooms', { method: 'GET' });
+          rooms = res.rooms || [];
+        }
+
+        if (!rooms.length) {
           box.textContent = 'Nenhuma sala pública ativa no momento. Crie a primeira!';
           return;
         }
@@ -3830,7 +4185,9 @@
           row.querySelector('[data-join-code]').addEventListener('click', () => mpJoinOnlineRoom(r.code));
           box.appendChild(row);
         });
-      } catch {}
+      } catch (err) {
+        box.textContent = 'Não foi possível carregar salas agora. Tente atualizar.';
+      }
     }
 
     function mpSyncLobbyDom() {
@@ -3876,6 +4233,18 @@
 
     function mpSubscribeOnlineRoom(code) {
       mpCloseStream();
+      if (mp.transport === 'firestore' && fb.db) {
+        const { doc, onSnapshot } = fb.fs;
+        mp.fsUnsub = onSnapshot(doc(fb.db, 'mp_rooms', code), snap => {
+          if (!snap.exists()) return;
+          const room = fbNormalizeRoomDoc(snap.data());
+          if (room) mpApplyOnlineRoomState(room);
+        }, err => {
+          showToast(`Sincronização da sala interrompida: ${err.message}`);
+        });
+        return;
+      }
+
       const url = `${mp.serverUrl.replace(/\/+$/, '')}/api/mp/rooms/${encodeURIComponent(code)}/stream`;
       const es = new EventSource(url);
       mp.es = es;
@@ -3886,7 +4255,6 @@
         } catch {}
       });
       es.onerror = () => {
-        // Fallback polling if SSE drops
         if (mp.kind === 'online' && mp.roomCode) {
           mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}`).then(d => {
             if (d && d.room) mpApplyOnlineRoomState(d.room);
@@ -3897,9 +4265,87 @@
 
     async function mpCreateOnlineRoom() {
       mpSaveProfile();
+      if (fbUseFirestoreRooms()) {
+        if (!fb.user) {
+          openAuthModal('account', 'Entre com sua Conta Google ou E-mail/Senha para criar uma sala ao vivo no Cloud Firestore!');
+          return;
+        }
+        try {
+          const mode = document.getElementById('mp-create-mode').value === 'coop' ? 'coop' : 'pvp';
+          const waveCount = Math.max(3, Math.min(45, Number(document.getElementById('mp-create-waves').value || 10)));
+          const timeLimitSec = Math.max(15, Math.min(90, Number(document.getElementById('mp-create-timer').value || 45)));
+          const certId = document.getElementById('mp-create-cert').value || 'gail';
+          const code = fbGenRoomCode(EXAM_PACK.certCode || 'GAIL');
+          const waveIds = pickBalancedMpWaveIds(waveCount);
+          const now = Date.now();
+          const uid = fb.user.uid;
+          const hostName = fb.profile?.displayName || mp.playerName || 'Comandante';
+          const hostAvatar = fb.profile?.avatar || mp.playerAvatar || '🛡️';
+          const bossMaxHp = waveCount * 220;
+
+          const roomDoc = {
+            code,
+            certId,
+            certCode: EXAM_PACK.certCode || 'GAIL',
+            examVersion: EXAM_PACK.examVersion || '2026.2',
+            mode,
+            isPublic: true,
+            status: 'waiting',
+            hostId: uid,
+            hostName,
+            waveIds,
+            waveCount: waveIds.length,
+            timeLimitSec,
+            currentWaveIdx: 0,
+            waveStartedAt: null,
+            bossHp: bossMaxHp,
+            bossMaxHp,
+            players: {
+              [uid]: {
+                id: uid,
+                name: hostName,
+                avatar: hostAvatar,
+                isHost: true,
+                xp: 0,
+                correctCount: 0,
+                answeredCount: 0,
+                streak: 0,
+                bestStreak: 0,
+                totalTimeMs: 0,
+                answersByWave: {},
+                joinedAt: now,
+              },
+            },
+            feed: [{ ts: now, text: `🏰 ${hostAvatar} ${hostName} abriu a sala ${code} (${mode === 'coop' ? 'Co-op' : 'PvP'} · ${waveIds.length} ondas)!` }],
+            createdAt: now,
+            updatedAt: now,
+            finishedAt: null,
+          };
+
+          const { doc, setDoc } = fb.fs;
+          await setDoc(doc(fb.db, 'mp_rooms', code), roomDoc);
+          mp.transport = 'firestore';
+          mp.kind = 'online';
+          mp.mode = mode;
+          mp.roomCode = code;
+          mp.playerId = uid;
+          mp.playerToken = uid;
+          mp.room = fbNormalizeRoomDoc(roomDoc);
+          mp.lastOnlineWaveIdx = -1;
+          mp.recordedPodiumKey = null;
+          sfxWarHorn(false);
+          mpSubscribeOnlineRoom(code);
+          mpSyncLobbyDom();
+          showToast(`🔥 Sala ${code} criada na nuvem! Compartilhe o código com sua equipe.`);
+        } catch (err) {
+          showToast(`Erro ao criar sala no Firestore: ${err.message}`);
+        }
+        return;
+      }
+
       if (!mp.serverOnline) await mpPingServer(false);
       if (!mp.serverOnline) {
-        showToast('Servidor online indisponível nesta URL. Use as abas 🤖 Duelo vs Rival ou 🔗 Desafio por Código!');
+        showToast('Servidor online indisponível. Use 🤖 Duelo vs Rival ou 🔗 Desafio por Código!');
         return;
       }
       try {
@@ -3913,6 +4359,7 @@
           isPublic: true,
         };
         const data = await mpApiFetch('/api/mp/rooms', { method: 'POST', body: JSON.stringify(payload) });
+        mp.transport = 'express';
         mp.kind = 'online';
         mp.mode = data.room.mode;
         mp.roomCode = data.room.code;
@@ -3920,6 +4367,7 @@
         mp.playerToken = data.playerToken;
         mp.room = data.room;
         mp.lastOnlineWaveIdx = -1;
+        mp.recordedPodiumKey = null;
         sfxWarHorn(false);
         mpSubscribeOnlineRoom(data.room.code);
         mpSyncLobbyDom();
@@ -3933,6 +4381,69 @@
       mpSaveProfile();
       const code = (codeInput || document.getElementById('mp-join-code').value || '').trim().toUpperCase();
       if (!code) { showToast('Digite o código da sala (ex: GAIL-7K3M).'); return; }
+
+      if (fbUseFirestoreRooms()) {
+        if (!fb.user) {
+          openAuthModal('account', `Faça login com Google ou E-mail/Senha para entrar na sala ${code}!`);
+          return;
+        }
+        try {
+          const { doc, runTransaction } = fb.fs;
+          const uid = fb.user.uid;
+          const pName = fb.profile?.displayName || mp.playerName || 'Comandante';
+          const pAv = fb.profile?.avatar || mp.playerAvatar || '🛡️';
+          const roomRef = doc(fb.db, 'mp_rooms', code);
+
+          const updatedRaw = await runTransaction(fb.db, async tx => {
+            const snap = await tx.get(roomRef);
+            if (!snap.exists()) throw new Error('Sala não encontrada. Confira o código.');
+            const r = snap.data();
+            const players = { ...(r.players || {}) };
+            if (!players[uid]) {
+              if (Object.keys(players).length >= 30) throw new Error('Sala cheia (máx. 30 jogadores).');
+              players[uid] = {
+                id: uid,
+                name: pName,
+                avatar: pAv,
+                isHost: r.hostId === uid,
+                xp: 0,
+                correctCount: 0,
+                answeredCount: 0,
+                streak: 0,
+                bestStreak: 0,
+                totalTimeMs: 0,
+                answersByWave: {},
+                joinedAt: Date.now(),
+              };
+            } else {
+              players[uid] = { ...players[uid], name: pName, avatar: pAv };
+            }
+            const feed = [{ ts: Date.now(), text: `🎺 ${pAv} ${pName} entrou na sala!` }, ...(r.feed || [])].slice(0, 20);
+            const nextData = { ...r, players, feed, updatedAt: Date.now() };
+            tx.update(roomRef, { players, feed, updatedAt: nextData.updatedAt });
+            return nextData;
+          });
+
+          mp.transport = 'firestore';
+          mp.kind = 'online';
+          mp.mode = updatedRaw.mode;
+          mp.roomCode = code;
+          mp.playerId = uid;
+          mp.playerToken = uid;
+          mp.room = fbNormalizeRoomDoc(updatedRaw);
+          mp.lastOnlineWaveIdx = -1;
+          mp.recordedPodiumKey = null;
+          sfxClick();
+          mpSubscribeOnlineRoom(code);
+          mpSyncLobbyDom();
+          if (mp.room.status === 'playing') mpApplyOnlineRoomState(mp.room);
+          else showToast(`🎺 Você entrou na sala ${code}!`);
+        } catch (err) {
+          showToast(`Não foi possível entrar: ${err.message}`);
+        }
+        return;
+      }
+
       if (!mp.serverOnline) await mpPingServer(false);
       if (!mp.serverOnline) {
         showToast('Servidor online indisponível nesta URL.');
@@ -3943,6 +4454,7 @@
           method: 'POST',
           body: JSON.stringify({ playerName: mp.playerName, avatar: mp.playerAvatar }),
         });
+        mp.transport = 'express';
         mp.kind = 'online';
         mp.mode = data.room.mode;
         mp.roomCode = data.room.code;
@@ -3950,6 +4462,7 @@
         mp.playerToken = data.playerToken;
         mp.room = data.room;
         mp.lastOnlineWaveIdx = -1;
+        mp.recordedPodiumKey = null;
         sfxClick();
         mpSubscribeOnlineRoom(data.room.code);
         mpSyncLobbyDom();
@@ -3965,6 +4478,35 @@
 
     async function mpStartOnlineMatch() {
       if (!mp.roomCode || !mp.playerId) return;
+      if (mp.transport === 'firestore' && fb.db && fb.user) {
+        try {
+          const { doc, runTransaction } = fb.fs;
+          const roomRef = doc(fb.db, 'mp_rooms', mp.roomCode);
+          await runTransaction(fb.db, async tx => {
+            const snap = await tx.get(roomRef);
+            if (!snap.exists()) throw new Error('Sala não encontrada.');
+            const r = snap.data();
+            if (r.hostId !== fb.user.uid) throw new Error('Apenas o Anfitrião pode iniciar a batalha.');
+            const now = Date.now();
+            const pCount = Math.max(1, Object.keys(r.players || {}).length);
+            const bossMaxHp = (r.waveCount || 10) * Math.max(180, pCount * 115);
+            const feed = [{ ts: now, text: `⚔️ Batalha iniciada! ${pCount} comandante(s) na arena!` }, ...(r.feed || [])].slice(0, 20);
+            tx.update(roomRef, {
+              status: 'playing',
+              currentWaveIdx: 0,
+              waveStartedAt: now,
+              bossMaxHp,
+              bossHp: bossMaxHp,
+              feed,
+              updatedAt: now,
+            });
+          });
+        } catch (err) {
+          showToast(`Erro ao iniciar batalha: ${err.message}`);
+        }
+        return;
+      }
+
       try {
         const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/start`, {
           method: 'POST',
@@ -3990,12 +4532,12 @@
         document.getElementById('mp-modal').classList.add('hidden');
         document.getElementById('mp-podium-modal').classList.add('hidden');
 
-        // Start or sync to the authoritative server wave index!
         if (state.mode !== 'mp' || mp.lastOnlineWaveIdx !== room.currentWaveIdx) {
+          if (mp.fsAdvanceTimer) { clearTimeout(mp.fsAdvanceTimer); mp.fsAdvanceTimer = null; }
           mp.lastOnlineWaveIdx = room.currentWaveIdx;
           const qId = room.currentQId;
           const waveList = new Array(room.waveCount).fill(qId);
-          if (state.mode !== 'mp' || room.currentWaveIdx === 0 && !state.answers.length) {
+          if (state.mode !== 'mp' || (room.currentWaveIdx === 0 && !state.answers.length)) {
             startMode('mp', waveList);
           } else {
             state.qIds = waveList;
@@ -4013,9 +4555,20 @@
           );
           renderHud();
         } else {
-          // Live update within same wave (other player answered!)
           renderHud();
         }
+
+        // Firestore Host auto-advances wave 2.2s after everyone has answered
+        if (mp.transport === 'firestore' && room.hostId === mp.playerId && room.totalPlayers > 0 && room.answeredThisWave >= room.totalPlayers && !mp.fsAdvanceTimer) {
+          const lockedWave = room.currentWaveIdx;
+          mp.fsAdvanceTimer = setTimeout(() => {
+            mp.fsAdvanceTimer = null;
+            if (mp.kind === 'online' && mp.room && mp.room.status === 'playing' && mp.room.currentWaveIdx === lockedWave) {
+              mpOnlineRequestNext();
+            }
+          }, 2200);
+        }
+
         mpRenderLiveHud();
         return;
       }
@@ -4029,6 +4582,32 @@
 
     async function mpOnlineRequestNext() {
       if (!mp.room || mp.room.hostId !== mp.playerId) return;
+      if (mp.transport === 'firestore' && fb.db && fb.user) {
+        try {
+          const { doc, runTransaction } = fb.fs;
+          const roomRef = doc(fb.db, 'mp_rooms', mp.roomCode);
+          await runTransaction(fb.db, async tx => {
+            const snap = await tx.get(roomRef);
+            if (!snap.exists()) return;
+            const r = snap.data();
+            if (r.hostId !== fb.user.uid || r.status !== 'playing') return;
+            const now = Date.now();
+            const nextIdx = Number(r.currentWaveIdx || 0) + 1;
+            const bossDead = r.mode === 'coop' && Number(r.bossHp || 0) <= 0;
+            if (nextIdx >= Number(r.waveCount || 10) || bossDead) {
+              const feed = [{ ts: now, text: bossDead ? '🏆 Chefe Co-op derrotado! Partida encerrada!' : '🏁 Todas as ondas concluídas! Abrindo pódio...' }, ...(r.feed || [])].slice(0, 20);
+              tx.update(roomRef, { status: 'finished', finishedAt: now, feed, updatedAt: now });
+            } else {
+              const feed = [{ ts: now, text: `➡️ Onda ${nextIdx + 1}/${r.waveCount} iniciada!` }, ...(r.feed || [])].slice(0, 20);
+              tx.update(roomRef, { currentWaveIdx: nextIdx, waveStartedAt: now, feed, updatedAt: now });
+            }
+          });
+        } catch (err) {
+          showToast(`Erro ao avançar onda: ${err.message}`);
+        }
+        return;
+      }
+
       try {
         const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/next`, {
           method: 'POST',
@@ -4045,9 +4624,58 @@
         showToast('Aguardando o Anfitrião iniciar a revanche.');
         return;
       }
+      mp.lastOnlineWaveIdx = -1;
+      mp.recordedPodiumKey = null;
+      state.answers = [];
+
+      if (mp.transport === 'firestore' && fb.db && fb.user) {
+        try {
+          const { doc, runTransaction } = fb.fs;
+          const roomRef = doc(fb.db, 'mp_rooms', mp.roomCode);
+          await runTransaction(fb.db, async tx => {
+            const snap = await tx.get(roomRef);
+            if (!snap.exists()) return;
+            const r = snap.data();
+            if (r.hostId !== fb.user.uid) return;
+            const now = Date.now();
+            const newWaveIds = pickBalancedMpWaveIds(Number(r.waveCount || 10));
+            const resetPlayers = {};
+            Object.entries(r.players || {}).forEach(([k, p]) => {
+              resetPlayers[k] = {
+                ...p,
+                xp: 0,
+                correctCount: 0,
+                answeredCount: 0,
+                streak: 0,
+                bestStreak: 0,
+                totalTimeMs: 0,
+                answersByWave: {},
+              };
+            });
+            const pCount = Math.max(1, Object.keys(resetPlayers).length);
+            const bossMaxHp = newWaveIds.length * Math.max(180, pCount * 115);
+            const feed = [{ ts: now, text: '🔁 Revanche iniciada com novas ondas!' }, ...(r.feed || [])].slice(0, 20);
+            tx.update(roomRef, {
+              status: 'playing',
+              waveIds: newWaveIds,
+              waveCount: newWaveIds.length,
+              currentWaveIdx: 0,
+              waveStartedAt: now,
+              bossMaxHp,
+              bossHp: bossMaxHp,
+              players: resetPlayers,
+              feed,
+              finishedAt: null,
+              updatedAt: now,
+            });
+          });
+        } catch (err) {
+          showToast(`Erro na revanche: ${err.message}`);
+        }
+        return;
+      }
+
       try {
-        mp.lastOnlineWaveIdx = -1;
-        state.answers = [];
         const data = await mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/rematch`, {
           method: 'POST',
           body: JSON.stringify({ playerId: mp.playerId, playerToken: mp.playerToken }),
@@ -4247,6 +4875,7 @@
 
     function mpStartWaveCountdown() {
       if (mp.timerInterval) { clearInterval(mp.timerInterval); mp.timerInterval = null; }
+      let timeoutTriggeredWave = -1;
       const tick = () => {
         const el = document.getElementById('mp-hud-timer');
         if (!el || state.mode !== 'mp') return;
@@ -4255,6 +4884,11 @@
         el.textContent = `${left}s`;
         el.style.color = left <= 10 ? '#fb7185' : '#fde68a';
         el.style.borderColor = left <= 10 ? '#f43f5e' : '#b98a35';
+        // Firestore Host auto-advances when wave timer expires
+        if (left === 0 && mp.kind === 'online' && mp.transport === 'firestore' && mp.room && mp.room.status === 'playing' && mp.room.hostId === mp.playerId && timeoutTriggeredWave !== mp.room.currentWaveIdx) {
+          timeoutTriggeredWave = mp.room.currentWaveIdx;
+          mpOnlineRequestNext();
+        }
       };
       tick();
       mp.timerInterval = setInterval(tick, 250);
@@ -4265,6 +4899,49 @@
       const speedBonus = isOk ? Math.round(120 * Math.max(0, 1 - (elapsedMs / 1000) / mp.timeLimitSec)) : 0;
 
       if (mp.kind === 'online' && mp.roomCode && mp.playerId) {
+        if (mp.transport === 'firestore' && fb.db && fb.user) {
+          const { doc, runTransaction } = fb.fs;
+          const roomRef = doc(fb.db, 'mp_rooms', mp.roomCode);
+          const uid = fb.user.uid;
+          runTransaction(fb.db, async tx => {
+            const snap = await tx.get(roomRef);
+            if (!snap.exists()) return;
+            const r = snap.data();
+            if (r.status !== 'playing') return;
+            const wKey = String(r.currentWaveIdx || 0);
+            const players = { ...(r.players || {}) };
+            const me = players[uid];
+            if (!me || (me.answersByWave && me.answersByWave[wKey])) return;
+            const now = Date.now();
+            const srvElapsed = Math.max(400, now - Number(r.waveStartedAt || now));
+            const srvSpeed = isOk ? Math.round(120 * Math.max(0, 1 - (srvElapsed / 1000) / Number(r.timeLimitSec || 45))) : 0;
+            const nextStreak = isOk ? Number(me.streak || 0) + 1 : 0;
+            const earned = isOk ? (oc ? 320 : 200) + srvSpeed + Math.min(150, (nextStreak - 1) * 30) : 0;
+            const bossDmg = (isOk && r.mode === 'coop') ? (oc ? 145 : 105) : 0;
+            const nextBossHp = Math.max(0, Number(r.bossHp || 0) - bossDmg);
+            const answersByWave = { ...(me.answersByWave || {}), [wKey]: { ok: isOk, xpEarned: earned, elapsedMs: srvElapsed, bossDmg } };
+            players[uid] = {
+              ...me,
+              xp: Number(me.xp || 0) + earned,
+              correctCount: Number(me.correctCount || 0) + (isOk ? 1 : 0),
+              answeredCount: Number(me.answeredCount || 0) + 1,
+              streak: nextStreak,
+              bestStreak: Math.max(Number(me.bestStreak || 0), nextStreak),
+              totalTimeMs: Number(me.totalTimeMs || 0) + srvElapsed,
+              answersByWave,
+            };
+            const secStr = (srvElapsed / 1000).toFixed(1);
+            const msg = isOk
+              ? (r.mode === 'coop'
+                ? `⚔️ ${me.avatar} ${me.name} cravou em ${secStr}s (+${earned} XP · -${bossDmg} HP no Chefe)!`
+                : `⚔️ ${me.avatar} ${me.name} acertou em ${secStr}s (+${earned} XP)!`)
+              : `🛡️ ${me.avatar} ${me.name} errou a Onda ${Number(r.currentWaveIdx || 0) + 1} (${secStr}s).`;
+            const feed = [{ ts: now, text: msg }, ...(r.feed || [])].slice(0, 20);
+            tx.update(roomRef, { players, bossHp: nextBossHp, feed, updatedAt: now });
+          }).catch(err => showToast(`Falha ao gravar resposta na sala: ${err.message}`));
+          return;
+        }
+
         mpApiFetch(`/api/mp/rooms/${encodeURIComponent(mp.roomCode)}/answer`, {
           method: 'POST',
           body: JSON.stringify({
@@ -4526,6 +5203,26 @@
         shareBox.classList.add('hidden');
       }
 
+      // Record multiplayer outcome into the player's Cloud Firestore account once per match
+      const podKey = mp.kind === 'online'
+        ? `${mp.roomCode}:${mp.room?.finishedAt || state.qIds.length}`
+        : `${mp.kind}:${state.qIds.join(',')}:${mp.localAnswers.length}`;
+      if (mp.recordedPodiumKey !== podKey) {
+        mp.recordedPodiumKey = podKey;
+        const meRow = ranked.find(p => p.me);
+        const matchWon = isCoop ? (bossPctLeft <= 30) : Boolean(iWon);
+        if (meRow && typeof fbRecordMpMatch === 'function') {
+          fbRecordMpMatch({
+            kind: mp.kind,
+            mode: mp.mode,
+            won: matchWon,
+            xp: meRow.xp,
+            ok: meRow.ok,
+            total: meRow.total,
+          });
+        }
+      }
+
       modal.classList.remove('hidden');
       syncDesiredBgm();
     }
@@ -4545,6 +5242,10 @@
     document.getElementById('mp-tab-online')?.addEventListener('click', () => { sfxClick(); mpSwitchTab('online'); });
     document.getElementById('mp-tab-rival')?.addEventListener('click', () => { sfxClick(); mpSwitchTab('rival'); });
     document.getElementById('mp-tab-code')?.addEventListener('click', () => { sfxClick(); mpSwitchTab('code'); });
+    document.getElementById('btn-mp-login-prompt')?.addEventListener('click', () => {
+      closeMpModal();
+      openAuthModal('account', 'Faça login com Google ou E-mail/Senha para criar ou entrar em Salas Online no Cloud Firestore!');
+    });
 
     document.getElementById('mp-player-name')?.addEventListener('change', mpSaveProfile);
     document.querySelectorAll('[data-mp-av]').forEach(btn => {
@@ -4572,7 +5273,7 @@
       if (!mp.roomCode) return;
       const base = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
         ? (window.location.origin + window.location.pathname)
-        : (mp.serverUrl + '/empires');
+        : (fb?.config?.projectId ? `https://${fb.config.projectId}.web.app/` : (mp.serverUrl + '/empires'));
       const link = `${base}?room=${encodeURIComponent(mp.roomCode)}`;
       mpCopyText(link, `🔗 Link da sala ${mp.roomCode} copiado!`);
     });
@@ -4628,8 +5329,945 @@
       } catch {}
     }
 
+    // =========================================================================
+    // FIREBASE CLOUD AUTH + 100% CLOUD FIRESTORE CAMPAIGNS & TEAM LEADERBOARD
+    // =========================================================================
+    const FB_SDK_VER = '11.6.1';
+    const FB_CUSTOM_CFG_KEY = 'gail_fb_custom_cfg_override_v1';
+    const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+      match /campaigns/{certId} { allow read, write: if isOwner(uid); }
+    }
+
+    match /leaderboard/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 48
+        && request.resource.data.bestScore1000 is number
+        && request.resource.data.bestScore1000 >= 0
+        && request.resource.data.bestScore1000 <= 1000
+        && request.resource.data.totalXp is number
+        && request.resource.data.totalXp >= 0;
+      allow delete: if isOwner(uid);
+    }
+
+    match /mp_rooms/{roomCode} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.hostId == request.auth.uid
+        && request.resource.data.code == roomCode;
+      allow update: if isSignedIn()
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.hostId == resource.data.hostId;
+      allow delete: if isSignedIn() && resource.data.hostId == request.auth.uid;
+    }
+  }
+}`;
+
+    const fb = {
+      config: null,
+      configSource: 'none',
+      ready: false,
+      initError: null,
+      app: null,
+      auth: null,
+      db: null,
+      authMod: null,
+      fs: null,
+      user: null,
+      profile: null,
+      campaign: null,
+      demoMode: false,
+      pendingAction: null,
+      authTab: 'account',
+      formMode: 'login', // 'login' | 'register'
+      regAvatar: '🛡️',
+      profAvatar: '🛡️',
+      syncTimer: null,
+      syncState: 'idle', // 'idle' | 'saving' | 'saved' | 'error'
+      lastSyncAt: null,
+      leaderboard: [],
+    };
+
+    function fbHasValidConfig(cfg) {
+      return Boolean(cfg && typeof cfg.apiKey === 'string' && cfg.apiKey.trim() && typeof cfg.projectId === 'string' && cfg.projectId.trim());
+    }
+
+    function fbParseConfigSnippet(raw) {
+      const text = String(raw || '').trim();
+      if (!text) return null;
+      try {
+        const direct = JSON.parse(text);
+        if (fbHasValidConfig(direct)) return direct;
+      } catch {}
+      const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+      const out = {};
+      keys.forEach(k => {
+        const m = text.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`));
+        if (m && m[1]) out[k] = m[1].trim();
+      });
+      return fbHasValidConfig(out) ? out : null;
+    }
+
+    async function fbResolveConfig() {
+      try {
+        const customRaw = sessionStorage.getItem(FB_CUSTOM_CFG_KEY);
+        if (customRaw) {
+          const parsed = JSON.parse(customRaw);
+          if (fbHasValidConfig(parsed)) return { config: parsed, source: 'custom' };
+        }
+      } catch {}
+      if (fbHasValidConfig(EMBEDDED_FIREBASE_CONFIG)) {
+        return { config: EMBEDDED_FIREBASE_CONFIG, source: 'embedded' };
+      }
+      if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+        try {
+          const res = await fetch('/__/firebase/init.json', { cache: 'no-store' });
+          if (res.ok) {
+            const hostingCfg = await res.json();
+            if (fbHasValidConfig(hostingCfg)) return { config: hostingCfg, source: 'hosting' };
+          }
+        } catch {}
+      }
+      return { config: null, source: 'none' };
+    }
+
+    function fbFriendlyAuthError(err) {
+      const code = err?.code || '';
+      const map = {
+        'auth/invalid-credential': 'E-mail ou senha incorretos. Confira seus dados ou clique em "Esqueci minha senha".',
+        'auth/wrong-password': 'Senha incorreta. Tente novamente ou clique em "Esqueci minha senha".',
+        'auth/user-not-found': 'Nenhuma conta encontrada com este e-mail. Clique em "Criar Conta".',
+        'auth/email-already-in-use': 'Este e-mail já está cadastrado! Troque para "Entrar" ou use "Esqueci minha senha".',
+        'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+        'auth/invalid-email': 'Digite um endereço de e-mail válido.',
+        'auth/too-many-requests': 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.',
+        'auth/popup-closed-by-user': 'Janela do Google fechada antes de concluir o login.',
+        'auth/popup-blocked': 'O navegador bloqueou o popup do Google. Libere popups para este site e tente novamente.',
+        'auth/unauthorized-domain': 'Domínio não autorizado no Firebase Auth. Abra em https://jogodacertificacao.web.app ou adicione este domínio em Firebase Console → Authentication → Settings → Authorized domains.',
+        'auth/operation-not-allowed': 'Método de login desativado no Firebase Console (Authentication → Sign-in method).',
+        'auth/network-request-failed': 'Sem conexão com a internet para conectar ao Firebase.',
+      };
+      return map[code] || (err?.message ? `Erro de autenticação: ${err.message}` : 'Não foi possível autenticar agora.');
+    }
+
+    function fbSetFeedback(msg, kind = 'error') {
+      const el = document.getElementById('auth-feedback');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.classList.remove('hidden');
+      el.textContent = msg;
+      el.className = kind === 'ok'
+        ? 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#0d241b] border border-[#34d399] text-[#86efac]'
+        : kind === 'info'
+          ? 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#102033] border border-[#38bdf8] text-[#bae6fd]'
+          : 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#3b1219] border border-[#fb7185] text-[#fecdd3]';
+    }
+
+    function fbSetFormMode(mode) {
+      fb.formMode = mode === 'register' ? 'register' : 'login';
+      const isReg = fb.formMode === 'register';
+      document.getElementById('btn-auth-mode-login')?.classList.toggle('rts-btn-active', !isReg);
+      document.getElementById('btn-auth-mode-register')?.classList.toggle('rts-btn-active', isReg);
+      document.getElementById('auth-register-fields')?.classList.toggle('hidden', !isReg);
+      document.getElementById('auth-pass2-wrap')?.classList.toggle('hidden', !isReg);
+      const subBtn = document.getElementById('btn-auth-submit');
+      if (subBtn) subBtn.textContent = isReg ? '🛡️ CRIAR CONTA & SALVAR NA NUVEM' : '🔑 ENTRAR NA MINHA CAMPANHA';
+      const passEl = document.getElementById('auth-input-pass');
+      if (passEl) passEl.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+      fbSetFeedback('');
+    }
+
+    function fbSwitchAuthTab(tab) {
+      fb.authTab = tab;
+      ['account', 'rank', 'setup'].forEach(t => {
+        document.getElementById('auth-tab-' + t)?.classList.toggle('rts-btn-active', t === tab);
+        document.getElementById('auth-panel-' + t)?.classList.toggle('hidden', t !== tab);
+      });
+      if (tab === 'rank') fbLoadLeaderboard();
+      if (tab === 'setup') fbRenderSetupStatus();
+    }
+
+    function openAuthModal(tab = 'account', gateMessage = '') {
+      sfxClick();
+      document.getElementById('auth-modal').classList.remove('hidden');
+      const warn = document.getElementById('auth-protocol-warn');
+      if (warn) warn.classList.toggle('hidden', window.location.protocol !== 'file:');
+      if (gateMessage) fbSetFeedback(gateMessage, 'info');
+      else fbSetFeedback('');
+      fbSwitchAuthTab(tab || 'account');
+      fbRenderAuthUi();
+    }
+
+    function closeAuthModal() {
+      sfxClick();
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function fbRequireAccountOrDemo(actionFn) {
+      if (!fbHasValidConfig(fb.config) || fb.user || fb.demoMode) {
+        actionFn();
+        return;
+      }
+      fb.pendingAction = actionFn;
+      openAuthModal('account', 'Faça login com Conta Google ou E-mail/Senha para salvar sua campanha individual 100% na nuvem!');
+    }
+
+    function fbCertDocId() {
+      return (EXAM_PACK.packId || 'gail').toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    }
+
+    function fbDefaultCampaignObj() {
+      return {
+        certId: fbCertDocId(),
+        certCode: EXAM_PACK.certCode || 'GAIL',
+        examVersion: EXAM_PACK.examVersion || '2026.2',
+        mastery: {},
+        flags: {},
+        bestScore1000: 0,
+        bestAge: 1,
+        totalRuns: 0,
+        totalXp: 0,
+        masteredCount: 0,
+        totalQuestions: QUESTIONS.length,
+        conqueredTerrs: [],
+        recentRuns: [],
+        updatedAt: Date.now(),
+      };
+    }
+
+    async function fbLoadUserCloudData(user) {
+      if (!fb.db || !user) return;
+      fb.syncState = 'saving';
+      fbRenderAuthUi();
+      try {
+        const { doc, getDoc, setDoc } = fb.fs;
+        const uid = user.uid;
+        const userRef = doc(fb.db, 'users', uid);
+        const campRef = doc(fb.db, 'users', uid, 'campaigns', fbCertDocId());
+        const [uSnap, cSnap] = await Promise.all([getDoc(userRef), getDoc(campRef)]);
+
+        const providerId = (user.providerData && user.providerData[0]?.providerId) || 'password';
+        const fallbackName = (user.displayName || (user.email ? user.email.split('@')[0] : 'Comandante')).trim().slice(0, 32);
+
+        let profile;
+        if (uSnap.exists()) {
+          profile = {
+            uid,
+            displayName: fallbackName,
+            email: user.email || '',
+            photoURL: user.photoURL || '',
+            avatar: '🛡️',
+            provider: providerId,
+            totalXp: 0,
+            mpWins: 0,
+            mpMatches: 0,
+            ...uSnap.data(),
+          };
+          if (user.photoURL && !profile.photoURL) profile.photoURL = user.photoURL;
+        } else {
+          profile = {
+            uid,
+            displayName: fallbackName,
+            email: user.email || '',
+            photoURL: user.photoURL || '',
+            avatar: fb.regAvatar || '🛡️',
+            provider: providerId,
+            totalXp: 0,
+            mpWins: 0,
+            mpMatches: 0,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          };
+          await setDoc(userRef, profile);
+        }
+
+        let campaign = fbDefaultCampaignObj();
+        if (cSnap.exists()) {
+          campaign = { ...campaign, ...cSnap.data() };
+        } else {
+          await setDoc(campRef, campaign);
+        }
+
+        // Hydrate 100% from Cloud Firestore (zero local bleed between accounts!)
+        resetCloudStoresInMemory();
+        masteryStore = { ...(campaign.mastery || {}) };
+        flagStore = { ...(campaign.flags || {}) };
+        fb.profile = profile;
+        fb.campaign = campaign;
+        fb.profAvatar = profile.avatar || '🛡️';
+        fb.demoMode = false;
+
+        // Sync multiplayer commander name & avatar with signed-in profile
+        mp.playerName = profile.displayName || 'Comandante';
+        mp.playerAvatar = profile.avatar || '🛡️';
+        mpSyncProfileInputs();
+
+        // Ensure leaderboard entry exists
+        await fbWriteLeaderboardDoc();
+
+        fb.syncState = 'saved';
+        fb.lastSyncAt = Date.now();
+        fbRenderAuthUi();
+        updateTopControls();
+        renderHud();
+        mpPingServer(false);
+        showToast(`☁️ Bem-vindo(a), ${profile.displayName}! Campanha carregada (${getMasteredCount()}/${QUESTIONS.length} dominadas).`);
+
+        if (typeof fb.pendingAction === 'function') {
+          const nextFn = fb.pendingAction;
+          fb.pendingAction = null;
+          closeAuthModal();
+          nextFn();
+        }
+      } catch (err) {
+        fb.syncState = 'error';
+        fbRenderAuthUi();
+        showToast(`⚠️ Erro ao carregar campanha do Firestore: ${err.message}`);
+      }
+    }
+
+    async function fbWriteLeaderboardDoc() {
+      if (!fb.db || !fb.user || !fb.profile) return;
+      const { doc, setDoc } = fb.fs;
+      const uid = fb.user.uid;
+      const camp = fb.campaign || fbDefaultCampaignObj();
+      const entry = {
+        uid,
+        displayName: String(fb.profile.displayName || 'Comandante').slice(0, 48),
+        avatar: String(fb.profile.avatar || '🛡️').slice(0, 8),
+        photoURL: fb.profile.photoURL || '',
+        certCode: EXAM_PACK.certCode || 'GAIL',
+        masteredCount: getMasteredCount(),
+        totalQuestions: QUESTIONS.length,
+        bestScore1000: Math.max(0, Math.min(1000, Number(camp.bestScore1000 || 0))),
+        bestAge: Math.max(1, Math.min(4, Number(camp.bestAge || 1))),
+        totalXp: Math.max(0, Number(fb.profile.totalXp || camp.totalXp || 0)),
+        mpWins: Math.max(0, Number(fb.profile.mpWins || 0)),
+        mpMatches: Math.max(0, Number(fb.profile.mpMatches || 0)),
+        updatedAt: Date.now(),
+      };
+      await setDoc(doc(fb.db, 'leaderboard', uid), entry, { merge: true });
+    }
+
+    function fbScheduleCampaignSync(reason = 'update') {
+      if (!fb.db || !fb.user) return;
+      fb.syncState = 'saving';
+      fbRenderAuthUi();
+      if (fb.syncTimer) clearTimeout(fb.syncTimer);
+      fb.syncTimer = setTimeout(() => {
+        fb.syncTimer = null;
+        fbFlushCampaignToCloud(reason);
+      }, 450);
+    }
+
+    async function fbFlushCampaignToCloud(_reason = 'manual') {
+      if (!fb.db || !fb.user) return;
+      if (fb.syncTimer) { clearTimeout(fb.syncTimer); fb.syncTimer = null; }
+      fb.syncState = 'saving';
+      fbRenderAuthUi();
+      try {
+        const { doc, setDoc } = fb.fs;
+        const uid = fb.user.uid;
+        const now = Date.now();
+        const camp = fb.campaign || fbDefaultCampaignObj();
+        camp.mastery = masteryStore;
+        camp.flags = flagStore;
+        camp.masteredCount = getMasteredCount();
+        camp.totalQuestions = QUESTIONS.length;
+        camp.examVersion = EXAM_PACK.examVersion || '2026.2';
+        camp.updatedAt = now;
+        fb.campaign = camp;
+
+        await setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId()), camp, { merge: true });
+        await fbWriteLeaderboardDoc();
+        fb.syncState = 'saved';
+        fb.lastSyncAt = now;
+        fbRenderAuthUi();
+      } catch (err) {
+        fb.syncState = 'error';
+        fbRenderAuthUi();
+        showToast(`⚠️ Falha ao salvar na nuvem: ${err.message}`);
+      }
+    }
+
+    async function fbRecordCompletedRun(run) {
+      if (!fb.db || !fb.user) return;
+      try {
+        const { doc, setDoc } = fb.fs;
+        const uid = fb.user.uid;
+        const now = Date.now();
+        const camp = fb.campaign || fbDefaultCampaignObj();
+        const prevConq = new Set(camp.conqueredTerrs || []);
+        (run.conqueredTerrs || []).forEach(t => prevConq.add(t));
+
+        camp.mastery = masteryStore;
+        camp.flags = flagStore;
+        camp.masteredCount = getMasteredCount();
+        camp.totalQuestions = QUESTIONS.length;
+        camp.bestScore1000 = Math.max(Number(camp.bestScore1000 || 0), Number(run.score1000 || 0));
+        camp.bestAge = Math.max(Number(camp.bestAge || 1), Number(run.age || 1));
+        camp.totalRuns = Number(camp.totalRuns || 0) + 1;
+        camp.totalXp = Number(camp.totalXp || 0) + Math.max(0, Number(run.xp || 0));
+        camp.conqueredTerrs = Array.from(prevConq);
+        camp.recentRuns = [
+          {
+            mode: run.mode || 'campaign',
+            score1000: Number(run.score1000 || 0),
+            ok: Number(run.ok || 0),
+            total: Number(run.total || 0),
+            xp: Number(run.xp || 0),
+            age: Number(run.age || 1),
+            at: now,
+          },
+          ...(camp.recentRuns || []),
+        ].slice(0, 20);
+        camp.updatedAt = now;
+        fb.campaign = camp;
+
+        if (fb.profile) {
+          fb.profile.totalXp = Number(fb.profile.totalXp || 0) + Math.max(0, Number(run.xp || 0));
+          fb.profile.updatedAt = now;
+        }
+
+        await Promise.all([
+          setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId()), camp, { merge: true }),
+          fb.profile ? setDoc(doc(fb.db, 'users', uid), { totalXp: fb.profile.totalXp, updatedAt: now }, { merge: true }) : Promise.resolve(),
+          fbWriteLeaderboardDoc(),
+        ]);
+        fb.syncState = 'saved';
+        fb.lastSyncAt = now;
+        fbRenderAuthUi();
+      } catch (err) {
+        fb.syncState = 'error';
+        fbRenderAuthUi();
+        showToast(`⚠️ Erro ao gravar resumo no Firestore: ${err.message}`);
+      }
+    }
+
+    async function fbRecordMpMatch(rec) {
+      if (!fb.db || !fb.user || !fb.profile) return;
+      try {
+        const { doc, setDoc } = fb.fs;
+        const uid = fb.user.uid;
+        const now = Date.now();
+        fb.profile.mpMatches = Number(fb.profile.mpMatches || 0) + 1;
+        if (rec.won) fb.profile.mpWins = Number(fb.profile.mpWins || 0) + 1;
+        fb.profile.totalXp = Number(fb.profile.totalXp || 0) + Math.max(0, Number(rec.xp || 0));
+        fb.profile.updatedAt = now;
+        await Promise.all([
+          setDoc(doc(fb.db, 'users', uid), {
+            mpMatches: fb.profile.mpMatches,
+            mpWins: fb.profile.mpWins,
+            totalXp: fb.profile.totalXp,
+            updatedAt: now,
+          }, { merge: true }),
+          fbWriteLeaderboardDoc(),
+        ]);
+        fb.syncState = 'saved';
+        fb.lastSyncAt = now;
+        fbRenderAuthUi();
+      } catch {}
+    }
+
+    async function fbUpdateProfileNameAvatar(name, avatar, silent = false) {
+      if (!fb.db || !fb.user || !fb.profile) return;
+      const cleanName = String(name || '').trim().slice(0, 32) || fb.profile.displayName || 'Comandante';
+      const cleanAv = String(avatar || fb.profile.avatar || '🛡️').slice(0, 8);
+      fb.profile.displayName = cleanName;
+      fb.profile.avatar = cleanAv;
+      fb.profAvatar = cleanAv;
+      mp.playerName = cleanName;
+      mp.playerAvatar = cleanAv;
+      mpSyncProfileInputs();
+      try {
+        const { doc, setDoc } = fb.fs;
+        await Promise.all([
+          setDoc(doc(fb.db, 'users', fb.user.uid), { displayName: cleanName, avatar: cleanAv, updatedAt: Date.now() }, { merge: true }),
+          fbWriteLeaderboardDoc(),
+        ]);
+        fbRenderAuthUi();
+        if (!silent) showToast(`✅ Perfil atualizado na nuvem: ${cleanAv} ${cleanName}`);
+      } catch (err) {
+        if (!silent) showToast(`Erro ao atualizar perfil: ${err.message}`);
+      }
+    }
+
+    async function fbLoadLeaderboard() {
+      const listEl = document.getElementById('auth-rank-list');
+      if (!listEl) return;
+      if (!fb.ready || !fb.db) {
+        listEl.innerHTML = '<div class="rts-scroll-box rounded p-3 text-[#bfa984]">Conectando ao Cloud Firestore...</div>';
+        return;
+      }
+      if (!fb.user) {
+        listEl.innerHTML = '<div class="rts-scroll-box rounded p-3 text-[#fde68a]">🔑 Faça login com sua <strong>Conta Google</strong> ou <strong>E-mail/Senha</strong> na aba <em>Minha Conta</em> para visualizar e participar do Ranking Geral da Equipe!</div>';
+        return;
+      }
+      listEl.innerHTML = '<div class="rts-scroll-box rounded p-3 text-[#93c5fd]">🔄 Carregando Ranking da Equipe no Cloud Firestore...</div>';
+      try {
+        const { collection, query, orderBy, limit, getDocs } = fb.fs;
+        const qRef = query(collection(fb.db, 'leaderboard'), orderBy('bestScore1000', 'desc'), limit(50));
+        const snap = await getDocs(qRef);
+        const rows = snap.docs.map(d => d.data()).sort((a, b) =>
+          (Number(b.bestScore1000 || 0) - Number(a.bestScore1000 || 0)) ||
+          (Number(b.masteredCount || 0) - Number(a.masteredCount || 0)) ||
+          (Number(b.totalXp || 0) - Number(a.totalXp || 0))
+        );
+        fb.leaderboard = rows;
+        if (!rows.length) {
+          listEl.innerHTML = '<div class="rts-scroll-box rounded p-3 text-[#bfa984]">Nenhum comandante ranqueado ainda. Conclua sua primeira campanha para liderar o placar!</div>';
+          return;
+        }
+        const medals = ['🥇', '🥈', '🥉'];
+        listEl.innerHTML = rows.map((r, idx) => {
+          const isMe = fb.user && r.uid === fb.user.uid;
+          const pctMastery = Math.round((Number(r.masteredCount || 0) / Math.max(1, Number(r.totalQuestions || QUESTIONS.length))) * 100);
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-md p-2.5 border ${isMe ? 'bg-[#2a1d11] border-[#f5c762]' : 'bg-[#140e09] border-[#5a4321]'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-base font-mono font-black w-6 text-center shrink-0">${medals[idx] || `#${idx + 1}`}</span>
+                <span class="text-base shrink-0">${escHtml(r.avatar || '🛡️')}</span>
+                <div class="min-w-0">
+                  <div class="font-extrabold text-[#fef3c7] truncate">${escHtml(r.displayName || 'Comandante')} ${isMe ? '<span class="text-[10px] font-mono text-[#86efac]">(você)</span>' : ''}</div>
+                  <div class="text-[10px] font-mono text-[#bfa984]">
+                    📚 ${Number(r.masteredCount || 0)}/${Number(r.totalQuestions || QUESTIONS.length)} (${pctMastery}%) · 🏰 Era ${Number(r.bestAge || 1)} · ⚔️ ${Number(r.mpWins || 0)} vit. MP
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono shrink-0">
+                <div class="text-sm font-black gold-text">${Number(r.bestScore1000 || 0)}/1000</div>
+                <div class="text-[10px] text-[#86efac]">${Number(r.totalXp || 0)} XP</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        listEl.innerHTML = `<div class="rts-scroll-box rounded p-3 text-[#fda4af]">⚠️ Erro ao carregar ranking: ${escHtml(err.message)}</div>`;
+      }
+    }
+
+    function fbRenderSetupStatus() {
+      const box = document.getElementById('fb-setup-status');
+      if (!box) return;
+      const proj = fb.config?.projectId || 'não configurado';
+      const proto = window.location.protocol;
+      const protoOk = proto === 'https:' || proto === 'http:';
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-extrabold text-sm gold-text">🔥 Status da Nuvem Firebase</div>
+          <span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold ${fb.ready ? 'bg-[#0d241b] text-[#86efac] border border-[#34d399]/60' : 'bg-[#3b1219] text-[#fecdd3] border border-[#fb7185]/60'}">
+            ${fb.ready ? '🟢 SDK Online & Conectado' : (fb.initError ? '🔴 Erro de Conexão' : '⏳ Inicializando...')}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono text-[#d6c29f] pt-1">
+          <div>Projeto: <span class="text-[#fde68a] font-bold">${escHtml(proj)}</span></div>
+          <div>Hosting URL: <span class="text-[#93c5fd]">https://${escHtml(proj)}.web.app</span></div>
+          <div>Origem da Config: <span class="text-[#86efac]">${escHtml(fb.configSource)}</span></div>
+          <div>Protocolo Atual: <span class="${protoOk ? 'text-[#86efac]' : 'text-[#fbbf24]'}">${escHtml(proto)} ${protoOk ? '(Google Login OK)' : '(Use HTTPS/localhost p/ Google)'}</span></div>
+        </div>
+        ${fb.initError ? `<div class="text-[11px] text-[#fda4af] pt-1">Detalhe: ${escHtml(fb.initError)}</div>` : ''}
+      `;
+    }
+
+    function fbRenderAuthUi() {
+      const topBtn = document.getElementById('btn-auth');
+      const pill = document.getElementById('auth-fb-pill');
+      const tAv = document.getElementById('title-auth-avatar');
+      const tMain = document.getElementById('title-auth-main');
+      const tSub = document.getElementById('title-auth-sub');
+      const tBtn = document.getElementById('btn-title-auth');
+      const guestView = document.getElementById('auth-guest-view');
+      const userView = document.getElementById('auth-user-view');
+
+      if (pill) {
+        if (fb.ready) {
+          pill.textContent = `🟢 ${fb.config?.projectId || 'Firebase'} · Cloud Firestore`;
+          pill.className = 'px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/70 text-[11px] font-mono text-[#86efac]';
+        } else if (fb.initError) {
+          pill.textContent = '⚠️ Sem conexão Firebase';
+          pill.className = 'px-2 py-0.5 rounded bg-[#3b1219] border border-[#fb7185]/70 text-[11px] font-mono text-[#fecdd3]';
+        } else {
+          pill.textContent = '🔥 Conectando Firebase...';
+        }
+      }
+
+      if (fb.user && fb.profile) {
+        const shortName = (fb.profile.displayName || 'Comandante').split(' ')[0].slice(0, 14);
+        const av = fb.profile.avatar || '🛡️';
+        const syncIcon = fb.syncState === 'saving' ? '🔄' : fb.syncState === 'error' ? '⚠️' : '☁️';
+
+        if (topBtn) {
+          topBtn.textContent = `${av} ${shortName} ${syncIcon}`;
+          topBtn.style.color = fb.syncState === 'error' ? '#fda4af' : '#86efac';
+          topBtn.style.borderColor = fb.syncState === 'error' ? '#fb7185' : '#34d399';
+          topBtn.title = `Conectado como ${fb.profile.displayName} (${fb.profile.email}) · Campanha 100% salva na nuvem`;
+        }
+        if (tAv) tAv.textContent = av;
+        if (tMain) tMain.textContent = `${fb.profile.displayName} · Campanha na Nuvem (${getMasteredCount()}/${QUESTIONS.length} dominadas)`;
+        if (tSub) tSub.textContent = `${fb.profile.email} · Melhor nota: ${fb.campaign?.bestScore1000 || 0}/1000 · ${fb.profile.totalXp || 0} XP`;
+        if (tBtn) tBtn.textContent = '👤 Minha Conta';
+
+        if (guestView) guestView.classList.add('hidden');
+        if (userView) userView.classList.remove('hidden');
+
+        const avBox = document.getElementById('auth-user-avatar-box');
+        if (avBox) {
+          if (fb.profile.photoURL) {
+            avBox.innerHTML = `<img src="${escHtml(fb.profile.photoURL)}" alt="Avatar" class="w-full h-full object-cover" referrerpolicy="no-referrer" />`;
+          } else {
+            avBox.textContent = av;
+          }
+        }
+        const emailEl = document.getElementById('auth-user-email');
+        if (emailEl) emailEl.textContent = fb.profile.email || fb.user.email || '';
+        const provEl = document.getElementById('auth-user-provider');
+        if (provEl) provEl.textContent = fb.profile.provider === 'google.com' ? '🔵 Conta Google' : '📧 E-mail e Senha';
+        const syncEl = document.getElementById('auth-sync-status');
+        if (syncEl) {
+          const ts = fb.lastSyncAt ? new Date(fb.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+          syncEl.textContent = fb.syncState === 'saving'
+            ? '🔄 Salvando no Cloud Firestore...'
+            : fb.syncState === 'error'
+              ? '⚠️ Erro ao sincronizar — clique em Sincronizar'
+              : `☁️ Salvo na nuvem${ts ? ' às ' + ts : ''}`;
+        }
+
+        const profName = document.getElementById('auth-profile-name');
+        if (profName && document.activeElement !== profName) profName.value = fb.profile.displayName || '';
+        document.querySelectorAll('[data-prof-av]').forEach(b => {
+          b.classList.toggle('rts-btn-active', b.getAttribute('data-prof-av') === fb.profAvatar);
+        });
+
+        const campBox = document.getElementById('auth-campaigns-list');
+        if (campBox) {
+          const mastered = getMasteredCount();
+          const pct = Math.round((mastered / Math.max(1, QUESTIONS.length)) * 100);
+          const camp = fb.campaign || fbDefaultCampaignObj();
+          campBox.innerHTML = `
+            <div class="rts-scroll-box rounded-md p-3 border border-[#7c5f2d] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-sm gold-text">⚔️ Google Cloud GAIL · v${escHtml(EXAM_PACK.examVersion || '2026.2')}</div>
+                  <div class="text-[11px] text-[#bfa984]">${mastered}/${QUESTIONS.length} questões dominadas (${pct}%) · Melhor Nota: <strong class="text-[#86efac]">${camp.bestScore1000 || 0}/1000</strong> · Era ${camp.bestAge || 1}</div>
+                </div>
+                <div class="text-right font-mono text-[11px]">
+                  <div class="font-black text-[#fbbf24]">${fb.profile.totalXp || 0} XP</div>
+                  <div class="text-[#93c5fd]">${camp.totalRuns || 0} camp. · ${fb.profile.mpWins || 0}/${fb.profile.mpMatches || 0} MP</div>
+                </div>
+              </div>
+              <div class="h-2 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        const runsBox = document.getElementById('auth-recent-runs');
+        if (runsBox) {
+          const runs = (fb.campaign && fb.campaign.recentRuns) || [];
+          if (!runs.length) {
+            runsBox.textContent = 'Conclua sua primeira Campanha ou Simulado Oficial para registrar seu histórico aqui na nuvem.';
+          } else {
+            runsBox.innerHTML = runs.slice(0, 6).map(r => {
+              const dt = r.at ? new Date(r.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+              const label = r.mode === 'simulado' ? '🎓 Simulado' : r.mode === 'siege' ? '⚡ Cerco 5x' : r.mode === 'review' ? '🛡️ Revisão' : '⚔️ Campanha';
+              return `
+                <div class="flex items-center justify-between gap-2 rounded bg-[#140e09] border border-[#4c3a1d] px-2.5 py-1.5">
+                  <span class="font-bold text-[#fef3c7]">${label} · ${r.ok}/${r.total} acertos</span>
+                  <span class="font-mono text-[#86efac]">${r.score1000}/1000 · +${r.xp} XP · <span class="text-[#a89574]">${dt}</span></span>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      } else {
+        if (topBtn) {
+          topBtn.textContent = fb.demoMode ? '⚠️ Demo (sem salvar)' : '🔑 Entrar';
+          topBtn.style.color = fb.demoMode ? '#fcd34d' : '#93c5fd';
+          topBtn.style.borderColor = fb.demoMode ? '#f59e0b' : '#38bdf8';
+          topBtn.title = 'Entrar com Conta Google ou E-mail/Senha para salvar sua campanha 100% na nuvem';
+        }
+        if (tAv) tAv.textContent = fb.demoMode ? '⚠️' : '☁️';
+        if (tMain) {
+          tMain.textContent = fb.demoMode
+            ? 'Modo Demonstração ativo · Progresso NÃO está sendo salvo'
+            : 'Entre com Google ou E-mail/Senha para iniciar sua campanha na nuvem';
+        }
+        if (tSub) {
+          tSub.textContent = 'Projeto jogodacertificacao · Cada usuário tem sua própria campanha individual no Cloud Firestore.';
+        }
+        if (tBtn) tBtn.textContent = '🔑 Entrar / Criar Conta';
+        if (guestView) guestView.classList.remove('hidden');
+        if (userView) userView.classList.add('hidden');
+      }
+      fbRenderSetupStatus();
+    }
+
+    async function fbSignInGoogle() {
+      if (!fb.ready || !fb.auth) {
+        fbSetFeedback('Firebase ainda está inicializando ou sem conexão com a internet.', 'error');
+        return;
+      }
+      if (window.location.protocol === 'file:') {
+        fbSetFeedback('O login com Conta Google exige abrir via https://jogodacertificacao.web.app ou http://localhost:3000 (não funciona em file://).', 'error');
+        return;
+      }
+      fbSetFeedback('Abrindo janela da Conta Google...', 'info');
+      try {
+        const { GoogleAuthProvider, signInWithPopup } = fb.authMod;
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await signInWithPopup(fb.auth, provider);
+        fbSetFeedback('✅ Autenticado com Google! Carregando sua campanha...', 'ok');
+      } catch (err) {
+        fbSetFeedback(fbFriendlyAuthError(err), 'error');
+      }
+    }
+
+    async function fbHandleEmailSubmit(e) {
+      e.preventDefault();
+      if (!fb.ready || !fb.auth) {
+        fbSetFeedback('Firebase indisponível ou sem conexão com a internet.', 'error');
+        return;
+      }
+      const email = (document.getElementById('auth-input-email')?.value || '').trim();
+      const pass = document.getElementById('auth-input-pass')?.value || '';
+      if (!email || !pass) {
+        fbSetFeedback('Preencha e-mail e senha.', 'error');
+        return;
+      }
+      if (fb.formMode === 'register') {
+        const name = (document.getElementById('auth-input-name')?.value || '').trim();
+        const pass2 = document.getElementById('auth-input-pass2')?.value || '';
+        if (!name) { fbSetFeedback('Informe seu Nome de Comandante.', 'error'); return; }
+        if (pass.length < 6) { fbSetFeedback('A senha precisa ter pelo menos 6 caracteres.', 'error'); return; }
+        if (pass !== pass2) { fbSetFeedback('As duas senhas não conferem.', 'error'); return; }
+        fbSetFeedback('Criando sua conta na nuvem...', 'info');
+        try {
+          const { createUserWithEmailAndPassword, updateProfile } = fb.authMod;
+          const cred = await createUserWithEmailAndPassword(fb.auth, email, pass);
+          await updateProfile(cred.user, { displayName: name.slice(0, 32) });
+          fbSetFeedback('✅ Conta criada! Preparando sua campanha na nuvem...', 'ok');
+        } catch (err) {
+          fbSetFeedback(fbFriendlyAuthError(err), 'error');
+        }
+      } else {
+        fbSetFeedback('Verificando credenciais...', 'info');
+        try {
+          const { signInWithEmailAndPassword } = fb.authMod;
+          await signInWithEmailAndPassword(fb.auth, email, pass);
+          fbSetFeedback('✅ Login aprovado! Carregando sua campanha...', 'ok');
+        } catch (err) {
+          fbSetFeedback(fbFriendlyAuthError(err), 'error');
+        }
+      }
+    }
+
+    async function fbSendResetPassword() {
+      if (!fb.ready || !fb.auth) {
+        fbSetFeedback('Firebase indisponível no momento.', 'error');
+        return;
+      }
+      const email = (document.getElementById('auth-input-email')?.value || '').trim();
+      if (!email) {
+        fbSetFeedback('Digite seu e-mail no campo acima e clique novamente em "Esqueci minha senha".', 'info');
+        document.getElementById('auth-input-email')?.focus();
+        return;
+      }
+      try {
+        const { sendPasswordResetEmail } = fb.authMod;
+        await sendPasswordResetEmail(fb.auth, email);
+        fbSetFeedback(`📧 Link de redefinição de senha enviado para ${email}! Verifique também sua caixa de spam.`, 'ok');
+      } catch (err) {
+        fbSetFeedback(fbFriendlyAuthError(err), 'error');
+      }
+    }
+
+    async function fbSignOut() {
+      if (!fb.auth) return;
+      try {
+        await fbFlushCampaignToCloud('logout');
+        const { signOut } = fb.authMod;
+        await signOut(fb.auth);
+        mpResetRuntime(true);
+        resetCloudStoresInMemory();
+        fb.user = null;
+        fb.profile = null;
+        fb.campaign = null;
+        fb.demoMode = false;
+        state.started = false;
+        document.getElementById('title-overlay')?.classList.remove('hidden');
+        fbRenderAuthUi();
+        updateTopControls();
+        renderHud();
+        mpPingServer(false);
+        showToast('🚪 Você saiu da conta com segurança. Dados limpos da memória.');
+      } catch (err) {
+        showToast(`Erro ao sair: ${err.message}`);
+      }
+    }
+
+    function fbExportBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        projectId: fb.config?.projectId || 'jogodacertificacao',
+        profile: fb.profile,
+        campaign: fb.campaign,
+        mastery: masteryStore,
+        flags: flagStore,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `gail-empires-backup-${(fb.profile?.displayName || 'comandante').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('📥 Backup JSON da sua campanha baixado!');
+    }
+
+    async function fbInit() {
+      const resolved = await fbResolveConfig();
+      fb.config = resolved.config;
+      fb.configSource = resolved.source;
+      fbRenderAuthUi();
+      if (!fbHasValidConfig(fb.config)) {
+        fb.ready = false;
+        fb.initError = 'Nenhuma configuração Firebase definida.';
+        fbRenderAuthUi();
+        return;
+      }
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(`https://www.gstatic.com/firebasejs/${FB_SDK_VER}/firebase-app.js`),
+          import(`https://www.gstatic.com/firebasejs/${FB_SDK_VER}/firebase-auth.js`),
+          import(`https://www.gstatic.com/firebasejs/${FB_SDK_VER}/firebase-firestore.js`),
+        ]);
+        const existing = appMod.getApps ? appMod.getApps() : [];
+        fb.app = existing.length ? existing[0] : appMod.initializeApp(fb.config);
+        fb.auth = authMod.getAuth(fb.app);
+        fb.db = fsMod.getFirestore(fb.app);
+        fb.authMod = authMod;
+        fb.fs = fsMod;
+        fb.ready = true;
+        fb.initError = null;
+        fbRenderAuthUi();
+
+        authMod.onAuthStateChanged(fb.auth, async user => {
+          fb.user = user || null;
+          if (user) {
+            await fbLoadUserCloudData(user);
+          } else {
+            resetCloudStoresInMemory();
+            fb.profile = null;
+            fb.campaign = null;
+            fbRenderAuthUi();
+            updateTopControls();
+            renderHud();
+            mpPingServer(false);
+          }
+        });
+      } catch (err) {
+        fb.ready = false;
+        fb.initError = err?.message || 'Falha ao carregar Firebase SDK';
+        fbRenderAuthUi();
+      }
+    }
+
+    // Wire Firebase Auth & Team Leaderboard Modal controls
+    document.getElementById('btn-auth')?.addEventListener('click', () => openAuthModal('account'));
+    document.getElementById('btn-title-auth')?.addEventListener('click', () => openAuthModal('account'));
+    document.getElementById('btn-title-rank')?.addEventListener('click', () => openAuthModal('rank'));
+    document.getElementById('btn-close-auth')?.addEventListener('click', closeAuthModal);
+    document.getElementById('auth-tab-account')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('account'); });
+    document.getElementById('auth-tab-rank')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('rank'); });
+    document.getElementById('auth-tab-setup')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('setup'); });
+    document.getElementById('btn-auth-google')?.addEventListener('click', fbSignInGoogle);
+    document.getElementById('btn-auth-mode-login')?.addEventListener('click', () => { sfxClick(); fbSetFormMode('login'); });
+    document.getElementById('btn-auth-mode-register')?.addEventListener('click', () => { sfxClick(); fbSetFormMode('register'); });
+    document.getElementById('auth-email-form')?.addEventListener('submit', fbHandleEmailSubmit);
+    document.getElementById('btn-auth-reset')?.addEventListener('click', fbSendResetPassword);
+    document.getElementById('btn-auth-demo')?.addEventListener('click', () => {
+      sfxClick();
+      fb.demoMode = true;
+      closeAuthModal();
+      fbRenderAuthUi();
+      showToast('⚠️ Modo demonstração ativo — seu progresso não será salvo até fazer login.');
+      if (typeof fb.pendingAction === 'function') {
+        const fn = fb.pendingAction;
+        fb.pendingAction = null;
+        fn();
+      }
+    });
+    document.querySelectorAll('[data-auth-av]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        fb.regAvatar = btn.getAttribute('data-auth-av') || '🛡️';
+        document.querySelectorAll('[data-auth-av]').forEach(b => b.classList.toggle('rts-btn-active', b === btn));
+      });
+    });
+    document.querySelectorAll('[data-prof-av]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        fb.profAvatar = btn.getAttribute('data-prof-av') || '🛡️';
+        document.querySelectorAll('[data-prof-av]').forEach(b => b.classList.toggle('rts-btn-active', b === btn));
+      });
+    });
+    document.getElementById('btn-auth-save-profile')?.addEventListener('click', () => {
+      const nameVal = document.getElementById('auth-profile-name')?.value || '';
+      fbUpdateProfileNameAvatar(nameVal, fb.profAvatar, false);
+    });
+    document.getElementById('btn-auth-sync-now')?.addEventListener('click', () => {
+      sfxClick();
+      fbFlushCampaignToCloud('manual').then(() => showToast('☁️ Campanha sincronizada no Cloud Firestore!'));
+    });
+    document.getElementById('btn-auth-export-backup')?.addEventListener('click', fbExportBackupJson);
+    document.getElementById('btn-auth-logout')?.addEventListener('click', fbSignOut);
+    document.getElementById('btn-rank-refresh')?.addEventListener('click', () => { sfxClick(); fbLoadLeaderboard(); });
+    document.getElementById('btn-fb-copy-rules')?.addEventListener('click', () => {
+      mpCopyText(FIRESTORE_RULES_SNIPPET, '📋 firestore.rules copiado! Cole no Firebase Console → Firestore → Regras.');
+    });
+    document.getElementById('btn-fb-save-config')?.addEventListener('click', () => {
+      const parsed = fbParseConfigSnippet(document.getElementById('fb-config-input')?.value || '');
+      if (!parsed) {
+        showToast('Não encontrei apiKey e projectId válidos no texto colado.');
+        return;
+      }
+      try { sessionStorage.setItem(FB_CUSTOM_CFG_KEY, JSON.stringify(parsed)); } catch {}
+      showToast(`🔥 Config aplicada (${parsed.projectId})! Recarregando página...`);
+      setTimeout(() => window.location.reload(), 600);
+    });
+    document.getElementById('btn-fb-clear-config')?.addEventListener('click', () => {
+      try { sessionStorage.removeItem(FB_CUSTOM_CFG_KEY); } catch {}
+      showToast('↩️ Configuração padrão (jogodacertificacao) restaurada! Recarregando...');
+      setTimeout(() => window.location.reload(), 600);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && fb.user && fb.syncTimer) {
+        fbFlushCampaignToCloud('visibility');
+      }
+    });
+
     window.addEventListener('keydown', e => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (!document.getElementById('auth-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeAuthModal();
+        return;
+      }
       if (!document.getElementById('mp-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') closeMpModal();
         return;
@@ -4671,6 +6309,7 @@
 
     hydrateStaticArt();
     mpInitFromUrl();
+    fbInit();
     resizeCanvases();
     renderHud();
     requestAnimationFrame(renderWorld);

@@ -27,6 +27,7 @@ DEFAULT_TEMPLATE = ROOT / "artifacts" / "gail_empires_template.html"
 DEFAULT_OUTPUT = ROOT / "artifacts" / "gail_empires_aoe_preview.html"
 DEFAULT_PACK = ROOT / "content" / "gail-pack.json"
 DEFAULT_CATALOG = ROOT / "content" / "certifications_catalog.json"
+DEFAULT_FIREBASE_CONFIG = ROOT / "content" / "firebase-config.json"
 
 ART_DIR = ROOT / "public" / "assets" / "empires"
 
@@ -47,7 +48,13 @@ def encode_file(path: Path) -> str:
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths: list[Path]) -> None:
+def build(
+    template_path: Path,
+    pack_path: Path,
+    catalog_path: Path,
+    firebase_config_path: Path,
+    output_paths: list[Path],
+) -> None:
     if not template_path.is_file():
         raise FileNotFoundError(f"Missing template file: {template_path}")
     if not pack_path.is_file():
@@ -60,6 +67,7 @@ def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths
     for placeholder in (
         "__EXAM_PACK_JSON__",
         "__CERT_CATALOG_JSON__",
+        "__FIREBASE_CONFIG_JSON__",
         "__ART_ASSETS_B64__",
         "__BGM_AUDIO_B64__",
         "__MASTER_AUDIO_B64__",
@@ -77,6 +85,12 @@ def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths
     catalog_data = json.loads(catalog_path.read_text(encoding="utf-8"))
     cert_count = len(catalog_data.get("certifications", []))
     catalog_json = json.dumps(catalog_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    if firebase_config_path.is_file():
+        fb_data = json.loads(firebase_config_path.read_text(encoding="utf-8"))
+    else:
+        fb_data = {}
+    fb_json = json.dumps(fb_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     art_files = sorted(ART_DIR.glob("*.webp"))
     if len(art_files) < 25:
@@ -117,6 +131,7 @@ def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths
     html = (
         template.replace("__EXAM_PACK_JSON__", pack_json, 1)
         .replace("__CERT_CATALOG_JSON__", catalog_json, 1)
+        .replace("__FIREBASE_CONFIG_JSON__", fb_json, 1)
         .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
@@ -131,9 +146,11 @@ def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths
         out_path.write_text(html, encoding="utf-8")
         print(f"Wrote {out_path} ({out_path.stat().st_size / (1024 * 1024):.2f} MB)")
 
+    fb_label = fb_data.get("projectId") or "template (aguardando config)"
     print(
         f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
         f"({q_count} questions) + Multi-Cert Catalog ({cert_count} tracks) + "
+        f"Firebase ({fb_label}) + "
         f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
@@ -142,10 +159,11 @@ def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with exam pack, catalog, art & audio.")
+    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with exam pack, catalog, Firebase, art & audio.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="Path to HTML template.")
     parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Path to versioned exam pack JSON.")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG, help="Path to multi-vendor certifications catalog JSON.")
+    parser.add_argument("--firebase-config", type=Path, default=DEFAULT_FIREBASE_CONFIG, help="Path to public Firebase Web config JSON.")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="Primary output HTML path.")
     parser.add_argument(
         "--extra-out",
@@ -157,7 +175,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     outputs = [args.out, *args.extra_out]
-    build(args.template, args.pack, args.catalog, outputs)
+    build(args.template, args.pack, args.catalog, args.firebase_config, outputs)
     return 0
 
 
