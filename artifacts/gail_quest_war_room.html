@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAIL Quest — War Room (Preview Jogável)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0,0,0); }
+      15% { transform: translate3d(-8px,4px,0) rotate(-0.3deg); }
+      30% { transform: translate3d(8px,-4px,0) rotate(0.3deg); }
+      45% { transform: translate3d(-6px,2px,0); }
+      65% { transform: translate3d(5px,-2px,0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes routeFlow {
+      to { stroke-dashoffset: -44; }
+    }
+    @keyframes dmgFloat {
+      0% { opacity: 0; transform: translate3d(0,12px,0) scale(0.85); }
+      20% { opacity: 1; transform: translate3d(0,-6px,0) scale(1.1); }
+      75% { opacity: 1; transform: translate3d(0,-22px,0) scale(1); }
+      100% { opacity: 0; transform: translate3d(0,-34px,0) scale(0.95); }
+    }
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes crisisPulse {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.65; }
+    }
+    .shake-fx { animation: screenShake 0.42s ease-out both; }
+    .float-fx { animation: floatSlow 3.2s ease-in-out infinite; }
+    .route-fx { animation: routeFlow 1.8s linear infinite; }
+    .dmg-float { animation: dmgFloat 1.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .card-pop { animation: cardPop 0.24s cubic-bezier(0.16,1,0.3,1) both; }
+    .crisis-vignette { animation: crisisPulse 1.5s ease-in-out infinite; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .shard { transition: transform 0.65s cubic-bezier(0.16,1,0.3,1), opacity 0.65s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // 1. REAL GAIL DATA (7 ISLANDS, 4 OFFICIAL SECTIONS, 14 AUTHENTIC QUESTIONS)
+    // =========================================================================
+    const ISLANDS = [
+      { id: 'fundamentos', num: 1, name: 'Ilha da Gênese', short: 'Fundamentos ML', boss: 'Autômato de Dados Brutos', sec: 1, weight: 30, mult: 1.30, col: '#0EA5E9', x: 110, y: 270, brief: 'Lembre na prova: Rótulo = Supervisionado; Sem rótulo = Não Supervisionado; Recompensa e erro = Reforço. Ciclo de ML começa sempre em Ingestão e Preparação!' },
+      { id: 'modelos', num: 2, name: 'Pico das Quimeras', short: 'Modelos & Mídia', boss: 'Quimera das Alucinações', sec: 1, weight: 30, mult: 1.30, col: '#F472B6', x: 245, y: 120, brief: 'Fato inventado com confiança = Alucinação! Foto fotorrealista por texto = Imagen (Difusão). Vídeo por prompt = Veo. Pesos abertos = Gemma.' },
+      { id: 'prompts_workspace', num: 3, name: 'Oráculo dos Prompts', short: 'Prompts & AI Studio', boss: 'Oráculo Zero-Shot', sec: 3, weight: 20, mult: 1.20, col: '#F59E0B', x: 390, y: 275, brief: 'Temperatura 0 é gelo previsível; alta é fogo criativo. Zero-Shot significa zero exemplos no prompt!' },
+      { id: 'rag_embasamento', num: 4, name: 'Porto das Âncoras', short: 'RAG & NotebookLM', boss: 'Espectro da Desatualização', sec: 3, weight: 20, mult: 1.20, col: '#10B981', x: 525, y: 115, brief: 'Dados novos sem retreinar o modelo = RAG! Analisar múltiplos PDFs extensos e gerar sínteses = NotebookLM!' },
+      { id: 'agentes', num: 5, name: 'Cidadela Autônoma', short: 'Agentes de IA', boss: 'Arconte Multiagente', sec: 2, weight: 35, mult: 1.35, col: '#EC4899', x: 665, y: 270, brief: 'Seção 2 vale 35%! Agente = Modelo de Fundação + Loop de Raciocínio + Ferramentas. Código na IDE = Agente de Código / Code Assist.' },
+      { id: 'cloud_mlops', num: 6, name: 'Núcleo de Tensores', short: 'Vertex AI & TPUs', boss: 'Colosso Vertex', sec: 2, weight: 35, mult: 1.35, col: '#3B82F6', x: 805, y: 120, brief: 'Plataforma unificada de ML = Vertex AI. Cálculos paralelos de matriz/tensor = Hardware especializado (GPUs/TPUs).' },
+      { id: 'etica_seguranca', num: 7, name: 'Fortaleza SAIF', short: 'Ética & Segurança', boss: 'Sentinela SAIF', sec: 4, weight: 15, mult: 1.15, col: '#14B8A6', x: 945, y: 245, brief: 'Falta de transparência = IA Explicável. Mitigar viés em crédito/RH = Dados diversos + Auditorias regulares. Segurança de IA = SAIF!' },
+    ];
+    const ISLAND_BY_ID = Object.fromEntries(ISLANDS.map(i => [i.id, i]));
+
+    const AVATARS = [
+      { id: 'paladino', name: 'Paladino Neural', role: 'Fundamentos & IA', col: '#38BDF8', glyph: '🛡️' },
+      { id: 'arquiteta', name: 'Arquiteta Quântica', role: 'Modelos Gemini', col: '#34D399', glyph: '⚛️' },
+      { id: 'arcanista', name: 'Arcanista de Prompts', role: 'AI Studio & RAG', col: '#F59E0B', glyph: '✨' },
+      { id: 'estrategista', name: 'Estrategista Vertex', role: 'Líder de Agentes', col: '#10B981', glyph: '🧭' },
+      { id: 'guardia', name: 'Guardiã SAIF', role: 'Ética & Compliance', col: '#14B8A6', glyph: '⚖️' },
+      { id: 'tensor', name: 'Guardião TPU', role: 'Cloud & MLOps', col: '#FB923C', glyph: '⚡' },
+    ];
+
+    const METERS_META = [
+      { key: 'ethics', label: 'Ética & SAIF', short: 'SAIF', col: '#14B8A6' },
+      { key: 'finops', label: 'FinOps & Escala', short: 'FinOps', col: '#F59E0B' },
+      { key: 'velocity', label: 'Velocidade', short: 'Entrega', col: '#0EA5E9' },
+      { key: 'accuracy', label: 'Precisão', short: 'Precisão', col: '#10B981' },
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 'q3', cat: 'fundamentos', req: 1, primary: 'accuracy', secondary: 'velocity', dept: 'ENGENHARIA DE DADOS',
+        prompt: 'Um robô com inteligência artificial aprende as rotas ideais para a entrega de encomendas em uma cidade. A empresa recebe avaliações positivas por entregas rápidas dentro do prazo e negativas por atrasos ou falhas. Com esse feedback, o robô aprimora a navegação. Que tipo de machine learning está sendo usado para treinar o robô?',
+        hint: 'Observe o mecanismo de "avaliações positivas e negativas" guiando o comportamento por tentativa e erro.',
+        exp: 'No aprendizado por reforço, um agente interage com o ambiente e recebe recompensas (avaliações positivas) e penalidades (avaliações negativas), ajustando suas ações para maximizar recompensas ao longo do tempo.',
+        opts: [
+          { id: 'a', t: 'Aprendizado supervisionado', ok: false, wr: 'Exige dados previamente rotulados com a saída correta para cada entrada. Aqui o robô aprende por tentativa e erro.' },
+          { id: 'b', t: 'Aprendizado profundo', ok: false, wr: 'Redes neurais podem ser a técnica interna, mas o paradigma baseado em recompensas e penalidades é outro.' },
+          { id: 'c', t: 'Aprendizado não supervisionado', ok: false, wr: 'Busca padrões em dados sem rótulos e sem feedback direcionado.' },
+          { id: 'd', t: 'Aprendizado por reforço', ok: true }
+        ],
+        monster: { name: 'Sabotador de Rotas Cegas', ep: 'Ladrão de Entregas Urbanas', risk: 'Quer impedir o robô de aprender com avaliações positivas e negativas.', move: 'Choque de Recompensa por Reforço', quote: '“Maldito feedback! O robô aprendeu a rota perfeita!”', col: '#38BDF8', fx: 'thunder_tensor', emoji: '🤖' },
+        mn: { id: 'rl', title: 'Robô com Biscoito & Choque (Reforço)', trig: 'Aprender interagindo com o ambiente via feedback/recompensa → Reforço', img: 'Robô ganhando estrelas (+100) ao acertar a rota e choque quando atrasa.', hook: 'Pense no robô: tentativa, erro, recompensa e penalidade no ambiente? Aprendizado por Reforço!', sig: 'neural_spark', col: '#38BDF8' }
+      },
+      {
+        id: 'q39', cat: 'fundamentos', req: 1, primary: 'finops', secondary: 'accuracy', dept: 'CICLO DE VIDA ML',
+        prompt: 'Organize as etapas do ciclo de vida do ML na ordem correta.',
+        hint: 'Pense na ordem cronológica natural: primeiro os dados, depois o treino, depois colocar no ar e por fim manter.',
+        exp: 'A sequência lógica do ciclo de ML parte da preparação dos dados, segue para o treinamento do algoritmo, passa pela implantação em produção e continua com o gerenciamento/monitoramento.',
+        opts: [
+          { id: 'a', t: 'Treinamento de modelo > ingestão e preparação de dados > implantação de modelo > gerenciamento de modelo', ok: false, wr: 'Não é possível treinar um modelo antes de ingerir e preparar os dados.' },
+          { id: 'b', t: 'Ingestão e preparação de dados > treinamento de modelo > gerenciamento de modelo > implantação de modelo', ok: false, wr: 'O modelo precisa primeiro ser implantado em produção para depois ser gerenciado.' },
+          { id: 'c', t: 'Treinamento de modelo > implantação de modelo > gerenciamento de modelo > ingestão e preparação de dados', ok: false, wr: 'A ingestão e preparação de dados inicia o ciclo, não o encerra.' },
+          { id: 'd', t: 'Ingestão e preparação de dados > treinamento de modelo > implantação de modelo > gerenciamento de modelo', ok: true }
+        ],
+        monster: { name: 'Colosso de Dados Brutos', ep: 'Guardião do Ciclo de ML', risk: 'Desorganiza a ordem sagrada entre preparação, treino, deploy e gestão.', move: 'Esteira Alquímica de ML', quote: '“Meus blocos de dados brutos foram limpos, treinados e implantados!”', col: '#0EA5E9', fx: 'crystal_laser', emoji: '⚙️' },
+        mn: { id: 'ml_pipe', title: 'Esteira Alquímica (Ciclo de ML)', trig: '1. Ingestão/Preparação → 2. Treinamento → 3. Implantação → 4. Gerenciamento', img: 'Minério lavado (Preparação), fundido (Treino), entregue (Deploy) e afiado (Gestão).', hook: 'Decore a sequência do ciclo de ML: primeiro Ingestão e Preparação, depois Treino, Implantação e Gerenciamento!', sig: 'cloud_reactor', col: '#38BDF8' }
+      },
+      {
+        id: 'q11', cat: 'modelos', req: 1, primary: 'accuracy', secondary: 'ethics', dept: 'CONFIABILIDADE DE MODELOS',
+        prompt: 'Um analista de negócios consulta um modelo de IA generativa para saber a receita trimestral de uma pequena startup que entrou recentemente no mercado. O modelo apresenta com segurança um valor específico de receita e até menciona um suposto comunicado de imprensa. Após investigar, o analista descobre que não existe tal comunicado. Isso é exemplo de qual limitação?',
+        hint: 'Como chamamos quando a IA "inventa" com convicção um dado ou referência que não existe?',
+        exp: 'Alucinações ocorrem quando modelos geram afirmações convincentes e gramaticalmente plausíveis, porém factualmente falsas ou inventadas por falta de verificação em fontes reais.',
+        opts: [
+          { id: 'a', t: 'Viés', ok: false, wr: 'Viés refere-se a desequilíbrios dos dados de treino, não à invenção de fatos inexistentes.' },
+          { id: 'b', t: 'Limite de conhecimento', ok: false, wr: 'Limite de conhecimento explica não saber fatos recentes; o ato de fabricar dados falsos com confiança é Alucinação.' },
+          { id: 'c', t: 'Dependência de dados', ok: false, wr: 'Não nomeia o fenômeno específico de inventar citações e valores falsos.' },
+          { id: 'd', t: 'Alucinações', ok: true }
+        ],
+        monster: { name: 'Bobo da Miragem Financeira', ep: 'Falsificador de Comunicados', risk: 'Inventa receitas trimestrais e notícias que nunca existiram com convicção.', move: 'Dissipador de Alucinações', quote: '“Minha receita inventada virou fumaça! Era pura Alucinação!”', col: '#F472B6', fx: 'prism_flash', emoji: '🎭' },
+        mn: { id: 'hallucination', title: 'Miragem no Deserto (Alucinação)', trig: 'IA inventa fatos, receitas ou comunicados com confiança → Alucinação', img: 'Dragão Quimera soprando fumaça que forma um castelo falso no ar.', hook: 'Alerta de prova: IA inventou um fato com cara de verdade absoluta? Isso é Alucinação! Combata com Embasamento e RAG.', sig: 'mirage_glitch', col: '#F472B6' }
+      },
+      {
+        id: 'q5', cat: 'modelos', req: 1, primary: 'velocity', secondary: 'finops', dept: 'MÍDIA GENERATIVA',
+        prompt: 'Uma agência de publicidade precisa criar rapidamente diversas imagens fotorrealistas a partir de textos para campanhas de clientes porque as sessões de fotos tradicionais são muito lentas e caras. Qual modelo de fundação do Google ela deve usar?',
+        hint: 'Associe cada modelo do Google à sua mídia principal: Veo = vídeo, Gemma = aberto, e qual é focado em imagem?',
+        exp: 'O Imagen é o modelo avançado de difusão texto-para-imagem do Google, projetado especificamente para gerar imagens fotorrealistas de alta fidelidade a partir de descrições textuais.',
+        opts: [
+          { id: 'a', t: 'Gemini', ok: false, wr: 'Gemini é multimodal de propósito geral, mas o modelo especializado em geração fotorrealista de imagens é outro.' },
+          { id: 'b', t: 'Gemma', ok: false, wr: 'Gemma é a família leve de pesos abertos para texto e código.' },
+          { id: 'c', t: 'Veo', ok: false, wr: 'Veo gera vídeos dinâmicos, não fotografias estáticas.' },
+          { id: 'd', t: 'Imagen', ok: true }
+        ],
+        monster: { name: 'Barão do Estúdio Lento', ep: 'Cobrador de Ensaios Caros', risk: 'Trava campanhas publicitárias com sessões fotográficas demoradas.', move: 'Flash Fotorrealista do Imagen', quote: '“Minhas lentes antigas! O Imagen gerou fotos perfeitas só com texto!”', col: '#F472B6', fx: 'prism_flash', emoji: '📸' },
+        mn: { id: 'imagen', title: 'Prisma Fotográfico (Imagen)', trig: 'Gerar imagens fotorrealistas a partir de texto → Imagen (Difusão)', img: 'Névoa de pixels coloridos se condensando em foto de estúdio 8K.', hook: 'Atalho de prova: texto virando foto de estúdio? Imagen com modelo de difusão!', sig: 'prism_shimmer', col: '#F472B6' }
+      },
+      {
+        id: 'q78', cat: 'prompts_workspace', req: 1, primary: 'velocity', secondary: 'accuracy', dept: 'ENGENHARIA DE PROMPTS',
+        prompt: 'Qual parâmetro no Google AI Studio você ajustaria para controlar a aleatoriedade e a criatividade da saída do Gemini?',
+        hint: 'Qual parâmetro tem nome emprestado da termodinâmica para medir "agitação/aleatoriedade"?',
+        exp: 'A Temperatura regula o quão previsível ou criativa será a seleção dos próximos tokens: valores próximos de 0 produzem respostas diretas e determinísticas; valores mais altos aumentam diversidade e criatividade.',
+        opts: [
+          { id: 'a', t: 'Configurações de segurança', ok: false, wr: 'Controlam limiares de bloqueio de conteúdo nocivo, não criatividade.' },
+          { id: 'b', t: 'Contagem de tokens', ok: false, wr: 'Controla o comprimento máximo de entrada/saída, não aleatoriedade.' },
+          { id: 'c', t: 'Temperatura', ok: true },
+          { id: 'd', t: 'Comprimento da saída', ok: false, wr: 'Limita o tamanho do texto sem mudar o grau de previsibilidade.' }
+        ],
+        monster: { name: 'Feiticeiro Térmico Instável', ep: 'Sabotador do AI Studio', risk: 'Mistura parâmetros de saída e descontrola a criatividade do modelo.', move: 'Supernova Térmica do Oráculo', quote: '“Calibraram minha Temperatura com precisão cirúrgica!”', col: '#F59E0B', fx: 'thermal_nova', emoji: '🌡️' },
+        mn: { id: 'temp', title: 'Termômetro de Fogo & Gelo (Temperatura)', trig: 'Controlar aleatoriedade e criatividade no AI Studio → Temperatura', img: 'Frio (0.0) = robô previsível; Quente (1.0) = chama criativa.', hook: 'Lembre do termômetro: Temperatura zero é gelo previsível; Temperatura alta é fogo criativo!', sig: 'neural_spark', col: '#FB923C' }
+      },
+      {
+        id: 'q66', cat: 'prompts_workspace', req: 1, primary: 'velocity', secondary: 'accuracy', dept: 'ENGENHARIA DE PROMPTS',
+        prompt: 'Qual técnica de comando depende inteiramente do conhecimento preexistente do modelo de fundação, sem exemplos fornecidos?',
+        hint: '"Sem exemplos fornecidos" = zero exemplos = zero-...',
+        exp: 'Em um comando zero-shot ("zero exemplos"), o modelo recebe apenas a instrução direta e resolve a tarefa usando exclusivamente seu conhecimento pré-treinado.',
+        opts: [
+          { id: 'a', t: 'Comandos de poucos disparos (few-shot)', ok: false, wr: 'Few-shot inclui vários exemplos de entrada/saída no prompt.' },
+          { id: 'b', t: 'Comando zero-shot', ok: true },
+          { id: 'c', t: 'Comando de vários disparos (many-shot)', ok: false, wr: 'Fornece dezenas de exemplos prévios no contexto.' },
+          { id: 'd', t: 'Comando one-shot', ok: false, wr: 'Fornece exatamente um exemplo de referência.' }
+        ],
+        monster: { name: 'Oráculo da Ambiguidade', ep: 'Confusor de Técnicas de Prompt', risk: 'Faz o time confundir Zero-Shot, One-Shot e Few-Shot na prova.', move: 'Disparo Direto Zero-Shot', quote: '“Acertou no alvo de primeira sem precisar de nenhum exemplo!”', col: '#F59E0B', fx: 'thermal_nova', emoji: '🎯' },
+        mn: { id: 'zeroshot', title: 'Alvo Direto (Zero-Shot)', trig: 'Zero-shot = ZERO exemplos no prompt; One-shot = 1; Few-shot = vários', img: 'Arqueiro acertando o alvo no primeiro tiro usando só a instrução.', hook: 'Grave na mente: Zero-Shot é zero exemplos! Comando de Papel veste a máscara da persona e define o tom!', sig: 'prism_shimmer', col: '#FBBF24' }
+      },
+      {
+        id: 'q10', cat: 'rag_embasamento', req: 1, primary: 'accuracy', secondary: 'finops', dept: 'CONHECIMENTO CORPORATIVO',
+        prompt: 'O chatbot de IA de uma empresa de software tem dificuldades para responder às perguntas dos clientes sobre recursos lançados recentemente porque essas informações não constam nos dados de treinamento originais. A empresa quer que o chatbot use a documentação mais recente sem treinar o modelo novamente. Qual técnica deve ser usada?',
+        hint: 'A chave está em buscar informações em uma fonte externa atualizada antes de gerar a resposta.',
+        exp: 'A RAG permite que o modelo consulte uma base externa (como a documentação atualizada) no momento da pergunta e use esses trechos recuperados para responder com precisão, sem retreinamento.',
+        opts: [
+          { id: 'a', t: 'Ajuste de detalhes (fine-tuning)', ok: false, wr: 'Exige retreinar o modelo com novos dados, sendo mais custoso e contrariando o requisito.' },
+          { id: 'b', t: 'Engenharia de comando', ok: false, wr: 'Apenas mudar o prompt não conecta o modelo a uma base externa dinâmica.' },
+          { id: 'c', t: 'Geração aumentada por recuperação (RAG)', ok: true },
+          { id: 'd', t: 'Human-in-the-loop (HITL)', ok: false, wr: 'Envolve revisão humana, mas não consulta automaticamente a documentação recente.' }
+        ],
+        monster: { name: 'Golem do Manual Desatualizado', ep: 'Congelado no Treino Original', risk: 'Responde informações velhas porque não consulta a documentação nova.', move: 'Arpão Dourado da RAG', quote: '“A RAG buscou a documentação nova sem nem precisar me retreinar!”', col: '#10B981', fx: 'golden_anchor', emoji: '📚' },
+        mn: { id: 'rag', title: 'Gancho Buscador de Livros (RAG)', trig: 'Consultar documentação recente SEM retreinar o modelo → RAG', img: 'Cérebro da IA lançando um gancho dourado até a estante de manuais novos.', hook: 'Regra de ouro da prova: precisa de dados recentes sem gastar retreinando o modelo? Puxe o gancho do RAG!', sig: 'anchor_lock', col: '#34D399' }
+      },
+      {
+        id: 'q7', cat: 'rag_embasamento', req: 1, primary: 'accuracy', secondary: 'velocity', dept: 'PESQUISA & SÍNTESE',
+        prompt: 'A equipe de pesquisa de uma empresa de consultoria precisa analisar diversos relatórios e documentos extensos para identificar tendências importantes e fazer recomendações aos clientes, conectando informações de diferentes fontes e organizando ideias. Qual produto do Google Cloud deve ser usado?',
+        hint: 'A equipe precisa carregar vários relatórios, fazer perguntas baseadas neles e organizar notas de pesquisa.',
+        exp: 'O Gemini Notebook (NotebookLM) é um caderno assistido por IA fundamentado nas fontes carregadas pelo usuário, ideal para sintetizar relatórios extensos e manter rastreabilidade das citações.',
+        opts: [
+          { id: 'a', t: 'Gemini Notebook (NotebookLM)', ok: true },
+          { id: 'b', t: 'App do Gemini', ok: false, wr: 'Assistente geral sem o espaço dedicado de caderno com múltiplas fontes rastreáveis.' },
+          { id: 'c', t: 'Vertex AI para Pesquisa', ok: false, wr: 'Voltado a embutir busca em apps corporativos, não caderno interativo de síntese.' },
+          { id: 'd', t: 'Gemini para Google Workspace', ok: false, wr: 'Auxilia em Docs/Drive, mas não oferece o ambiente cruzado de pesquisa com citações.' }
+        ],
+        monster: { name: 'Monstro da Pilha de Relatórios', ep: 'Soterrador de Consultores', risk: 'Esconde tendências em dezenas de PDFs longos e desconexos.', move: 'Feixe Sintetizador do NotebookLM', quote: '“Meus relatórios gigantes foram conectados e resumidos em segundos!”', col: '#10B981', fx: 'golden_anchor', emoji: '🔍' },
+        mn: { id: 'notebooklm', title: 'Grimório com Lupa (NotebookLM)', trig: 'Cruzar múltiplos relatórios extensos do usuário e gerar sínteses → NotebookLM', img: 'Caderno místico onde uma lupa holográfica conecta 10 PDFs com fios de luz.', hook: 'Cruzando vários PDFs e relatórios longos para sintetizar ideias? Abra o NotebookLM!', sig: 'anchor_lock', col: '#34D399' }
+      },
+      {
+        id: 'q4', cat: 'agentes', req: 1, primary: 'velocity', secondary: 'finops', dept: 'OPERAÇÕES AUTÔNOMAS',
+        prompt: 'Uma empresa quer usar IA generativa para automatizar fluxos de trabalho complexos e melhorar a tomada de decisões em diversos departamentos. Qual é a principal função de um agente de IA em um sistema de IA generativa?',
+        hint: 'Diferente de um modelo passivo ou de um banco de dados, um agente "observa, raciocina e age".',
+        exp: 'Agentes de IA generativa combinam modelos de fundação, loop de raciocínio e ferramentas para observar o ambiente, analisar informações e executar ações autônomas em direção a uma meta.',
+        opts: [
+          { id: 'a', t: 'Fornecer a capacidade computacional necessária para o treinamento de modelos', ok: false, wr: 'Isso é papel da camada de infraestrutura (GPUs/TPUs).' },
+          { id: 'b', t: 'Servir apenas como interface do usuário para conversar com modelos', ok: false, wr: 'A essência do agente é raciocinar e agir com ferramentas, muito além de ser uma tela.' },
+          { id: 'c', t: 'Ser um sistema inteligente capaz de analisar, usar ferramentas e tomar decisões para atingir objetivos', ok: true },
+          { id: 'd', t: 'Servir como local central de armazenamento de dados', ok: false, wr: 'Armazenamento é função de bancos de dados; o agente usa esses dados como ferramenta.' }
+        ],
+        monster: { name: 'Autômato Passivo Sem Ação', ep: 'Estátua da Inércia', risk: 'Acha que IA é só tela ou banco de dados, incapaz de usar ferramentas.', move: 'Lâmina do Agente Autônomo', quote: '“Ele analisa, usa ferramentas e decide sozinho?! Fui destruído!”', col: '#EC4899', fx: 'clockwork_slash', emoji: '🦾' },
+        mn: { id: 'agent_loop', title: 'Cérebro + Loop + Mãos (Agentes)', trig: 'Agente = Modelo de Fundação + Loop de Raciocínio + Ferramentas', img: 'Arconte com cérebro que gira em loop (Observa → Pensa → Age) usando ferramentas.', hook: 'Ritmo da prova — Agente tem três peças: Cérebro de Fundação, Loop de Raciocínio e Ferramentas nas mãos!', sig: 'agent_pulse', col: '#F472B6' }
+      },
+      {
+        id: 'q20', cat: 'agentes', req: 1, primary: 'velocity', secondary: 'accuracy', dept: 'ENGENHARIA DE SOFTWARE',
+        prompt: 'Uma empresa de software tem desenvolvedores que precisam escrever, revisar, depurar e gerar código utilizando descrições em linguagem natural usando IA generativa. Que tipo de agente é esse?',
+        hint: 'Observe as quatro ações do enunciado: escrever, revisar, depurar e gerar código.',
+        exp: 'Agentes de código (como o Gemini Code Assist) auxiliam desenvolvedores em todo o ciclo de programação: escrever funções, revisar PRs, depurar erros e explicar trechos a partir de linguagem natural.',
+        opts: [
+          { id: 'a', t: 'Agente de análise de dados', ok: false, wr: 'Foca em consultar bancos e métricas numéricas, não em depurar código-fonte.' },
+          { id: 'b', t: 'Agente de fluxo de trabalho', ok: false, wr: 'Orquestra automações entre sistemas empresariais, não programação na IDE.' },
+          { id: 'c', t: 'Agente de dados', ok: false, wr: 'Trabalha sobre conjuntos de dados corporativos, não sobre código-fonte.' },
+          { id: 'd', t: 'Agente de código', ok: true }
+        ],
+        monster: { name: 'Sentinela do Bug Infinito', ep: 'Sabotador de Deploys', risk: 'Atrasa o time de engenharia sem assistência inteligente na IDE.', move: 'Feixe Depurador Code Assist', quote: '“Meus bugs foram depurados e revisados em segundos!”', col: '#38BDF8', fx: 'clockwork_slash', emoji: '💻' },
+        mn: { id: 'code_assist', title: 'Varinha de Código (Code Assist)', trig: 'Escrever, revisar e depurar código em equipe → Agente de Código / Code Assist', img: 'Mago copiloto ao lado do dev consertando bugs com feixes de código.', hook: 'Acelerar, revisar e depurar código na IDE da equipe? Gemini Code Assist!', sig: 'agent_pulse', col: '#38BDF8' }
+      },
+      {
+        id: 'q9', cat: 'cloud_mlops', req: 1, primary: 'finops', secondary: 'velocity', dept: 'CLOUD & MLOPS',
+        prompt: 'Uma empresa de tecnologia tem equipes separadas que usam diferentes ferramentas para projetos de machine learning, o que gera retrabalho e problemas de escalabilidade. Ela precisa de uma plataforma central para gerenciar desenvolvimento, implantação e monitoramento de IA. Qual produto do Google Cloud deve ser usado?',
+        hint: 'Qual é a plataforma unificada de ponta a ponta para times de Ciência de Dados e ML no Google Cloud?',
+        exp: 'A Vertex AI é a plataforma unificada de ML e IA generativa do Google Cloud, reunindo preparação de dados, treinamento, avaliação, implantação e monitoramento em um só lugar.',
+        opts: [
+          { id: 'a', t: 'Cloud Functions', ok: false, wr: 'Executa código serverless por evento, mas não gerencia o ciclo de ML.' },
+          { id: 'b', t: 'Vertex AI', ok: true },
+          { id: 'c', t: 'Gemini Enterprise', ok: false, wr: 'Foca em agentes corporativos para colaboradores, não engenharia de ML.' },
+          { id: 'd', t: 'BigQuery', ok: false, wr: 'Data warehouse analítico; armazena dados mas não gerencia todo o pipeline de ML.' }
+        ],
+        monster: { name: 'Quimera das Ferramentas Fragmentadas', ep: 'Gerador de Retrabalho em ML', risk: 'Separa equipes em ferramentas incompatíveis e sem escala.', move: 'Trovão Unificado da Vertex AI', quote: '“Desenvolvimento, implantação e monitoramento em uma só plataforma?! Adeus!”', col: '#3B82F6', fx: 'thunder_tensor', emoji: '🏛️' },
+        mn: { id: 'vertex', title: 'Cidadela Vertex AI', trig: 'Plataforma unificada de ML = Vertex AI; Catálogo = Model Garden; Sem código = AutoML', img: 'Cidadela central onde todos os times constroem e monitoram modelos juntos.', hook: 'Mapa do Google Cloud: plataforma unificada é Vertex AI, catálogo de modelos é Model Garden e sem código é AutoML!', sig: 'cloud_reactor', col: '#60A5FA' }
+      },
+      {
+        id: 'q62', cat: 'cloud_mlops', req: 1, primary: 'finops', secondary: 'velocity', dept: 'INFRAESTRUTURA & TPUs',
+        prompt: 'Uma equipe de machine learning está provisionando recursos de computação para acelerar cálculos de matriz e operações de tensor multidimensional durante o treinamento de modelos profundos. Quais componentes de computação ela deve selecionar para computação paralela?',
+        hint: 'Pense em GPUs e TPUs — que categoria de hardware eles representam?',
+        exp: 'GPUs e TPUs são processadores de hardware especializados projetados para executar milhares de multiplicações de matrizes e tensores em paralelo, acelerando drasticamente treino e inferência.',
+        opts: [
+          { id: 'a', t: 'Protocolos de rede para conectar sistemas distribuídos.', ok: false, wr: 'Interligam nós, mas não executam cálculos paralelos de tensores.' },
+          { id: 'b', t: 'Aplicativos de software para gerenciar modelos de machine learning.', ok: false, wr: 'Coordenam experimentos, mas não fornecem aceleração física matricial.' },
+          { id: 'c', t: 'Processadores de hardware especializados para computação paralela.', ok: true },
+          { id: 'd', t: 'Dispositivos de armazenamento para guardar dados de treinamento.', ok: false, wr: 'Armazenam arquivos; o cálculo paralelo depende de aceleradores (GPUs/TPUs).' }
+        ],
+        monster: { name: 'Behemoth do Gargalo de Tensores', ep: 'Esmagador de Pipelines', risk: 'Trava o treinamento por falta de aceleração paralela de matrizes.', move: 'Sobrecarga Paralela de TPUs', quote: '“O processamento paralelo em TPUs derreteu minha couraça!”', col: '#3B82F6', fx: 'thunder_tensor', emoji: '⚡' },
+        mn: { id: 'tpu', title: 'Reator de Tensores (GPUs & TPUs)', trig: 'Cálculos de matriz/tensor paralelos = Hardware especializado (GPUs/TPUs)', img: 'Núcleo elétrico de TPUs triturando milhares de matrizes simultaneamente.', hook: 'Falou em cálculo massivo de tensores e escala de hardware? Camada de Infraestrutura com GPUs e TPUs!', sig: 'cloud_reactor', col: '#3B82F6' }
+      },
+      {
+        id: 'q1', cat: 'etica_seguranca', req: 1, primary: 'ethics', secondary: 'accuracy', dept: 'CISO & IA RESPONSÁVEL',
+        prompt: 'Um departamento de recursos humanos implementa um modelo de IA generativa para analisar currículos. Os recrutadores percebem que a IA ignora sistematicamente alguns candidatos qualificados, mas não fornece nenhuma explicação para as exclusões. A empresa precisa resolver essa falta de transparência. O que deve ser feito?',
+        hint: 'O problema central citado no cenário é a falta de transparência sobre como o modelo decide.',
+        exp: 'A IA explicável torna os processos de tomada de decisão transparentes e compreensíveis, permitindo que o RH entenda quais fatores foram usados para classificar ou excluir candidatos.',
+        opts: [
+          { id: 'a', t: 'Coletar um conjunto de dados maior e mais diversificado', ok: false, wr: 'Ajuda na acurácia/viés, mas não explica por que cada candidato foi excluído.' },
+          { id: 'b', t: 'Ajustar (fine-tuning) o modelo de IA generativa', ok: false, wr: 'Otimiza a tarefa, mas mantém o raciocínio como uma caixa-preta opaca.' },
+          { id: 'c', t: 'Implementar políticas de IA generativa explicáveis', ok: true },
+          { id: 'd', t: 'Desenvolver apenas avaliações de equidade', ok: false, wr: 'Identificam vieses, mas não revelam o motivo específico de cada decisão.' }
+        ],
+        monster: { name: 'Mímico da Caixa-Preta do RH', ep: 'Engolidor de Currículos Opaco', risk: 'Esconde critérios de triagem e exclui candidatos no escuro.', move: 'Raio de Cristal da IA Explicável', quote: '“NÃÃÃO! Meus critérios ocultos ficaram 100% transparentes!”', col: '#2DD4BF', fx: 'crystal_laser', emoji: '💎' },
+        mn: { id: 'xai', title: 'Cristal Transparente (IA Explicável)', trig: 'Falta de transparência ou não saber POR QUE a IA decidiu → IA Explicável', img: 'Caixa-preta virando cristal transparente onde se vê cada engrenagem.', hook: 'Guarde para a prova: não sabe por que a IA tomou aquela decisão? Abra a caixa-preta com IA Explicável!', sig: 'shield_bell', col: '#2DD4BF' }
+      },
+      {
+        id: 'q52', cat: 'etica_seguranca', req: 2, primary: 'ethics', secondary: 'accuracy', dept: 'CISO & COMPLIANCE SAIF',
+        prompt: 'Você está desenvolvendo um sistema de avaliação de solicitações de empréstimo com IA. Quais etapas você seguiria para garantir que seu sistema seja desenvolvido de forma responsável? Selecione duas opções.',
+        hint: 'Pense em uma ação preventiva nos dados e em uma ação contínua após entrar em produção.',
+        exp: 'Equidade em crédito exige duas frentes contínuas: dados de treinamento representativos para evitar vieses iniciais e auditorias regulares pós-implantação para detectar desvios ao longo do tempo.',
+        opts: [
+          { id: 'a', t: 'Treinar o modelo com ampla variedade de candidatos, garantindo representação demográfica e socioeconômica.', ok: true },
+          { id: 'b', t: 'Priorizar velocidade e eficiência em vez de imparcialidade e transparência.', ok: false, wr: 'Sacrificar imparcialidade gera discriminação e riscos regulatórios graves.' },
+          { id: 'c', t: 'Implantar o modelo sem supervisão humana, confiando cegamente nas decisões.', ok: false, wr: 'Decisões sensíveis de crédito exigem revisão humana (HITL) e verificação.' },
+          { id: 'd', t: 'Fazer auditorias regulares do desempenho do modelo para identificar e mitigar vieses ao longo do tempo.', ok: true },
+          { id: 'e', t: 'Usar um modelo complexo de caixa-preta sem explicabilidade.', ok: false, wr: 'Impede justificar negativas de crédito e dificulta detectar injustiças.' }
+        ],
+        monster: { name: 'Gárgula da Balança Viciada', ep: 'Amplificador de Desigualdades', risk: 'Inclina decisões de crédito com dados enviesados e foge de auditorias.', move: 'Martelo Dourado da Equidade', quote: '“Dados diversos e auditorias regulares quebraram meu viés!”', col: '#14B8A6', fx: 'justice_hammer', emoji: '⚖️' },
+        mn: { id: 'fairness', title: 'Balança da Equidade (Mitigação de Viés)', trig: 'Evitar injustiças em crédito/RH → Dados diversos + Auditorias regulares', img: 'Balança dourada equilibrando grupos diversos sob auditoria contínua.', hook: 'Para vencer o viés em crédito ou RH na prova: dados diversos no treino e auditorias regulares!', sig: 'shield_bell', col: '#2DD4BF' }
+      }
+    ];
+    const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+    // =========================================================================
+    // 2. WEB AUDIO STUDIO SYNTH + PT-BR SPOKEN EXAM MEMORY PILLS
+    // =========================================================================
+    let actx = null;
+    function getCtx() {
+      if (!actx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) actx = new AC();
+      }
+      if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+      return actx;
+    }
+    function tone(freq, start, dur, type = 'sine', peak = 0.075, endFreq = null) {
+      const ctx = getCtx();
+      if (!ctx || state.mutedFx) return;
+      const now = ctx.currentTime + start;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
+      g.gain.setValueAtTime(0.0008, now);
+      g.gain.exponentialRampToValueAtTime(peak, now + Math.min(0.02, dur * 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+    function sfxClick() { tone(620, 0, 0.055, 'triangle', 0.04, 860); }
+    function sfxOverclock(on) {
+      if (on) { tone(240, 0, 0.16, 'sawtooth', 0.045, 520); tone(523.25, 0.07, 0.15, 'triangle', 0.06, 784); }
+      else { tone(440, 0, 0.11, 'triangle', 0.04, 260); }
+    }
+    function sfxHit(isCrit, streak) {
+      const p = Math.pow(2, Math.min(7, Math.max(0, streak - 1)) / 12);
+      if (isCrit) {
+        tone(150, 0, 0.26, 'sawtooth', 0.085, 55);
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f * Math.min(1.25, p), 0.03 + i * 0.045, 0.32, i % 2 ? 'sine' : 'triangle', 0.068));
+      } else {
+        tone(196 * Math.min(1.3, p), 0, 0.18, 'triangle', 0.055);
+        [523.25, 659.25, 783.99].forEach((f, i) => tone(f * p, i * 0.055, 0.22, 'sine', 0.075));
+      }
+    }
+    function sfxShield() {
+      tone(440, 0, 0.18, 'triangle', 0.08, 660);
+      tone(880, 0.06, 0.26, 'sine', 0.065, 1174.66);
+    }
+    function sfxWrong(danger) {
+      if (danger) {
+        tone(280, 0, 0.2, 'sawtooth', 0.07, 170);
+        tone(392, 0.16, 0.22, 'sawtooth', 0.065, 260);
+        tone(140, 0.04, 0.34, 'triangle', 0.07, 90);
+      } else {
+        tone(220, 0, 0.25, 'sawtooth', 0.065, 138);
+        tone(164.8, 0.08, 0.24, 'triangle', 0.055, 110);
+      }
+    }
+    function sfxVictory() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.08, 0.42, i === 4 ? 'triangle' : 'sine', 0.08));
+      tone(261.63, 0.08, 0.55, 'triangle', 0.06);
+    }
+    function sfxMnemonic(sig) {
+      if (sig === 'anchor_lock') { tone(196, 0, 0.22, 'triangle', 0.09, 131); tone(523.25, 0.1, 0.22, 'sine', 0.06); tone(784, 0.18, 0.26, 'sine', 0.065); }
+      else if (sig === 'mirage_glitch') { tone(740, 0, 0.18, 'sine', 0.06, 494); tone(698, 0.1, 0.22, 'triangle', 0.055, 392); }
+      else if (sig === 'shield_bell') { tone(587.3, 0, 0.32, 'sine', 0.07); tone(880, 0.05, 0.34, 'triangle', 0.05); tone(1174.7, 0.12, 0.3, 'sine', 0.04); }
+      else if (sig === 'agent_pulse') { tone(392, 0, 0.1, 'triangle', 0.065); tone(493.9, 0.09, 0.1, 'triangle', 0.065); tone(659.3, 0.18, 0.18, 'sine', 0.07); }
+      else if (sig === 'prism_shimmer') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.045, 0.24, 'sine', 0.05)); }
+      else if (sig === 'cloud_reactor') { tone(146.8, 0, 0.25, 'sawtooth', 0.045, 220); tone(440, 0.08, 0.22, 'triangle', 0.06, 659.3); }
+      else { tone(440, 0, 0.12, 'sine', 0.06); tone(659.3, 0.09, 0.22, 'sine', 0.065); }
+    }
+
+    let speechGen = 0;
+    function stopVoice() {
+      speechGen += 1;
+      state.speakingId = null;
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
+    }
+    function speakPill(id, text, sig, onDone) {
+      stopVoice();
+      const myGen = speechGen;
+      state.speakingId = id;
+      sfxMnemonic(sig);
+      updateVoiceButtons();
+      setTimeout(() => {
+        if (myGen !== speechGen) return;
+        if (!('speechSynthesis' in window)) {
+          state.speakingId = null;
+          updateVoiceButtons();
+          if (onDone) onDone();
+          return;
+        }
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'pt-BR';
+          u.rate = 1.04;
+          const voices = window.speechSynthesis.getVoices();
+          const pt = voices.find(v => v.lang.toLowerCase().startsWith('pt-br')) || voices.find(v => v.lang.toLowerCase().startsWith('pt'));
+          if (pt) u.voice = pt;
+          u.onend = () => {
+            if (myGen !== speechGen) return;
+            state.speakingId = null;
+            updateVoiceButtons();
+            if (onDone) onDone();
+          };
+          u.onerror = () => {
+            if (myGen !== speechGen) return;
+            state.speakingId = null;
+            updateVoiceButtons();
+            if (onDone) onDone();
+          };
+          window.speechSynthesis.speak(u);
+        } catch {
+          state.speakingId = null;
+          updateVoiceButtons();
+          if (onDone) onDone();
+        }
+      }, 260);
+    }
+    function updateVoiceButtons() {
+      document.querySelectorAll('[data-pill-btn]').forEach(el => {
+        const pid = el.getAttribute('data-pill-btn');
+        const active = state.speakingId === pid;
+        el.textContent = active ? '■ Parar Pílula de Áudio' : '🔊 Ouvir Lembrete de Prova';
+      });
+    }
+
+    // =========================================================================
+    // 3. 60FPS CANVAS PARTICLE + BEAM + SHOCKWAVE VFX ENGINE
+    // =========================================================================
+    let particles = [], waves = [], beams = [], flash = { a: 0, col: '#fff' }, vfxRaf = null;
+    function triggerCanvasVfx(kind, col) {
+      const canvas = document.getElementById('vfx-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width || 800, h = rect.height || 160;
+      const hx = w * 0.16, hy = h * 0.5, bx = w * 0.84, by = h * 0.5;
+      const spawn = (ox, oy, n, cols, spd, shape, grav = 0.11) => {
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = spd[0] + Math.random() * (spd[1] - spd[0]);
+          particles.push({
+            x: ox + (Math.random() - 0.5) * 14, y: oy + (Math.random() - 0.5) * 14,
+            vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (shape === 'confetti' ? 3 : 0.5),
+            sz: shape === 'shard' ? 4 + Math.random() * 5 : 2.5 + Math.random() * 4,
+            a: 1, decay: shape === 'confetti' ? 0.012 : 0.022 + Math.random() * 0.015,
+            col: cols[i % cols.length], shape, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25, g: grav
+          });
+        }
+      };
+
+      if (kind === 'crit') {
+        flash = { a: 0.42, col: '#FBBF24' };
+        beams.push({ fx: hx, fy: hy, tx: bx, ty: by, a: 1, col: '#FBBF24', w: 15, jag: false });
+        beams.push({ fx: hx, fy: hy, tx: bx, ty: by, a: 0.95, col: '#FFFFFF', w: 5, jag: true });
+        waves.push({ x: bx, y: by, r: 10, max: 145, a: 1, col: '#FBBF24', lw: 7 });
+        waves.push({ x: bx, y: by, r: 6, max: 95, a: 0.9, col: '#34D399', lw: 4 });
+        spawn(bx, by, 70, ['#FBBF24', '#34D399', '#FFFFFF', '#FB923C', col], [3, 11], 'spark');
+        spawn(bx, by, 18, ['#FBBF24', '#FFFFFF'], [2.5, 7], 'shard', 0.16);
+      } else if (kind === 'hit') {
+        flash = { a: 0.25, col: col || '#34D399' };
+        beams.push({ fx: hx, fy: hy, tx: bx, ty: by, a: 1, col: col || '#38BDF8', w: 10, jag: false });
+        waves.push({ x: bx, y: by, r: 12, max: 110, a: 0.95, col: col || '#34D399', lw: 5 });
+        spawn(bx, by, 44, [col || '#34D399', '#FBBF24', '#FFFFFF', '#38BDF8'], [2.2, 8.2], 'spark');
+        spawn(bx, by, 12, [col || '#34D399', '#F59E0B'], [1.8, 5.8], 'shard', 0.15);
+      } else if (kind === 'shield') {
+        flash = { a: 0.24, col: '#38BDF8' };
+        const sx = w * 0.29;
+        beams.push({ fx: bx, fy: by, tx: sx, ty: hy, a: 0.95, col: '#38BDF8', w: 9, jag: true });
+        waves.push({ x: sx, y: hy, r: 14, max: 90, a: 0.95, col: '#38BDF8', lw: 6 });
+        spawn(sx, hy, 38, ['#38BDF8', '#7DD3FC', '#FFFFFF'], [2, 7], 'shard', 0.08);
+      } else if (kind === 'counter') {
+        flash = { a: 0.34, col: '#F43F5E' };
+        beams.push({ fx: bx, fy: by, tx: hx, ty: hy, a: 1, col: '#F43F5E', w: 11, jag: true });
+        waves.push({ x: hx, y: hy, r: 12, max: 105, a: 0.95, col: '#F43F5E', lw: 6 });
+        spawn(hx, hy, 42, ['#F43F5E', '#FB7185', '#F97316', '#FFFFFF'], [2, 7.8], 'spark', 0.14);
+      } else if (kind === 'victory') {
+        flash = { a: 0.28, col: '#FBBF24' };
+        spawn(w * 0.5, h * 0.4, 85, ['#FBBF24', '#34D399', '#38BDF8', '#FB923C', '#FFFFFF'], [2.5, 9], 'confetti', 0.15);
+      }
+
+      if (vfxRaf) return;
+      const tick = () => {
+        const c = document.getElementById('vfx-canvas');
+        if (!c) { vfxRaf = null; return; }
+        const cx = c.getContext('2d');
+        const r = c.getBoundingClientRect();
+        cx.clearRect(0, 0, r.width, r.height);
+        if (flash.a > 0.01) {
+          cx.save(); cx.globalAlpha = flash.a; cx.fillStyle = flash.col; cx.fillRect(0, 0, r.width, r.height); cx.restore();
+          flash.a *= 0.82;
+        }
+        cx.save();
+        cx.globalCompositeOperation = 'lighter';
+        beams = beams.filter(b => b.a > 0.03);
+        for (const b of beams) {
+          cx.beginPath(); cx.moveTo(b.fx, b.fy);
+          if (b.jag) {
+            for (let s = 1; s < 7; s++) {
+              const t = s / 7;
+              cx.lineTo(b.fx + (b.tx - b.fx) * t, b.fy + (b.ty - b.fy) * t + (Math.random() - 0.5) * 32);
+            }
+          } else {
+            cx.quadraticCurveTo((b.fx + b.tx) / 2, Math.min(b.fy, b.ty) - 24, b.tx, b.ty);
+          }
+          cx.lineTo(b.tx, b.ty);
+          cx.strokeStyle = b.col; cx.lineWidth = b.w * b.a; cx.lineCap = 'round';
+          cx.globalAlpha = b.a; cx.shadowColor = b.col; cx.shadowBlur = 16; cx.stroke();
+          b.a *= 0.85;
+        }
+        waves = waves.filter(sw => sw.a > 0.03);
+        for (const sw of waves) {
+          cx.beginPath(); cx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          cx.strokeStyle = sw.col; cx.lineWidth = Math.max(1, sw.lw * sw.a);
+          cx.globalAlpha = sw.a; cx.shadowColor = sw.col; cx.shadowBlur = 12; cx.stroke();
+          sw.r += (sw.max - sw.r) * 0.22; sw.a *= 0.88;
+        }
+        particles = particles.filter(p => p.a > 0.02);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy = p.vy * 0.96 + p.g; p.rot += p.vr; p.a -= p.decay;
+          cx.save(); cx.globalAlpha = Math.max(0, p.a); cx.translate(p.x, p.y); cx.rotate(p.rot);
+          cx.fillStyle = p.col; cx.shadowColor = p.col; cx.shadowBlur = p.shape === 'confetti' ? 3 : 9;
+          if (p.shape === 'spark') cx.fillRect(-p.sz * 1.4, -p.sz * 0.35, p.sz * 2.8, p.sz * 0.7);
+          else if (p.shape === 'shard') {
+            cx.beginPath(); cx.moveTo(0, -p.sz); cx.lineTo(p.sz * 0.8, p.sz * 0.6); cx.lineTo(-p.sz * 0.7, p.sz * 0.8); cx.closePath(); cx.fill();
+          } else cx.fillRect(-p.sz, -p.sz * 0.45, p.sz * 2, p.sz * 0.9);
+          cx.restore();
+        }
+        cx.restore();
+        if (particles.length || waves.length || beams.length || flash.a > 0.015) vfxRaf = requestAnimationFrame(tick);
+        else { cx.clearRect(0, 0, r.width, r.height); vfxRaf = null; }
+      };
+      vfxRaf = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 4. GAME STATE
+    // =========================================================================
+    const state = {
+      screen: 'home', // 'home' | 'playing' | 'summary'
+      homeTab: 'map', // 'map' | 'modes' | 'grimoire'
+      playerName: 'Comandante',
+      avatarId: 'estrategista',
+      selectedIsland: 'fundamentos',
+      mutedFx: false,
+      autoVoice: true,
+      speakingId: null,
+      radioPlaying: false,
+      radioIdx: 0,
+      masteredIds: [],
+      missedIds: [],
+      // Active run
+      mode: 'full', // 'full' | 'island' | 'daily' | 'exam' | 'review'
+      qIds: [],
+      idx: 0,
+      selectedOpts: [],
+      usedHint: false,
+      overclock: false,
+      submitted: null,
+      fxPhase: 'idle', // 'idle' | 'hit' | 'crit' | 'shield' | 'counter'
+      lastDelta: null,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      hearts: 3,
+      shields: 1,
+      meters: { ethics: 68, finops: 68, velocity: 68, accuracy: 68 },
+      answers: [],
+      ticker: [],
+      briefingOpen: false,
+      examTimerSec: 0,
+      examTimerHandle: null,
+      isFullscreen: false,
+      fsNotice: '',
+    };
+
+    function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+    function getMult(s) { return s >= 10 ? 3 : s >= 7 ? 2.5 : s >= 4 ? 2 : s >= 2 ? 1.5 : 1; }
+    function avgMeters(m) { return Math.round((m.ethics + m.finops + m.velocity + m.accuracy) / 4); }
+    function computeWeightedScore(qIds, answers) {
+      const weights = { 1: 30, 2: 35, 3: 20, 4: 15 };
+      let activeW = 0, rawPts = 0;
+      const bySec = [1, 2, 3, 4].map(sec => {
+        const secIds = qIds.filter(id => ISLAND_BY_ID[Q_BY_ID[id].cat].sec === sec);
+        const ans = answers.filter(a => secIds.includes(a.id));
+        const ok = ans.filter(a => a.ok).length;
+        if (ans.length > 0) activeW += weights[sec];
+        const acc = ans.length ? ok / ans.length : 0;
+        const pts = Math.round(acc * weights[sec] * 10);
+        rawPts += pts;
+        return { sec, weight: weights[sec], answered: ans.length, ok, accPct: Math.round(acc * 100), pts, max: weights[sec] * 10 };
+      });
+      const total = activeW > 0 ? Math.round((rawPts / (activeW * 10)) * 1000) : 0;
+      return { total, sections: bySec };
+    }
+    function getVerdict(meters, weighted) {
+      const avg = avgMeters(meters);
+      const low = Math.min(meters.ethics, meters.finops, meters.velocity, meters.accuracy);
+      if (weighted >= 850 && avg >= 78 && low >= 50) return { badge: 'SELO DIAMANTE · C-LEVEL READY', title: 'Aprovado com Distinção em Auditoria Global', col: '#10B981', desc: 'Equilíbrio exemplar entre governança SAIF, FinOps, agilidade e precisão técnica.' };
+      if (weighted >= 700 && avg >= 62 && low >= 38) return { badge: 'SELO OURO · OPERAÇÃO RESILIENTE', title: 'Liderança Aprovada para Escala em Produção', col: '#F59E0B', desc: 'Nota acima da meta oficial (700) com os 4 pilares do War Room sob controle!' };
+      if (weighted >= 500 && low >= 30) return { badge: 'SELO PRATA · COM RESSALVAS', title: 'Operação Estável — Reforce Pilares Críticos', col: '#0EA5E9', desc: 'Continuidade preservada, mas revise os erros e ouça as Pílulas Sonoras antes da prova.' };
+      return { badge: 'ALERTA VERMELHO · AUDITORIA', title: 'Crise de Governança Detectada no War Room', col: '#F43F5E', desc: 'Decisões incorretas expuseram a empresa a riscos de alucinação, custo ou compliance.' };
+    }
+
+    function clearExamClock() {
+      if (state.examTimerHandle) { clearInterval(state.examTimerHandle); state.examTimerHandle = null; }
+    }
+
+    function startRun(mode, qIds, showBrief = false) {
+      stopVoice();
+      state.radioPlaying = false;
+      clearExamClock();
+      state.mode = mode;
+      state.qIds = qIds;
+      state.idx = 0;
+      state.selectedOpts = [];
+      state.usedHint = false;
+      state.overclock = false;
+      state.submitted = null;
+      state.fxPhase = 'idle';
+      state.lastDelta = null;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.hearts = 3;
+      state.shields = 1;
+      state.meters = { ethics: 68, finops: 68, velocity: 68, accuracy: 68 };
+      state.answers = [];
+      state.ticker = [];
+      state.briefingOpen = showBrief && mode !== 'exam' && mode !== 'daily';
+      state.screen = 'playing';
+
+      if (mode === 'exam') {
+        state.examTimerSec = 15 * 60; // 15 min sprint for 14 questions
+        state.examTimerHandle = setInterval(() => {
+          state.examTimerSec = Math.max(0, state.examTimerSec - 1);
+          const el = document.getElementById('exam-clock');
+          if (el) {
+            const m = String(Math.floor(state.examTimerSec / 60)).padStart(2, '0');
+            const s = String(state.examTimerSec % 60).padStart(2, '0');
+            el.textContent = `${m}:${s}`;
+          }
+          if (state.examTimerSec === 0) finishRun();
+        }, 1000);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function finishRun() {
+      clearExamClock();
+      stopVoice();
+      state.screen = 'summary';
+      sfxVictory();
+      render();
+      setTimeout(() => {
+        const ws = computeWeightedScore(state.qIds, state.answers);
+        if (ws.total >= 700) triggerCanvasVfx('victory', '#FBBF24');
+      }, 120);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitDecision() {
+      const q = Q_BY_ID[state.qIds[state.idx]];
+      if (!q || state.submitted || state.selectedOpts.length !== q.req) return;
+      const isExam = state.mode === 'exam';
+      const oc = !isExam && state.overclock;
+      const correctIds = q.opts.filter(o => o.ok).map(o => o.id).sort();
+      const chosen = [...state.selectedOpts].sort();
+      const isCorrect = chosen.length === correctIds.length && chosen.every((v, i) => v === correctIds[i]);
+
+      let pts = 0;
+      const isl = ISLAND_BY_ID[q.cat];
+      let shieldBlocked = false;
+      let banner = '';
+      let fxKind = 'hit';
+
+      if (isCorrect) {
+        const mult = getMult(state.streak);
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        pts = Math.round((q.req > 1 ? 150 : 100) * mult * isl.mult * (state.usedHint ? 0.7 : 1) * (oc ? 1.8 : 1));
+        state.score += pts;
+        if (state.streak % 3 === 0 && state.shields < 2) state.shields += 1;
+        if (!state.masteredIds.includes(q.id)) state.masteredIds.push(q.id);
+        state.missedIds = state.missedIds.filter(id => id !== q.id);
+        fxKind = oc ? 'crit' : 'hit';
+        banner = oc
+          ? `GOLPE EXECUTIVO CRÍTICO (2x)! ${q.monster.name} neutralizado com ${q.monster.move}!`
+          : `AMEAÇA CONTIDA! ${q.monster.name} destruído com ${q.monster.move}!`;
+      } else {
+        if (!state.missedIds.includes(q.id)) state.missedIds.push(q.id);
+        if (!isExam && state.shields > 0 && !oc) {
+          shieldBlocked = true;
+          state.shields -= 1;
+          fxKind = 'shield';
+          banner = `ESCUDO AEGIS! Contra-ataque de ${q.monster.name} refletido — combo e KPIs protegidos!`;
+        } else {
+          const loss = oc ? 2 : 1;
+          state.streak = 0;
+          if (state.hearts > loss) state.hearts -= loss;
+          else { state.hearts = 3; state.shields = 1; }
+          fxKind = 'counter';
+          banner = oc
+            ? `OVERCLOCK FALHOU (-2 ♥)! ${q.monster.name} atingiu os KPIs da empresa!`
+            : `${q.monster.name} contra-atacou! Ouça a Pílula de Memória abaixo para nunca mais errar!`;
+        }
+      }
+
+      const delta = { ethics: 0, finops: 0, velocity: 0, accuracy: 0 };
+      const pName = METERS_META.find(m => m.key === q.primary)?.short || 'KPI';
+      const sName = METERS_META.find(m => m.key === q.secondary)?.short || 'KPI';
+      let impactTxt = 'KPIs protegidos (0%)';
+      if (isCorrect) {
+        const g1 = oc ? 11 : 6, g2 = oc ? 5 : 3;
+        delta[q.primary] = g1; delta[q.secondary] = g2;
+        impactTxt = `+${g1}% ${pName} · +${g2}% ${sName}`;
+      } else if (!shieldBlocked) {
+        const l1 = oc ? -18 : -11, l2 = oc ? -7 : -4;
+        delta[q.primary] = l1; delta[q.secondary] = l2;
+        impactTxt = `${l1}% ${pName} · ${l2}% ${sName}`;
+      }
+      for (const k of ['ethics', 'finops', 'velocity', 'accuracy']) state.meters[k] = clamp(state.meters[k] + delta[k]);
+      const anyDanger = Object.values(state.meters).some(v => v <= 38);
+
+      state.ticker.unshift({
+        severity: isCorrect ? 'ok' : shieldBlocked ? 'shield' : 'bad',
+        headline: banner,
+        impact: impactTxt
+      });
+      state.lastDelta = delta;
+      state.fxPhase = fxKind;
+      state.submitted = { id: q.id, ok: isCorrect, pts, selected: chosen, banner, impact: impactTxt, oc };
+      state.answers.push(state.submitted);
+
+      if (!isExam) {
+        if (isCorrect) sfxHit(oc, state.streak);
+        else if (shieldBlocked) sfxShield();
+        else sfxWrong(anyDanger);
+      } else {
+        sfxClick();
+      }
+
+      render();
+
+      if (!isExam) {
+        requestAnimationFrame(() => triggerCanvasVfx(fxKind, q.monster.col));
+        if (state.autoVoice) {
+          setTimeout(() => {
+            if (state.screen === 'playing' && state.submitted && state.submitted.id === q.id) {
+              speakPill(q.mn.id, q.mn.hook, q.mn.sig);
+            }
+          }, 420);
+        }
+      } else {
+        setTimeout(() => nextTurn(), 220);
+      }
+    }
+
+    function nextTurn() {
+      stopVoice();
+      if (state.idx + 1 >= state.qIds.length) {
+        finishRun();
+        return;
+      }
+      const prevCat = Q_BY_ID[state.qIds[state.idx]].cat;
+      state.idx += 1;
+      const nextCat = Q_BY_ID[state.qIds[state.idx]].cat;
+      state.selectedOpts = [];
+      state.usedHint = false;
+      state.overclock = false;
+      state.submitted = null;
+      state.fxPhase = 'idle';
+      state.lastDelta = null;
+      if (state.mode === 'full' && nextCat !== prevCat) {
+        state.briefingOpen = true;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleRadio() {
+      if (state.radioPlaying) {
+        state.radioPlaying = false;
+        stopVoice();
+        render();
+        return;
+      }
+      state.radioPlaying = true;
+      state.radioIdx = 0;
+      playRadioStep(0);
+    }
+    function playRadioStep(i) {
+      if (!state.radioPlaying) return;
+      if (i >= QUESTIONS.length) { state.radioPlaying = false; stopVoice(); render(); return; }
+      state.radioIdx = i;
+      render();
+      const q = QUESTIONS[i];
+      speakPill('radio_' + q.mn.id, q.mn.hook, q.mn.sig, () => {
+        if (state.radioPlaying) setTimeout(() => playRadioStep(i + 1), 650);
+      });
+    }
+
+    function downloadPngCard() {
+      const ws = computeWeightedScore(state.qIds, state.answers);
+      const v = getVerdict(state.meters, ws.total);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1100; canvas.height = 560;
+      const c = canvas.getContext('2d');
+      c.fillStyle = '#0B1220'; c.fillRect(0, 0, 1100, 560);
+      c.strokeStyle = v.col; c.lineWidth = 6; c.strokeRect(20, 20, 1060, 520);
+      c.fillStyle = v.col; c.font = 'bold 22px monospace';
+      c.fillText(`GAIL QUEST · WAR ROOM  |  ${v.badge}`, 60, 82);
+      c.fillStyle = '#F8FAFC'; c.font = 'bold 46px sans-serif';
+      c.fillText(`${ws.total >= 700 ? 'Mestre GAIL' : 'Comandante'} ${state.playerName}`, 60, 152);
+      c.fillStyle = '#94A3B8'; c.font = '24px sans-serif';
+      c.fillText(v.title, 60, 196);
+      c.fillStyle = '#111A2E'; c.fillRect(60, 235, 310, 165);
+      c.fillStyle = '#94A3B8'; c.font = 'bold 16px monospace'; c.fillText('NOTA PONDERADA GAIL', 85, 275);
+      c.fillStyle = ws.total >= 700 ? '#34D399' : '#FBBF24'; c.font = 'bold 58px monospace';
+      c.fillText(`${ws.total}/1000`, 85, 355);
+      METERS_META.forEach((m, i) => {
+        const mx = 405 + (i % 2) * 320, my = 235 + Math.floor(i / 2) * 90, val = state.meters[m.key];
+        c.fillStyle = '#111A2E'; c.fillRect(mx, my, 295, 72);
+        c.fillStyle = '#E2E8F0'; c.font = 'bold 16px sans-serif'; c.fillText(m.label, mx + 18, my + 28);
+        c.fillStyle = val <= 38 ? '#F43F5E' : m.col; c.font = 'bold 20px monospace'; c.fillText(`${val}%`, mx + 225, my + 30);
+        c.fillStyle = '#1E293B'; c.fillRect(mx + 18, my + 44, 255, 11);
+        c.fillStyle = val <= 38 ? '#F43F5E' : m.col; c.fillRect(mx + 18, my + 44, Math.round(val * 2.55), 11);
+      });
+      const ok = state.answers.filter(a => a.ok).length;
+      c.fillStyle = '#E2E8F0'; c.font = 'bold 20px monospace';
+      c.fillText(`Precisão: ${Math.round((ok / Math.max(1, state.answers.length)) * 100)}% (${ok}/${state.answers.length}) · XP: ${state.score} · Combo: ${state.bestStreak}x`, 60, 475);
+      const a = document.createElement('a');
+      a.download = `gail-war-room-${state.playerName.toLowerCase().replace(/\s+/g, '-')}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    async function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      try {
+        if (active) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          state.isFullscreen = false;
+          state.fsNotice = '';
+        } else if (docEl.requestFullscreen) {
+          await docEl.requestFullscreen();
+          state.isFullscreen = true;
+          state.fsNotice = '';
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+          state.isFullscreen = true;
+          state.fsNotice = '';
+        } else {
+          state.fsNotice = 'Seu navegador/painel não libera tela cheia direta aqui. Clique em "⬇️ Baixar .html" para abrir em tela cheia numa aba própria (F11).';
+        }
+      } catch {
+        state.fsNotice = 'O painel lateral bloqueia tela cheia automática. Clique em "⬇️ Baixar .html" para abrir em uma aba cheia no seu navegador (e compartilhar com o time).';
+      }
+      render();
+    }
+
+    function downloadStandaloneHtml() {
+      const cs = getComputedStyle(document.documentElement);
+      const pick = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+      const clone = document.documentElement.cloneNode(true);
+      const appNode = clone.querySelector('#app');
+      if (appNode) appNode.innerHTML = '';
+      clone.querySelector('#standalone-theme')?.remove();
+      const head = clone.querySelector('head');
+      if (head) {
+        const st = document.createElement('style');
+        st.id = 'standalone-theme';
+        st.textContent = [
+          'html {',
+          `  --background: ${pick('--background', '#0B1220')};`,
+          `  --card: ${pick('--card', '#111A2E')};`,
+          `  --border: ${pick('--border', '#24324A')};`,
+          `  --card-border: ${pick('--card-border', '#24324A')};`,
+          `  --foreground: ${pick('--foreground', '#F8FAFC')};`,
+          `  --muted-foreground: ${pick('--muted-foreground', '#94A3B8')};`,
+          `  --primary: ${pick('--primary', '#F59E0B')};`,
+          '  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;',
+          '}'
+        ].join('\n');
+        head.appendChild(st);
+      }
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gail-quest-war-room.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      state.fsNotice = 'Arquivo gail-quest-war-room.html baixado! Dê duplo clique nele para jogar em tela cheia no seu navegador.';
+      render();
+    }
+
+    // =========================================================================
+    // 5. RENDER ENGINE
+    // =========================================================================
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderHeader() {
+      const av = AVATARS.find(a => a.id === state.avatarId) || AVATARS[0];
+      return `
+        <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+          <div class="mx-auto max-w-6xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <button data-nav="home" class="inline-flex items-center gap-2 font-bold text-base tracking-tight cursor-pointer">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-slate-950 font-black text-xs">GQ</span>
+              <span class="text-[var(--foreground)]">GAIL Quest</span>
+              <span class="rounded-md border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 font-mono text-xs font-bold text-sky-500">WAR ROOM</span>
+            </button>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button data-toggle="voice" class="rounded-lg border border-[var(--border)] px-2.5 py-1.5 font-semibold cursor-pointer ${state.autoVoice ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/40' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">
+                ${state.autoVoice ? '🎙️ Pílula Voz: ON' : '🎙️ Pílula Voz: OFF'}
+              </button>
+              <button data-toggle="fx" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 font-semibold cursor-pointer">
+                ${state.mutedFx ? '🔇 Mudo' : '🔊 Som FX'}
+              </button>
+              <button data-action="fullscreen" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 font-semibold cursor-pointer" title="Alternar tela cheia">
+                ${state.isFullscreen ? '🗗 Sair Tela Cheia' : '⛶ Tela Cheia'}
+              </button>
+              <button data-action="download-html" class="rounded-lg border border-sky-500/40 bg-sky-500/10 text-sky-500 px-2.5 py-1.5 font-semibold cursor-pointer" title="Baixar arquivo HTML para abrir em tela cheia no navegador">
+                ⬇️ Baixar .html
+              </button>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 font-bold">
+                <span>${av.glyph}</span>
+                <span>${esc(state.playerName)}</span>
+              </span>
+              ${state.screen !== 'home' ? `<button data-nav="home" class="rounded-lg bg-amber-500 px-3 py-1.5 font-bold text-slate-950 cursor-pointer">Hub</button>` : ''}
+            </div>
+          </div>
+          ${state.fsNotice ? `
+            <div class="border-t border-[var(--border)] bg-amber-500/10 px-4 py-2 text-xs">
+              <div class="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[var(--foreground)] font-medium">${esc(state.fsNotice)}</span>
+                <div class="flex items-center gap-2">
+                  <button data-action="download-html" class="rounded-md bg-amber-500 px-2.5 py-1 font-bold text-slate-950 cursor-pointer">⬇️ Baixar .html</button>
+                  <button data-action="dismiss-notice" class="rounded-md border border-[var(--border)] px-2 py-1 font-semibold cursor-pointer">Fechar</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </header>
+      `;
+    }
+
+    function renderHome() {
+      const av = AVATARS.find(a => a.id === state.avatarId) || AVATARS[0];
+      const selIsl = ISLAND_BY_ID[state.selectedIsland];
+      const selQs = QUESTIONS.filter(q => q.cat === selIsl.id);
+      const selMast = selQs.filter(q => state.masteredIds.includes(q.id)).length;
+      const ws = computeWeightedScore(QUESTIONS.map(q => q.id), state.masteredIds.map(id => ({ id, ok: true })));
+
+      return `
+        <main class="mx-auto max-w-6xl w-full px-4 py-5 space-y-5 flex-1">
+          <!-- Hero Launchpad -->
+          <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 grid gap-5 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-amber-500">
+                <span>PREVIEW INTERATIVO COMPLETO</span>
+                <span>·</span>
+                <span>7 ILHAS · 14 INCIDENTES OFICIAIS</span>
+                <span>·</span>
+                <span>VFX 60FPS + ÁUDIO-MEMÓRIA</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Sala de Crise Executiva — <span class="text-amber-500">GAIL War Room</span>
+              </h1>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                Equilibre <strong>Ética SAIF</strong>, <strong>FinOps</strong>, <strong>Velocidade</strong> e <strong>Precisão</strong> enquanto neutraliza ameaças da certificação Google Cloud. Ative o <strong>Overclock 2x</strong> quando tiver certeza e ouça as <strong>Pílulas Sonoras de Prova</strong> após cada turno!
+              </p>
+              <div class="pt-1 flex flex-wrap gap-2.5">
+                <button data-start="full" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-5 py-3 shadow cursor-pointer">
+                  ⚔️ Campanha War Room (Ilha 01 → 07)
+                </button>
+                <button data-start="daily" class="rounded-xl border border-sky-500/50 bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 font-extrabold text-sm px-4 py-3 cursor-pointer">
+                  🔥 Crise do Dia (5 Questões)
+                </button>
+                <button data-start="exam" class="rounded-xl border border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 font-extrabold text-sm px-4 py-3 cursor-pointer">
+                  ⏱️ Simulado Cronometrado
+                </button>
+              </div>
+            </div>
+
+            <!-- Commander Card + Quick Avatar & Name -->
+            <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="h-12 w-12 rounded-xl flex items-center justify-center text-2xl border-2 shrink-0" style="border-color:${av.col};background:${av.col}22">${av.glyph}</div>
+                <div class="flex-1 min-w-0">
+                  <label class="block text-xs text-[var(--muted-foreground)] font-semibold mb-1">Seu nome de Líder:</label>
+                  <input id="name-input" type="text" maxlength="28" value="${esc(state.playerName)}" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-sm font-bold text-[var(--foreground)] focus:outline-none focus:border-amber-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5">
+                ${AVATARS.map(a => `
+                  <button data-avatar="${a.id}" class="rounded-lg border px-2 py-1.5 text-left text-xs transition-all cursor-pointer ${a.id === state.avatarId ? 'border-amber-500 bg-amber-500/15 font-bold' : 'border-[var(--border)] bg-[var(--card)] opacity-75 hover:opacity-100'}">
+                    <span class="mr-1">${a.glyph}</span>${a.name.split(' ')[0]}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div class="text-xs text-[var(--muted-foreground)]">Nota Est.</div>
+                  <div class="font-mono text-sm font-extrabold tabular-nums text-amber-500">${ws.total}/1000</div>
+                </div>
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div class="text-xs text-[var(--muted-foreground)]">Contidas</div>
+                  <div class="font-mono text-sm font-extrabold tabular-nums text-emerald-500">${state.masteredIds.length}/${QUESTIONS.length}</div>
+                </div>
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div class="text-xs text-[var(--muted-foreground)]">Revanche</div>
+                  <div class="font-mono text-sm font-extrabold tabular-nums text-rose-500">${state.missedIds.length}</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            ${[
+              { id: 'map', lbl: '🗺️ Mapa das 7 Ilhas' },
+              { id: 'modes', lbl: '⚔️ Modos & Regras' },
+              { id: 'grimoire', lbl: `📻 Rádio & Grimório (${state.masteredIds.length}/${QUESTIONS.length})` },
+            ].map(t => `
+              <button data-htab="${t.id}" class="rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer ${state.homeTab === t.id ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${t.lbl}</button>
+            `).join('')}
+          </div>
+
+          ${state.homeTab === 'map' ? `
+            <section class="grid gap-4 lg:grid-cols-12 items-stretch">
+              <div class="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-3">
+                <!-- Desktop Interactive SVG Map -->
+                <div class="hidden sm:block rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+                  <svg viewBox="0 0 1050 360" class="w-full h-auto block select-none">
+                    <path d="M 110 270 L 245 120 L 390 275 L 525 115 L 665 270 L 805 120 L 945 245" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round" class="route-fx" />
+                    ${ISLANDS.map(isl => {
+                      const sel = isl.id === state.selectedIsland;
+                      const qs = QUESTIONS.filter(q => q.cat === isl.id);
+                      const ok = qs.filter(q => state.masteredIds.includes(q.id)).length;
+                      const done = ok === qs.length;
+                      return `
+                        <g data-island="${isl.id}" class="cursor-pointer">
+                          ${sel ? `<circle cx="${isl.x}" cy="${isl.y}" r="50" fill="${isl.col}" fill-opacity="0.22" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 4"/>` : ''}
+                          <circle cx="${isl.x}" cy="${isl.y}" r="34" fill="#0F172A" stroke="${done ? '#10B981' : sel ? '#F59E0B' : isl.col}" stroke-width="${sel ? 4 : 3}" />
+                          <text x="${isl.x}" y="${isl.y - 4}" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">0${isl.num}</text>
+                          <text x="${isl.x}" y="${isl.y + 14}" text-anchor="middle" fill="${done ? '#34D399' : '#38BDF8'}" font-size="12" font-weight="700">${done ? '★' : `${ok}/${qs.length}`}</text>
+                          <rect x="${isl.x - 68}" y="${isl.y + 40}" width="136" height="24" rx="7" fill="${sel ? '#F59E0B' : '#0F172A'}" stroke="${isl.col}" stroke-width="1.5" />
+                          <text x="${isl.x}" y="${isl.y + 56}" text-anchor="middle" fill="${sel ? '#0F172A' : '#FFFFFF'}" font-size="12" font-weight="800">${isl.name}</text>
+                        </g>
+                      `;
+                    }).join('')}
+                  </svg>
+                </div>
+
+                <!-- Mobile Vertical Trail -->
+                <div class="sm:hidden space-y-2">
+                  ${ISLANDS.map(isl => {
+                    const sel = isl.id === state.selectedIsland;
+                    return `
+                      <button data-island="${isl.id}" class="w-full flex items-center justify-between rounded-xl border p-3 text-left text-xs cursor-pointer ${sel ? 'border-amber-500 bg-amber-500/10' : 'border-[var(--border)] bg-[var(--background)]'}">
+                        <div>
+                          <div class="font-bold text-[var(--foreground)]">0${isl.num}. ${isl.name}</div>
+                          <div class="text-[var(--muted-foreground)]">${isl.boss} · Seção ${isl.sec} (${isl.weight}%)</div>
+                        </div>
+                        <span class="font-mono font-bold text-amber-500">${isl.mult.toFixed(2)}x</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="hidden sm:flex flex-wrap gap-1.5">
+                  ${ISLANDS.map(isl => `
+                    <button data-island="${isl.id}" class="rounded-lg px-2.5 py-1.5 text-xs font-bold cursor-pointer ${isl.id === state.selectedIsland ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">
+                      0${isl.num}. ${isl.name} (${isl.weight}%)
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Selected Island Showcase -->
+              <aside class="lg:col-span-4 rounded-2xl border border-amber-500/45 bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between text-xs font-mono font-bold">
+                    <span class="text-sky-500">ILHA 0${selIsl.num}</span>
+                    <span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-amber-500">Seção ${selIsl.sec} · ${selIsl.weight}% da Prova</span>
+                  </div>
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+                    <div class="text-xs font-bold text-amber-500">GUARDIÃO DA ILHA</div>
+                    <h2 class="text-lg font-extrabold">${selIsl.boss}</h2>
+                    <div class="text-xs text-[var(--muted-foreground)]">${selIsl.name} · ${selIsl.short} (${selMast}/${selQs.length} contidas)</div>
+                  </div>
+                  <div class="rounded-xl border border-sky-500/35 bg-sky-500/10 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold text-sky-400">🎙️ Briefing do Mestre Orion</span>
+                      <button data-brief="${selIsl.id}" class="rounded-lg bg-sky-500 text-slate-950 px-2.5 py-1 text-xs font-extrabold cursor-pointer">Ouvir Áudio</button>
+                    </div>
+                    <p class="text-xs text-[var(--foreground)] leading-relaxed">${selIsl.brief}</p>
+                  </div>
+                </div>
+
+                <button data-start-island="${selIsl.id}" class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm py-3 cursor-pointer">
+                  ⚔️ Enfrentar ${selIsl.boss}
+                </button>
+              </aside>
+            </section>
+          ` : state.homeTab === 'modes' ? `
+            <section class="grid gap-4 md:grid-cols-2">
+              <div class="rounded-2xl border border-amber-500/45 bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <span class="inline-block rounded-md bg-amber-500 text-slate-950 px-2 py-0.5 text-xs font-black">CAMPANHA WAR ROOM</span>
+                  <h3 class="text-lg font-extrabold">Jornada Ordenada (Ilha 01 → 07)</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Os 14 incidentes principais em ordem progressiva das 7 ilhas, com 4 medidores vivos da empresa, Assinatura Executiva (2x) e Pílulas Sonoras automáticas.</p>
+                </div>
+                <button data-start="full" class="rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm py-2.5 cursor-pointer">Iniciar Campanha →</button>
+              </div>
+
+              <div class="rounded-2xl border border-sky-500/45 bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <span class="inline-block rounded-md bg-sky-500 text-slate-950 px-2 py-0.5 text-xs font-black">DAILY RAID</span>
+                  <h3 class="text-lg font-extrabold">Crise do Dia (5 Incidentes Rápidos)</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Sessão rápida de ~2 minutos cobrindo as 4 seções oficiais da prova. Ideal para jogar todo dia e testar o ritmo com os 5 colegas!</p>
+                </div>
+                <button data-start="daily" class="rounded-xl bg-sky-500 text-slate-950 font-extrabold text-sm py-2.5 cursor-pointer">Entrar na Crise do Dia →</button>
+              </div>
+
+              <div class="rounded-2xl border border-emerald-500/45 bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <span class="inline-block rounded-md bg-emerald-500 text-slate-950 px-2 py-0.5 text-xs font-black">SIMULADO OFICIAL</span>
+                  <h3 class="text-lg font-extrabold">Prova Cronometrada (Sem Dicas / Sem Spoilers)</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Relógio regressivo, sem dicas e sem feedback no meio — revela sua Nota Ponderada (0–1000) e o Veredito da Diretoria só ao terminar!</p>
+                </div>
+                <button data-start="exam" class="rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm py-2.5 cursor-pointer">Iniciar Simulado →</button>
+              </div>
+
+              <div class="rounded-2xl border border-rose-500/45 bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <span class="inline-block rounded-md bg-rose-500 text-white px-2 py-0.5 text-xs font-black">ARENA DE REVANCHE</span>
+                  <h3 class="text-lg font-extrabold">Caderno de Erros (${state.missedIds.length} pendentes)</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Qualquer incidente que contra-atacou você fica salvo aqui. Ao acertar em qualquer modo, ele é removido automaticamente!</p>
+                </div>
+                <button data-start="review" ${state.missedIds.length === 0 ? 'disabled' : ''} class="rounded-xl font-extrabold text-sm py-2.5 ${state.missedIds.length ? 'bg-rose-500 text-white cursor-pointer' : 'bg-[var(--background)] text-[var(--muted-foreground)] opacity-50 cursor-not-allowed'}">
+                  ${state.missedIds.length ? `Revanche (${state.missedIds.length}) →` : 'Nenhum erro pendente'}
+                </button>
+              </div>
+            </section>
+          ` : `
+            <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+                <div>
+                  <h2 class="text-lg font-extrabold">📻 Rádio Revisão de Prova & Bestiário Anti-Spoiler</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Ouça todas as 14 Pílulas Sonoras em sequência como um mini-podcast antes da prova! Respostas só destravam após derrotar a criatura.</p>
+                </div>
+                <button data-radio="toggle" class="rounded-xl px-4 py-2.5 text-xs font-extrabold cursor-pointer ${state.radioPlaying ? 'bg-rose-500 text-white' : 'bg-sky-500 text-slate-950'}">
+                  ${state.radioPlaying ? `■ Parar Rádio (${state.radioIdx + 1}/${QUESTIONS.length})` : `▶ Tocar Rádio de Prova (${QUESTIONS.length} Pílulas)`}
+                </button>
+              </div>
+              ${state.radioPlaying ? `
+                <div class="rounded-xl border border-sky-500/45 bg-sky-500/10 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-mono font-bold text-sky-400">TOCANDO PÍLULA ${state.radioIdx + 1}/${QUESTIONS.length} · ${QUESTIONS[state.radioIdx].mn.title}</div>
+                    <div class="text-sm font-semibold mt-0.5">“${QUESTIONS[state.radioIdx].mn.hook}”</div>
+                  </div>
+                  <button data-radio="next" class="rounded-lg border border-sky-500/40 bg-[var(--card)] px-3 py-1.5 text-xs font-bold cursor-pointer">Próxima →</button>
+                </div>
+              ` : ''}
+              <div class="grid gap-3 md:grid-cols-2">
+                ${QUESTIONS.map(q => {
+                  const unlocked = state.masteredIds.includes(q.id);
+                  const isl = ISLAND_BY_ID[q.cat];
+                  return `
+                    <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="text-xl">${q.monster.emoji}</span>
+                          <div class="min-w-0">
+                            <div class="text-xs font-mono font-bold text-amber-500">${isl.name}</div>
+                            <div class="text-sm font-extrabold truncate">${q.monster.name}</div>
+                          </div>
+                        </div>
+                        <span class="rounded-md px-2 py-0.5 text-xs font-bold shrink-0 ${unlocked ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">
+                          ${unlocked ? '★ Contida' : '🔒 Selada'}
+                        </span>
+                      </div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${q.mn.title}</div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button data-pill-btn="${q.mn.id}" data-play-pill="${q.id}" class="rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-500 px-3 py-1.5 text-xs font-bold cursor-pointer">
+                          🔊 Ouvir Lembrete de Prova
+                        </button>
+                        ${unlocked ? `<span class="text-xs font-bold text-emerald-400 truncate max-w-[200px]">✓ ${q.opts.find(o => o.ok).t}</span>` : `<span class="text-xs font-mono text-[var(--muted-foreground)]">Resposta oculta (sem spoiler)</span>`}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `}
+        </main>
+      `;
+    }
+
+    function renderPlaying() {
+      const q = Q_BY_ID[state.qIds[state.idx]];
+      const isl = ISLAND_BY_ID[q.cat];
+      const av = AVATARS.find(a => a.id === state.avatarId) || AVATARS[0];
+      const isExam = state.mode === 'exam';
+      const islQs = state.qIds.filter(id => Q_BY_ID[id].cat === q.cat);
+      const islOk = state.answers.filter(a => a.ok && islQs.includes(a.id)).length;
+      const bossMax = Math.max(100, islQs.length * 100);
+      const bossHp = Math.max(0, (islQs.length - islOk) * 100);
+      const bossPct = Math.round((bossHp / bossMax) * 100);
+      const anyDanger = Object.values(state.meters).some(v => v <= 38);
+      const canSubmit = !state.submitted && state.selectedOpts.length === q.req;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const clockM = String(Math.floor(state.examTimerSec / 60)).padStart(2, '0');
+      const clockS = String(state.examTimerSec % 60).padStart(2, '0');
+
+      return `
+        <main class="mx-auto max-w-6xl w-full px-3 sm:px-5 py-4 space-y-3.5 flex-1 ${state.fxPhase === 'counter' ? 'shake-fx' : ''}">
+          <!-- Compact HUD -->
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-md px-2 py-0.5 font-mono font-black ${isExam ? 'bg-rose-500 text-white' : state.mode === 'daily' ? 'bg-sky-500 text-slate-950' : 'bg-amber-500 text-slate-950'}">
+                ${isExam ? 'SIMULADO OFICIAL' : state.mode === 'daily' ? 'CRISE DO DIA' : 'WAR ROOM'}
+              </span>
+              <span class="font-bold text-amber-500">${isl.name}</span>
+              <span class="font-mono font-bold text-sky-400 tabular-nums">${state.idx + 1}/${state.qIds.length}</span>
+              ${!isExam ? `<span class="font-mono text-emerald-400 tabular-nums">· ${state.answers.filter(a => a.ok).length} contidas</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              ${isExam ? `<span id="exam-clock" class="rounded-lg border border-amber-500/50 bg-amber-500/15 px-2.5 py-1 font-mono font-black text-amber-400 tabular-nums">${clockM}:${clockS}</span>` : `
+                <button data-toggle="brief" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 font-bold text-sky-400 cursor-pointer">
+                  ${state.briefingOpen ? 'Fechar Mestre' : '🎙️ Mestre Orion'}
+                </button>
+              `}
+            </div>
+          </div>
+
+          ${state.briefingOpen && !isExam ? `
+            <section class="card-pop rounded-2xl border border-sky-500/50 bg-[var(--card)] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-xs font-mono font-extrabold text-sky-400">🎙️ BRIEFING DO MESTRE ORION · ILHA 0${isl.num} (SEÇÃO ${isl.sec} · ${isl.weight}% DA PROVA)</div>
+                <p class="text-sm leading-relaxed">${isl.brief}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button data-brief="${isl.id}" class="rounded-xl border border-sky-500/50 bg-sky-500/15 px-3.5 py-2 text-xs font-extrabold text-sky-400 cursor-pointer">🔊 Ouvir Voz</button>
+                <button data-toggle="brief" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-slate-950 cursor-pointer">Entrar no Combate →</button>
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- UNIFIED ZERO-SCROLL WAR ROOM STAGE + 60FPS CANVAS VFX -->
+          <section class="relative overflow-hidden rounded-2xl border-2 bg-[var(--card)] transition-colors ${
+            state.fxPhase === 'crit' ? 'border-amber-400' :
+            state.fxPhase === 'hit' ? 'border-emerald-400' :
+            state.fxPhase === 'shield' ? 'border-sky-400' :
+            state.fxPhase === 'counter' ? 'border-rose-500' :
+            anyDanger && !isExam ? 'border-rose-500/70' : 'border-[var(--border)]'
+          }">
+            <canvas id="vfx-canvas" class="pointer-events-none absolute inset-0 z-30 h-full w-full"></canvas>
+            ${anyDanger && !isExam ? `<div class="pointer-events-none absolute inset-0 z-20 crisis-vignette" style="box-shadow:inset 0 0 55px 8px rgba(244,63,94,0.5)"></div>` : ''}
+
+            <div class="relative z-20 p-4 space-y-3">
+              <div class="grid gap-3 lg:grid-cols-12 items-center">
+                <!-- Left: Hero -->
+                <div class="lg:col-span-4 flex items-center gap-3">
+                  <div class="relative shrink-0">
+                    <div class="h-14 w-14 rounded-xl border-2 flex items-center justify-center text-2xl float-fx" style="border-color:${av.col};background:${av.col}22">${av.glyph}</div>
+                    ${state.submitted && !isExam && state.submitted.pts > 0 ? `<span class="dmg-float absolute top-0 -right-2 rounded-md bg-amber-400 px-1.5 py-0.5 font-mono text-xs font-black text-slate-950 shadow">+${state.submitted.pts}</span>` : ''}
+                    ${state.fxPhase === 'counter' ? `<span class="dmg-float absolute top-0 -right-2 rounded-md bg-rose-500 px-1.5 py-0.5 font-mono text-xs font-black text-white shadow">${state.overclock ? '-2♥' : '-1♥'}</span>` : ''}
+                    ${state.fxPhase === 'shield' ? `<span class="dmg-float absolute top-0 -right-2 rounded-md bg-sky-400 px-1.5 py-0.5 font-mono text-xs font-black text-slate-950 shadow">AEGIS!</span>` : ''}
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-extrabold truncate">${esc(state.playerName)}</span>
+                      ${!isExam ? `<span class="font-mono font-extrabold text-amber-500 tabular-nums">${state.score} XP</span>` : ''}
+                    </div>
+                    ${!isExam ? `
+                      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-0.5">${'❤️'.repeat(state.hearts)}${'🖤'.repeat(3 - state.hearts)}</span>
+                        <span class="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-0.5">${'🛡️'.repeat(state.shields)} ${state.shields}</span>
+                        <span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono font-bold text-amber-500">🔥 ${getMult(state.streak).toFixed(1)}x (${state.streak})</span>
+                      </div>
+                    ` : `<div class="text-xs text-[var(--muted-foreground)]">Nota revelada ao finalizar</div>`}
+                  </div>
+                </div>
+
+                <!-- Center: 4 Live Corporate War Room KPI Meters -->
+                <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-mono font-bold">
+                    <span class="text-sky-400">WAR ROOM · KPIs DA EMPRESA</span>
+                    ${anyDanger && !isExam ? `<span class="text-rose-500 animate-pulse">⚠ CRISE</span>` : ''}
+                  </div>
+                  <div class="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                    ${METERS_META.map(m => {
+                      const val = state.meters[m.key];
+                      const d = state.lastDelta ? state.lastDelta[m.key] : 0;
+                      const danger = val <= 38;
+                      const active = q.primary === m.key || q.secondary === m.key;
+                      return `
+                        <div>
+                          <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="${danger ? 'text-rose-500 font-bold' : active ? 'font-bold' : 'text-[var(--muted-foreground)]'}">${m.short}${active && !state.submitted ? '•' : ''}</span>
+                            <span class="tabular-nums">
+                              ${d && !isExam ? `<span class="${d > 0 ? 'text-emerald-400' : 'text-rose-500'} font-black mr-1">${d > 0 ? '+' + d : d}</span>` : ''}
+                              <strong class="${danger ? 'text-rose-500' : ''}">${val}%</strong>
+                            </span>
+                          </div>
+                          <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden mt-0.5">
+                            <div class="h-full rounded-full transition-all duration-500" style="width:${val}%;background:${danger ? '#F43F5E' : m.col}"></div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Right: Island Boss + True HP -->
+                <div class="lg:col-span-4 flex items-center justify-end gap-3">
+                  <div class="flex-1 min-w-0 text-right space-y-1">
+                    <div class="text-xs font-mono font-bold text-amber-500 truncate">S${isl.sec} (${isl.weight}%) · ${isl.boss}</div>
+                    <div class="h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400 transition-all duration-500" style="width:${bossPct}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-mono tabular-nums text-[var(--muted-foreground)]">
+                      <span>HP REAL</span>
+                      <span class="font-bold text-rose-400">${bossHp} / ${bossMax}</span>
+                    </div>
+                  </div>
+                  <div class="h-14 w-14 rounded-xl border-2 border-amber-500/60 bg-[var(--background)] flex items-center justify-center text-2xl shrink-0 float-fx">${q.monster.emoji}</div>
+                </div>
+              </div>
+
+              ${!isExam && state.ticker[0] ? `
+                <div class="rounded-xl border px-3 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 ${
+                  state.ticker[0].severity === 'ok' ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-400' :
+                  state.ticker[0].severity === 'shield' ? 'border-sky-500/45 bg-sky-500/15 text-sky-400' :
+                  'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                }">
+                  <span>${esc(state.ticker[0].headline)}</span>
+                  <span class="font-mono text-amber-400 shrink-0">${esc(state.ticker[0].impact)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+
+          <!-- INCIDENT DECK -->
+          <section class="card-pop rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+            ${!isExam ? `
+              <!-- Threat Strip with 4-Shard Shatter Animation -->
+              <div class="rounded-xl border p-3.5 flex flex-col sm:flex-row items-center gap-3.5 ${
+                state.submitted?.ok ? 'border-emerald-500/55 bg-emerald-500/10' :
+                state.fxPhase === 'counter' ? 'border-rose-500/55 bg-rose-500/10' :
+                'border-[var(--border)] bg-[var(--background)]'
+              }">
+                <div class="relative h-16 w-16 shrink-0 flex items-center justify-center">
+                  ${state.submitted?.ok ? `
+                    <div class="relative h-full w-full">
+                      <div class="shard absolute inset-0 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-2xl" style="clip-path:polygon(0 0,55% 0,45% 52%,0 45%);transform:translate(-14px,-10px) rotate(-18deg);opacity:0.4">${q.monster.emoji}</div>
+                      <div class="shard absolute inset-0 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-2xl" style="clip-path:polygon(55% 0,100% 0,100% 48%,45% 52%);transform:translate(14px,-10px) rotate(18deg);opacity:0.4">${q.monster.emoji}</div>
+                      <div class="shard absolute inset-0 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-2xl" style="clip-path:polygon(0 45%,45% 52%,38% 100%,0 100%);transform:translate(-12px,12px) rotate(-15deg);opacity:0.4">${q.monster.emoji}</div>
+                      <div class="shard absolute inset-0 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-2xl" style="clip-path:polygon(45% 52%,100% 48%,100% 100%,38% 100%);transform:translate(14px,12px) rotate(16deg);opacity:0.4">${q.monster.emoji}</div>
+                      <span class="absolute inset-0 flex items-center justify-center"><span class="rounded-md bg-emerald-400 text-slate-950 font-black text-xs px-1.5 py-0.5 shadow">CONTIDO!</span></span>
+                    </div>
+                  ` : `<div class="h-16 w-16 rounded-xl border-2 flex items-center justify-center text-3xl float-fx" style="border-color:${q.monster.col};background:${q.monster.col}18">${q.monster.emoji}</div>`}
+                </div>
+                <div class="flex-1 min-w-0 text-center sm:text-left">
+                  <div class="text-xs font-mono font-bold text-amber-500">${state.submitted?.ok ? `NEUTRALIZADO · ${q.monster.move}` : q.dept}</div>
+                  <div class="text-base font-extrabold ${state.submitted?.ok ? 'line-through text-emerald-400' : ''}">${q.monster.name} <span class="text-xs font-normal text-[var(--muted-foreground)]">· ${q.monster.ep}</span></div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${state.submitted?.ok ? q.monster.quote : `Risco Corporativo: ${q.monster.risk}`}</div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <span class="text-sky-400">${q.req > 1 ? `DECISÃO COMBINADA · Selecione exatamente ${q.req} opções` : 'CENÁRIO DE DECISÃO EXECUTIVA'}</span>
+                <span class="hidden sm:inline font-mono text-[var(--muted-foreground)]">[1–${q.opts.length}] escolher ${!isExam ? '· [O] Overclock 2x ' : ''}· [Enter] confirmar</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+                <h1 class="text-base sm:text-lg font-semibold leading-relaxed">${esc(q.prompt)}</h1>
+              </div>
+            </div>
+
+            ${!isExam && state.usedHint ? `
+              <div class="rounded-xl border border-amber-500/45 bg-amber-500/10 p-3 text-xs sm:text-sm">
+                <strong class="text-amber-500">💡 Oráculo:</strong> ${esc(q.hint)}
+              </div>
+            ` : ''}
+
+            <!-- 2x2 Decision Cards -->
+            <div class="grid gap-3 md:grid-cols-2">
+              ${q.opts.map((opt, idx) => {
+                const sel = state.selectedOpts.includes(opt.id);
+                let cls = 'border-[var(--border)] bg-[var(--background)] hover:border-sky-400';
+                let tag = '';
+                if (!state.submitted && sel) {
+                  cls = state.overclock ? 'border-amber-500 bg-amber-500/15 ring-2 ring-amber-500/40' : 'border-sky-500 bg-sky-500/15 ring-2 ring-sky-500/40';
+                } else if (state.submitted && !isExam) {
+                  if (opt.ok && sel) { cls = 'border-emerald-500 bg-emerald-500/15'; tag = '✓ DECISÃO CERTEIRA'; }
+                  else if (opt.ok) { cls = 'border-emerald-500/70 bg-emerald-500/10'; tag = '✓ RESPOSTA CORRETA'; }
+                  else if (sel) { cls = 'border-rose-500 bg-rose-500/15'; tag = '✗ DECISÃO ARRISCADA'; }
+                  else { cls = 'border-[var(--border)] bg-[var(--background)] opacity-45'; }
+                }
+                return `
+                  <button data-opt="${opt.id}" ${state.submitted ? 'disabled' : ''} class="text-left rounded-xl border-2 p-3.5 transition-all ${cls} ${state.submitted ? 'cursor-default' : 'cursor-pointer'}">
+                    <div class="flex items-start gap-3">
+                      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono text-xs font-black">${letters[idx]}</span>
+                      <span class="text-sm leading-snug font-medium">${esc(opt.t)}</span>
+                    </div>
+                    ${tag ? `<div class="mt-2 pt-2 border-t border-[var(--border)] text-xs font-extrabold ${opt.ok ? 'text-emerald-400' : 'text-rose-400'}">${tag}</div>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Action Deck -->
+            <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              ${!state.submitted ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  ${!isExam ? `
+                    <button data-action="hint" ${state.usedHint ? 'disabled' : ''} class="rounded-xl border px-3 py-2 text-xs font-bold ${state.usedHint ? 'border-[var(--border)] opacity-45 cursor-not-allowed' : 'border-amber-500/45 bg-amber-500/10 text-amber-500 cursor-pointer'}">
+                      💡 ${state.usedHint ? 'Oráculo Usado (-30% XP)' : 'Dica do Oráculo'}
+                    </button>
+                    <button data-action="overclock" class="rounded-xl border px-3 py-2 text-xs font-extrabold cursor-pointer ${state.overclock ? 'border-amber-400 bg-amber-500 text-slate-950 shadow' : 'border-[var(--border)] bg-[var(--background)] hover:border-amber-500/50'}">
+                      ⚡ ${state.overclock ? 'Overclock 2x: ARMADO!' : 'Assinatura Executiva (2x Risco)'}
+                    </button>
+                  ` : ''}
+                </div>
+                <button data-action="confirm" ${!canSubmit ? 'disabled' : ''} class="rounded-xl px-6 py-2.5 text-sm font-extrabold ${canSubmit ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow cursor-pointer' : 'bg-[var(--background)] text-[var(--muted-foreground)] opacity-50 cursor-not-allowed'}">
+                  ${isExam ? 'Confirmar Resposta' : state.overclock ? '⚡ Assinar Decisão Crítica (2x)!' : '⚔️ Executar Decisão!'}
+                </button>
+              ` : !isExam ? `
+                <span class="text-xs text-[var(--muted-foreground)]">Pressione <strong class="font-mono text-amber-500">Enter</strong> para avançar</span>
+                <button data-action="next" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 text-sm font-extrabold shadow cursor-pointer">
+                  ${state.idx + 1 >= state.qIds.length ? 'Ver Veredito da Diretoria →' : 'Próximo Incidente →'}
+                </button>
+              ` : ''}
+            </div>
+          </section>
+
+          <!-- POST-TURN AUDIO MEMORY ANCHOR + PEDAGOGICAL DIAGNOSIS -->
+          ${state.submitted && !isExam ? `
+            <section class="card-pop space-y-3.5">
+              <div class="rounded-2xl border border-amber-500/50 bg-[var(--card)] p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-amber-500">★ ÂNCORA VISUAL & PÍLULA SONORA DE PROVA</span>
+                  <button data-pill-btn="${q.mn.id}" data-play-pill="${q.id}" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">
+                    ${state.speakingId === q.mn.id ? '■ Parar Pílula de Áudio' : '🔊 Ouvir Lembrete de Prova'}
+                  </button>
+                </div>
+                <h3 class="text-base font-extrabold">${q.mn.title}</h3>
+                <p class="text-sm text-sky-400">${q.mn.img}</p>
+                <div class="grid gap-2 sm:grid-cols-2 text-xs">
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-amber-500">
+                    <strong class="block text-[var(--muted-foreground)] mb-0.5">GATILHO DE PROVA</strong>${esc(q.mn.trig)}
+                  </div>
+                  <div class="rounded-xl border border-sky-500/35 bg-[var(--background)] p-3 italic">
+                    <strong class="block not-italic font-mono text-sky-400 mb-0.5">PÍLULA SONORA (MESTRE ORION)</strong>“${esc(q.mn.hook)}”
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border ${state.submitted.ok ? 'border-emerald-500/45' : 'border-rose-500/50'} bg-[var(--card)] p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm sm:text-base font-extrabold ${state.submitted.ok ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${state.submitted.ok ? '✓ Decisão Validada! Explicação Pedagógica GAIL:' : '✗ Diagnóstico da Crise — Por que falhou:'}
+                </h3>
+                ${!state.submitted.ok ? q.opts.filter(o => state.submitted.selected.includes(o.id) && !o.ok).map(w => `
+                  <div class="rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs sm:text-sm">
+                    <div class="font-bold">“${esc(w.t)}”</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">${esc(w.wr || '')}</div>
+                  </div>
+                `).join('') : ''}
+                <p class="text-sm leading-relaxed text-[var(--foreground)]">${esc(q.exp)}</p>
+              </div>
+            </section>
+          ` : ''}
+        </main>
+      `;
+    }
+
+    function renderSummary() {
+      const ws = computeWeightedScore(state.qIds, state.answers);
+      const v = getVerdict(state.meters, ws.total);
+      const ok = state.answers.filter(a => a.ok).length;
+      const acc = state.answers.length ? Math.round((ok / state.answers.length) * 100) : 0;
+      const wrongIds = state.answers.filter(a => !a.ok).map(a => a.id);
+
+      return `
+        <main class="mx-auto max-w-6xl w-full px-4 py-6 space-y-5 flex-1">
+          <section class="relative overflow-hidden rounded-3xl border-2 bg-[var(--card)] p-5 sm:p-7 space-y-5" style="border-color:${v.col}">
+            <canvas id="vfx-canvas" class="pointer-events-none absolute inset-0 z-20 h-full w-full"></canvas>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-2 max-w-2xl">
+                <span class="inline-block rounded-lg px-3 py-1 text-xs font-black text-slate-950" style="background:${v.col}">${v.badge}</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">${v.title}</h1>
+                <p class="text-sm text-[var(--muted-foreground)]">${v.desc}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button data-action="png" class="rounded-xl border border-sky-500/50 bg-sky-500/15 px-4 py-2.5 text-xs font-extrabold text-sky-400 cursor-pointer">📥 Baixar Card PNG</button>
+                ${wrongIds.length ? `<button data-start="review" class="rounded-xl bg-rose-500 px-4 py-2.5 text-xs font-extrabold text-white cursor-pointer">⚔️ Revanche (${wrongIds.length})</button>` : ''}
+                <button data-nav="home" class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 cursor-pointer">Voltar ao Hub</button>
+              </div>
+            </div>
+
+            <div class="relative z-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              ${METERS_META.map(m => {
+                const val = state.meters[m.key];
+                return `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <span>${m.label}</span>
+                      <span class="font-mono font-black" style="color:${val <= 38 ? '#F43F5E' : m.col}">${val}%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${val}%;background:${val <= 38 ? '#F43F5E' : m.col}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="relative z-10 grid gap-3 grid-cols-2 sm:grid-cols-4 text-center">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">Nota Ponderada</div>
+                <div class="font-mono text-2xl font-black ${ws.total >= 700 ? 'text-emerald-400' : 'text-amber-500'}">${ws.total}/1000</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">Precisão</div>
+                <div class="font-mono text-2xl font-black text-emerald-400">${acc}%</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">XP Total</div>
+                <div class="font-mono text-2xl font-black text-amber-500">${state.score}</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+                <div class="text-xs text-[var(--muted-foreground)]">Maior Combo</div>
+                <div class="font-mono text-2xl font-black">${state.bestStreak}x</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h2 class="text-base font-extrabold">Revisão Rápida com Pílulas Sonoras</h2>
+            <div class="grid gap-3 md:grid-cols-2">
+              ${state.answers.map(a => {
+                const q = Q_BY_ID[a.id];
+                return `
+                  <div class="rounded-xl border ${a.ok ? 'border-emerald-500/40' : 'border-rose-500/45'} bg-[var(--background)] p-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-mono font-bold">
+                      <span class="text-amber-500">${ISLAND_BY_ID[q.cat].name}</span>
+                      <span class="${a.ok ? 'text-emerald-400' : 'text-rose-400'}">${a.ok ? `✓ +${a.pts} XP` : '✗ ERRO'}</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-semibold">${esc(q.prompt)}</div>
+                    <div class="text-xs text-emerald-400 font-bold">✓ ${q.opts.filter(o => o.ok).map(o => esc(o.t)).join(' · ')}</div>
+                    <button data-pill-btn="${q.mn.id}" data-play-pill="${q.id}" class="rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-500 px-3 py-1.5 text-xs font-bold cursor-pointer">
+                      🔊 Ouvir Lembrete de Prova
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      root.innerHTML = renderHeader() + (
+        state.screen === 'home' ? renderHome() :
+        state.screen === 'playing' ? renderPlaying() :
+        renderSummary()
+      );
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const nameInput = document.getElementById('name-input');
+      if (nameInput) {
+        nameInput.addEventListener('input', e => { state.playerName = e.target.value.trim() || 'Comandante'; });
+      }
+      document.querySelectorAll('[data-nav="home"]').forEach(el => el.addEventListener('click', () => {
+        clearExamClock(); stopVoice(); state.radioPlaying = false; state.screen = 'home'; render();
+      }));
+      document.querySelectorAll('[data-toggle="fx"]').forEach(el => el.addEventListener('click', () => {
+        state.mutedFx = !state.mutedFx; render();
+      }));
+      document.querySelectorAll('[data-toggle="voice"]').forEach(el => el.addEventListener('click', () => {
+        state.autoVoice = !state.autoVoice; if (!state.autoVoice) stopVoice(); render();
+      }));
+      document.querySelectorAll('[data-toggle="brief"]').forEach(el => el.addEventListener('click', () => {
+        state.briefingOpen = !state.briefingOpen; if (!state.briefingOpen) stopVoice(); render();
+      }));
+      document.querySelectorAll('[data-avatar]').forEach(el => el.addEventListener('click', () => {
+        sfxClick(); state.avatarId = el.getAttribute('data-avatar'); render();
+      }));
+      document.querySelectorAll('[data-htab]').forEach(el => el.addEventListener('click', () => {
+        sfxClick(); state.homeTab = el.getAttribute('data-htab'); render();
+      }));
+      document.querySelectorAll('[data-island]').forEach(el => el.addEventListener('click', () => {
+        sfxClick(); state.selectedIsland = el.getAttribute('data-island'); render();
+      }));
+      document.querySelectorAll('[data-brief]').forEach(el => el.addEventListener('click', () => {
+        const isl = ISLAND_BY_ID[el.getAttribute('data-brief')];
+        if (isl) speakPill('brief_' + isl.id, isl.brief, 'neural_spark');
+      }));
+      document.querySelectorAll('[data-start="full"]').forEach(el => el.addEventListener('click', () => {
+        startRun('full', QUESTIONS.map(q => q.id), true);
+      }));
+      document.querySelectorAll('[data-start="daily"]').forEach(el => el.addEventListener('click', () => {
+        const dailyIds = ['q3', 'q11', 'q10', 'q20', 'q1'];
+        startRun('daily', dailyIds, false);
+      }));
+      document.querySelectorAll('[data-start="exam"]').forEach(el => el.addEventListener('click', () => {
+        startRun('exam', QUESTIONS.map(q => q.id), false);
+      }));
+      document.querySelectorAll('[data-start="review"]').forEach(el => el.addEventListener('click', () => {
+        if (state.missedIds.length) startRun('review', [...state.missedIds], false);
+      }));
+      document.querySelectorAll('[data-start-island]').forEach(el => el.addEventListener('click', () => {
+        const cid = el.getAttribute('data-start-island');
+        startRun('island', QUESTIONS.filter(q => q.cat === cid).map(q => q.id), true);
+      }));
+      document.querySelectorAll('[data-opt]').forEach(el => el.addEventListener('click', () => {
+        const q = Q_BY_ID[state.qIds[state.idx]];
+        if (!q || state.submitted) return;
+        sfxClick();
+        const oid = el.getAttribute('data-opt');
+        if (q.req === 1) state.selectedOpts = [oid];
+        else if (state.selectedOpts.includes(oid)) state.selectedOpts = state.selectedOpts.filter(x => x !== oid);
+        else state.selectedOpts = state.selectedOpts.length >= q.req ? [...state.selectedOpts.slice(1), oid] : [...state.selectedOpts, oid];
+        render();
+      }));
+      document.querySelectorAll('[data-action="hint"]').forEach(el => el.addEventListener('click', () => {
+        sfxClick(); state.usedHint = true; render();
+      }));
+      document.querySelectorAll('[data-action="overclock"]').forEach(el => el.addEventListener('click', () => {
+        state.overclock = !state.overclock; sfxOverclock(state.overclock); render();
+      }));
+      document.querySelectorAll('[data-action="confirm"]').forEach(el => el.addEventListener('click', submitDecision));
+      document.querySelectorAll('[data-action="next"]').forEach(el => el.addEventListener('click', nextTurn));
+      document.querySelectorAll('[data-action="png"]').forEach(el => el.addEventListener('click', downloadPngCard));
+      document.querySelectorAll('[data-action="fullscreen"]').forEach(el => el.addEventListener('click', toggleFullscreen));
+      document.querySelectorAll('[data-action="download-html"]').forEach(el => el.addEventListener('click', downloadStandaloneHtml));
+      document.querySelectorAll('[data-action="dismiss-notice"]').forEach(el => el.addEventListener('click', () => {
+        state.fsNotice = ''; render();
+      }));
+      document.querySelectorAll('[data-play-pill]').forEach(el => el.addEventListener('click', () => {
+        const q = Q_BY_ID[el.getAttribute('data-play-pill')];
+        if (!q) return;
+        if (state.speakingId === q.mn.id) { stopVoice(); updateVoiceButtons(); }
+        else speakPill(q.mn.id, q.mn.hook, q.mn.sig);
+      }));
+      document.querySelectorAll('[data-radio="toggle"]').forEach(el => el.addEventListener('click', toggleRadio));
+      document.querySelectorAll('[data-radio="next"]').forEach(el => el.addEventListener('click', () => {
+        if (state.radioPlaying) playRadioStep((state.radioIdx + 1) % QUESTIONS.length);
+      }));
+    }
+
+    const syncFs = () => {
+      state.isFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      render();
+    };
+    document.addEventListener('fullscreenchange', syncFs);
+    document.addEventListener('webkitfullscreenchange', syncFs);
+
+    // Keyboard shortcuts guarded against inputs
+    window.addEventListener('keydown', e => {
+      if (state.screen !== 'playing' || state.briefingOpen) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      const q = Q_BY_ID[state.qIds[state.idx]];
+      if (!q) return;
+      if (e.key >= '1' && e.key <= '5' && !state.submitted) {
+        const opt = q.opts[Number(e.key) - 1];
+        if (opt) {
+          e.preventDefault(); sfxClick();
+          if (q.req === 1) state.selectedOpts = [opt.id];
+          else if (state.selectedOpts.includes(opt.id)) state.selectedOpts = state.selectedOpts.filter(x => x !== opt.id);
+          else state.selectedOpts = state.selectedOpts.length >= q.req ? [...state.selectedOpts.slice(1), opt.id] : [...state.selectedOpts, opt.id];
+          render();
+        }
+      } else if ((e.key === 'o' || e.key === 'O') && !state.submitted && state.mode !== 'exam') {
+        e.preventDefault(); state.overclock = !state.overclock; sfxOverclock(state.overclock); render();
+      } else if (e.key === 'Enter') {
+        if (!state.submitted && state.selectedOpts.length === q.req) { e.preventDefault(); submitDecision(); }
+        else if (state.submitted && state.mode !== 'exam') { e.preventDefault(); nextTurn(); }
+      }
+    });
+
+    window.addEventListener('themechange', () => render());
+    render();
+  })();
+  </script>
+</body>
+</html>
