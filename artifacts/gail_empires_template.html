@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAIL Empires</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c140e'/%3E%3Cpath d='M14 50V24h8v6h6V18h8v12h6v-6h8v26H14z' fill='%23e2b659'/%3E%3Cpath d='M28 50V38a4 4 0 0 1 8 0v12h-8z' fill='%232c2117'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0c1017;
+      color: #f3e8d2;
+      user-select: none;
+    }
+
+    /* Classic Carved Stone / Wood / Hammered Gold HUD */
+    .rts-bar {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,215,130,0.03) 0px, rgba(255,215,130,0.03) 2px, transparent 2px, transparent 14px),
+        linear-gradient(180deg, #2c2117 0%, #1c140e 52%, #130d09 100%);
+      border-bottom: 2px solid #9c7a3c;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 150, 0.32);
+    }
+
+    .rts-dock {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(196, 154, 72, 0.14), transparent 65%),
+        linear-gradient(180deg, #291f16 0%, #19120c 40%, #120d09 100%);
+      border-top: 3px solid #a8833e;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 228, 165, 0.38);
+    }
+
+    .rts-panel {
+      background: linear-gradient(180deg, #1b1612 0%, #13100d 100%);
+      border: 1px solid #6e5529;
+      box-shadow: inset 0 1px 0 rgba(255, 220, 145, 0.14), inset 0 0 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .rts-scroll-box {
+      background: linear-gradient(180deg, #221b14 0%, #18130e 100%);
+      border: 1px solid #7f6331;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .rts-res-pill {
+      background: linear-gradient(180deg, #15100c 0%, #0d0a07 100%);
+      border: 1px solid #6e5428;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+    }
+
+    .rts-btn {
+      background: linear-gradient(180deg, #3c2e1f 0%, #241a11 100%);
+      border: 1px solid #8f6e34;
+      color: #f4e6c8;
+      box-shadow: inset 0 1px 0 rgba(255, 226, 160, 0.28), 0 2px 6px rgba(0, 0, 0, 0.55);
+      transition: transform 0.08s ease, filter 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
+    }
+    .rts-btn:hover:not(:disabled) {
+      filter: brightness(1.16);
+      border-color: #d9b15f;
+    }
+    .rts-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .rts-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .rts-btn-active {
+      background: linear-gradient(180deg, #523b1d 0%, #31210e 100%);
+      border-color: #fbbf24;
+      color: #fef08a;
+      box-shadow: 0 0 12px rgba(245, 180, 48, 0.28), inset 0 1px 0 rgba(255, 238, 175, 0.45);
+    }
+
+    .rts-btn-gold {
+      background: linear-gradient(180deg, #e5b84b 0%, #b88422 58%, #8d6114 100%);
+      border: 1px solid #fde396;
+      color: #1a1106;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.7), 0 3px 12px rgba(217, 152, 34, 0.35);
+      transition: transform 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .rts-btn-gold:hover:not(:disabled) { filter: brightness(1.1); }
+    .rts-btn-gold:active:not(:disabled) { transform: translateY(1px); }
+    .rts-btn-gold:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.5); }
+
+    .rts-btn-fire {
+      background: linear-gradient(180deg, #dc4a1c 0%, #99240d 100%);
+      border: 1px solid #fbbf24;
+      color: #fff7ed;
+      box-shadow: 0 0 16px rgba(245, 118, 22, 0.48), inset 0 1px 0 rgba(255, 232, 175, 0.45);
+      cursor: pointer;
+    }
+
+    .rts-opt {
+      background: linear-gradient(180deg, #272019 0%, #1a1510 100%);
+      border: 1px solid #634d28;
+      color: #efe2c8;
+      box-shadow: inset 0 1px 0 rgba(255, 225, 165, 0.12), 0 2px 5px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+    .rts-opt:hover:not(:disabled) {
+      border-color: #d7ae56;
+      background: linear-gradient(180deg, #352b20 0%, #231c14 100%);
+    }
+    .rts-opt.selected {
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #433219 0%, #2a1f0e 100%);
+      box-shadow: 0 0 12px rgba(245, 180, 48, 0.32), inset 0 1px 0 rgba(255, 235, 170, 0.4);
+    }
+    .rts-opt.correct {
+      border-color: #34d399;
+      background: linear-gradient(180deg, #133b2c 0%, #0b241b 100%);
+    }
+    .rts-opt.wrong {
+      border-color: #f43f5e;
+      background: linear-gradient(180deg, #42141e 0%, #280c12 100%);
+    }
+
+    .gold-text {
+      color: #f2cf7e;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .rts-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .rts-scroll::-webkit-scrollbar-track { background: #120d09; }
+    .rts-scroll::-webkit-scrollbar-thumb { background: #6b5227; border-radius: 3px; }
+
+    @keyframes pulseBanner {
+      0%, 100% { box-shadow: 0 0 14px rgba(245, 180, 48, 0.25); }
+      50% { box-shadow: 0 0 26px rgba(245, 180, 48, 0.55); }
+    }
+    .era-glow { animation: pulseBanner 2.2s ease-in-out infinite; }
+
+    @keyframes speakGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
+    }
+    .speaking-ring { animation: speakGlow 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div id="game-shell" class="w-full h-full flex flex-col overflow-hidden">
+    <!-- TOP RESOURCE BAR -->
+    <header class="rts-bar shrink-0 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 z-20">
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 pr-1">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded border border-[#e6be6a] bg-gradient-to-b from-[#6e4b16] to-[#342108] text-sm shadow">🏰</span>
+          <div class="leading-tight">
+            <div class="font-bold text-xs tracking-wider gold-text">GAIL EMPIRES</div>
+            <div id="era-label" class="text-[12px] text-[#c7b494] font-semibold">Era I · Dados Brutos</div>
+          </div>
+        </div>
+
+        <!-- 4 Empire Resources -->
+        <div id="res-bar" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span id="xp-pill" class="rts-res-pill px-2 py-1 rounded font-mono font-bold text-[#fbbf24] tabular-nums">🏆 0 XP</span>
+        <span id="streak-pill" class="rts-res-pill px-2 py-1 rounded font-mono font-bold text-[#fb923c] tabular-nums hidden">🔥 0x</span>
+        <button id="btn-narrator" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#86efac]" title="Ativar ou silenciar a voz do Mestre Orion">🎙️ Mestre Orion: ON</button>
+        <button id="btn-bgm" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fde68a]" title="Trilha sonora da campanha">🎵 Música: ON</button>
+        <button id="btn-sfx" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Efeitos sonoros de batalha">🔊 Som: ON</button>
+        <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
+        <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
+        <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
+      </div>
+    </header>
+
+    <!-- Optional Fullscreen / Action Toast Strip -->
+    <div id="toast-bar" class="hidden shrink-0 bg-[#3a260e] border-b border-[#b98a35] px-3 py-1.5 text-xs flex items-center justify-between gap-2 z-20">
+      <span id="toast-msg" class="text-[#fde68a] font-medium"></span>
+      <button id="toast-close" class="rts-btn px-2 py-0.5 rounded text-xs">OK</button>
+    </div>
+
+    <!-- CENTER LIVE 2.5D ISOMETRIC BATTLEFIELD VIEWPORT -->
+    <main class="relative flex-1 min-h-[220px] overflow-hidden bg-[#0c1a24]">
+      <canvas id="world-canvas" class="block w-full h-full"></canvas>
+
+      <!-- Floating Top-Left Mestre Orion Card (shown during on-demand hints, codex, or summary) -->
+      <div id="narrator-card" class="hidden absolute top-2.5 left-2.5 z-20 max-w-[300px] rts-panel rounded-md p-2 border border-[#e0b254] shadow-2xl">
+        <div class="flex items-center gap-2">
+          <div id="narrator-avatar" class="h-8 w-8 shrink-0 rounded border border-[#f5c762] bg-gradient-to-b from-[#312e81] to-[#1e1b4b] flex items-center justify-center text-base shadow speaking-ring">🧙‍♂️</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span id="narrator-speaker" class="text-xs font-extrabold gold-text truncate">Mestre Orion</span>
+              <button id="btn-stop-voice" class="rts-btn px-1.5 py-0.5 rounded text-xs font-bold shrink-0" title="Parar fala">⏹️</button>
+            </div>
+            <div id="narrator-title" class="text-xs text-[#d6c29f] truncate">Conselho do Mestre</div>
+          </div>
+        </div>
+        <div class="mt-1.5 h-1.5 w-full rounded-full bg-[#0d0a07] border border-[#5a4321] overflow-hidden">
+          <div id="narrator-progress" class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Floating Top-Center Wave Crest -->
+      <div class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+        <div id="wave-crest" class="px-3.5 py-1 rounded-full border border-[#c79d4b] bg-[#16100a]/85 backdrop-blur-sm text-xs font-bold tracking-wide gold-text shadow-lg whitespace-nowrap">
+          ⚔️ ILHA 01 · ILHA DA GÊNESE · ONDA 1/10
+        </div>
+      </div>
+
+      <!-- Floating Dramatic Era / Victory / Combat Banner -->
+      <div id="event-banner" class="pointer-events-none hidden absolute top-12 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
+
+      <!-- Floating Bottom-Right Shortcuts Hint -->
+      <div class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-black/55 border border-[#6e5428]/70 text-[#d6c29f]">
+        Atalhos: [1-4] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
+      </div>
+
+      <!-- TITLE / CAMPAIGN START OVERLAY -->
+      <div id="title-overlay" class="absolute inset-0 z-30 flex items-center justify-center bg-[#090d12]/66 backdrop-blur-[2px] p-4">
+        <div class="rts-panel era-glow max-w-xl w-full rounded-lg p-5 sm:p-6 text-center space-y-4 border-2 border-[#c89f4e]">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#a8823c] bg-[#2a1d0f] text-xs font-bold tracking-widest gold-text">
+            ⚔️ CAMPANHA DO ARQUIPÉLAGO GAIL
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-text">GAIL EMPIRES</h1>
+            <p class="text-sm text-[#d9c7a8] mt-1.5">
+              Ouça os ensinamentos do <strong>Mestre Orion</strong> antes de cada território, comande a defesa da sua <strong>Cidadela</strong> e conquiste as sete ilhas do arquipélago.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-left">
+            <div class="rts-scroll-box rounded p-2">
+              <div class="font-bold text-[#f472b6]">🧙‍♂️ Ouça o Mestre</div>
+              <div class="text-[#b8a586] mt-0.5">Antes de cada ilha, o Mestre explica os conceitos da batalha.</div>
+            </div>
+            <div class="rts-scroll-box rounded p-2">
+              <div class="font-bold text-[#34d399]">🏰 Defenda a Cidadela</div>
+              <div class="text-[#b8a586] mt-0.5">Acerte as ordens para repelir o cerco e evoluir seu castelo por 4 Eras.</div>
+            </div>
+            <div class="rts-scroll-box rounded p-2">
+              <div class="font-bold text-[#fbbf24]">💡 Peça Ajuda</div>
+              <div class="text-[#b8a586] mt-0.5">Em dúvida no combate? Chame o Mestre para uma dica sem spoiler.</div>
+            </div>
+            <div class="rts-scroll-box rounded p-2">
+              <div class="font-bold text-[#38bdf8]">🗺️ Conquiste o Mapa</div>
+              <div class="text-[#b8a586] mt-0.5">Domine os 7 territórios e colete todas as Relíquias da jornada.</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button id="btn-start-campaign" class="rts-btn-gold px-6 py-2.5 rounded text-sm tracking-wide">
+              ⚔️ INICIAR CAMPANHA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRE-BATTLE ISLAND BRIEFING OVERLAY (Spoiler-Free Teaching Before Combat!) -->
+      <div id="briefing-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-[#090d12]/72 backdrop-blur-[3px] p-2">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] p-3 sm:p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#5a4321] pb-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="brief-island-badge" class="px-2.5 py-0.5 rounded-full border border-[#c89f4e] bg-[#2a1d0f] text-xs font-extrabold gold-text">
+                🗺️ ILHA 01 · ILHA DA GÊNESE
+              </span>
+              <span id="brief-section-badge" class="px-2 py-0.5 rounded bg-[#141a24] border border-[#475569] text-xs font-semibold text-[#93c5fd]">
+                Seção 1 · 30%
+              </span>
+            </div>
+            <span id="brief-status-chip" class="text-xs font-bold text-[#86efac]">🎙️ Conselho Pré-Batalha</span>
+          </div>
+
+          <!-- Mestre Orion Lesson Scroll -->
+          <div class="rts-scroll-box rounded-md p-2.5 space-y-2">
+            <div class="flex items-start gap-2.5">
+              <div id="brief-avatar" class="h-10 w-10 shrink-0 rounded-md border-2 border-[#f5c762] bg-gradient-to-b from-[#312e81] to-[#1e1b4b] flex items-center justify-center text-xl shadow-lg">🧙‍♂️</div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider gold-text">Mestre Orion</span>
+                  <button id="btn-brief-play" class="rts-btn px-2.5 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap">⏹️ Parar</button>
+                </div>
+                <div id="brief-headline" class="text-sm font-bold text-[#fef3c7] leading-snug"></div>
+                <p id="brief-script" class="text-xs sm:text-[13px] leading-snug text-[#e6d7bb]"></p>
+              </div>
+            </div>
+
+            <div id="brief-rule" class="rounded bg-[#130f0b] border border-[#6e5428] px-2.5 py-1 text-xs text-[#fde68a] font-semibold"></div>
+
+            <!-- Live Audio Progress Bar -->
+            <div class="h-1.5 w-full rounded-full bg-[#0d0a07] border border-[#5a4321] overflow-hidden">
+              <div id="brief-progress" class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Lesson Tabs for this Territory -->
+          <div id="brief-tabs" class="flex flex-wrap gap-1.5"></div>
+
+          <!-- Enter Battle CTA -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#4c3a1d]">
+            <span class="text-xs text-[#bfa984]">
+              Durante o ataque você joga sem interrupções — chame o Mestre se precisar de ajuda.
+            </span>
+            <button id="btn-enter-battle" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
+              ⚔️ IR PARA A BATALHA [Enter]
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CODEX / RELICS MODAL (Anti-Spoiler) -->
+      <div id="codex-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/75 p-3">
+        <div class="rts-panel max-w-3xl w-full max-h-full flex flex-col rounded-lg border-2 border-[#b78e41] overflow-hidden">
+          <div class="rts-bar px-4 py-2.5 flex items-center justify-between">
+            <div class="font-bold text-sm gold-text">📜 SALÃO DAS RELÍQUIAS</div>
+            <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div id="codex-list" class="p-3 overflow-y-auto rts-scroll grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- CAMPAIGN VICTORY / AUDIT MODAL -->
+      <div id="summary-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/78 p-3">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-5 space-y-4">
+          <div class="text-center space-y-1">
+            <div id="sum-badge" class="inline-block px-3 py-0.5 rounded-full border border-[#e2b659] bg-[#2f210e] text-xs font-extrabold gold-text"></div>
+            <h2 id="sum-title" class="text-xl sm:text-2xl font-black gold-text"></h2>
+            <p id="sum-desc" class="text-xs sm:text-sm text-[#d9c7a8]"></p>
+          </div>
+          <div id="sum-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
+          <div id="sum-review" class="space-y-1.5 text-xs"></div>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <button id="btn-replay-all" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm">⚔️ Jogar Nova Campanha</button>
+            <button id="btn-replay-missed" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm hidden">🛡️ Contra-Atacar Erros</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM COMMAND DOCK -->
+    <section class="rts-dock shrink-0 px-2.5 py-2 z-20 max-h-[48vh] lg:max-h-none overflow-y-auto lg:overflow-visible rts-scroll">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
+        <!-- LEFT PANEL: ISOMETRIC MINIMAP (FOG OF WAR) -->
+        <div class="hidden lg:flex lg:col-span-3 rts-panel rounded p-2 flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold gold-text tracking-wide">🗺️ MAPA DO IMPÉRIO</span>
+            <span id="map-conquered-txt" class="font-mono text-[#a3e635] font-bold">0/7</span>
+          </div>
+          <div class="relative flex-1 min-h-[118px] rounded overflow-hidden border border-[#5e4722] bg-[#0a1822]">
+            <canvas id="minimap-canvas" class="block w-full h-full cursor-pointer"></canvas>
+          </div>
+          <div class="flex items-center justify-between gap-1 text-xs">
+            <button id="mode-campaign" class="rts-btn flex-1 py-1 rounded text-xs font-bold">Campanha</button>
+            <button id="mode-siege" class="rts-btn flex-1 py-1 rounded text-xs font-bold">Cerco 5x</button>
+          </div>
+        </div>
+
+        <!-- CENTER PANEL: TACTICAL COMMAND SCROLL & 4 COMMAND BUTTONS -->
+        <div class="lg:col-span-6 rts-panel rounded p-2.5 flex flex-col justify-between gap-2">
+          <!-- Anti-Spoiler Waiting Notice while Pre-Battle Briefing is open -->
+          <div id="briefing-dock-notice" class="hidden flex-1 flex flex-col items-center justify-center text-center p-4 rts-scroll-box rounded space-y-1.5">
+            <div class="text-sm font-bold gold-text">🧙‍♂️ Conselho de Guerra com o Mestre Orion</div>
+            <p class="text-xs text-[#d6c29f] max-w-md">
+              Ouça a explicação do território no painel acima antes de mobilizar suas tropas. As ordens da batalha serão liberadas assim que você avançar para o combate.
+            </p>
+          </div>
+
+          <!-- Active Combat Prompt & Options -->
+          <div id="battle-dock-content" class="flex flex-col justify-between gap-2 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs mb-1">
+                  <span id="q-dept" class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[#fbbf24]"></span>
+                  <span id="q-island-tag" class="text-[#c5b08c] font-semibold"></span>
+                </div>
+                <p id="q-prompt" class="text-xs sm:text-[13px] leading-snug text-[#f7ebd4] font-medium"></p>
+              </div>
+            </div>
+
+            <!-- On-Demand Master Help Box -->
+            <div id="hint-box" class="hidden rts-scroll-box rounded px-2.5 py-1.5 text-xs text-[#fde68a] border-l-2 border-l-[#f59e0b] flex items-center justify-between gap-2">
+              <span id="hint-text" class="leading-snug"></span>
+              <button id="btn-replay-hint" class="rts-btn px-2 py-0.5 rounded text-xs font-bold text-[#86efac] shrink-0" title="Ouvir conselho novamente">🎙️ Ouvir</button>
+            </div>
+
+            <!-- 2x2 Tactical Options -->
+            <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+
+            <!-- Post-Shot Concise Battle Debrief -->
+            <div id="debrief-box" class="hidden rts-scroll-box rounded p-2 text-xs space-y-1"></div>
+
+            <!-- Bottom Action Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-overclock" class="rts-btn px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap" title="Dobra o dano e o ganho de recursos, mas dobra o estrago na muralha se errar! [O]">
+                  🔥 Ataque Imperial (2x)
+                </button>
+                <button id="btn-hint" class="rts-btn px-2.5 py-1.5 rounded text-xs font-semibold text-[#fde68a] whitespace-nowrap" title="Chamar o Mestre Orion para uma dica sem spoiler [H]">
+                  🧙‍♂️ Ajuda do Mestre
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-fire" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap" disabled>
+                  ⚔️ EXECUTAR ORDEM
+                </button>
+                <button id="btn-next" class="hidden rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
+                  ➡️ PRÓXIMA ONDA [Enter]
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: ENEMY UNIT & RELIC CARD -->
+        <div class="lg:col-span-3 rts-panel rounded p-2.5 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 border-b border-[#4c3a1d] pb-1.5">
+            <div class="min-w-0">
+              <div id="enemy-name" class="text-xs font-extrabold gold-text truncate">Aríete de Rotas Cegas</div>
+              <div id="enemy-role" class="text-xs text-[#bfa984] truncate">Cerco da Ilha 01</div>
+            </div>
+            <div id="garrison-pills" class="flex items-center gap-1 text-xs shrink-0 font-bold"></div>
+          </div>
+
+          <!-- Enemy HP Bar + Relic Box -->
+          <div class="space-y-1.5">
+            <div>
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="text-[#d6c29f] font-semibold">Força do Cerco</span>
+                <span id="enemy-hp-txt" class="font-mono font-bold text-[#fb7185] tabular-nums">100%</span>
+              </div>
+              <div class="h-2.5 rounded-sm bg-[#0c0907] border border-[#5a4321] overflow-hidden p-[1px]">
+                <div id="enemy-hp-bar" class="h-full bg-gradient-to-r from-[#dc2626] via-[#f97316] to-[#facc15] transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+
+            <!-- Tactical Relic / Briefing Review Box -->
+            <div id="relic-box" class="rts-scroll-box rounded p-2 text-xs space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-[#fbbf24] truncate">✨ Relíquia & Briefing</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="btn-open-briefing" class="rts-btn px-2 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap" title="Reabrir os ensinamentos do Mestre Orion para esta ilha">📖 Briefing</button>
+                  <button id="btn-relic-chime" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047] hidden shrink-0" title="Ouvir assinatura sonora da Relíquia">🔔</button>
+                </div>
+              </div>
+              <div id="relic-text" class="text-[#cfc0a3] leading-snug">
+                Derrote esta unidade de cerco para capturar a Relíquia da prova!
+              </div>
+            </div>
+          </div>
+
+          <div id="move-tag" class="text-xs text-[#93c5fd] font-semibold truncate">
+            ⚡ Golpe da Guarnição: —
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // 1. BATTLEFIELD SFX, DYNAMIC SOUNDTRACK & VOICE ENGINE
+    // =========================================================================
+    let audioCtx = null;
+    let soundOn = true;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function getCtx() {
+      if (!soundOn) return null;
+      return ensureAudioCtx();
+    }
+
+    function playTone(ctx, freq, t0, dur, type = 'triangle', gainPeak = 0.14, freqEnd = null, filterHz = 2200) {
+      const osc = ctx.createOscillator();
+      const flt = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), t0 + dur);
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(filterHz, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainPeak, t0 + Math.min(0.03, dur * 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(flt); flt.connect(g); g.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.02);
+    }
+
+    function playNoise(ctx, t0, dur, bandHz = 900, q = 1.2, gainPeak = 0.18, type = 'bandpass') {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.55));
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const flt = ctx.createBiquadFilter();
+      flt.type = type; flt.frequency.setValueAtTime(bandHz, t0); flt.Q.value = q;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(gainPeak, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+      src.start(t0);
+    }
+
+    // Crisp wooden/stone AoE click
+    function sfxClick() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      playTone(ctx, 420, t, 0.045, 'triangle', 0.08, 220, 1400);
+      playNoise(ctx, t, 0.025, 1800, 2, 0.05);
+    }
+
+    // Iconic medieval War Horn (Brass fifth!)
+    function sfxWarHorn(high = false) {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      const root = high ? 174.61 : 146.83; // F3 or D3
+      [root, root * 1.498, root * 2.004].forEach((f, idx) => {
+        playTone(ctx, f * 0.96, t, 0.78, 'sawtooth', idx === 0 ? 0.11 : 0.065, f, 950);
+        playTone(ctx, f, t + 0.14, 0.72, 'triangle', 0.06, f * 1.005, 1100);
+      });
+    }
+
+    // Bow strings + arrow volley whoosh
+    function sfxArrowVolley() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      for (let i = 0; i < 5; i++) {
+        const dt = i * 0.055;
+        playTone(ctx, 290 + i * 18, t + dt, 0.08, 'triangle', 0.07, 130, 1600);
+        playNoise(ctx, t + dt + 0.02, 0.13, 2400 - i * 140, 1.8, 0.07, 'bandpass');
+      }
+    }
+
+    // Trebuchet / Siege explosion
+    function sfxTrebuchetBoom() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      playTone(ctx, 135, t, 0.45, 'sine', 0.28, 32, 300);
+      playTone(ctx, 90, t, 0.35, 'sawtooth', 0.12, 28, 260);
+      playNoise(ctx, t, 0.42, 420, 0.7, 0.25, 'lowpass');
+      playNoise(ctx, t + 0.04, 0.22, 1300, 1.1, 0.12, 'bandpass');
+    }
+
+    // TPU Chain Lightning crackle
+    function sfxLightning() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      playTone(ctx, 1280, t, 0.16, 'sawtooth', 0.09, 260, 3400);
+      playTone(ctx, 960, t + 0.06, 0.18, 'square', 0.06, 180, 2800);
+      playNoise(ctx, t, 0.22, 3200, 0.9, 0.16, 'highpass');
+    }
+
+    // Mystical Monk / Relic Choir Chime (AoE Wololo nod!)
+    function sfxMonkChime() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      const notes = [440, 554.37, 659.25, 880];
+      notes.forEach((f, i) => {
+        playTone(ctx, f, t + i * 0.08, 0.55, 'sine', 0.09, f * 1.003, 3000);
+        playTone(ctx, f * 0.5, t + i * 0.08, 0.48, 'triangle', 0.05, f * 0.502, 1400);
+      });
+    }
+
+    // Villager Building Hammer ("toc-toc-toc")
+    function sfxHammerRepair() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      [0, 0.16, 0.32].forEach(dt => {
+        playTone(ctx, 560, t + dt, 0.06, 'triangle', 0.12, 260, 1900);
+        playNoise(ctx, t + dt, 0.04, 2100, 2.5, 0.11, 'bandpass');
+      });
+    }
+
+    // Metallic Aegis Shield Parry
+    function sfxShieldParry() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      [784, 1175, 1661, 2240].forEach((f, i) => {
+        playTone(ctx, f, t + i * 0.015, 0.42, 'sine', 0.08, f * 0.985, 4000);
+      });
+      playNoise(ctx, t, 0.09, 3200, 2.2, 0.14, 'highpass');
+    }
+
+    // Castle Wall Hit + Alarm Horn
+    function sfxWallImpact() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      playTone(ctx, 110, t, 0.38, 'sawtooth', 0.2, 42, 340);
+      playNoise(ctx, t, 0.35, 360, 0.8, 0.24, 'lowpass');
+      playTone(ctx, 220, t + 0.14, 0.4, 'sawtooth', 0.09, 175, 820);
+    }
+
+    // Triumphant Era Advance Fanfare!
+    function sfxEraAdvance() {
+      const ctx = getCtx(); if (!ctx) return;
+      const t = ctx.currentTime;
+      const seq = [293.66, 369.99, 440, 587.33, 739.99];
+      seq.forEach((f, i) => {
+        const dt = i * 0.11;
+        playTone(ctx, f, t + dt, i === 4 ? 0.85 : 0.24, 'sawtooth', 0.085, f, 1500);
+        playTone(ctx, f * 0.5, t + dt, i === 4 ? 0.85 : 0.24, 'triangle', 0.075, f * 0.5, 1000);
+      });
+    }
+
+    // Distinct Relic Memory Signatures (7 acoustic motifs — zero robotic voice!)
+    function sfxRelicSignature(sig) {
+      if (sig === 'monk') sfxMonkChime();
+      else if (sig === 'lightning') sfxLightning();
+      else if (sig === 'horn') sfxWarHorn(true);
+      else if (sig === 'shield') sfxShieldParry();
+      else if (sig === 'anvil') sfxHammerRepair();
+      else sfxEraAdvance();
+    }
+
+    // =========================================================================
+    // 1B. DYNAMIC SOUNDTRACK ENGINE (SEAMLESS LOOPS + AUTOMATIC VOICE DUCKING)
+    // =========================================================================
+    const BGM_AUDIO_B64 = __BGM_AUDIO_B64__;
+    const bgmBufCache = new Map();
+    let bgmOn = true;
+    let bgmCurrentKey = null;
+    let bgmSource = null;
+    let bgmTrackGain = null;
+    let bgmMasterGain = null;
+    let bgmDuckGain = null;
+    let bgmSwitchGen = 0;
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function ensureBgmBus(ctx) {
+      if (!bgmMasterGain) {
+        bgmMasterGain = ctx.createGain();
+        bgmDuckGain = ctx.createGain();
+        bgmMasterGain.gain.value = bgmOn ? 0.34 : 0.0001;
+        bgmDuckGain.gain.value = voicePlaying ? 0.25 : 1.0;
+        bgmDuckGain.connect(bgmMasterGain);
+        bgmMasterGain.connect(ctx.destination);
+      }
+      return bgmDuckGain;
+    }
+
+    function setBgmDucked(ducked) {
+      if (!audioCtx || !bgmDuckGain) return;
+      const now = audioCtx.currentTime;
+      const target = ducked ? 0.24 : 1.0;
+      const dur = ducked ? 0.32 : 0.65;
+      try {
+        bgmDuckGain.gain.cancelScheduledValues(now);
+        bgmDuckGain.gain.setValueAtTime(bgmDuckGain.gain.value, now);
+        bgmDuckGain.gain.linearRampToValueAtTime(target, now + dur);
+      } catch {}
+    }
+
+    function stopBgm(fadeSec = 0.35) {
+      bgmSwitchGen++;
+      if (bgmSource) {
+        const oldSrc = bgmSource;
+        const oldGain = bgmTrackGain;
+        bgmSource = null;
+        bgmTrackGain = null;
+        if (audioCtx && oldGain && fadeSec > 0) {
+          const now = audioCtx.currentTime;
+          try {
+            oldGain.gain.cancelScheduledValues(now);
+            oldGain.gain.setValueAtTime(oldGain.gain.value, now);
+            oldGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+            setTimeout(() => { try { oldSrc.stop(); oldSrc.disconnect(); oldGain.disconnect(); } catch {} }, Math.round(fadeSec * 1000) + 60);
+          } catch {
+            try { oldSrc.stop(); oldSrc.disconnect(); } catch {}
+          }
+        } else {
+          try { oldSrc.stop(); oldSrc.disconnect(); } catch {}
+        }
+      }
+      bgmCurrentKey = null;
+    }
+
+    async function switchBgm(key, loop = true) {
+      if (!bgmOn) { stopBgm(0.25); return; }
+      const b64 = BGM_AUDIO_B64[key];
+      if (!b64) return;
+      if (bgmCurrentKey === key && bgmSource) return;
+
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        try { await ctx.resume(); } catch {}
+      }
+      const bus = ensureBgmBus(ctx);
+      const myGen = ++bgmSwitchGen;
+
+      try {
+        let buf = bgmBufCache.get(key);
+        if (!buf) {
+          const bytes = b64ToBytes(b64);
+          buf = await ctx.decodeAudioData(bytes.buffer.slice(0));
+          bgmBufCache.set(key, buf);
+        }
+        if (myGen !== bgmSwitchGen || !bgmOn) return;
+
+        // Smooth crossfade out old track
+        if (bgmSource && bgmTrackGain) {
+          const prevSrc = bgmSource;
+          const prevGain = bgmTrackGain;
+          const now = ctx.currentTime;
+          try {
+            prevGain.gain.cancelScheduledValues(now);
+            prevGain.gain.setValueAtTime(prevGain.gain.value, now);
+            prevGain.gain.linearRampToValueAtTime(0.0001, now + 0.55);
+            setTimeout(() => { try { prevSrc.stop(); prevSrc.disconnect(); prevGain.disconnect(); } catch {} }, 620);
+          } catch {
+            try { prevSrc.stop(); prevSrc.disconnect(); } catch {}
+          }
+        }
+
+        const src = ctx.createBufferSource();
+        const g = ctx.createGain();
+        src.buffer = buf;
+        src.loop = loop;
+        const now = ctx.currentTime;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(1.0, now + 0.65);
+        src.connect(g);
+        g.connect(bus);
+        src.onended = () => {
+          if (bgmSource === src) {
+            bgmSource = null;
+            bgmTrackGain = null;
+            if (!loop) bgmCurrentKey = null;
+          }
+        };
+        src.start(0);
+        bgmSource = src;
+        bgmTrackGain = g;
+        bgmCurrentKey = key;
+        setBgmDucked(voicePlaying);
+      } catch {}
+    }
+
+    function syncDesiredBgm() {
+      if (!state.started || !bgmOn) {
+        stopBgm(0.3);
+        return;
+      }
+      const sumOpen = !document.getElementById('summary-modal').classList.contains('hidden');
+      if (sumOpen) {
+        const ok = state.answers.filter(a => a.ok).length;
+        const score1000 = Math.round((ok / Math.max(1, state.answers.length)) * 1000);
+        if (score1000 >= 700) { switchBgm('vitoria', false); return; }
+        switchBgm('campanha', true);
+        return;
+      }
+      const q = currentQ();
+      const inTension = !state.briefingOpen && (
+        state.overclock ||
+        state.mode === 'siege' ||
+        state.meters.ethics <= 45 ||
+        (q && q.terr === 'etica_seguranca')
+      );
+      switchBgm(inTension ? 'cerco' : 'campanha', true);
+    }
+
+    function toggleBgm() {
+      bgmOn = !bgmOn;
+      if (audioCtx && bgmMasterGain) {
+        const now = audioCtx.currentTime;
+        try {
+          bgmMasterGain.gain.cancelScheduledValues(now);
+          bgmMasterGain.gain.setValueAtTime(bgmMasterGain.gain.value, now);
+          bgmMasterGain.gain.linearRampToValueAtTime(bgmOn ? 0.34 : 0.0001, now + 0.25);
+        } catch {}
+      }
+      if (bgmOn) syncDesiredBgm();
+      else stopBgm(0.25);
+      updateTopControls();
+    }
+
+    // =========================================================================
+    // 1C. MESTRE ORION VOICE ENGINE (ELEVENLABS MARCELO + AUTO BGM DUCKING)
+    // =========================================================================
+    const MASTER_AUDIO_B64 = __MASTER_AUDIO_B64__;
+    const voiceBufCache = new Map();
+    let narratorAuto = true;
+    let voicePlaying = false;
+    let voiceCurrentId = null;
+    let voiceSource = null;
+    let voiceHtmlAudio = null;
+    let voiceStartAt = 0;
+    let voiceDuration = 1;
+    let voiceGen = 0;
+
+    function stopMasterVoice() {
+      voiceGen++;
+      if (voiceSource) {
+        try { voiceSource.onended = null; voiceSource.stop(); voiceSource.disconnect(); } catch {}
+        voiceSource = null;
+      }
+      if (voiceHtmlAudio) {
+        try { voiceHtmlAudio.pause(); voiceHtmlAudio.currentTime = 0; } catch {}
+        voiceHtmlAudio = null;
+      }
+      voicePlaying = false;
+      voiceCurrentId = null;
+      setBgmDucked(false);
+      const card = document.getElementById('narrator-card');
+      if (card) card.classList.add('hidden');
+      const briefProg = document.getElementById('brief-progress');
+      if (briefProg) briefProg.style.width = '0%';
+      const briefAv = document.getElementById('brief-avatar');
+      if (briefAv) briefAv.classList.remove('speaking-ring');
+      updateVoiceBtnState();
+    }
+
+    function updateVoiceBtnState() {
+      const q = currentQ();
+      const briefBtn = document.getElementById('btn-brief-play');
+      if (briefBtn) {
+        const activeBrief = state.briefingOpen && voicePlaying;
+        briefBtn.textContent = activeBrief ? '⏹️ Parar' : '🎙️ Ouvir';
+      }
+      const briefAv = document.getElementById('brief-avatar');
+      if (briefAv) {
+        if (state.briefingOpen && voicePlaying) briefAv.classList.add('speaking-ring');
+        else briefAv.classList.remove('speaking-ring');
+      }
+      const replayHintBtn = document.getElementById('btn-replay-hint');
+      if (replayHintBtn) {
+        const hintId = q ? 'hint_' + q.terr : null;
+        const activeHint = Boolean(hintId && voicePlaying && voiceCurrentId === hintId);
+        replayHintBtn.textContent = activeHint ? '⏹️ Parar' : '🎙️ Ouvir';
+      }
+    }
+
+    function updateVoiceProgress() {
+      if (!voicePlaying) return;
+      let pct = 0;
+      if (voiceHtmlAudio && voiceHtmlAudio.duration > 0) {
+        pct = (voiceHtmlAudio.currentTime / voiceHtmlAudio.duration) * 100;
+      } else if (audioCtx && voiceDuration > 0) {
+        pct = ((audioCtx.currentTime - voiceStartAt) / voiceDuration) * 100;
+      }
+      const clamped = `${Math.max(0, Math.min(100, pct))}%`;
+      const bar = document.getElementById('narrator-progress');
+      if (bar) bar.style.width = clamped;
+      if (state.briefingOpen) {
+        const briefBar = document.getElementById('brief-progress');
+        if (briefBar) briefBar.style.width = clamped;
+      }
+    }
+
+    async function playMasterVoice(audioId, title, speakerLabel = 'Mestre Orion', forcePlay = false, opts = {}) {
+      const b64 = MASTER_AUDIO_B64[audioId];
+      if (!b64) {
+        if (typeof opts.onComplete === 'function') opts.onComplete();
+        return;
+      }
+      if (!forcePlay && voicePlaying && voiceCurrentId === audioId) {
+        stopMasterVoice();
+        return;
+      }
+      stopMasterVoice();
+      const myGen = ++voiceGen;
+
+      const card = document.getElementById('narrator-card');
+      const spkEl = document.getElementById('narrator-speaker');
+      const avEl = document.getElementById('narrator-avatar');
+      const titleEl = document.getElementById('narrator-title');
+      const progEl = document.getElementById('narrator-progress');
+      if (spkEl) spkEl.textContent = speakerLabel;
+      if (avEl) avEl.textContent = '🧙‍♂️';
+      if (titleEl) titleEl.textContent = title || 'Conselho do Mestre Orion';
+      if (progEl) progEl.style.width = '2%';
+
+      // Show floating card only when briefing modal is not already displaying the Mestre
+      if (card) {
+        if (state.briefingOpen && !opts.forceFloatingCard) card.classList.add('hidden');
+        else card.classList.remove('hidden');
+      }
+
+      voicePlaying = true;
+      voiceCurrentId = audioId;
+      setBgmDucked(true);
+      updateVoiceBtnState();
+
+      const finishNaturally = () => {
+        if (myGen !== voiceGen) return;
+        const cb = typeof opts.onComplete === 'function' ? opts.onComplete : null;
+        stopMasterVoice();
+        if (cb) cb();
+      };
+
+      // Primary path: Web Audio API decodeAudioData (CSP-safe & crisp!)
+      try {
+        const ctx = ensureAudioCtx();
+        if (ctx) {
+          if (ctx.state === 'suspended') await ctx.resume();
+          let buf = voiceBufCache.get(audioId);
+          if (!buf) {
+            const bytes = b64ToBytes(b64);
+            buf = await ctx.decodeAudioData(bytes.buffer.slice(0));
+            voiceBufCache.set(audioId, buf);
+          }
+          if (myGen !== voiceGen) return;
+          const src = ctx.createBufferSource();
+          const gain = ctx.createGain();
+          gain.gain.value = 1.05;
+          src.buffer = buf;
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          voiceSource = src;
+          voiceStartAt = ctx.currentTime;
+          voiceDuration = buf.duration || 1;
+          src.onended = finishNaturally;
+          src.start(0);
+          return;
+        }
+      } catch {
+        // Fallback to HTMLAudioElement below
+      }
+
+      if (myGen !== voiceGen) return;
+      try {
+        const bytes = b64ToBytes(b64);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+        const au = new Audio(url);
+        voiceHtmlAudio = au;
+        au.onended = () => {
+          URL.revokeObjectURL(url);
+          finishNaturally();
+        };
+        au.onerror = () => {
+          URL.revokeObjectURL(url);
+          if (myGen === voiceGen) stopMasterVoice();
+        };
+        await au.play();
+      } catch {
+        if (myGen === voiceGen) stopMasterVoice();
+      }
+    }
+
+    // =========================================================================
+    // 2. GAME DATA (7 TERRITORIES, BRIEFINGS, 4 AGES, 10 AUTHENTIC GAIL ENCOUNTERS)
+    // =========================================================================
+    const TERRITORIES = [
+      { id: 'fundamentos', num: 1, name: 'Ilha da Gênese', short: 'Dados & ML', col: '#38bdf8', mx: 0.18, my: 0.65 },
+      { id: 'modelos', num: 2, name: 'Pico das Quimeras', short: 'Modelos', col: '#f472b6', mx: 0.31, my: 0.32 },
+      { id: 'prompts_workspace', num: 3, name: 'Oráculo dos Prompts', short: 'Prompts', col: '#fbbf24', mx: 0.46, my: 0.68 },
+      { id: 'rag_embasamento', num: 4, name: 'Porto das Âncoras', short: 'RAG', col: '#34d399', mx: 0.54, my: 0.28 },
+      { id: 'agentes', num: 5, name: 'Cidadela Autônoma', short: 'Agentes', col: '#ec4899', mx: 0.68, my: 0.64 },
+      { id: 'cloud_mlops', num: 6, name: 'Núcleo de Tensores', short: 'Vertex/TPU', col: '#60a5fa', mx: 0.77, my: 0.34 },
+      { id: 'etica_seguranca', num: 7, name: 'Fortaleza SAIF', short: 'Ética SAIF', col: '#14b8a6', mx: 0.86, my: 0.55 },
+    ];
+    const TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
+
+    const TERRITORY_BRIEFINGS = {
+      fundamentos: {
+        sectionBadge: 'Seção 1 · 30% da Prova',
+        hintAudioId: 'hint_fundamentos',
+        lessons: [
+          {
+            audioId: 's1-ml-approaches',
+            tabLabel: '1. Caminhos do ML',
+            headline: 'Os 3 Caminhos do Machine Learning',
+            script: 'Comandante... escute com atenção. Na Ilha da Gênese, domine os três caminhos do Machine Learning: dados com rótulo são Supervisionado... sem rótulo, Não Supervisionado... e tentativa, erro e recompensa... é Aprendizado por Reforço.',
+            rule: 'Regra de Ouro: Rótulo = Supervisionado · Sem rótulo (grupos) = Não Supervisionado · Recompensa/Erro = Reforço.'
+          },
+          {
+            audioId: 's1-data-quality',
+            tabLabel: '2. Ciclo de ML & Dados',
+            headline: 'Qualidade dos Dados e Ciclo de Vida de ML',
+            script: 'Lembre-se do ciclo sagrado do Machine Learning... tudo começa na ingestão e preparação dos dados. Só depois vêm o treinamento, a implantação em produção... e o gerenciamento contínuo.',
+            rule: 'Ordem da Esteira: 1. Ingestão & Preparação → 2. Treinamento → 3. Implantação → 4. Gerenciamento.'
+          }
+        ]
+      },
+      modelos: {
+        sectionBadge: 'Seção 1 · 30% da Prova',
+        hintAudioId: 'hint_modelos',
+        lessons: [
+          {
+            audioId: 's2-limitations',
+            tabLabel: '1. Alucinações & Limites',
+            headline: 'Alucinações e Limite de Conhecimento',
+            script: 'Cuidado com a Quimera... Quando a IA inventa fatos ou citações com total convicção, isso é Alucinação. E sem fontes externas... ela fica presa ao limite de conhecimento do seu treinamento.',
+            rule: 'Regra de Ouro: Fato inventado com confiança = Alucinação · Congelado na data do treino = Limite de Conhecimento.'
+          },
+          {
+            audioId: 's2-pantheon',
+            tabLabel: '2. Quarteto Google',
+            headline: 'Gemini, Gemma, Imagen e Veo',
+            script: 'Conheça o quarteto de fundação do Google... Gemini é multimodal... Gemma traz pesos abertos... Imagen cria fotos fotorrealistas por difusão... e Veo gera vídeos cinematográficos.',
+            rule: 'Quarteto: Gemini (Multimodal) · Gemma (Pesos Abertos) · Imagen (Fotos/Difusão) · Veo (Vídeo).'
+          }
+        ]
+      },
+      prompts_workspace: {
+        sectionBadge: 'Seção 3 · 20% da Prova',
+        hintAudioId: 'hint_prompts_workspace',
+        lessons: [
+          {
+            audioId: 's3-prompting',
+            tabLabel: '1. Prompts & Temperatura',
+            headline: 'Zero-Shot, Personas e Temperatura',
+            script: 'No Oráculo dos Prompts, a temperatura comanda o destino... perto de zero, é gelo previsível... alta, é fogo criativo. E guarde bem: Zero-Shot significa zero exemplos no comando.',
+            rule: 'Regra de Ouro: Temperatura 0 = Factual/Previsível · Alta = Criativo · Zero-Shot = 0 exemplos.'
+          },
+          {
+            audioId: 's3-workspace-gems',
+            tabLabel: '2. Gems & Workspace',
+            headline: 'Gems, Informações Salvas e Google Workspace',
+            script: 'Para tarefas recorrentes, crie um especialista chamado Gem. Já as Informações Salvas guardam suas preferências fixas... enquanto o Gemini no Workspace acelera Documentos, Gmail, Planilhas e Meet.',
+            rule: 'Atalho: Gems = Especialista para tarefa recorrente · Informações Salvas = Preferências fixas.'
+          }
+        ]
+      },
+      rag_embasamento: {
+        sectionBadge: 'Seção 3 · 20% da Prova',
+        hintAudioId: 'hint_rag_embasamento',
+        lessons: [
+          {
+            audioId: 's4-rag-grounding',
+            tabLabel: '1. RAG & Embasamento',
+            headline: 'Como RAG e Embasamento Eliminam Alucinações',
+            script: 'A arma definitiva contra alucinações chegou... Quando precisar de dados novos da empresa sem gastar retreinando o modelo... lance a âncora dourada do RAG... e do embasamento.',
+            rule: 'Regra de Ouro: Dados atualizados SEM retreinar o modelo = RAG (Geração Aumentada por Recuperação).'
+          },
+          {
+            audioId: 's4-notebooklm',
+            tabLabel: '2. NotebookLM',
+            headline: 'NotebookLM para Síntese com Citações',
+            script: 'Diante de dezenas de relatórios e PDFs extensos... abra o NotebookLM. Ele conecta suas fontes carregadas, cria sínteses precisas com citações rastreáveis... e gera até resumos em áudio.',
+            rule: 'Atalho: Cruzar vários documentos carregados com citações rastreáveis = NotebookLM.'
+          }
+        ]
+      },
+      agentes: {
+        sectionBadge: 'Seção 2 · 35% da Prova',
+        hintAudioId: 'hint_agentes',
+        lessons: [
+          {
+            audioId: 's5-agent-loop',
+            tabLabel: '1. Loop & Ferramentas',
+            headline: 'Anatomia de um Agente Autônomo',
+            script: 'Entramos na Seção Dois... trinta e cinco por cento da prova. Um Agente de IA une três forças: modelo de fundação, loop de raciocínio... e ferramentas para agir com autonomia.',
+            rule: 'Fórmula do Agente: Modelo (Cérebro) + Loop de Raciocínio + Ferramentas (Extensões, Funções, Dados).'
+          },
+          {
+            audioId: 's5-five-layers',
+            tabLabel: '2. As 5 Camadas',
+            headline: 'As 5 Camadas da IA Generativa',
+            script: 'Grave a torre das cinco camadas da IA generativa, da base ao topo... Infraestrutura... Modelos... Plataformas... Agentes... e, lá no alto, os Aplicativos finais.',
+            rule: 'Torre de Base ao Topo: 1. Infraestrutura → 2. Modelos → 3. Plataformas → 4. Agentes → 5. Aplicativos.'
+          }
+        ]
+      },
+      cloud_mlops: {
+        sectionBadge: 'Seção 2 · 35% da Prova',
+        hintAudioId: 'hint_cloud_mlops',
+        lessons: [
+          {
+            audioId: 's6-vertex-platform',
+            tabLabel: '1. Vertex AI & TPUs',
+            headline: 'Vertex AI, Model Garden, AutoML e TPUs',
+            script: 'Na Cidadela Vertex AI você unifica treino, implantação e monitoramento. Dentro dela, o Model Garden reúne os modelos, o AutoML dispensa código complexo... e as TPUs aceleram tensores em paralelo.',
+            rule: 'Ecossistema: Vertex AI (Plataforma MLOps) · Model Garden (Catálogo) · AutoML (Sem código) · TPUs (Hardware IA).'
+          },
+          {
+            audioId: 's6-ccaas-strategy',
+            tabLabel: '2. CCaaS & Estratégia',
+            headline: 'Atendimento (CCaaS) e Estratégia Top-Down + Bottom-Up',
+            script: 'No atendimento ao cliente, combine Conversational Agents para autoatendimento, Agent Assist apoiando o humano... e Insights nas análises — unindo liderança Top-Down com experimentação Bottom-Up.',
+            rule: 'CCaaS: Conversational Agents (Bot) + Agent Assist (Copiloto Humano) + Insights (Análise).'
+          }
+        ]
+      },
+      etica_seguranca: {
+        sectionBadge: 'Seção 4 · 15% da Prova',
+        hintAudioId: 'hint_etica_seguranca',
+        lessons: [
+          {
+            audioId: 's7-explainable-bias',
+            tabLabel: '1. IA Explicável & HITL',
+            headline: 'IA Explicável (XAI), Vieses e Supervisão Humana',
+            script: 'Na Fortaleza SAIF, transparência é lei. Se a IA exclui candidatos sem explicar o porquê... aplique IA Explicável, dados diversos, auditorias contínuas... e supervisão humana, o Human-in-the-Loop.',
+            rule: 'Regra de Ouro: Abrir a Caixa-Preta = IA Explicável (XAI) + Auditorias + Human-in-the-Loop (HITL).'
+          },
+          {
+            audioId: 's7-saif-security',
+            tabLabel: '2. Escudo SAIF',
+            headline: 'Framework de IA Segura (SAIF)',
+            script: 'Ergam o Escudo SAIF! O Framework de IA Segura do Google protege seus pipelines contra injeção de comando, envenenamento de dados e vazamentos... do início ao fim do ciclo.',
+            rule: 'Escudo SAIF: Proteção ponta a ponta contra Prompt Injection, Envenenamento de Dados e Exfiltração.'
+          }
+        ]
+      }
+    };
+
+    const AGES = [
+      { id: 1, name: 'Era I · Dados Brutos', minWins: 0, badge: 'Paliçada de Madeira' },
+      { id: 2, name: 'Era II · Modelos de Pedra', minWins: 2, badge: 'Castelo Fortificado' },
+      { id: 3, name: 'Era III · Cidadela dos Agentes', minWins: 5, badge: 'Torres Arcanas & TPUs' },
+      { id: 4, name: 'Era IV · Império Vertex & SAIF', minWins: 8, badge: 'Maravilha Imperial' },
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 'q3', terr: 'fundamentos', dept: 'SEÇÃO 1 · FUNDAMENTOS ML', primary: 'accuracy', secondary: 'velocity',
+        weapon: 'lightning', sig: 'horn', move: 'Choque de Recompensa por Reforço',
+        audioId: 's1-ml-approaches', audioTitle: 'Os 3 Caminhos do Machine Learning',
+        enemy: { name: 'Aríete de Rotas Cegas', role: 'Cerco de Dados Brutos', kind: 'ram', col: '#38bdf8' },
+        prompt: 'Um robô aprende rotas de entrega recebendo avaliações positivas por rapidez e negativas por atrasos, ajustando suas ações por tentativa e erro. Qual tipo de ML é esse?',
+        hint: 'Recompensas positivas + penalidades negativas interagindo com o ambiente.',
+        exp: 'Aprendizado por Reforço (RL): um agente interage com o ambiente e maximiza recompensas ao longo do tempo.',
+        relic: 'Robô + Recompensa/Penalidade no ambiente = Aprendizado por Reforço!',
+        opts: [
+          { id: 'a', t: 'Aprendizado supervisionado', ok: false },
+          { id: 'b', t: 'Aprendizado profundo', ok: false },
+          { id: 'c', t: 'Aprendizado não supervisionado', ok: false },
+          { id: 'd', t: 'Aprendizado por reforço', ok: true }
+        ]
+      },
+      {
+        id: 'q39', terr: 'fundamentos', dept: 'SEÇÃO 1 · CICLO DE ML', primary: 'finops', secondary: 'accuracy',
+        weapon: 'trebuchet', sig: 'anvil', move: 'Barragem da Esteira de ML',
+        audioId: 's1-data-quality', audioTitle: 'Qualidade dos Dados e Ciclo de ML',
+        enemy: { name: 'Colosso de Dados Brutos', role: 'Sabotador do Pipeline', kind: 'golem', col: '#0ea5e9' },
+        prompt: 'Qual é a ordem cronológica correta das 4 etapas do ciclo de vida de Machine Learning?',
+        hint: 'Comece sempre limpando/ingerindo dados e termine gerenciando em produção.',
+        exp: 'O ciclo segue: Ingestão e preparação de dados → Treinamento → Implantação (deploy) → Gerenciamento contínuo.',
+        relic: 'Esteira de ML: 1. Preparar Dados → 2. Treinar → 3. Implantar → 4. Gerenciar.',
+        opts: [
+          { id: 'a', t: 'Treino > Ingestão/Preparação > Implantação > Gerenciamento', ok: false },
+          { id: 'b', t: 'Ingestão/Preparação > Treino > Gerenciamento > Implantação', ok: false },
+          { id: 'c', t: 'Ingestão/Preparação > Treino > Implantação > Gerenciamento', ok: true },
+          { id: 'd', t: 'Treino > Implantação > Gerenciamento > Ingestão/Preparação', ok: false }
+        ]
+      },
+      {
+        id: 'q11', terr: 'modelos', dept: 'SEÇÃO 1 · CONFIABILIDADE', primary: 'accuracy', secondary: 'ethics',
+        weapon: 'arrows', sig: 'monk', move: 'Saraivada Dissipadora de Miragens',
+        audioId: 's2-limitations', audioTitle: 'Alucinações e Limitações de LLMs',
+        enemy: { name: 'Quimera das Alucinações', role: 'Falsificadora de Relatórios', kind: 'chimera', col: '#f472b6' },
+        prompt: 'Um modelo afirma com total confiança um valor de receita de uma startup e cita um comunicado de imprensa que nunca existiu. Qual limitação de IA é essa?',
+        hint: 'Quando a IA fabrica fatos ou referências plausíveis, porém falsas.',
+        exp: 'Alucinações ocorrem quando a IA gera afirmações convincentes, mas factualmente inventadas.',
+        relic: 'IA inventou fato ou citação com cara de verdade? ALUCINAÇÃO! (Combata com RAG).',
+        opts: [
+          { id: 'a', t: 'Viés algorítmico', ok: false },
+          { id: 'b', t: 'Limite de conhecimento', ok: false },
+          { id: 'c', t: 'Dependência de dados', ok: false },
+          { id: 'd', t: 'Alucinações', ok: true }
+        ]
+      },
+      {
+        id: 'q5', terr: 'modelos', dept: 'SEÇÃO 1 · MÍDIA GENERATIVA', primary: 'velocity', secondary: 'finops',
+        weapon: 'arrows', sig: 'horn', move: 'Salva Fotorrealista do Imagen',
+        audioId: 's2-pantheon', audioTitle: 'Gemini, Gemma, Imagen e Veo',
+        enemy: { name: 'Barão do Estúdio Lento', role: 'Mercenário das Fotos Caras', kind: 'catapult', col: '#ec4899' },
+        prompt: 'Uma agência precisa gerar rapidamente imagens fotorrealistas a partir de descrições de texto para campanhas. Qual modelo de fundação do Google deve escolher?',
+        hint: 'Veo = Vídeo, Gemma = Pesos abertos, e qual é especialista em Imagem?',
+        exp: 'Imagen é o modelo de difusão texto-para-imagem do Google focado em imagens fotorrealistas.',
+        relic: 'Texto → Foto fotorrealista = Imagen (Difusão) | Vídeo = Veo | Aberto = Gemma.',
+        opts: [
+          { id: 'a', t: 'Gemini', ok: false },
+          { id: 'b', t: 'Gemma', ok: false },
+          { id: 'c', t: 'Veo', ok: false },
+          { id: 'd', t: 'Imagen', ok: true }
+        ]
+      },
+      {
+        id: 'q78', terr: 'prompts_workspace', dept: 'SEÇÃO 3 · AI STUDIO', primary: 'velocity', secondary: 'accuracy',
+        weapon: 'trebuchet', sig: 'anvil', move: 'Disparo Térmico Calibrado',
+        audioId: 's3-prompting', audioTitle: 'Zero-Shot, Personas e Temperatura',
+        enemy: { name: 'Catapulta do Oráculo Instável', role: 'Caos de Criatividade', kind: 'catapult', col: '#f59e0b' },
+        prompt: 'Qual parâmetro no Google AI Studio controla diretamente a aleatoriedade e a criatividade das respostas geradas pelo Gemini?',
+        hint: 'Nome emprestado da termodinâmica: 0 é gelo previsível, alto é fogo criativo.',
+        exp: 'A Temperatura ajusta a probabilidade de escolha dos tokens: baixa = determinístico; alta = criativo.',
+        relic: 'Temperatura 0 = Gelo previsível | Temperatura alta = Fogo criativo!',
+        opts: [
+          { id: 'a', t: 'Configurações de segurança', ok: false },
+          { id: 'b', t: 'Contagem de tokens', ok: false },
+          { id: 'c', t: 'Temperatura', ok: true },
+          { id: 'd', t: 'Comprimento da saída', ok: false }
+        ]
+      },
+      {
+        id: 'q10', terr: 'rag_embasamento', dept: 'SEÇÃO 3 · EMBASAMENTO', primary: 'accuracy', secondary: 'finops',
+        weapon: 'monk', sig: 'monk', move: 'Conversão Dourada da RAG',
+        audioId: 's4-rag-grounding', audioTitle: 'Como RAG e Embasamento Funcionam',
+        enemy: { name: 'Golem do Manual Velho', role: 'Congelado no Treino Antigo', kind: 'golem', col: '#10b981' },
+        prompt: 'Um chatbot precisa responder sobre recursos recém-lançados consultando a documentação mais recente SEM treinar o modelo novamente. Qual técnica usar?',
+        hint: 'Buscar trechos externos atualizados na hora da pergunta antes de responder.',
+        exp: 'RAG (Geração Aumentada por Recuperação) consulta bases atualizadas em tempo real sem retreinamento.',
+        relic: 'Dados novos SEM retreinar o modelo? Puxe a Âncora Dourada da RAG!',
+        opts: [
+          { id: 'a', t: 'Ajuste fino (fine-tuning)', ok: false },
+          { id: 'b', t: 'Engenharia de comando', ok: false },
+          { id: 'c', t: 'Geração aumentada por recuperação (RAG)', ok: true },
+          { id: 'd', t: 'Human-in-the-loop (HITL)', ok: false }
+        ]
+      },
+      {
+        id: 'q7', terr: 'rag_embasamento', dept: 'SEÇÃO 3 · PESQUISA', primary: 'accuracy', secondary: 'velocity',
+        weapon: 'monk', sig: 'monk', move: 'Selo Sintetizador do NotebookLM',
+        audioId: 's4-notebooklm', audioTitle: 'NotebookLM e Busca Corporativa',
+        enemy: { name: 'Espectro dos 100 PDFs', role: 'Soterrador de Consultores', kind: 'chimera', col: '#34d399' },
+        prompt: 'Uma consultoria precisa cruzar diversos relatórios extensos de clientes, conectar tendências entre fontes e organizar sínteses fundamentadas. Qual produto usar?',
+        hint: 'Um caderno interativo fundamentado exatamente nos documentos carregados.',
+        exp: 'Gemini Notebook (NotebookLM) sintetiza múltiplos documentos carregados com citações rastreáveis.',
+        relic: 'Cruzar vários PDFs longos e gerar sínteses com citações = NotebookLM!',
+        opts: [
+          { id: 'a', t: 'Gemini Notebook (NotebookLM)', ok: true },
+          { id: 'b', t: 'App do Gemini', ok: false },
+          { id: 'c', t: 'Vertex AI para Pesquisa', ok: false },
+          { id: 'd', t: 'Gemini para Workspace', ok: false }
+        ]
+      },
+      {
+        id: 'q4', terr: 'agentes', dept: 'SEÇÃO 2 · AGENTES (35%)', primary: 'velocity', secondary: 'finops',
+        weapon: 'arrows', sig: 'horn', move: 'Investida do Loop Autônomo',
+        audioId: 's5-agent-loop', audioTitle: 'Loop de Raciocínio e Agentes',
+        enemy: { name: 'Arconte da Inércia', role: 'Guardião da Cidadela Autônoma', kind: 'archon', col: '#ec4899' },
+        prompt: 'Em um sistema empresarial de IA generativa, qual é o papel principal de um Agente de IA?',
+        hint: 'Diferente de um chat passivo ou banco de dados: observar, raciocinar e agir com ferramentas.',
+        exp: 'Um agente combina modelo de fundação, loop de raciocínio e ferramentas para decidir e executar ações.',
+        relic: 'Agente = Cérebro (Modelo) + Loop de Raciocínio + Ferramentas nas mãos!',
+        opts: [
+          { id: 'a', t: 'Fornecer GPUs e capacidade de computação', ok: false },
+          { id: 'b', t: 'Servir apenas como interface de chat passiva', ok: false },
+          { id: 'c', t: 'Analisar, usar ferramentas e tomar decisões para atingir metas', ok: true },
+          { id: 'd', t: 'Armazenar dados como um banco central', ok: false }
+        ]
+      },
+      {
+        id: 'q9', terr: 'cloud_mlops', dept: 'SEÇÃO 2 · CLOUD & MLOPS', primary: 'finops', secondary: 'velocity',
+        weapon: 'lightning', sig: 'lightning', move: 'Tempestade Unificada Vertex AI',
+        audioId: 's6-vertex-platform', audioTitle: 'Vertex AI, Model Garden e TPUs',
+        enemy: { name: 'Colosso dos Silos de ML', role: 'Torre de Retrabalho', kind: 'colossus', col: '#3b82f6' },
+        prompt: 'Equipes separadas usam ferramentas incompatíveis de ML gerando retrabalho. Qual plataforma central do Google Cloud unifica desenvolvimento, deploy e monitoramento?',
+        hint: 'A cidadela unificada de ponta a ponta para ML e IA generativa no Google Cloud.',
+        exp: 'A Vertex AI centraliza preparação de dados, Model Garden, treinamento, implantação e monitoramento.',
+        relic: 'Plataforma unificada de ML no Google Cloud = Vertex AI!',
+        opts: [
+          { id: 'a', t: 'Cloud Functions', ok: false },
+          { id: 'b', t: 'Vertex AI', ok: true },
+          { id: 'c', t: 'Gemini Enterprise', ok: false },
+          { id: 'd', t: 'BigQuery', ok: false }
+        ]
+      },
+      {
+        id: 'q1', terr: 'etica_seguranca', dept: 'SEÇÃO 4 · IA RESPONSÁVEL', primary: 'ethics', secondary: 'accuracy',
+        weapon: 'trebuchet', sig: 'shield', move: 'Julgamento Cristalino SAIF',
+        audioId: 's7-explainable-bias', audioTitle: 'IA Explicável, Viés e HITL',
+        enemy: { name: 'Sentinela da Caixa-Preta', role: 'Inquisidora Opaca de RH', kind: 'archon', col: '#14b8a6' },
+        prompt: 'Uma IA de RH descarta candidatos qualificados sem explicar o motivo. A empresa precisa corrigir essa falta de transparência nas decisões. O que deve aplicar?',
+        hint: 'O foco específico da pergunta é tornar o processo decisório compreensível e transparente.',
+        exp: 'IA Explicável (Explainable AI) esclarece os fatores usados pelo modelo em cada decisão.',
+        relic: 'Falta de transparência nas decisões da IA? Aplique IA Explicável!',
+        opts: [
+          { id: 'a', t: 'Apenas aumentar o volume de dados', ok: false },
+          { id: 'b', t: 'Implementar técnicas de IA explicável', ok: true },
+          { id: 'c', t: 'Substituir por regras fixas sem ML', ok: false },
+          { id: 'd', t: 'Reduzir a taxa de aprendizado', ok: false }
+        ]
+      }
+    ];
+    const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+    // =========================================================================
+    // 3. GAME STATE
+    // =========================================================================
+    const state = {
+      started: false,
+      mode: 'campaign', // 'campaign' | 'siege' | 'review'
+      qIds: QUESTIONS.map(q => q.id),
+      idx: 0,
+      selected: null,
+      submitted: null, // { ok, shielded, overclock, pts }
+      usedHint: false,
+      overclock: false,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      hearts: 3,
+      shields: 1,
+      meters: { ethics: 72, finops: 72, velocity: 72, accuracy: 72 }, // 0..100
+      answers: [],
+      conqueredTerrs: new Set(),
+      unlockedRelics: new Set(),
+      missedIds: [],
+      age: 1,
+      enemyHp: 100,
+      castleFireIntensity: 0,
+      repairTimer: 0,
+      isFullscreen: false,
+      briefingOpen: false,
+      briefingTerrId: null,
+      briefingLessonIdx: 0,
+      briefedTerrs: new Set(),
+    };
+
+    const RES_META = [
+      { key: 'ethics', icon: '🛡️', name: 'Muralha SAIF', col: '#14b8a6' },
+      { key: 'finops', icon: '🪙', name: 'Ouro FinOps', col: '#f59e0b' },
+      { key: 'velocity', icon: '⚡', name: 'Energia TPU', col: '#38bdf8' },
+      { key: 'accuracy', icon: '📜', name: 'Relíquias', col: '#34d399' },
+    ];
+
+    function clamp(v, a = 0, b = 100) { return Math.max(a, Math.min(b, Math.round(v))); }
+    function currentQ() { return Q_BY_ID[state.qIds[state.idx]]; }
+    function computeAge() {
+      const wins = state.answers.filter(a => a.ok).length;
+      let age = 1;
+      for (const a of AGES) if (wins >= a.minWins) age = a.id;
+      return age;
+    }
+
+    // =========================================================================
+    // 4. LIVE 2.5D ISOMETRIC WORLD ENGINE (HTML5 CANVAS 60 FPS)
+    // =========================================================================
+    const canvas = document.getElementById('world-canvas');
+    const ctx = canvas.getContext('2d');
+    const miniCanvas = document.getElementById('minimap-canvas');
+    const mctx = miniCanvas ? miniCanvas.getContext('2d') : null;
+
+    // World visual state
+    const world = {
+      t: 0,
+      w: 960,
+      h: 460,
+      shake: 0,
+      flashAlpha: 0,
+      flashCol: '#ffffff',
+      enemyX: 0.77, // normalized screen progress (0.77 is siege position, >1.02 walks in)
+      enemyRecoil: 0,
+      enemyFlash: 0,
+      enemyDead: false,
+      enemyDeadT: 0,
+      enemyAttackT: 0,
+      castleAttackT: 0,
+      shieldDomeT: 0,
+      eraBeamT: 0,
+      paladinCharge: 0,
+      trebuchetArm: 0,
+      projectiles: [],
+      particles: [],
+      waves: [],
+      bolts: [],
+      floatTexts: [],
+      clouds: [
+        { x: 0.12, y: 0.16, r: 95, s: 0.008 },
+        { x: 0.48, y: 0.24, r: 120, s: 0.006 },
+        { x: 0.84, y: 0.14, r: 85, s: 0.01 },
+      ],
+      trees: [
+        { gx: 1.5, gy: 1.4, sz: 1.0 }, { gx: 2.3, gy: 0.9, sz: 0.85 }, { gx: 0.8, gy: 2.6, sz: 0.95 },
+        { gx: 4.1, gy: 0.8, sz: 1.05 }, { gx: 5.5, gy: 0.7, sz: 0.9 }, { gx: 7.4, gy: 0.9, sz: 1.0 },
+        { gx: 1.1, gy: 6.7, sz: 1.0 }, { gx: 2.7, gy: 7.3, sz: 0.9 }, { gx: 5.8, gy: 7.4, sz: 1.05 },
+        { gx: 8.6, gy: 6.9, sz: 0.9 }, { gx: 9.7, gy: 1.5, sz: 0.95 }, { gx: 10.5, gy: 5.9, sz: 0.85 },
+      ],
+    };
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.parentElement.getBoundingClientRect();
+      world.w = Math.max(320, r.width);
+      world.h = Math.max(200, r.height);
+      canvas.width = Math.round(world.w * dpr);
+      canvas.height = Math.round(world.h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (miniCanvas && mctx) {
+        const mr = miniCanvas.parentElement.getBoundingClientRect();
+        const mw = Math.max(120, mr.width);
+        const mh = Math.max(90, mr.height);
+        miniCanvas.width = Math.round(mw * dpr);
+        miniCanvas.height = Math.round(mh * dpr);
+        mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    window.addEventListener('resize', resizeCanvases);
+
+    // Isometric projection helpers (12x8 island grid centered in viewport)
+    function isoProj(gx, gy) {
+      const tileW = Math.min(world.w / 10.5, world.h / 4.8);
+      const tileH = tileW * 0.48;
+      const originX = world.w * 0.50;
+      const originY = world.h * 0.14;
+      const cx = gx - 5.5;
+      const cy = gy - 3.8;
+      return {
+        x: originX + (cx - cy) * (tileW * 0.5),
+        y: originY + (cx + cy) * (tileH * 0.5) + world.h * 0.36,
+        tw: tileW,
+        th: tileH
+      };
+    }
+
+    function drawDiamond(x, y, w, h, fill, stroke = null) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - h * 0.5);
+      ctx.lineTo(x + w * 0.5, y);
+      ctx.lineTo(x, y + h * 0.5);
+      ctx.lineTo(x - w * 0.5, y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.8; ctx.stroke(); }
+    }
+
+    // 3D Isometric Extruded Box (Buildings, Towers, Battlements, Siege Engines!)
+    function drawIsoBox(x, y, rx, ry, h, topCol, leftCol, rightCol, strokeCol = 'rgba(0,0,0,0.35)') {
+      // Top face
+      ctx.beginPath();
+      ctx.moveTo(x, y - h - ry);
+      ctx.lineTo(x + rx, y - h);
+      ctx.lineTo(x, y - h + ry);
+      ctx.lineTo(x - rx, y - h);
+      ctx.closePath();
+      ctx.fillStyle = topCol; ctx.fill();
+      if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 0.8; ctx.stroke(); }
+      // Left face
+      ctx.beginPath();
+      ctx.moveTo(x - rx, y - h);
+      ctx.lineTo(x, y - h + ry);
+      ctx.lineTo(x, y + ry);
+      ctx.lineTo(x - rx, y);
+      ctx.closePath();
+      ctx.fillStyle = leftCol; ctx.fill();
+      if (strokeCol) ctx.stroke();
+      // Right face
+      ctx.beginPath();
+      ctx.moveTo(x + rx, y - h);
+      ctx.lineTo(x, y - h + ry);
+      ctx.lineTo(x, y + ry);
+      ctx.lineTo(x + rx, y);
+      ctx.closePath();
+      ctx.fillStyle = rightCol; ctx.fill();
+      if (strokeCol) ctx.stroke();
+    }
+
+    function drawPyramidRoof(x, y, rx, ry, peakH, leftCol, rightCol) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - peakH);
+      ctx.lineTo(x - rx, y);
+      ctx.lineTo(x, y + ry);
+      ctx.closePath();
+      ctx.fillStyle = leftCol; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y - peakH);
+      ctx.lineTo(x + rx, y);
+      ctx.lineTo(x, y + ry);
+      ctx.closePath();
+      ctx.fillStyle = rightCol; ctx.fill();
+    }
+
+    function drawBanner(x, y, col, wavePhase) {
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 22); ctx.stroke();
+      const sway = Math.sin(world.t * 5 + wavePhase) * 3.5;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(x, y - 22);
+      ctx.quadraticCurveTo(x + 9, y - 20 + sway, x + 17, y - 17 + sway * 0.7);
+      ctx.lineTo(x + 13, y - 13 + sway * 0.6);
+      ctx.lineTo(x + 17, y - 10 + sway * 0.5);
+      ctx.quadraticCurveTo(x + 8, y - 12, x, y - 11);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawTree(gx, gy, sz) {
+      const p = isoProj(gx, gy);
+      const sway = Math.sin(world.t * 1.9 + gx * 2.1) * 1.8 * sz;
+      const s = Math.max(0.65, p.tw / 78) * sz;
+      // Ground shadow
+      ctx.fillStyle = 'rgba(8, 22, 12, 0.34)';
+      ctx.beginPath(); ctx.ellipse(p.x + 5 * s, p.y + 3 * s, 11 * s, 5.5 * s, 0, 0, Math.PI * 2); ctx.fill();
+      // Trunk
+      ctx.fillStyle = '#5c3b1e';
+      ctx.fillRect(p.x - 2.2 * s, p.y - 12 * s, 4.4 * s, 13 * s);
+      // Layered AoE Pine/Oak foliage
+      const layers = [
+        { dy: 12, rx: 12, ry: 9, c: '#1b4d2b' },
+        { dy: 19, rx: 10, ry: 8, c: '#256b3a' },
+        { dy: 25, rx: 7, ry: 6, c: '#358c4d' },
+      ];
+      layers.forEach((l, i) => {
+        ctx.fillStyle = l.c;
+        ctx.beginPath();
+        ctx.ellipse(p.x + sway * (i * 0.35), p.y - l.dy * s, l.rx * s, l.ry * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawResourceNodes() {
+      // Gold FinOps Mine (North-West)
+      const gp = isoProj(2.3, 2.2);
+      const s = Math.max(0.7, gp.tw / 80);
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath(); ctx.ellipse(gp.x, gp.y + 4 * s, 18 * s, 8 * s, 0, 0, Math.PI * 2); ctx.fill();
+      [[-8, 0, 10, '#ca8a04'], [5, 2, 12, '#eab308'], [0, -4, 14, '#facc15']].forEach(([dx, dy, h, col]) => {
+        drawIsoBox(gp.x + dx * s, gp.y + dy * s, 6 * s, 3 * s, h * s, '#fef08a', col, '#854d0e');
+      });
+      // Blue TPU Crystal Cluster (South-West)
+      const cp = isoProj(2.4, 5.8);
+      ctx.fillStyle = 'rgba(14,165,233,0.22)';
+      ctx.beginPath(); ctx.ellipse(cp.x, cp.y + 2 * s, 19 * s, 9 * s, 0, 0, Math.PI * 2); ctx.fill();
+      const pulse = 0.75 + Math.sin(world.t * 4) * 0.25;
+      [[-7, 1, 15], [6, 2, 13], [0, -3, 21]].forEach(([dx, dy, h]) => {
+        ctx.fillStyle = `rgba(56,189,248,${pulse})`;
+        ctx.beginPath();
+        ctx.moveTo(cp.x + dx * s, cp.y + (dy - h) * s);
+        ctx.lineTo(cp.x + (dx + 4.5) * s, cp.y + dy * s);
+        ctx.lineTo(cp.x + dx * s, cp.y + (dy + 3) * s);
+        ctx.lineTo(cp.x + (dx - 4.5) * s, cp.y + dy * s);
+        ctx.closePath(); ctx.fill();
+      });
+    }
+
+    // PLAYER'S EVOLVING CITADEL (4 AGES!)
+    function getCitadelPos() {
+      return isoProj(3.1, 4.0);
+    }
+
+    function drawCitadel() {
+      const p = getCitadelPos();
+      const s = Math.max(0.74, p.tw / 74);
+      const age = state.age;
+      const x = p.x, y = p.y;
+
+      // Ground stone plaza
+      drawDiamond(x, y + 6 * s, 126 * s, 62 * s, age >= 2 ? '#59554d' : '#6c5a3d', '#3e382e');
+      drawDiamond(x, y + 6 * s, 108 * s, 52 * s, age >= 3 ? '#6b675e' : '#7a694e', null);
+
+      // Overclock Golden Rally Aura!
+      if (state.overclock && !state.submitted) {
+        const pr = (52 + Math.sin(world.t * 7) * 6) * s;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(x, y + 6 * s, pr * 1.25, pr * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      if (age === 1) {
+        // ERA I: Wooden Palisade & Stone Keep
+        drawIsoBox(x, y + 2 * s, 32 * s, 16 * s, 26 * s, '#9c7848', '#78552d', '#5c3f1f');
+        drawPyramidRoof(x, y - 24 * s, 34 * s, 17 * s, 20 * s, '#1d4ed8', '#1e3a8a');
+        // Watchtower
+        drawIsoBox(x - 28 * s, y - 8 * s, 12 * s, 6 * s, 38 * s, '#a68250', '#7c5930', '#5a3f20');
+        drawPyramidRoof(x - 28 * s, y - 46 * s, 14 * s, 7 * s, 14 * s, '#2563eb', '#1e40af');
+        drawBanner(x - 28 * s, y - 59 * s, '#3b82f6', 0);
+      } else if (age === 2) {
+        // ERA II: Reinforced Stone Castle with Twin Towers
+        drawIsoBox(x, y + 4 * s, 38 * s, 19 * s, 34 * s, '#a8a29e', '#78716c', '#57534e');
+        drawPyramidRoof(x, y - 30 * s, 36 * s, 18 * s, 22 * s, '#2563eb', '#1d4ed8');
+        // Front & Back Towers
+        drawIsoBox(x - 32 * s, y - 6 * s, 13 * s, 7 * s, 46 * s, '#d6d3d1', '#8c867f', '#5e5a54');
+        drawPyramidRoof(x - 32 * s, y - 52 * s, 15 * s, 8 * s, 16 * s, '#1d4ed8', '#1e3a8a');
+        drawIsoBox(x + 28 * s, y + 10 * s, 13 * s, 7 * s, 40 * s, '#d6d3d1', '#8c867f', '#5e5a54');
+        drawPyramidRoof(x + 28 * s, y - 30 * s, 15 * s, 8 * s, 14 * s, '#1d4ed8', '#1e3a8a');
+        drawBanner(x - 32 * s, y - 67 * s, '#38bdf8', 0);
+        drawBanner(x + 28 * s, y - 43 * s, '#fbbf24', 1.5);
+      } else if (age === 3) {
+        // ERA III: Grand Citadel + TPU Crystal Spire + RAG Dome
+        drawIsoBox(x, y + 6 * s, 42 * s, 21 * s, 40 * s, '#cbd5e1', '#7c8594', '#4e5663');
+        drawPyramidRoof(x, y - 34 * s, 40 * s, 20 * s, 25 * s, '#0284c7', '#0369a1');
+        // Left TPU Spire
+        drawIsoBox(x - 36 * s, y - 6 * s, 13 * s, 7 * s, 56 * s, '#e2e8f0', '#94a3b8', '#64748b');
+        const orbY = y - 72 * s + Math.sin(world.t * 4) * 3 * s;
+        ctx.fillStyle = '#38bdf8'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(x - 36 * s, orbY, 6.5 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        // Right RAG Golden Observatory
+        drawIsoBox(x + 32 * s, y + 12 * s, 15 * s, 8 * s, 44 * s, '#e2e8f0', '#94a3b8', '#64748b');
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath(); ctx.arc(x + 32 * s, y - 32 * s, 12 * s, Math.PI, 0); ctx.fill();
+        drawBanner(x, y - 58 * s, '#f59e0b', 0.4);
+        drawBanner(x + 32 * s, y - 44 * s, '#34d399', 2.0);
+      } else {
+        // ERA IV: IMPERIAL WONDER VERTEX & SAIF (Gleaming Marble & Gold!)
+        drawIsoBox(x, y + 6 * s, 46 * s, 23 * s, 44 * s, '#f8fafc', '#cbd5e1', '#94a3b8');
+        drawIsoBox(x, y - 38 * s, 30 * s, 15 * s, 24 * s, '#fef3c7', '#eab308', '#a16207');
+        drawPyramidRoof(x, y - 62 * s, 28 * s, 14 * s, 26 * s, '#facc15', '#ca8a04');
+        // 4 Corner Golden Obelisks
+        [[-40, -6], [38, 12], [0, -24]].forEach(([dx, dy], i) => {
+          drawIsoBox(x + dx * s, y + dy * s, 11 * s, 6 * s, 54 * s, '#fef9c3', '#d4af37', '#854d0e');
+          drawBanner(x + dx * s, y + (dy - 54) * s, i === 1 ? '#14b8a6' : '#f59e0b', i);
+        });
+        // Floating Imperial Halo Ring
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(x, y - 94 * s + Math.sin(world.t * 3) * 3, 20 * s, 7 * s, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Arched Citadel Gate (facing East toward enemy road!)
+      ctx.fillStyle = '#1c1209';
+      ctx.beginPath();
+      ctx.arc(x + 17 * s, y + 10 * s, 7 * s, Math.PI, 0);
+      ctx.lineTo(x + 24 * s, y + 18 * s);
+      ctx.lineTo(x + 10 * s, y + 18 * s);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.4; ctx.stroke();
+
+      // Flickering Gate Torches
+      [x + 8 * s, x + 26 * s].forEach((tx, i) => {
+        const fl = 4 + Math.sin(world.t * 14 + i * 3) * 1.5;
+        ctx.fillStyle = 'rgba(251, 146, 60, 0.35)';
+        ctx.beginPath(); ctx.arc(tx, y + 6 * s, fl * 2.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(tx, y + 6 * s, fl * 0.7, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Burning Fire on Castle if Walls Damaged!
+      if (state.castleFireIntensity > 0) {
+        const spots = [[x - 12 * s, y - 20 * s], [x + 14 * s, y - 14 * s], [x - 26 * s, y - 34 * s]];
+        const count = state.castleFireIntensity > 0.6 ? 3 : state.castleFireIntensity > 0.3 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          const [fx, fy] = spots[i];
+          const flick = Math.sin(world.t * 18 + i * 4) * 3;
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.72)';
+          ctx.beginPath(); ctx.ellipse(fx, fy, 7 * s, (12 + flick) * s, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.9)';
+          ctx.beginPath(); ctx.ellipse(fx, fy + 2 * s, 4 * s, (7 + flick * 0.6) * s, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Friendly Garrison Units (Trebuchet, Archers, Paladin, Monk, Repairing Villagers)
+      drawFriendlyUnits(x, y, s);
+
+      // Aegis Shield Dome when blocking!
+      if (world.shieldDomeT > 0) {
+        const a = Math.min(1, world.shieldDomeT * 1.6);
+        ctx.save();
+        ctx.strokeStyle = `rgba(56, 189, 248, ${a})`;
+        ctx.fillStyle = `rgba(56, 189, 248, ${a * 0.18})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(x, y - 10 * s, 68 * s, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Era Advance Golden Sky Pillar!
+      if (world.eraBeamT > 0) {
+        const a = Math.min(0.8, world.eraBeamT);
+        const grad = ctx.createLinearGradient(x, 0, x, y + 20 * s);
+        grad.addColorStop(0, `rgba(254, 240, 138, 0)`);
+        grad.addColorStop(0.5, `rgba(250, 204, 21, ${a * 0.55})`);
+        grad.addColorStop(1, `rgba(254, 240, 138, ${a * 0.15})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(x - 42 * s, 0, 84 * s, y + 20 * s);
+      }
+
+      // Castle HP / Wall Integrity Bar above Citadel
+      const wall = state.meters.ethics;
+      const bw = 72 * s;
+      ctx.fillStyle = 'rgba(10, 10, 14, 0.78)';
+      ctx.fillRect(x - bw / 2, y - 84 * s, bw, 6);
+      ctx.fillStyle = wall <= 35 ? '#f43f5e' : wall <= 60 ? '#f59e0b' : '#22c55e';
+      ctx.fillRect(x - bw / 2 + 1, y - 84 * s + 1, Math.max(0, (bw - 2) * (wall / 100)), 4);
+    }
+
+    function drawFriendlyUnits(cx, cy, s) {
+      // 1. Friendly Trebuchet behind the Citadel
+      const tx = cx - 44 * s, ty = cy + 28 * s;
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3 * s;
+      // Base frame
+      ctx.beginPath(); ctx.moveTo(tx - 12 * s, ty); ctx.lineTo(tx + 12 * s, ty); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx - 8 * s, ty); ctx.lineTo(tx, ty - 18 * s); ctx.lineTo(tx + 8 * s, ty); ctx.stroke();
+      // Swinging throwing arm
+      const ang = -2.3 + world.trebuchetArm * 1.9;
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.6 * s;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - 17 * s);
+      ctx.lineTo(tx + Math.cos(ang) * 24 * s, ty - 17 * s + Math.sin(ang) * 24 * s);
+      ctx.stroke();
+
+      // 2. Paladin Guard (charges forward on attack!)
+      const px = cx + (52 + world.paladinCharge * 64) * s;
+      const py = cy + (18 - world.paladinCharge * 8) * s + Math.abs(Math.sin(world.t * 8)) * (world.paladinCharge > 0.05 ? -3 : 0);
+      drawHeroUnit(px, py, s, '#2563eb', '#facc15', 'sword');
+
+      // 3. Archer Squad (2 archers)
+      drawHeroUnit(cx + 42 * s, cy - 6 * s, s * 0.92, '#0284c7', '#fbbf24', 'bow');
+      drawHeroUnit(cx + 50 * s, cy + 4 * s, s * 0.92, '#0284c7', '#fbbf24', 'bow');
+
+      // 4. RAG Monk (emerald robe + golden staff)
+      drawHeroUnit(cx + 32 * s, cy + 32 * s, s * 0.95, '#059669', '#fde047', 'staff');
+
+      // 5. Repairing Villagers with swinging hammers after victory!
+      if (state.repairTimer > 0) {
+        const swing = Math.sin(world.t * 24) * 0.9;
+        [0, 1].forEach(i => {
+          const vx = cx + (12 + i * 18) * s, vy = cy + (26 - i * 4) * s;
+          drawHeroUnit(vx, vy, s * 0.85, '#b45309', '#fde68a', 'hammer', swing);
+        });
+      }
+    }
+
+    function drawHeroUnit(x, y, s, robeCol, accentCol, weapon, swing = 0) {
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.ellipse(x, y + 3 * s, 7 * s, 3.2 * s, 0, 0, Math.PI * 2); ctx.fill();
+      // Body / Cloak
+      ctx.fillStyle = robeCol;
+      ctx.beginPath();
+      ctx.moveTo(x - 5 * s, y + 2 * s);
+      ctx.lineTo(x + 5 * s, y + 2 * s);
+      ctx.lineTo(x + 3.5 * s, y - 11 * s);
+      ctx.lineTo(x - 3.5 * s, y - 11 * s);
+      ctx.closePath(); ctx.fill();
+      // Head / Helm
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.arc(x, y - 14 * s, 3.8 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = accentCol;
+      ctx.fillRect(x - 4 * s, y - 17 * s, 8 * s, 2.6 * s);
+
+      // Weapon
+      ctx.save();
+      ctx.translate(x + 4 * s, y - 8 * s);
+      ctx.rotate(swing);
+      if (weapon === 'sword') {
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2 * s;
+        ctx.beginPath(); ctx.moveTo(0, 2 * s); ctx.lineTo(8 * s, -9 * s); ctx.stroke();
+        // Shield
+        ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = accentCol; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(-7 * s, 2 * s, 4.5 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (weapon === 'bow') {
+        ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.8 * s;
+        ctx.beginPath(); ctx.arc(2 * s, 0, 6 * s, -1.1, 1.1); ctx.stroke();
+      } else if (weapon === 'staff') {
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2 * s;
+        ctx.beginPath(); ctx.moveTo(1 * s, 9 * s); ctx.lineTo(2 * s, -12 * s); ctx.stroke();
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(2 * s, -13 * s, 3 * s, 0, Math.PI * 2); ctx.fill();
+      } else if (weapon === 'hammer') {
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2 * s;
+        ctx.beginPath(); ctx.moveTo(0, 3 * s); ctx.lineTo(7 * s, -6 * s); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(5 * s, -9 * s, 5 * s, 3.5 * s);
+      }
+      ctx.restore();
+    }
+
+    // ENEMY SIEGE UNIT / BOSS (East Side)
+    function getEnemyPos() {
+      const p = isoProj(8.3, 4.1);
+      const slide = (world.enemyX - 0.77) * world.w;
+      const lunge = -Math.sin(world.enemyAttackT * Math.PI) * 36;
+      return { x: p.x + slide + world.enemyRecoil + lunge, y: p.y, tw: p.tw };
+    }
+
+    function drawEnemyUnit() {
+      const q = currentQ();
+      if (!q) return;
+      const p = getEnemyPos();
+      const s = Math.max(0.76, p.tw / 74);
+      const x = p.x, y = p.y;
+      const en = q.enemy;
+      const bob = Math.sin(world.t * 3.2) * 2.5 * s;
+
+      ctx.save();
+      if (world.enemyDead) {
+        ctx.globalAlpha = Math.max(0, 1 - world.enemyDeadT * 1.4);
+        ctx.translate(x, y + world.enemyDeadT * 18);
+        ctx.rotate(world.enemyDeadT * 0.65);
+        ctx.translate(-x, -y);
+      }
+
+      // Ground shadow + Crimson Siege Ring
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath(); ctx.ellipse(x, y + 10 * s, 36 * s, 16 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = en.col + '88'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(x, y + 10 * s, 40 * s, 18 * s, 0, 0, Math.PI * 2); ctx.stroke();
+
+      const flash = world.enemyFlash > 0;
+      const mainCol = flash ? '#ffffff' : en.col;
+
+      if (en.kind === 'ram') {
+        // Armored Battering Ram with wheels & iron head
+        drawIsoBox(x, y + 4 * s, 32 * s, 16 * s, 24 * s, flash ? '#fff' : '#78350f', flash ? '#fff' : '#57280a', flash ? '#fff' : '#3b1905');
+        drawPyramidRoof(x, y - 20 * s, 34 * s, 17 * s, 14 * s, flash ? '#fff' : '#991b1b', flash ? '#fff' : '#7f1d1d');
+        // Iron ram tip pointing West
+        ctx.fillStyle = flash ? '#fff' : '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(x - 42 * s, y - 4 * s); ctx.lineTo(x - 24 * s, y - 10 * s); ctx.lineTo(x - 24 * s, y + 2 * s); ctx.closePath(); ctx.fill();
+        // Wheels
+        [-18, 12].forEach(dx => {
+          ctx.fillStyle = '#29170a'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(x + dx * s, y + 12 * s, 7 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      } else if (en.kind === 'catapult') {
+        // Enemy Flaming Siege Onager
+        drawIsoBox(x, y + 5 * s, 28 * s, 14 * s, 14 * s, flash ? '#fff' : '#92400e', '#652f09', '#451d05');
+        ctx.strokeStyle = flash ? '#fff' : '#d97706'; ctx.lineWidth = 4 * s;
+        ctx.beginPath(); ctx.moveTo(x + 12 * s, y - 6 * s); ctx.lineTo(x - 16 * s, y - 34 * s); ctx.stroke();
+        // Flaming pot in sling
+        ctx.fillStyle = '#f97316'; ctx.shadowColor = '#f97316'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(x - 16 * s, y - 36 * s, 7.5 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      } else if (en.kind === 'golem' || en.kind === 'colossus') {
+        // Towering Stone/Obsidian Siege Titan
+        drawIsoBox(x - 10 * s, y + 8 * s, 9 * s, 5 * s, 22 * s, '#475569', '#334155', '#1e293b');
+        drawIsoBox(x + 10 * s, y + 10 * s, 9 * s, 5 * s, 22 * s, '#475569', '#334155', '#1e293b');
+        drawIsoBox(x, y - 12 * s + bob, 24 * s, 13 * s, 32 * s, flash ? '#fff' : '#64748b', flash ? '#fff' : '#475569', flash ? '#fff' : '#334155');
+        // Glowing core & eyes
+        ctx.fillStyle = mainCol; ctx.shadowColor = en.col; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(x - 6 * s, y - 26 * s + bob, 6 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(x - 12 * s, y - 42 * s + bob, 14 * s, 4 * s);
+        ctx.shadowBlur = 0;
+      } else {
+        // Chimera / Archon Floating Boss with wings & spectral aura
+        const wingFlap = Math.sin(world.t * 6.5) * 10 * s;
+        ctx.fillStyle = flash ? '#ffffff' : en.col + 'aa';
+        // Left & Right Wings
+        ctx.beginPath();
+        ctx.moveTo(x, y - 26 * s + bob);
+        ctx.lineTo(x - 36 * s, y - 48 * s + wingFlap);
+        ctx.lineTo(x - 24 * s, y - 16 * s + bob);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x, y - 26 * s + bob);
+        ctx.lineTo(x + 36 * s, y - 48 * s + wingFlap);
+        ctx.lineTo(x + 24 * s, y - 16 * s + bob);
+        ctx.closePath(); ctx.fill();
+        // Armored Torso & Crown
+        drawIsoBox(x, y - 8 * s + bob, 18 * s, 10 * s, 34 * s, flash ? '#fff' : '#312e81', flash ? '#fff' : '#1e1b4b', '#0f172a');
+        ctx.fillStyle = mainCol; ctx.shadowColor = en.col; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.arc(x, y - 48 * s + bob, 10 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Enemy Banner & Escort Soldiers (2 dark pikemen!)
+      drawBanner(x + 28 * s, y + 6 * s, '#dc2626', 2.2);
+      if (!world.enemyDead) {
+        drawHeroUnit(x - 34 * s, y + 18 * s, s * 0.85, '#7f1d1d', '#f87171', 'sword');
+        drawHeroUnit(x - 24 * s, y - 10 * s, s * 0.82, '#7f1d1d', '#f87171', 'sword');
+      }
+
+      // Enemy Overhead HP Bar
+      if (!world.enemyDead) {
+        const bw = 74 * s;
+        ctx.fillStyle = 'rgba(10, 10, 14, 0.82)';
+        ctx.fillRect(x - bw / 2, y - 72 * s, bw, 7);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(x - bw / 2 + 1, y - 72 * s + 1, Math.max(0, (bw - 2) * (state.enemyHp / 100)), 5);
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillText(en.name, x, y - 78 * s);
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. COMBAT PROJECTILES & PARTICLES SPAWNERS
+    // =========================================================================
+    function addBurst(x, y, col, count = 24, speed = 4.8, gravity = 0.14) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = (0.4 + Math.random() * 0.9) * speed;
+        world.particles.push({
+          x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
+          sz: 2.5 + Math.random() * 4.5, col, life: 1, dec: 0.02 + Math.random() * 0.02, g: gravity
+        });
+      }
+    }
+
+    function addFloatText(x, y, text, col = '#fde047') {
+      world.floatTexts.push({ x, y, text, col, life: 1 });
+    }
+
+    function launchPlayerAttack(weapon, isCrit, ptsText) {
+      const cp = getCitadelPos();
+      const ep = getEnemyPos();
+      world.castleAttackT = 1;
+      world.paladinCharge = 1;
+
+      if (weapon === 'trebuchet' || isCrit) {
+        sfxTrebuchetBoom();
+        world.trebuchetArm = 1;
+        const count = isCrit ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          world.projectiles.push({
+            kind: 'boulder',
+            sx: cp.x - 40, sy: cp.y - 12,
+            tx: ep.x + (i ? -16 : 6), ty: ep.y - 16,
+            p: -i * 0.14, speed: 0.032, arc: 125, col: isCrit ? '#fbbf24' : '#f97316',
+            onHit: () => {
+              world.shake = isCrit ? 15 : 10;
+              world.enemyFlash = 1;
+              world.enemyRecoil = 16;
+              world.flashAlpha = isCrit ? 0.34 : 0.2;
+              world.flashCol = '#fbbf24';
+              world.waves.push({ x: ep.x, y: ep.y - 10, r: 8, maxR: isCrit ? 115 : 82, col: '#fbbf24', a: 1 });
+              addBurst(ep.x, ep.y - 14, '#f97316', isCrit ? 42 : 28, 6.2, 0.16);
+              addBurst(ep.x, ep.y - 14, '#fde047', 18, 4.5, 0.1);
+              addFloatText(ep.x, ep.y - 54, isCrit ? `💥 CRÍTICO ${ptsText}` : ptsText, '#fde047');
+            }
+          });
+        }
+      }
+
+      if (weapon === 'arrows' || isCrit) {
+        sfxArrowVolley();
+        for (let i = 0; i < 8; i++) {
+          world.projectiles.push({
+            kind: 'arrow',
+            sx: cp.x + 36, sy: cp.y - 14 + (Math.random() - 0.5) * 16,
+            tx: ep.x + (Math.random() - 0.5) * 34, ty: ep.y - 18 + (Math.random() - 0.5) * 20,
+            p: -i * 0.06, speed: 0.055, arc: 62 + Math.random() * 25, col: '#fef08a',
+            onHit: i === 4 ? () => {
+              world.shake = Math.max(world.shake, 7);
+              world.enemyFlash = 1;
+              world.enemyRecoil = 11;
+              addBurst(ep.x, ep.y - 14, '#fbbf24', 22, 4.8, 0.13);
+              if (!isCrit) addFloatText(ep.x, ep.y - 52, ptsText, '#fde047');
+            } : null
+          });
+        }
+      }
+
+      if (weapon === 'lightning') {
+        sfxLightning();
+        world.bolts.push({ sx: cp.x - 24, sy: cp.y - 55, tx: ep.x, ty: ep.y - 20, life: 1, col: '#38bdf8' });
+        world.bolts.push({ sx: cp.x + 12, sy: cp.y - 42, tx: ep.x + 10, ty: ep.y - 10, life: 0.85, col: '#e0f2fe' });
+        world.shake = 10;
+        world.enemyFlash = 1;
+        world.enemyRecoil = 14;
+        world.waves.push({ x: ep.x, y: ep.y - 16, r: 8, maxR: 92, col: '#38bdf8', a: 1 });
+        addBurst(ep.x, ep.y - 16, '#38bdf8', 32, 5.5, 0.08);
+        if (!isCrit) addFloatText(ep.x, ep.y - 54, `⚡ ${ptsText}`, '#7dd3fc');
+      }
+
+      if (weapon === 'monk') {
+        sfxMonkChime();
+        for (let i = 0; i < 3; i++) {
+          world.waves.push({ x: ep.x, y: ep.y - 10, r: 10 + i * 16, maxR: 110 + i * 14, col: i === 1 ? '#fde047' : '#34d399', a: 1 });
+        }
+        world.enemyFlash = 1;
+        world.enemyRecoil = 9;
+        addBurst(ep.x, ep.y - 16, '#34d399', 28, 4.4, -0.04);
+        if (!isCrit) addFloatText(ep.x, ep.y - 54, `✨ EMBASADO! ${ptsText}`, '#6ee7b7');
+      }
+
+      // Repair hammers if castle was damaged!
+      if (state.castleFireIntensity > 0) {
+        state.castleFireIntensity = Math.max(0, state.castleFireIntensity - 0.45);
+        state.repairTimer = 1.6;
+        setTimeout(() => sfxHammerRepair(), 320);
+        addFloatText(cp.x, cp.y - 48, '🔨 MURALHA REPARADA!', '#86efac');
+      }
+    }
+
+    function launchEnemyAttack(shielded, isOverclockFail) {
+      const cp = getCitadelPos();
+      const ep = getEnemyPos();
+      world.enemyAttackT = 1;
+
+      world.projectiles.push({
+        kind: 'boulder',
+        sx: ep.x - 16, sy: ep.y - 24,
+        tx: cp.x + 12, ty: cp.y - 14,
+        p: 0, speed: 0.042, arc: 95, col: '#f43f5e',
+        onHit: () => {
+          if (shielded) {
+            sfxShieldParry();
+            world.shieldDomeT = 1.1;
+            world.waves.push({ x: cp.x + 14, y: cp.y - 12, r: 12, maxR: 86, col: '#38bdf8', a: 1 });
+            addBurst(cp.x + 20, cp.y - 16, '#38bdf8', 26, 5.2, 0.1);
+            addFloatText(cp.x + 10, cp.y - 62, '🛡️ ESCUDO AEGIS BLOQUEOU!', '#7dd3fc');
+          } else {
+            sfxWallImpact();
+            world.shake = isOverclockFail ? 16 : 11;
+            world.flashAlpha = 0.28;
+            world.flashCol = '#e11d48';
+            state.castleFireIntensity = Math.min(1, state.castleFireIntensity + (isOverclockFail ? 0.65 : 0.42));
+            world.waves.push({ x: cp.x + 10, y: cp.y - 12, r: 8, maxR: 88, col: '#f43f5e', a: 1 });
+            addBurst(cp.x + 12, cp.y - 14, '#ef4444', 30, 5.5, 0.14);
+            addBurst(cp.x + 12, cp.y - 14, '#78716c', 18, 4.2, 0.18);
+            addFloatText(cp.x + 10, cp.y - 62, isOverclockFail ? '🔥 MURALHA ROMPIDA (-2 ♥)' : '💥 IMPACTO NA MURALHA!', '#fda4af');
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. MAIN 60 FPS RENDER LOOP (ISOMETRIC WORLD + MINIMAP)
+    // =========================================================================
+    function renderWorld() {
+      world.t += 0.016;
+      const w = world.w, h = world.h;
+
+      // Update motion states
+      if (world.enemyX > 0.77) world.enemyX = Math.max(0.77, world.enemyX - 0.012);
+      world.enemyRecoil *= 0.82;
+      world.enemyFlash = Math.max(0, world.enemyFlash - 0.08);
+      world.enemyAttackT = Math.max(0, world.enemyAttackT - 0.04);
+      world.castleAttackT = Math.max(0, world.castleAttackT - 0.04);
+      world.paladinCharge = Math.max(0, world.paladinCharge - 0.025);
+      world.trebuchetArm = Math.max(0, world.trebuchetArm - 0.035);
+      world.shieldDomeT = Math.max(0, world.shieldDomeT - 0.022);
+      world.eraBeamT = Math.max(0, world.eraBeamT - 0.014);
+      state.repairTimer = Math.max(0, state.repairTimer - 0.016);
+      if (world.enemyDead) world.enemyDeadT = Math.min(1, world.enemyDeadT + 0.028);
+      world.shake *= 0.84;
+      world.flashAlpha *= 0.88;
+
+      ctx.save();
+      if (world.shake > 0.4) {
+        ctx.translate((Math.random() - 0.5) * world.shake, (Math.random() - 0.5) * world.shake);
+      }
+
+      // 1. Deep Isometric Ocean Background + Animated Shimmer Waves
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#0d2538');
+      bg.addColorStop(0.55, '#11344d');
+      bg.addColorStop(1, '#0a1f30');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+      ctx.lineWidth = 1.4;
+      for (let i = 0; i < 16; i++) {
+        const wy = ((i * 39 + world.t * 10) % (h + 40)) - 20;
+        const wx = ((i * 173) % w) + Math.sin(world.t * 1.4 + i) * 18;
+        ctx.beginPath(); ctx.moveTo(wx - 22, wy); ctx.quadraticCurveTo(wx, wy - 4, wx + 22, wy); ctx.stroke();
+      }
+
+      // 2. Isometric 12x8 Island Tiles (Sand shore + Lush AoE Grass + Cobblestone Siege Road!)
+      for (let gy = 0; gy < 8; gy++) {
+        for (let gx = 0; gx < 12; gx++) {
+          const p = isoProj(gx, gy);
+          const edge = gx === 0 || gx === 11 || gy === 0 || gy === 7;
+          const road = gy === 4 && gx >= 2 && gx <= 9;
+          const checker = (gx + gy) % 2 === 0;
+          let fill = edge
+            ? (checker ? '#c2a66b' : '#b89b60')
+            : road
+            ? (checker ? '#8f8572' : '#837968')
+            : (checker ? '#3a6e38' : '#336332');
+
+          // Island edge depth skirt
+          if (gx === 11 || gy === 7) {
+            ctx.fillStyle = '#5c4930';
+            ctx.beginPath();
+            ctx.moveTo(p.x - p.tw * 0.5, p.y);
+            ctx.lineTo(p.x, p.y + p.th * 0.5);
+            ctx.lineTo(p.x + p.tw * 0.5, p.y);
+            ctx.lineTo(p.x + p.tw * 0.5, p.y + 10);
+            ctx.lineTo(p.x, p.y + p.th * 0.5 + 10);
+            ctx.lineTo(p.x - p.tw * 0.5, p.y + 10);
+            ctx.closePath(); ctx.fill();
+          }
+          drawDiamond(p.x, p.y, p.tw + 0.6, p.th + 0.6, fill, 'rgba(0,0,0,0.08)');
+        }
+      }
+
+      // 3. Back Trees & Resource Veins
+      world.trees.filter(tr => tr.gy < 4).forEach(tr => drawTree(tr.gx, tr.gy, tr.sz));
+      drawResourceNodes();
+
+      // 4. Player Citadel (West) & Enemy Siege Force (East)
+      drawCitadel();
+      drawEnemyUnit();
+
+      // 5. Foreground Trees
+      world.trees.filter(tr => tr.gy >= 4).forEach(tr => drawTree(tr.gx, tr.gy, tr.sz));
+
+      // 6. Smoke particles if castle is burning
+      if (state.castleFireIntensity > 0.1 && Math.random() < 0.35) {
+        const cp = getCitadelPos();
+        world.particles.push({
+          x: cp.x + (Math.random() - 0.5) * 32, y: cp.y - 24,
+          vx: 0.4 + Math.random() * 0.6, vy: -1.1 - Math.random() * 0.8,
+          sz: 5 + Math.random() * 5, col: 'rgba(80,75,70,0.55)', life: 1, dec: 0.018, g: -0.01
+        });
+      }
+
+      // 7. Projectiles (Arrows & Parabolic Boulders!)
+      for (let i = world.projectiles.length - 1; i >= 0; i--) {
+        const pr = world.projectiles[i];
+        pr.p += pr.speed;
+        if (pr.p < 0) continue;
+        if (pr.p >= 1) {
+          if (pr.onHit) pr.onHit();
+          world.projectiles.splice(i, 1);
+          continue;
+        }
+        const t = pr.p;
+        const x = pr.sx + (pr.tx - pr.sx) * t;
+        const y = pr.sy + (pr.ty - pr.sy) * t - Math.sin(t * Math.PI) * pr.arc;
+        const prevT = Math.max(0, t - 0.05);
+        const px = pr.sx + (pr.tx - pr.sx) * prevT;
+        const py = pr.sy + (pr.ty - pr.sy) * prevT - Math.sin(prevT * Math.PI) * pr.arc;
+
+        if (pr.kind === 'arrow') {
+          ctx.strokeStyle = pr.col; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+        } else {
+          // Flaming Trebuchet Boulder + Fire Trail
+          ctx.fillStyle = 'rgba(249,115,22,0.45)';
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pr.col; ctx.shadowColor = pr.col; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(x, y, 7.5, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      // 8. Lightning Bolts
+      for (let i = world.bolts.length - 1; i >= 0; i--) {
+        const b = world.bolts[i];
+        b.life -= 0.065;
+        if (b.life <= 0) { world.bolts.splice(i, 1); continue; }
+        ctx.save();
+        ctx.strokeStyle = b.col; ctx.globalAlpha = b.life;
+        ctx.lineWidth = 3.5; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.moveTo(b.sx, b.sy);
+        for (let k = 1; k < 7; k++) {
+          const f = k / 7;
+          ctx.lineTo(b.sx + (b.tx - b.sx) * f + (Math.random() - 0.5) * 26, b.sy + (b.ty - b.sy) * f + (Math.random() - 0.5) * 24);
+        }
+        ctx.lineTo(b.tx, b.ty); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 9. Shockwave Rings
+      for (let i = world.waves.length - 1; i >= 0; i--) {
+        const wv = world.waves[i];
+        wv.r += (wv.maxR - wv.r) * 0.14;
+        wv.a -= 0.035;
+        if (wv.a <= 0) { world.waves.splice(i, 1); continue; }
+        ctx.save();
+        ctx.strokeStyle = wv.col; ctx.globalAlpha = wv.a; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(wv.x, wv.y, wv.r, wv.r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 10. Particles
+      for (let i = world.particles.length - 1; i >= 0; i--) {
+        const pt = world.particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.vy += pt.g; pt.life -= pt.dec;
+        if (pt.life <= 0) { world.particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life);
+        ctx.fillStyle = pt.col;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz * pt.life, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // 11. Drifting Soft Cloud Shadows
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+      world.clouds.forEach(cl => {
+        cl.x = (cl.x + cl.s * 0.04) % 1.25;
+        const cx = (cl.x - 0.12) * w, cy = cl.y * h;
+        ctx.beginPath(); ctx.ellipse(cx, cy, cl.r, cl.r * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 12. Floating Combat Callout Numbers
+      for (let i = world.floatTexts.length - 1; i >= 0; i--) {
+        const ft = world.floatTexts[i];
+        ft.y -= 0.9; ft.life -= 0.015;
+        if (ft.life <= 0) { world.floatTexts.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life * 1.4);
+        ctx.font = '900 14px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#000000';
+        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.fillStyle = ft.col;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+
+      // 13. Impact Flash Overlay
+      if (world.flashAlpha > 0.01) {
+        ctx.fillStyle = world.flashCol;
+        ctx.globalAlpha = world.flashAlpha;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+
+      renderMinimap();
+      updateVoiceProgress();
+      requestAnimationFrame(renderWorld);
+    }
+
+    function renderMinimap() {
+      if (!miniCanvas || !mctx) return;
+      const r = miniCanvas.parentElement.getBoundingClientRect();
+      const mw = r.width, mh = r.height;
+      if (mw < 20 || mh < 20) return;
+
+      mctx.clearRect(0, 0, mw, mh);
+      // Dark tactical ocean + diamond frame
+      mctx.fillStyle = '#091824'; mctx.fillRect(0, 0, mw, mh);
+      mctx.strokeStyle = 'rgba(212, 175, 55, 0.22)'; mctx.lineWidth = 1;
+      mctx.beginPath();
+      mctx.moveTo(mw * 0.5, 6); mctx.lineTo(mw - 8, mh * 0.5);
+      mctx.lineTo(mw * 0.5, mh - 6); mctx.lineTo(8, mh * 0.5);
+      mctx.closePath(); mctx.fillStyle = '#122922'; mctx.fill(); mctx.stroke();
+
+      // Trade route lines
+      mctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+      mctx.setLineDash([3, 3]);
+      mctx.beginPath();
+      TERRITORIES.forEach((t, i) => {
+        const tx = t.mx * mw, ty = t.my * mh;
+        if (i === 0) mctx.moveTo(tx, ty); else mctx.lineTo(tx, ty);
+      });
+      mctx.stroke();
+      mctx.setLineDash([]);
+
+      const q = currentQ();
+      const activeTerr = q ? q.terr : 'fundamentos';
+
+      TERRITORIES.forEach(t => {
+        const tx = t.mx * mw, ty = t.my * mh;
+        const conquered = state.conqueredTerrs.has(t.id);
+        const active = t.id === activeTerr;
+
+        // Fog of war shroud for untouched islands
+        if (!conquered && !active) {
+          mctx.fillStyle = 'rgba(6, 10, 14, 0.72)';
+          mctx.beginPath(); mctx.arc(tx, ty, 13, 0, Math.PI * 2); mctx.fill();
+        }
+        if (active) {
+          const pulse = 9 + Math.sin(world.t * 6) * 3.5;
+          mctx.strokeStyle = '#ef4444'; mctx.lineWidth = 1.8;
+          mctx.beginPath(); mctx.arc(tx, ty, pulse, 0, Math.PI * 2); mctx.stroke();
+        }
+        mctx.fillStyle = conquered ? '#22c55e' : active ? '#fbbf24' : '#475569';
+        mctx.beginPath(); mctx.arc(tx, ty, active ? 5.5 : 4.5, 0, Math.PI * 2); mctx.fill();
+        mctx.font = 'bold 10px monospace';
+        mctx.textAlign = 'center';
+        mctx.fillStyle = conquered || active ? '#fef3c7' : '#94a3b8';
+        mctx.fillText(String(t.num), tx, ty - 8);
+      });
+    }
+
+    // Minimap click jumps to territory!
+    if (miniCanvas) {
+      miniCanvas.addEventListener('click', e => {
+        if (!state.started) return;
+        const r = miniCanvas.getBoundingClientRect();
+        const cx = e.clientX - r.left, cy = e.clientY - r.top;
+        let best = null, bestD = 999;
+        TERRITORIES.forEach(t => {
+          const d = Math.hypot(t.mx * r.width - cx, t.my * r.height - cy);
+          if (d < bestD) { bestD = d; best = t; }
+        });
+        if (best && bestD < 26) {
+          const targetIdx = state.qIds.findIndex(id => Q_BY_ID[id].terr === best.id);
+          if (targetIdx >= 0) {
+            stopMasterVoice();
+            sfxWarHorn(false);
+            state.idx = targetIdx;
+            resetWaveVisuals();
+            renderHud();
+            showBanner(`🗺️ MARCHANDO PARA ${best.name.toUpperCase()}!`);
+            if (state.mode === 'campaign' && !state.briefedTerrs.has(best.id)) {
+              openTerritoryBriefing(best.id, { playIntro: false, autoPlay: true });
+            } else {
+              state.briefingOpen = false;
+              syncBriefingDom();
+              syncDesiredBgm();
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. GAMEPLAY LOGIC, PRE-BATTLE BRIEFING & HUD SYNC
+    // =========================================================================
+    let bannerTimer = null;
+    function showBanner(text) {
+      const el = document.getElementById('event-banner');
+      el.textContent = text;
+      el.classList.remove('hidden');
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function showToast(msg) {
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-bar').classList.remove('hidden');
+    }
+
+    function resetWaveVisuals() {
+      state.selected = null;
+      state.submitted = null;
+      state.usedHint = false;
+      state.overclock = false;
+      state.enemyHp = 100;
+      world.enemyX = 1.06; // Enemy marches in from East!
+      world.enemyDead = false;
+      world.enemyDeadT = 0;
+    }
+
+    function syncBriefingDom() {
+      const overlay = document.getElementById('briefing-overlay');
+      const dockNotice = document.getElementById('briefing-dock-notice');
+      const battleDock = document.getElementById('battle-dock-content');
+      if (state.briefingOpen) {
+        overlay?.classList.remove('hidden');
+        dockNotice?.classList.remove('hidden');
+        battleDock?.classList.add('hidden');
+      } else {
+        overlay?.classList.add('hidden');
+        dockNotice?.classList.add('hidden');
+        battleDock?.classList.remove('hidden');
+      }
+    }
+
+    function renderBriefingOverlay() {
+      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : 'fundamentos');
+      const terr = TERR_BY_ID[terrId] || TERRITORIES[0];
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
+      const lessons = brief.lessons || [];
+      const lessonIdx = Math.max(0, Math.min(state.briefingLessonIdx, lessons.length - 1));
+      const lesson = lessons[lessonIdx] || lessons[0];
+
+      document.getElementById('brief-island-badge').textContent =
+        `🗺️ ILHA 0${terr.num} · ${terr.name.toUpperCase()}`;
+      document.getElementById('brief-section-badge').textContent = brief.sectionBadge;
+      document.getElementById('brief-headline').textContent = lesson.headline;
+      document.getElementById('brief-script').textContent = lesson.script;
+      document.getElementById('brief-rule').textContent = lesson.rule;
+
+      const tabsEl = document.getElementById('brief-tabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = lessons.map((ls, i) => `
+          <button data-brief-tab="${i}" class="${i === lessonIdx ? 'rts-btn rts-btn-active' : 'rts-btn'} px-3 py-1.5 rounded text-xs font-bold">
+            🎙️ ${ls.tabLabel}
+          </button>
+        `).join('');
+        tabsEl.querySelectorAll('[data-brief-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfxClick();
+            selectBriefingLesson(Number(btn.getAttribute('data-brief-tab')), true);
+          });
+        });
+      }
+
+      const enterBtn = document.getElementById('btn-enter-battle');
+      if (enterBtn) {
+        enterBtn.textContent = state.submitted
+          ? '⚔️ VOLTAR À BATALHA [Enter]'
+          : '⚔️ IR PARA A BATALHA [Enter]';
+      }
+      updateVoiceBtnState();
+    }
+
+    function selectBriefingLesson(idx, playNow = true) {
+      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : 'fundamentos');
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
+      const lessons = brief.lessons || [];
+      state.briefingLessonIdx = Math.max(0, Math.min(idx, lessons.length - 1));
+      const lesson = lessons[state.briefingLessonIdx];
+      const chip = document.getElementById('brief-status-chip');
+      if (chip) chip.textContent = '🎙️ Conselho Pré-Batalha';
+      renderBriefingOverlay();
+      if (playNow && lesson) {
+        playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
+      }
+    }
+
+    function openTerritoryBriefing(terrId, opts = {}) {
+      stopMasterVoice();
+      state.briefingOpen = true;
+      state.briefingTerrId = terrId;
+      state.briefingLessonIdx = 0;
+      state.briefedTerrs.add(terrId);
+      syncBriefingDom();
+      renderBriefingOverlay();
+      syncDesiredBgm();
+
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
+      const firstLesson = brief.lessons[0];
+      const chip = document.getElementById('brief-status-chip');
+
+      if (opts.playIntro && narratorAuto && MASTER_AUDIO_B64['camp_intro']) {
+        if (chip) chip.textContent = '🎙️ Abertura da Campanha';
+        playMasterVoice('camp_intro', 'Abertura da Campanha', 'Mestre Orion', true, {
+          onComplete: () => {
+            if (state.briefingOpen && state.briefingTerrId === terrId && narratorAuto && firstLesson) {
+              if (chip) chip.textContent = '🎙️ Conselho Pré-Batalha';
+              playMasterVoice(firstLesson.audioId, firstLesson.headline, 'Mestre Orion', true);
+            }
+          }
+        });
+      } else if (opts.autoPlay !== false && narratorAuto && firstLesson) {
+        if (chip) chip.textContent = '🎙️ Conselho Pré-Batalha';
+        playMasterVoice(firstLesson.audioId, firstLesson.headline, 'Mestre Orion', true);
+      } else {
+        if (chip) chip.textContent = '📖 Conselho Pré-Batalha';
+      }
+    }
+
+    function closeBriefingAndEnterBattle() {
+      if (!state.briefingOpen) return;
+      stopMasterVoice();
+      state.briefingOpen = false;
+      syncBriefingDom();
+      sfxWarHorn(false);
+      syncDesiredBgm();
+      renderHud();
+
+      // Play final wave callout when entering the last battle of the campaign
+      const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1 && !state.submitted;
+      if (isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
+        setTimeout(() => {
+          if (!state.briefingOpen && !state.submitted && state.idx === state.qIds.length - 1) {
+            playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
+          }
+        }, 420);
+      }
+    }
+
+    function requestMasterHelp() {
+      const q = currentQ();
+      if (!q || state.submitted || state.briefingOpen) return;
+      sfxClick();
+      state.usedHint = true;
+      renderHud();
+      const hintAudioId = 'hint_' + q.terr;
+      const terr = TERR_BY_ID[q.terr];
+      playMasterVoice(
+        hintAudioId,
+        `Dica: ${terr ? terr.name : 'Conselho Tático'}`,
+        'Mestre Orion · Ajuda',
+        true
+      );
+    }
+
+    function startMode(mode, ids) {
+      stopMasterVoice();
+      state.started = true;
+      state.mode = mode;
+      state.qIds = ids;
+      state.idx = 0;
+      state.xp = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.hearts = 3;
+      state.shields = 1;
+      state.meters = { ethics: 72, finops: 72, velocity: 72, accuracy: 72 };
+      state.answers = [];
+      state.age = 1;
+      state.castleFireIntensity = 0;
+      state.briefedTerrs = new Set();
+      state.briefingOpen = false;
+      document.getElementById('title-overlay').classList.add('hidden');
+      document.getElementById('summary-modal').classList.add('hidden');
+      document.getElementById('codex-modal').classList.add('hidden');
+      resetWaveVisuals();
+      syncBriefingDom();
+      renderHud();
+
+      const q0 = currentQ();
+      if (mode === 'campaign' && q0) {
+        showBanner('⚔️ CAMPANHA INICIADA · OUÇA O MESTRE ORION!');
+        openTerritoryBriefing(q0.terr, { playIntro: true, autoPlay: true });
+      } else {
+        sfxWarHorn(mode === 'siege');
+        showBanner(mode === 'siege' ? '🔥 CERCO RÁPIDO (5 ONDAS) INICIADO!' : '🛡️ CONTRA-ATAQUE INICIADO!');
+        syncDesiredBgm();
+      }
+    }
+
+    function executeOrder() {
+      const q = currentQ();
+      if (!q || !state.selected || state.submitted || state.briefingOpen) return;
+      // Stop any lingering on-demand hint so the attack SFX plays completely clean!
+      stopMasterVoice();
+
+      const opt = q.opts.find(o => o.id === state.selected);
+      const isOk = Boolean(opt && opt.ok);
+      const oc = state.overclock;
+      let shielded = false;
+      let pts = 0;
+
+      if (isOk) {
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        pts = Math.round(120 * (1 + Math.min(state.streak - 1, 4) * 0.25) * (state.usedHint ? 0.75 : 1) * (oc ? 2 : 1));
+        state.xp += pts;
+        if (state.streak % 3 === 0 && state.shields < 2) state.shields += 1;
+        state.enemyHp = 0;
+        world.enemyDead = true;
+        state.conqueredTerrs.add(q.terr);
+        state.unlockedRelics.add(q.id);
+        state.missedIds = state.missedIds.filter(id => id !== q.id);
+
+        const g1 = oc ? 12 : 7, g2 = oc ? 6 : 3;
+        state.meters[q.primary] = clamp(state.meters[q.primary] + g1);
+        state.meters[q.secondary] = clamp(state.meters[q.secondary] + g2);
+
+        launchPlayerAttack(q.weapon, oc, `+${pts} XP`);
+      } else {
+        if (!state.missedIds.includes(q.id)) state.missedIds.push(q.id);
+        if (state.shields > 0 && !oc) {
+          shielded = true;
+          state.shields -= 1;
+          launchEnemyAttack(true, false);
+        } else {
+          state.streak = 0;
+          const loss = oc ? 2 : 1;
+          state.hearts = state.hearts > loss ? state.hearts - loss : 3;
+          const l1 = oc ? -18 : -11, l2 = oc ? -8 : -5;
+          state.meters[q.primary] = clamp(state.meters[q.primary] + l1);
+          state.meters[q.secondary] = clamp(state.meters[q.secondary] + l2);
+          state.meters.ethics = clamp(state.meters.ethics - (oc ? 10 : 6));
+          launchEnemyAttack(false, oc);
+        }
+      }
+
+      state.answers.push({ id: q.id, ok: isOk });
+      state.submitted = { ok: isOk, shielded, overclock: oc, pts };
+
+      // Check Age Advancement (clean visual + brass fanfare SFX)
+      const newAge = computeAge();
+      const leveledUp = newAge > state.age;
+      if (leveledUp) {
+        state.age = newAge;
+        world.eraBeamT = 1.6;
+        setTimeout(() => {
+          sfxEraAdvance();
+          const ageObj = AGES.find(a => a.id === newAge);
+          showBanner(`🏰 NOVA ERA ALCANÇADA: ${ageObj.name.toUpperCase()}!`);
+        }, 420);
+      }
+
+      // Play territory-conquered milestone voice only after the last wave of an island (never overlapping SFX!)
+      const nextQ = state.idx + 1 < state.qIds.length ? Q_BY_ID[state.qIds[state.idx + 1]] : null;
+      const finishedTerritory = isOk && nextQ && nextQ.terr !== q.terr;
+      if (finishedTerritory && state.mode === 'campaign' && narratorAuto && MASTER_AUDIO_B64['camp_island_won']) {
+        const terr = TERR_BY_ID[q.terr];
+        setTimeout(() => {
+          if (state.submitted && !state.briefingOpen) {
+            playMasterVoice(
+              'camp_island_won',
+              `${terr ? terr.name : 'Território'} Conquistado!`,
+              'Mestre Orion · Vitória',
+              true
+            );
+          }
+        }, leveledUp ? 1150 : 780);
+      }
+
+      syncDesiredBgm();
+      renderHud();
+    }
+
+    function nextWave() {
+      stopMasterVoice();
+      if (state.idx + 1 < state.qIds.length) {
+        state.idx += 1;
+        resetWaveVisuals();
+        sfxClick();
+        renderHud();
+        const qNext = currentQ();
+        if (state.mode === 'campaign' && qNext && !state.briefedTerrs.has(qNext.terr)) {
+          openTerritoryBriefing(qNext.terr, { playIntro: false, autoPlay: true });
+        } else {
+          syncDesiredBgm();
+          const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1;
+          if (isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
+            setTimeout(() => {
+              if (!state.briefingOpen && !state.submitted && state.idx === state.qIds.length - 1) {
+                playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
+              }
+            }, 350);
+          }
+        }
+      } else {
+        openSummary();
+      }
+    }
+
+    function openSummary() {
+      stopMasterVoice();
+      state.briefingOpen = false;
+      syncBriefingDom();
+
+      const ok = state.answers.filter(a => a.ok).length;
+      const pct = Math.round((ok / Math.max(1, state.answers.length)) * 100);
+      const score1000 = Math.round(pct * 10);
+      const avgRes = Math.round((state.meters.ethics + state.meters.finops + state.meters.velocity + state.meters.accuracy) / 4);
+      const won = score1000 >= 700;
+
+      sfxEraAdvance();
+      document.getElementById('sum-badge').textContent = won
+        ? `🏆 VITÓRIA IMPERIAL · ${AGES[state.age - 1].name.toUpperCase()}`
+        : '⚔️ CERCO ENCERRADO · REFORCE A GUARNIÇÃO';
+      document.getElementById('sum-title').textContent = won
+        ? 'Império GAIL Conquistado com Êxito!'
+        : 'A Muralha Resistiu, mas Precisa de Reforço!';
+      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} ondas com ${pct}% de precisão (${score1000}/1000 pontos) e saúde média do império em ${avgRes}%.`;
+
+      document.getElementById('sum-stats').innerHTML = [
+        ['Nota GAIL', `${score1000}/1000`, won ? '#34d399' : '#fbbf24'],
+        ['XP Imperial', `${state.xp}`, '#fbbf24'],
+        ['Maior Combo', `${state.bestStreak}x`, '#fb923c'],
+        ['Territórios', `${state.conqueredTerrs.size}/7`, '#38bdf8'],
+      ].map(([k, v, c]) => `
+        <div class="rts-scroll-box rounded p-2">
+          <div class="text-[#bfa984]">${k}</div>
+          <div class="font-mono font-black text-base mt-0.5" style="color:${c}">${v}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('sum-review').innerHTML = state.answers.map((a, i) => {
+        const q = Q_BY_ID[a.id];
+        return `
+          <div class="rts-scroll-box rounded px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1}:</span>
+              <span class="text-[#f3e8d2] ml-1">${q.relic}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-voice="${q.audioId}" data-vtitle="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-[#86efac]" title="Ouvir Mestre Orion">🎙️</button>
+              <button data-chime="${q.sig}" class="rts-btn px-2 py-0.5 rounded" title="Assinatura sonora">🔔</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#sum-review [data-voice]').forEach(b => {
+        b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-voice'), b.getAttribute('data-vtitle')));
+      });
+      document.querySelectorAll('#sum-review [data-chime]').forEach(b => {
+        b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-chime')));
+      });
+
+      const missedBtn = document.getElementById('btn-replay-missed');
+      if (state.missedIds.length > 0) {
+        missedBtn.classList.remove('hidden');
+        missedBtn.textContent = `🛡️ Contra-Atacar ${state.missedIds.length} Erro(s)`;
+      } else {
+        missedBtn.classList.add('hidden');
+      }
+      document.getElementById('summary-modal').classList.remove('hidden');
+      syncDesiredBgm();
+
+      if (narratorAuto) {
+        const endVoice = won ? 'camp_victory' : 'camp_defeat';
+        const endTitle = won ? 'Vitória do Império!' : 'Reagrupe e Contra-Ataque!';
+        setTimeout(() => {
+          if (!document.getElementById('summary-modal').classList.contains('hidden')) {
+            playMasterVoice(endVoice, endTitle, 'Mestre Orion', true);
+          }
+        }, 520);
+      }
+    }
+
+    function updateTopControls() {
+      const nb = document.getElementById('btn-narrator');
+      if (nb) {
+        nb.textContent = narratorAuto ? '🎙️ Mestre Orion: ON' : '🎙️ Mestre Orion: OFF';
+        nb.style.color = narratorAuto ? '#86efac' : '#c7b494';
+      }
+      const bgmBtn = document.getElementById('btn-bgm');
+      if (bgmBtn) {
+        bgmBtn.textContent = bgmOn ? '🎵 Música: ON' : '🔇 Música: OFF';
+        bgmBtn.style.color = bgmOn ? '#fde68a' : '#94a3b8';
+      }
+      const sfxBtn = document.getElementById('btn-sfx');
+      if (sfxBtn) sfxBtn.textContent = soundOn ? '🔊 Som: ON' : '🔇 Som: OFF';
+      const fsBtn = document.getElementById('btn-fs');
+      if (fsBtn) fsBtn.textContent = state.isFullscreen ? '🗗 Sair' : '⛶ Tela Cheia';
+
+      const mcBtn = document.getElementById('mode-campaign');
+      const msBtn = document.getElementById('mode-siege');
+      if (mcBtn) mcBtn.className = state.mode === 'campaign' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
+      if (msBtn) msBtn.className = state.mode === 'siege' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
+
+      updateVoiceBtnState();
+    }
+
+    function renderHud() {
+      const q = currentQ();
+      if (!q) return;
+      const terr = TERR_BY_ID[q.terr];
+      const ageObj = AGES[state.age - 1];
+
+      // Top bar
+      document.getElementById('era-label').textContent = `${ageObj.name} (${ageObj.badge})`;
+      document.getElementById('xp-pill').textContent = `🏆 ${state.xp} XP`;
+      const sp = document.getElementById('streak-pill');
+      if (state.streak >= 2) { sp.classList.remove('hidden'); sp.textContent = `🔥 ${state.streak}x`; }
+      else sp.classList.add('hidden');
+
+      document.getElementById('res-bar').innerHTML = RES_META.map(m => {
+        const v = state.meters[m.key];
+        const danger = v <= 38;
+        return `
+          <div class="rts-res-pill px-2 py-1 rounded flex items-center gap-1.5" title="${m.name}">
+            <span>${m.icon}</span>
+            <span class="hidden sm:inline text-[#c8b38f] font-semibold">${m.name.split(' ')[0]}</span>
+            <span class="font-mono font-bold tabular-nums" style="color:${danger ? '#fb7185' : m.col}">${v}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Wave crest & minimap count
+      document.getElementById('wave-crest').textContent =
+        `⚔️ ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
+      const mc = document.getElementById('map-conquered-txt');
+      if (mc) mc.textContent = `${state.conqueredTerrs.size}/7 Territórios`;
+
+      // Center Command Panel
+      document.getElementById('q-dept').textContent = q.dept;
+      document.getElementById('q-island-tag').textContent = `· ${terr.name}`;
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      const hb = document.getElementById('hint-box');
+      const ht = document.getElementById('hint-text');
+      if (state.usedHint) {
+        hb.classList.remove('hidden');
+        if (ht) ht.textContent = `🧙‍♂️ Conselho do Mestre: ${q.hint}`;
+      } else {
+        hb.classList.add('hidden');
+      }
+
+      const og = document.getElementById('options-grid');
+      og.innerHTML = q.opts.map((o, i) => {
+        let cls = 'rts-opt rounded px-2.5 py-1.5 flex items-start gap-2 text-xs';
+        if (state.submitted) {
+          if (o.ok) cls += ' correct';
+          else if (state.selected === o.id) cls += ' wrong';
+        } else if (state.selected === o.id) {
+          cls += ' selected';
+        }
+        return `
+          <button data-opt="${o.id}" class="${cls}" ${state.submitted ? 'disabled' : ''}>
+            <span class="shrink-0 inline-flex h-5 w-5 items-center justify-center rounded border border-[#8e6d32] bg-[#140f0a] font-mono font-bold text-[#fbbf24]">${i + 1}</span>
+            <span class="leading-snug">${o.t}</span>
+          </button>
+        `;
+      }).join('');
+
+      og.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.submitted) return;
+          sfxClick();
+          state.selected = btn.getAttribute('data-opt');
+          renderHud();
+        });
+      });
+
+      // Debrief box
+      const db = document.getElementById('debrief-box');
+      if (state.submitted) {
+        db.classList.remove('hidden');
+        const tag = state.submitted.ok
+          ? `<span class="text-[#34d399] font-extrabold">⚔️ VITÓRIA NA ONDA (+${state.submitted.pts} XP)!</span>`
+          : state.submitted.shielded
+          ? `<span class="text-[#38bdf8] font-extrabold">🛡️ ESCUDO AEGIS REFLETIU O CERCO!</span>`
+          : `<span class="text-[#fb7185] font-extrabold">💥 A MURALHA SOFREU DANO!</span>`;
+        db.innerHTML = `${tag} <span class="text-[#e8d9bd]">${q.exp}</span>`;
+      } else {
+        db.classList.add('hidden');
+      }
+
+      // Action buttons
+      const btnOc = document.getElementById('btn-overclock');
+      btnOc.className = state.overclock
+        ? 'rts-btn-fire px-2.5 py-1.5 rounded text-xs font-extrabold whitespace-nowrap'
+        : 'rts-btn px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap';
+      btnOc.textContent = state.overclock ? '🔥 Imperial: 2x ATIVO' : '🔥 Ataque Imperial (2x)';
+      btnOc.disabled = Boolean(state.submitted);
+
+      const btnHint = document.getElementById('btn-hint');
+      btnHint.disabled = Boolean(state.submitted);
+      btnHint.textContent = state.usedHint ? '🧙‍♂️ Repetir Ajuda' : '🧙‍♂️ Ajuda do Mestre';
+
+      const btnFire = document.getElementById('btn-fire');
+      const btnNext = document.getElementById('btn-next');
+      if (state.submitted) {
+        btnFire.classList.add('hidden');
+        btnNext.classList.remove('hidden');
+        btnNext.textContent = state.idx + 1 < state.qIds.length ? '➡️ PRÓXIMA ONDA [Enter]' : '🏆 VEREDICTO DO IMPÉRIO [Enter]';
+      } else {
+        btnFire.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+        btnFire.disabled = !state.selected;
+      }
+
+      // Right Enemy & Relic Panel
+      document.getElementById('enemy-name').textContent = q.enemy.name;
+      document.getElementById('enemy-role').textContent = q.enemy.role;
+      document.getElementById('garrison-pills').innerHTML =
+        `<span class="text-[#fb7185]">${'♥'.repeat(state.hearts)}</span><span class="text-[#38bdf8] ml-1">${'🛡️'.repeat(state.shields)}</span>`;
+      document.getElementById('enemy-hp-txt').textContent = `${state.enemyHp}%`;
+      document.getElementById('enemy-hp-bar').style.width = `${state.enemyHp}%`;
+      document.getElementById('move-tag').textContent = `⚡ Golpe: ${q.move}`;
+
+      const relicBtn = document.getElementById('btn-relic-chime');
+      const relicTxt = document.getElementById('relic-text');
+      if (state.submitted || state.unlockedRelics.has(q.id)) {
+        relicBtn.classList.remove('hidden');
+        relicTxt.innerHTML = `<span class="text-[#fef08a] font-semibold">${q.relic}</span>`;
+      } else {
+        relicBtn.classList.add('hidden');
+        relicTxt.textContent = 'Clique em "📖 Briefing" para revisar a aula desta ilha ou derrote o cerco para capturar a Relíquia!';
+      }
+      updateTopControls();
+    }
+
+    function openCodex() {
+      sfxClick();
+      document.getElementById('codex-list').innerHTML = QUESTIONS.map((q, idx) => {
+        const unlocked = state.unlockedRelics.has(q.id);
+        const t = TERR_BY_ID[q.terr];
+        return `
+          <div class="rts-scroll-box rounded p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold gold-text">0${t.num} · ${q.enemy.name}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button data-codex-voice="${q.audioId}" data-codex-title="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>
+                ${unlocked
+                  ? `<button data-codex-chime="${q.sig}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#fde047]" title="Ouvir assinatura sonora da Relíquia">🔔 Som</button>`
+                  : `<span class="text-[#94a3b8]">🔒</span>`}
+              </div>
+            </div>
+            <div class="text-[#d6c29f]">${unlocked ? q.relic : `Derrote a onda #${idx + 1} (${t.name}) para revelar a Relíquia sem spoiler.`}</div>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('[data-codex-voice]').forEach(b => {
+        b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-codex-voice'), b.getAttribute('data-codex-title'), 'Mestre Orion', false, { forceFloatingCard: true }));
+      });
+      document.querySelectorAll('[data-codex-chime]').forEach(b => {
+        b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-codex-chime')));
+      });
+      document.getElementById('codex-modal').classList.remove('hidden');
+    }
+
+    // Fullscreen & Standalone HTML Download
+    async function toggleFullscreen() {
+      const el = document.documentElement;
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      try {
+        if (active) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          state.isFullscreen = false;
+        } else if (el.requestFullscreen) {
+          await el.requestFullscreen();
+          state.isFullscreen = true;
+        } else if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+          state.isFullscreen = true;
+        } else {
+          showToast('Use o botão ⬇️ .html no canto superior direito para abrir em tela cheia numa aba própria (F11).');
+        }
+      } catch {
+        showToast('O painel lateral bloqueia tela cheia automática — clique em ⬇️ .html para baixar e jogar em tela cheia no seu navegador!');
+      }
+      updateTopControls();
+    }
+
+    function downloadHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#title-overlay')?.classList.remove('hidden');
+      clone.querySelector('#battle-dock-content')?.classList.remove('hidden');
+      ['#briefing-overlay', '#briefing-dock-notice', '#codex-modal', '#summary-modal', '#toast-bar', '#event-banner', '#debrief-box', '#hint-box', '#narrator-card'].forEach(sel => {
+        clone.querySelector(sel)?.classList.add('hidden');
+      });
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'gail-empires-aoe.html'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('gail-empires-aoe.html baixado com trilha sonora e dublagem completa do Mestre Orion! Dê duplo clique para jogar.');
+    }
+
+    // =========================================================================
+    // 8. WIRE EVENTS & START ANIMATION LOOP
+    // =========================================================================
+    document.getElementById('btn-start-campaign').addEventListener('click', () => startMode('campaign', QUESTIONS.map(q => q.id)));
+    document.getElementById('mode-campaign')?.addEventListener('click', () => startMode('campaign', QUESTIONS.map(q => q.id)));
+    document.getElementById('mode-siege')?.addEventListener('click', () => startMode('siege', ['q3', 'q11', 'q10', 'q4', 'q1']));
+    document.getElementById('btn-replay-all').addEventListener('click', () => startMode('campaign', QUESTIONS.map(q => q.id)));
+    document.getElementById('btn-replay-missed').addEventListener('click', () => {
+      if (state.missedIds.length) startMode('review', [...state.missedIds]);
+    });
+
+    function toggleOverclockAction() {
+      if (state.submitted || state.briefingOpen) return;
+      state.overclock = !state.overclock;
+      if (state.overclock) sfxWarHorn(true);
+      else sfxClick();
+      syncDesiredBgm();
+      renderHud();
+    }
+
+    document.getElementById('btn-overclock').addEventListener('click', toggleOverclockAction);
+    document.getElementById('btn-hint').addEventListener('click', requestMasterHelp);
+    document.getElementById('btn-replay-hint').addEventListener('click', () => {
+      const q = currentQ();
+      if (!q) return;
+      const terr = TERR_BY_ID[q.terr];
+      playMasterVoice('hint_' + q.terr, `Dica: ${terr ? terr.name : 'Conselho Tático'}`, 'Mestre Orion · Ajuda', false);
+    });
+    document.getElementById('btn-fire').addEventListener('click', executeOrder);
+    document.getElementById('btn-next').addEventListener('click', nextWave);
+
+    document.getElementById('btn-open-briefing').addEventListener('click', () => {
+      const q = currentQ();
+      if (!q) return;
+      sfxClick();
+      openTerritoryBriefing(q.terr, { playIntro: false, autoPlay: true });
+    });
+    document.getElementById('btn-brief-play').addEventListener('click', () => {
+      if (voicePlaying) {
+        stopMasterVoice();
+        return;
+      }
+      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : 'fundamentos');
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
+      const lesson = brief.lessons[state.briefingLessonIdx] || brief.lessons[0];
+      if (lesson) playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
+    });
+    document.getElementById('btn-enter-battle').addEventListener('click', closeBriefingAndEnterBattle);
+
+    document.getElementById('btn-stop-voice').addEventListener('click', stopMasterVoice);
+    document.getElementById('btn-narrator').addEventListener('click', () => {
+      narratorAuto = !narratorAuto;
+      if (!narratorAuto) stopMasterVoice();
+      updateTopControls();
+    });
+    document.getElementById('btn-bgm').addEventListener('click', toggleBgm);
+    document.getElementById('btn-relic-chime').addEventListener('click', () => {
+      const q = currentQ();
+      if (q) sfxRelicSignature(q.sig);
+    });
+    document.getElementById('btn-sfx').addEventListener('click', () => { soundOn = !soundOn; updateTopControls(); });
+    document.getElementById('btn-codex').addEventListener('click', openCodex);
+    document.getElementById('btn-close-codex').addEventListener('click', () => {
+      sfxClick(); document.getElementById('codex-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
+    document.getElementById('btn-dl').addEventListener('click', downloadHtml);
+    document.getElementById('toast-close').addEventListener('click', () => document.getElementById('toast-bar').classList.add('hidden'));
+
+    document.addEventListener('fullscreenchange', () => {
+      state.isFullscreen = Boolean(document.fullscreenElement); updateTopControls();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (!state.started) return;
+      if (!document.getElementById('codex-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') document.getElementById('codex-modal').classList.add('hidden');
+        return;
+      }
+      if (!document.getElementById('summary-modal').classList.contains('hidden')) return;
+      if (state.briefingOpen) {
+        if (e.key === 'Enter' || e.key === 'Escape') {
+          e.preventDefault();
+          closeBriefingAndEnterBattle();
+        }
+        return;
+      }
+      const q = currentQ(); if (!q) return;
+      if (e.key >= '1' && e.key <= '4' && !state.submitted) {
+        const o = q.opts[Number(e.key) - 1];
+        if (o) { sfxClick(); state.selected = o.id; renderHud(); }
+      } else if ((e.key === 'o' || e.key === 'O') && !state.submitted) {
+        toggleOverclockAction();
+      } else if ((e.key === 'h' || e.key === 'H') && !state.submitted) {
+        requestMasterHelp();
+      } else if (e.key === 'Enter') {
+        if (!state.submitted && state.selected) executeOrder();
+        else if (state.submitted) nextWave();
+      }
+    });
+
+    resizeCanvases();
+    renderHud();
+    requestAnimationFrame(renderWorld);
+  })();
+  </script>
+</body>
+</html>
