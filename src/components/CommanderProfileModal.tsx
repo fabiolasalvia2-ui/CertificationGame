@@ -56,6 +56,15 @@ export function CommanderProfileModal({
     }
   }, [isOpen, playerProfile]);
 
+  useEffect(() => {
+    if (!isOpen || isFirstTimeOnboarding) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, isFirstTimeOnboarding, onClose]);
+
   if (!isOpen) return null;
 
   const previewCleanName = nameInput.trim();
@@ -84,6 +93,11 @@ export function CommanderProfileModal({
       role="dialog"
       aria-modal="true"
       aria-label="Identificação e Avatar do Comandante"
+      onClick={(e) => {
+        if (!isFirstTimeOnboarding && e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <div className="relative my-auto w-full max-w-2xl rounded-3xl border-2 border-amber-400/70 bg-slate-900 p-6 sm:p-7 text-white shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
         {!isFirstTimeOnboarding && (
@@ -157,7 +171,7 @@ export function CommanderProfileModal({
             </div>
 
             <div
-              className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
               role="radiogroup"
               aria-label="Escolha o avatar do seu jogador"
             >

@@ -86,7 +86,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's1-ml-approaches',
           headline: '1. Os 3 Caminhos do Machine Learning',
           spokenNarration:
-            'Saudações, Comandante GAIL! Na Seção 1 do exame, que representa 30 por cento da prova, você precisa distinguir as três abordagens de Machine Learning em segundos. Se o enunciado falar em dados rotulados com respostas conhecidas, como prever vendas ou classificar spam, marque Aprendizado Supervisionado! Se falar em descobrir padrões ocultos ou agrupar clientes sem rótulos prévios, é Não Supervisionado. E se falar em aprender por tentativa e erro, recebendo recompensas e penalidades em um ambiente dinâmico, é Aprendizado por Reforço!',
+            'Comandante! Na Ilha da Gênese, domine os três caminhos do Machine Learning: dados com rótulo são Supervisionado; sem rótulo, Não Supervisionado; e tentativa, erro e recompensa... é Aprendizado por Reforço!',
           visualRule: 'Etiqueta = Supervisionado | Lupa de Grupos = Não Supervisionado | Troféu de Recompensa = Reforço',
           examKeywords: ['Dados rotulados', 'Supervisionado', 'Não supervisionado', 'Aprendizado por reforço'],
         },
@@ -94,7 +94,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's1-data-quality',
           headline: '2. Dados Estruturados vs. Não Estruturados e Ciclo de ML',
           spokenNarration:
-            'Segunda regra de ouro: a qualidade do modelo depende da qualidade dos dados! Dados estruturados são tabelas organizadas em linhas e colunas, como planilhas e bancos SQL. Já dados não estruturados são textos livres, e-mails, PDFs, imagens, áudios e vídeos. Lembre-se também do ciclo de vida do Machine Learning: tudo começa na Ingestão e Preparação dos dados, limpando inconsistências antes de treinar, implantar e monitorar o modelo.',
+            'Lembre-se do ciclo sagrado do Machine Learning: tudo começa na ingestão e preparação dos dados! Só depois vêm o treinamento, a implantação em produção e o gerenciamento contínuo.',
           visualRule: 'Ingestão → Preparação (Limpeza) → Treinamento → Implantação → Gerenciamento',
           examKeywords: ['Dados estruturados', 'Não estruturados', 'Preparação de dados', 'Consistência'],
         },
@@ -133,7 +133,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's2-pantheon',
           headline: '1. O Quarteto de Modelos do Google: Gemini, Gemma, Imagen e Veo',
           spokenNarration:
-            'Escute bem, Comandante! O exame adora testar se você sabe escolher o modelo de fundação certo. O Gemini é o modelo multimodal principal, capaz de raciocinar sobre texto, código, áudio, imagem e vídeo. O Gemma é a família de modelos abertos e leves, ideal quando a empresa quer executar e personalizar pesos próprios. O Imagen usa modelos de difusão para criar e editar imagens fotorrealistas. E o Google Veo gera vídeos de alta definição a partir de comandos de texto ou imagem!',
+            'Conheça o quarteto de fundação do Google: Gemini é multimodal; Gemma traz pesos abertos; Imagen cria fotos fotorrealistas por difusão; e Veo gera vídeos cinematográficos!',
           visualRule: 'Gemini (Multimodal) · Gemma (Aberto) · Imagen (Foto/Difusão) · Veo (Cinema/Vídeo)',
           examKeywords: ['Gemini', 'Gemma', 'Imagen', 'Veo', 'Modelos de difusão'],
         },
@@ -141,7 +141,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's2-limitations',
           headline: '2. Alucinações, Limite de Conhecimento e Janela de Contexto',
           spokenNarration:
-            'Cuidado com os ataques da Quimera! Todo modelo de fundação possui três limitações clássicas na prova: primeiro, a Alucinação, que ocorre quando o modelo inventa fatos incorretos de forma convincente. Segundo, o Limite de Conhecimento ou Knowledge Cutoff, pois o modelo sozinho não conhece eventos ocorridos após seu treinamento. E terceiro, a Janela de Contexto, que define quantos tokens o modelo consegue ler em uma única requisição.',
+            'Cuidado com a Quimera! Quando a IA inventa fatos ou citações com total convicção, isso é Alucinação. E sem fontes externas, ela fica presa ao limite de conhecimento do treino!',
           visualRule: 'Alucinação = Miragem Falsa | Limite de Conhecimento = Congelado no Tempo do Treino',
           examKeywords: ['Alucinação', 'Limite de conhecimento', 'Janela de contexto', 'Tokens'],
         },
@@ -180,7 +180,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's3-prompting',
           headline: '1. Zero-Shot, Few-Shot, Personas e Temperatura',
           spokenNarration:
-            'Para derrotar o Oráculo Zero-Shot, domine a Engenharia de Comando! Quando você pede uma tarefa direto sem dar nenhum exemplo, é comando Zero-Shot. Se inclui um exemplo, é One-Shot; se inclui vários exemplos de entrada e saída, é Few-Shot. E quando define quem a IA deve ser, como um analista financeiro sênior, é um comando baseado em Papel ou Persona. Para controlar a criatividade, ajuste a Temperatura: temperatura baixa gera respostas consistentes e exatas; temperatura alta aumenta a diversidade e criatividade.',
+            'No Oráculo dos Prompts, a temperatura comanda o destino: perto de zero é gelo previsível; alta é fogo criativo! E lembre: Zero-Shot significa zero exemplos no comando.',
           visualRule: '0 exemplos = Zero-Shot | N exemplos = Few-Shot | Termômetro Frio = Preciso / Quente = Criativo',
           examKeywords: ['Zero-shot', 'Few-shot', 'Persona', 'Temperatura', 'Top-p'],
         },
@@ -188,7 +188,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's3-workspace-gems',
           headline: '2. Gems, Informações Salvas e Gemini para Google Workspace',
           spokenNarration:
-            'No dia a dia corporativo, o app do Gemini oferece dois recursos que caem muito na prova: os Gems são especialistas personalizados que você cria com instruções detalhadas para tarefas recorrentes. Já as Informações Salvas guardam preferências globais sobre você para todas as conversas. E no Google Workspace, o painel lateral do Gemini integra Docs, Sheets, Gmail e Meet para resumir reuniões, redigir rascunhos e organizar planilhas sem sair do aplicativo!',
+            'Para tarefas recorrentes, crie um especialista chamado Gem! Já as Informações Salvas guardam suas preferências fixas, enquanto o Gemini no Workspace acelera Docs, Gmail, Planilhas e Meet.',
           visualRule: 'Gems = Especialista p/ Tarefa Específica | Informações Salvas = Memória de Preferências',
           examKeywords: ['Gems', 'Informações salvas', 'Gemini para Google Workspace', 'Google Meet'],
         },
@@ -227,7 +227,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's4-rag-grounding',
           headline: '1. Como o RAG e o Embasamento Eliminam Alucinações',
           spokenNarration:
-            'Preste máxima atenção, Comandante! Quando uma questão perguntar como fazer um modelo responder com base em políticas internas ou dados que mudam toda semana sem gastar fortunas retreinando o modelo, a resposta é RAG: Geração Aumentada por Recuperação! O sistema busca os trechos relevantes no banco de dados da empresa, injeta no comando e gera uma resposta embasada em fatos reais.',
+            'A arma definitiva contra alucinações chegou! Quando precisar de dados novos da empresa sem gastar retreinando o modelo... lance a âncora dourada do RAG e do embasamento!',
           visualRule: 'Pergunta → Busca na Base da Empresa → Injeta Contexto → Resposta Verificável Sem Retreinar',
           examKeywords: ['RAG', 'Geração aumentada por recuperação', 'Embasamento', 'Grounding'],
         },
@@ -235,7 +235,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's4-notebooklm',
           headline: '2. NotebookLM e Vertex AI Search (Agent Platform para Pesquisa)',
           spokenNarration:
-            'Quando uma equipe precisa analisar dezenas de relatórios, contratos ou aulas e gerar resumos, guias de estudo ou até um Resumo em Áudio com citações exatas das fontes enviadas, a ferramenta ideal é o NotebookLM! Já para criar mecanismos de busca corporativa em larga escala conectados aos portais e bancos da empresa, usamos a RAG pré-configurada com o Vertex AI Search.',
+            'Diante de dezenas de relatórios e PDFs extensos, abra o NotebookLM! Ele conecta suas fontes carregadas, cria sínteses precisas com citações rastreáveis e gera até resumos em áudio.',
           visualRule: 'NotebookLM = Caderno de Pesquisa nas Suas Fontes + Citações + Resumo em Áudio',
           examKeywords: ['NotebookLM', 'Resumo em Áudio', 'Citações', 'APIs RAG'],
         },
@@ -274,7 +274,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's5-five-layers',
           headline: '1. As 5 Camadas do Cenário de IA Generativa',
           spokenNarration:
-            'Bem-vindo à Cidadela Autônoma, no coração da Seção 2, que vale 35 por cento do exame! Primeiro, memorize a torre de 5 camadas da IA generativa: na base fica a Infraestrutura, com TPUs, GPUs e data centers. Acima estão os Modelos de fundação, como Gemini e Imagen. No meio fica a Plataforma, como a Vertex AI. Acima dela operam os Agentes autônomos. E no topo estão os Aplicativos finais usados pelos usuários!',
+            'Grave a torre das cinco camadas da IA generativa, da base ao topo: Infraestrutura, Modelos, Plataformas, Agentes e, lá no alto, os Aplicativos finais!',
           visualRule: '1. Infraestrutura → 2. Modelos → 3. Plataformas → 4. Agentes → 5. Aplicativos',
           examKeywords: ['Infraestrutura', 'Modelos', 'Plataformas', 'Agentes', 'Aplicativos'],
         },
@@ -282,7 +282,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's5-agent-loop',
           headline: '2. Loop de Raciocínio, Ferramentas e Sistemas Multiagentes',
           spokenNarration:
-            'O que transforma um modelo em um Agente de IA? Três pilares: o Modelo de Fundação, o Loop de Raciocínio iterativo — como ReAct e cadeia de pensamento — e as Ferramentas para agir no mundo externo! Essas ferramentas incluem Extensões para conectar APIs em tempo real, Funções e Repositórios de Dados. E quando uma tarefa é complexa, vários agentes especializados colaboram em um Sistema Multiagente ou através do Gemini Enterprise!',
+            'Entramos na Seção Dois — trinta e cinco por cento da prova! Um Agente de IA une três forças: modelo de fundação, loop de raciocínio e ferramentas para agir com autonomia!',
           visualRule: 'Agente = Cérebro (Modelo) + Loop de Raciocínio + Ferramentas (Extensões/Funções/Dados)',
           examKeywords: ['Loop de raciocínio', 'Ferramentas', 'Extensões', 'Multiagente', 'Gemini Enterprise'],
         },
@@ -321,7 +321,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's6-vertex-platform',
           headline: '1. Vertex AI, Model Garden, AutoML e TPUs Personalizadas',
           spokenNarration:
-            'No Núcleo de Tensores, você precisa conhecer cada ferramenta do Google Cloud! A Vertex AI é a plataforma unificada para construir, implantar e escalar IA com governança corporativa. Dentro dela, o Model Garden funciona como uma biblioteca onde você descobre modelos do Google, de parceiros e modelos abertos. O AutoML permite treinar modelos sob medida sem escrever código complexo. E tudo isso roda sobre os hipercomputadores e as TPUs, processadores criados pelo Google especificamente para acelerar cargas de trabalho de IA!',
+            'Na Cidadela Vertex AI você unifica treino, implantação e monitoramento! Dentro dela, o Model Garden reúne os modelos, o AutoML dispensa código complexo, e as TPUs aceleram tensores em paralelo.',
           visualRule: 'Vertex AI (Plataforma) · Model Garden (Catálogo) · AutoML (Sem Código) · TPU (Hardware IA)',
           examKeywords: ['Vertex AI', 'Model Garden', 'AutoML', 'TPU', 'Google AI Studio'],
         },
@@ -329,7 +329,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's6-ccaas-strategy',
           headline: '2. Atendimento ao Cliente (CCaaS) e Estratégia Top-Down + Bottom-Up',
           spokenNarration:
-            'Para transformar o atendimento ao cliente, o Pacote de Engajamento do Cliente do Google Cloud combina três soluções: Conversational Agents para autoatendimento virtual, Agent Assist para dar sugestões em tempo real ao atendente humano, e Conversational Insights para analisar o sentimento das chamadas. E na estratégia de negócios, lembre-se: a adoção vencedora une liderança executiva Top-Down com experimentação prática Bottom-Up apoiada pelos gerentes de nível médio!',
+            'No atendimento ao cliente, combine Conversational Agents para autoatendimento, Agent Assist apoiando o humano e Insights nas análises — unindo visão Top-Down com experimentação Bottom-Up!',
           visualRule: 'Conversational Agents (Bot) + Agent Assist (Ajuda o Humano) + Insights (Análise)',
           examKeywords: ['Agent Assist', 'Conversational Agents', 'CCaaS', 'Top-down', 'Bottom-up'],
         },
@@ -368,7 +368,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's7-explainable-bias',
           headline: '1. IA Explicável (XAI), Mitigação de Vieses e Human-in-the-Loop',
           spokenNarration:
-            'Na Fortaleza SAIF, o exame testa sua liderança em IA Responsável! Quando um sistema de inteligência artificial rejeita currículos ou aprova crédito e os gestores não entendem o motivo, estamos diante do problema da Caixa-Preta. A solução é a IA Explicável, que traz transparência sobre os fatores que influenciaram a decisão. Para evitar discriminação, aplicamos mitigação de vieses nos dados, auditorias regulares de imparcialidade e supervisão humana, conhecida como Human-in-the-Loop!',
+            'Na Fortaleza SAIF, transparência é lei! Se a IA exclui candidatos sem explicar o porquê, aplique IA Explicável, dados diversos, auditorias contínuas e supervisão humana, o Human-in-the-Loop!',
           visualRule: 'Caixa-Preta → Cristal da IA Explicável (XAI) + Human-in-the-Loop (HITL)',
           examKeywords: ['IA explicável', 'Caixa-preta', 'Mitigação de vieses', 'Human-in-the-loop'],
         },
@@ -376,7 +376,7 @@ export const CATEGORIES: CategoryInfo[] = [
           id: 's7-saif-security',
           headline: '2. Framework de IA Segura (SAIF) e Governança no Ciclo de Vida',
           spokenNarration:
-            'Para proteger sistemas de IA contra ataques cibernéticos modernos, como injeção de comando, envenenamento de dados de treino e exfiltração de modelos, o Google criou o SAIF: Framework de IA Segura! Aliado ao controle de acesso IAM, criptografia e monitoramento no Security Command Center, o SAIF garante que a empresa inove com segurança, privacidade e conformidade do início ao fim do ciclo de vida do modelo.',
+            'Ergam o Escudo SAIF! O Framework de IA Segura do Google protege seus pipelines contra injeção de comando, envenenamento de dados e vazamentos do início ao fim do ciclo!',
           visualRule: 'Escudo SAIF = Proteção contra Envenenamento de Dados, Prompt Injection e Vazamentos',
           examKeywords: ['SAIF', 'Framework de IA segura', 'IAM', 'Privacidade', 'Auditorias contínuas'],
         },

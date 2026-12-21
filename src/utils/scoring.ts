@@ -1,4 +1,11 @@
-import { AnswerRecord, CategoryId, ExamSectionNumber, QuizQuestion } from '../types/quiz';
+import {
+  AnswerRecord,
+  CategoryId,
+  ExamSectionNumber,
+  ExecutiveStance,
+  IslandMedal,
+  QuizQuestion,
+} from '../types/quiz';
 import { CATEGORIES, CATEGORY_MAP, OFFICIAL_EXAM_SECTIONS } from '../data/categories';
 import { ALL_QUESTIONS, QUESTION_BY_ID } from '../data/questions';
 
@@ -10,11 +17,25 @@ export function getMultiplierForStreak(streak: number): number {
   return 1.0;
 }
 
+export function computeIslandMedal(
+  accuracyPercent: number,
+  answered: number,
+  total: number
+): IslandMedal {
+  if (total === 0 || answered < total) return 'none';
+  if (accuracyPercent >= 100) return 'perfect';
+  if (accuracyPercent >= 85) return 'gold';
+  if (accuracyPercent >= 70) return 'silver';
+  if (accuracyPercent >= 50) return 'bronze';
+  return 'none';
+}
+
 export function evaluateAnswer(
   question: QuizQuestion,
   selectedOptionIds: string[],
   currentStreak: number,
-  usedHint: boolean
+  usedHint: boolean,
+  stance: ExecutiveStance = 'standard'
 ): {
   isCorrect: boolean;
   pointsEarned: number;
@@ -53,8 +74,9 @@ export function evaluateAnswer(
   const multiplier = getMultiplierForStreak(currentStreak);
   const basePoints = question.requiredSelections > 1 ? 150 : 100;
   const hintFactor = usedHint ? 0.7 : 1.0;
+  const stanceFactor = stance === 'overclock' ? 1.8 : 1.0;
   const pointsEarned = Math.round(
-    basePoints * multiplier * xpWeightMultiplier * hintFactor
+    basePoints * multiplier * xpWeightMultiplier * hintFactor * stanceFactor
   );
 
   return {
@@ -275,7 +297,6 @@ export function computeSessionWeightedExamScore(
   });
 
   const rawEarnedSum = rawSections.reduce((sum, s) => sum + s.weightedPointsEarned, 0);
-  // Normalize to 0-1000 even if user played a single category/section
   const totalScaledScore =
     activeWeightsSum > 0
       ? Math.round((rawEarnedSum / (activeWeightsSum * 10)) * 1000)

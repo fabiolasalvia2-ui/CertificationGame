@@ -138,7 +138,7 @@ export const CERTIFICATION_SCENARIOS: CertificationScenarioInfo[] = [
       },
       {
         islandNumber: 4,
-        name: ' Bastião Zero Trust & FinOps',
+        name: 'Bastião Zero Trust & FinOps',
         bossName: 'Espectro da Sobrecarga de Custos',
         focus: 'IAM, Defesa em Profundidade, SRE e Otimização de Custos na Nuvem',
       },
@@ -195,7 +195,7 @@ export const CERTIFICATION_SCENARIOS: CertificationScenarioInfo[] = [
       {
         islandNumber: 2,
         name: 'Forja de Compute & Kubernetes (GKE)',
-        bossName: 'Arconte dos Pods eClusters',
+        bossName: 'Arconte dos Pods e Clusters',
         focus: 'Instance Templates, MIGs, Autopilot GKE e Cloud Run',
       },
       {

@@ -1,5 +1,8 @@
-// Official Voice Engine for Mestre Orion (pt-BR)
-// Uses Web Audio API (AudioContext + AudioBufferSourceNode) with pre-warmed universal "Comandante" audio
+// Official Voice Engine for Mestre Orion (pt-BR) + Exam Memory Audio Pills
+// Uses Web Audio API + /api/tts/master (pre-warmed Schedar MP3s or neural pt-BR TTS)
+// with automatic graceful fallback to browser SpeechSynthesis (pt-BR) when offline.
+
+import { MnemonicSoundSignature, playMnemonicJingle } from './sound';
 
 let masterAudioCtx: AudioContext | null = null;
 let activeSourceNode: AudioBufferSourceNode | null = null;
@@ -36,7 +39,6 @@ export function unlockMasterAudioContext(): void {
   }
 }
 
-// Automatically unlock AudioContext on the very first user click or keydown anywhere in the app
 if (typeof window !== 'undefined') {
   const handleFirstInteraction = () => {
     unlockMasterAudioContext();
@@ -70,7 +72,7 @@ async function fetchAndDecodeSlideAudio(
   slideId?: string
 ): Promise<CachedMasterAudio> {
   const resolvedSlideId = slideId || extractSlideIdFromKey(cacheKey);
-  const cacheId = resolvedSlideId || cacheKey;
+  const cacheId = slideId ? resolvedSlideId : cacheKey;
 
   const existing = clientAudioCache.get(cacheId);
   if (existing) {
@@ -101,17 +103,20 @@ async function fetchAndDecodeSlideAudio(
     let mimeType = 'audio/mpeg';
     let engineLabel = 'Voz do Mestre Orion (pt-BR)';
 
-    // 1. Primary: Fetch JSON base64 from /api/tts/master (works reliably through all iframe proxies)
     try {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 7000);
       const response = await fetch('/api/tts/master', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
-          slideId: resolvedSlideId,
+          slideId: slideId || '',
           cacheKey,
           text: text.trim(),
         }),
       });
+      window.clearTimeout(timer);
 
       if (response.ok) {
         const data = (await response.json()) as {
@@ -126,21 +131,24 @@ async function fetchAndDecodeSlideAudio(
         }
       }
     } catch {
-      // Fallback to direct static MP3 fetch below
+      // Fallback below
     }
 
-    // 2. Fallback: Direct static asset fetch from /audio/schedar/<slideId>.mp3
-    if (!rawBytes && resolvedSlideId) {
-      const staticRes = await fetch(buildStaticMasterMp3Url(resolvedSlideId));
-      if (staticRes.ok) {
-        const arrBuf = await staticRes.arrayBuffer();
-        rawBytes = new Uint8Array(arrBuf);
-        mimeType = 'audio/mpeg';
+    if (!rawBytes && slideId) {
+      try {
+        const staticRes = await fetch(buildStaticMasterMp3Url(slideId));
+        if (staticRes.ok) {
+          const arrBuf = await staticRes.arrayBuffer();
+          rawBytes = new Uint8Array(arrBuf);
+          mimeType = 'audio/mpeg';
+        }
+      } catch {
+        // Ignore
       }
     }
 
     if (!rawBytes || rawBytes.byteLength === 0) {
-      throw new Error('Não foi possível carregar o áudio do Mestre Orion.');
+      throw new Error('Não foi possível carregar o áudio neural.');
     }
 
     const blobBuffer = rawBytes.buffer.slice(
@@ -160,7 +168,7 @@ async function fetchAndDecodeSlideAudio(
         ) as ArrayBuffer;
         decodedBuffer = await ctx.decodeAudioData(copyBuf);
       } catch {
-        // Fallback to HTMLAudioElement with blobUrl if decodeAudioData fails
+        // Keep blobUrl fallback
       }
     }
 
@@ -180,6 +188,47 @@ async function fetchAndDecodeSlideAudio(
     return await loadPromise;
   } finally {
     inflightRequests.delete(cacheId);
+  }
+}
+
+function speakWithBrowserFallback(
+  text: string,
+  myGeneration: number,
+  playbackRate: number,
+  onStart?: (engineLabel: string, blobUrl: string) => void,
+  onEnd?: () => void,
+  onError?: (msg: string) => void
+): boolean {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'pt-BR';
+    utter.rate = Math.min(1.25, Math.max(0.9, playbackRate * 1.04));
+    const voices = window.speechSynthesis.getVoices();
+    const ptVoice =
+      voices.find((v) => v.lang.toLowerCase().startsWith('pt-br')) ||
+      voices.find((v) => v.lang.toLowerCase().startsWith('pt'));
+    if (ptVoice) utter.voice = ptVoice;
+
+    utter.onstart = () => {
+      if (myGeneration !== activePlayGeneration) return;
+      onStart?.('Voz Local pt-BR (Navegador)', '');
+    };
+    utter.onend = () => {
+      if (myGeneration !== activePlayGeneration) return;
+      onEnd?.();
+    };
+    utter.onerror = () => {
+      if (myGeneration !== activePlayGeneration) return;
+      onError?.('Clique novamente para ouvir a pílula de áudio.');
+    };
+    window.speechSynthesis.speak(utter);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -226,6 +275,13 @@ export function stopMasterSpeech(): void {
       // Ignore
     }
     activeSourceNode = null;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore
+    }
   }
 }
 
@@ -303,7 +359,6 @@ export function speakMasterNarration({
 
       if (myGeneration !== activePlayGeneration || !cached.audioBuffer) return;
 
-      // If browser still kept AudioContext suspended (no user click yet), prompt user to click Ouvir
       if (ctx.state !== 'running') {
         onError?.('Clique no botão "Ouvir Mestre Orion" para iniciar a voz.');
         return;
@@ -369,6 +424,49 @@ export function speakMasterNarration({
     })
     .catch(() => {
       if (myGeneration !== activePlayGeneration) return;
-      onError?.('Clique em "Ouvir Mestre Orion" para reproduzir a narração.');
+      const spoke = speakWithBrowserFallback(
+        text,
+        myGeneration,
+        playbackRate,
+        onStart,
+        onEnd,
+        onError
+      );
+      if (!spoke) {
+        onError?.('Clique em "Ouvir Mestre Orion" para reproduzir a narração.');
+      }
     });
+}
+
+/**
+ * Plays a distinct Pavlovian musical motif for the exam concept,
+ * immediately followed by Mestre Orion's short spoken Exam Memory Pill!
+ */
+export function speakExamMnemonic(params: {
+  mnemonicId: string;
+  audioHook: string;
+  soundSignature: MnemonicSoundSignature;
+  mutedFx: boolean;
+  onStart?: () => void;
+  onEnd?: () => void;
+}): void {
+  const { mnemonicId, audioHook, soundSignature, mutedFx, onStart, onEnd } = params;
+  stopMasterSpeech();
+  const capturedGen = activePlayGeneration;
+
+  // 1. Play the unique musical signature immediately so the brain pairs sound + concept
+  playMnemonicJingle(soundSignature, mutedFx);
+
+  // 2. After the 260ms motif chime, play the spoken exam memory cue
+  window.setTimeout(() => {
+    if (capturedGen !== activePlayGeneration) return;
+    speakMasterNarration({
+      text: audioHook,
+      cacheKey: `mnemonic_pill:${mnemonicId}`,
+      playbackRate: 1.05,
+      onStart: () => onStart?.(),
+      onEnd: () => onEnd?.(),
+      onError: () => onEnd?.(),
+    });
+  }, 260);
 }

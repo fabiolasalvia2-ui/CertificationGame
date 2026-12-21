@@ -1,12 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
+  Activity,
+  AlertTriangle,
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Clock,
   Flame,
+  Gauge,
   Heart,
   Lightbulb,
   Map,
+  Radio,
   RefreshCw,
   Shield,
   Sparkles,
@@ -20,21 +26,37 @@ import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
 import { QUESTION_BY_ID } from '../data/questions';
 import {
   AnswerRecord,
+  BoardroomTickerEvent,
   CategoryId,
   CombatResolutionType,
   CommanderAvatarId,
+  ExecutiveStance,
   GameMode,
   QuizQuestion,
+  WarRoomDelta,
+  WarRoomMeters,
 } from '../types/quiz';
+import { speakExamMnemonic, stopMasterSpeech } from '../utils/masterVoice';
+import { getMonsterForQuestion } from '../utils/questionMonsters';
 import {
   computeCategoryStats,
   evaluateAnswer,
   getMultiplierForStreak,
 } from '../utils/scoring';
-import { playFeedbackSound } from '../utils/sound';
-import { getMonsterForQuestion } from '../utils/questionMonsters';
+import {
+  playCardSelectSound,
+  playFeedbackSound,
+  playOverclockToggleSound,
+} from '../utils/sound';
+import { reportAnswerTelemetry } from '../utils/storage';
 import { getVisualMnemonicForQuestion } from '../utils/visualMnemonics';
+import {
+  getCrisisProfileForQuestion,
+  resolveWarRoomTurn,
+  WAR_ROOM_METER_LIST,
+} from '../utils/warRoomEngine';
 import { BossIllustration, ExplorerAvatar } from './BossIllustration';
+import { CombatVfxBurst, CombatVfxOverlay } from './CombatVfxOverlay';
 import { HighlightedPrompt } from './HighlightedPrompt';
 import { MasterBriefingCutscene } from './MasterBriefingCutscene';
 import { QuestionMonsterEncounter } from './QuestionMonsterEncounter';
@@ -50,25 +72,42 @@ interface GameViewProps {
   shields: number;
   rechargesUsed: number;
   answers: AnswerRecord[];
+  warRoomMeters: WarRoomMeters;
+  boardroomLog: BoardroomTickerEvent[];
+  timeLimitSeconds?: number | null;
+  startedAt?: number;
   muted: boolean;
+  autoVoiceHook: boolean;
+  hasOpenModal: boolean;
   playerName: string;
   avatarId: CommanderAvatarId;
   isMestreGail: boolean;
   onToggleMuted: () => void;
+  onToggleAutoVoiceHook: () => void;
   onOpenGrimoire: () => void;
   onSubmitAnswer: (
     record: AnswerRecord,
     nextStreak: number,
     nextHearts: number,
     nextShields: number,
-    nextRecharges: number
+    nextRecharges: number,
+    nextMeters: WarRoomMeters,
+    tickerEvent: BoardroomTickerEvent
   ) => void;
   onNextQuestion: () => void;
+  onFinishExamEarly: () => void;
   onPauseAndExit: () => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const ARENA_BG_PATH = '/src/assets/images/gail_battle_arena_stage_1796239377129.jpg';
+
+function formatClock(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
 
 export function GameView({
   mode,
@@ -80,53 +119,103 @@ export function GameView({
   shields,
   rechargesUsed,
   answers,
+  warRoomMeters,
+  boardroomLog,
+  timeLimitSeconds,
+  startedAt,
   muted,
+  autoVoiceHook,
+  hasOpenModal,
   playerName,
   avatarId,
   isMestreGail,
   onToggleMuted,
+  onToggleAutoVoiceHook,
   onOpenGrimoire,
   onSubmitAnswer,
   onNextQuestion,
+  onFinishExamEarly,
   onPauseAndExit,
 }: GameViewProps) {
   const questionId = questionIds[currentIndex];
   const question: QuizQuestion | undefined = QUESTION_BY_ID[questionId];
+  const isExamMode = mode === 'exam';
 
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [usedHint, setUsedHint] = useState(false);
+  const [stance, setStance] = useState<ExecutiveStance>('standard');
   const [submittedRecord, setSubmittedRecord] = useState<AnswerRecord | null>(null);
   const [pointsAwardedDelta, setPointsAwardedDelta] = useState<number>(0);
+  const [lastMeterDelta, setLastMeterDelta] = useState<WarRoomDelta | null>(null);
   const [fxPhase, setFxPhase] = useState<
-    'idle' | 'hero_strike' | 'boss_counter' | 'shield_parry'
+    'idle' | 'hero_strike' | 'overclock_crit' | 'boss_counter' | 'shield_parry'
   >('idle');
+  const [vfxBurst, setVfxBurst] = useState<CombatVfxBurst | null>(null);
   const [combatBanner, setCombatBanner] = useState<{
     type: CombatResolutionType;
     text: string;
   } | null>(null);
 
-  // Track which Island Master Briefings have been presented in this run
+  const questionStartTimeRef = useRef<number>(Date.now());
+  const [remainingSeconds, setRemainingSeconds] = useState<number | null>(() => {
+    if (!timeLimitSeconds || !startedAt) return null;
+    const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+    return Math.max(0, timeLimitSeconds - elapsed);
+  });
+
+  // Track which Island Master Briefings have been presented in this run (skipped in Exam & Daily modes)
   const [briefedCategories, setBriefedCategories] = useState<CategoryId[]>([]);
-  const [showMasterCutscene, setShowMasterCutscene] = useState<boolean>(true);
+  const [showMasterCutscene, setShowMasterCutscene] = useState<boolean>(
+    () => mode === 'full' || mode === 'category'
+  );
+
+  // Sync Exam countdown clock
+  useEffect(() => {
+    if (!isExamMode || !timeLimitSeconds || !startedAt) {
+      setRemainingSeconds(null);
+      return;
+    }
+    const tick = () => {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      const rem = Math.max(0, timeLimitSeconds - elapsed);
+      setRemainingSeconds(rem);
+      if (rem === 0) {
+        onFinishExamEarly();
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [isExamMode, timeLimitSeconds, startedAt, onFinishExamEarly]);
+
+  // BUG #1 FIX: Only reset turn UI & VFX when questionId changes — NEVER when `answers` updates on submit!
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
 
   useEffect(() => {
-    const existing = answers.find((a) => a.questionId === questionId);
+    stopMasterSpeech();
+    questionStartTimeRef.current = Date.now();
+    const existing = answersRef.current.find((a) => a.questionId === questionId);
     if (existing) {
       setSelectedIds(existing.selectedOptionIds);
       setUsedHint(existing.usedHint);
+      setStance(existing.stance ?? 'standard');
       setSubmittedRecord(existing);
       setPointsAwardedDelta(existing.pointsEarned);
+      setLastMeterDelta(existing.meterDelta ?? null);
       setCombatBanner(null);
       setFxPhase('idle');
     } else {
       setSelectedIds([]);
       setUsedHint(false);
+      setStance('standard');
       setSubmittedRecord(null);
       setPointsAwardedDelta(0);
+      setLastMeterDelta(null);
       setCombatBanner(null);
       setFxPhase('idle');
     }
-  }, [questionId, currentIndex, answers]);
+  }, [questionId, currentIndex]);
 
   const totalQuestions = questionIds.length;
   const correctCount = answers.filter((a) => a.isCorrect).length;
@@ -140,25 +229,35 @@ export function GameView({
   const categoryInfo = CATEGORY_MAP[currentCategory];
 
   const islandQuestionIds = useMemo(
-    () =>
-      questionIds.filter((id) => QUESTION_BY_ID[id]?.category === currentCategory),
+    () => questionIds.filter((id) => QUESTION_BY_ID[id]?.category === currentCategory),
     [questionIds, currentCategory]
   );
 
   const islandAnsweredCount = useMemo(
     () =>
+      answers.filter((a) => QUESTION_BY_ID[a.questionId]?.category === currentCategory).length,
+    [answers, currentCategory]
+  );
+
+  // BUG #3 FIX: Boss HP only decreases on CORRECT hits!
+  const islandCorrectCount = useMemo(
+    () =>
       answers.filter(
-        (a) => QUESTION_BY_ID[a.questionId]?.category === currentCategory
+        (a) => a.isCorrect && QUESTION_BY_ID[a.questionId]?.category === currentCategory
       ).length,
     [answers, currentCategory]
   );
 
-  // Automatically trigger Mestre Orion cutscene at the start of any new island phase
+  // Trigger Mestre Orion cutscene ONLY at the start of a new island in Campaign or Category mode
   useEffect(() => {
+    if (mode !== 'full' && mode !== 'category') {
+      setShowMasterCutscene(false);
+      return;
+    }
     if (!briefedCategories.includes(currentCategory) && islandAnsweredCount === 0) {
       setShowMasterCutscene(true);
     }
-  }, [currentCategory, briefedCategories, islandAnsweredCount]);
+  }, [currentCategory, briefedCategories, islandAnsweredCount, mode]);
 
   const handleCloseMasterCutscene = () => {
     if (!briefedCategories.includes(currentCategory)) {
@@ -168,10 +267,7 @@ export function GameView({
   };
 
   const bossMaxHp = Math.max(100, islandQuestionIds.length * 100);
-  const bossRemainingHp = Math.max(
-    0,
-    (islandQuestionIds.length - islandAnsweredCount) * 100
-  );
+  const bossRemainingHp = Math.max(0, (islandQuestionIds.length - islandCorrectCount) * 100);
   const bossHpPercent = Math.round((bossRemainingHp / bossMaxHp) * 100);
 
   const isMultiSelect = (question?.requiredSelections ?? 1) > 1;
@@ -190,69 +286,155 @@ export function GameView({
     [question, currentIndex]
   );
 
-  const handleSelectOption = (optionId: string) => {
-    if (!question || submittedRecord) return;
+  const crisisProfile = useMemo(
+    () => (question ? getCrisisProfileForQuestion(question, currentIndex) : null),
+    [question, currentIndex]
+  );
 
-    if (question.requiredSelections === 1) {
-      setSelectedIds([optionId]);
-      return;
-    }
+  const anyDangerMeter =
+    warRoomMeters.ethics <= 38 ||
+    warRoomMeters.finops <= 38 ||
+    warRoomMeters.velocity <= 38 ||
+    warRoomMeters.accuracy <= 38;
 
-    setSelectedIds((prev) => {
-      if (prev.includes(optionId)) {
-        return prev.filter((id) => id !== optionId);
+  const latestTicker = boardroomLog[0] ?? null;
+
+  const handleSelectOption = useCallback(
+    (optionId: string) => {
+      if (!question || submittedRecord) return;
+      playCardSelectSound(muted);
+
+      if (question.requiredSelections === 1) {
+        setSelectedIds([optionId]);
+        return;
       }
-      if (prev.length >= question.requiredSelections) {
-        return [...prev.slice(1), optionId];
-      }
-      return [...prev, optionId];
+
+      setSelectedIds((prev) => {
+        if (prev.includes(optionId)) {
+          return prev.filter((id) => id !== optionId);
+        }
+        if (prev.length >= question.requiredSelections) {
+          return [...prev.slice(1), optionId];
+        }
+        return [...prev, optionId];
+      });
+    },
+    [question, submittedRecord, muted]
+  );
+
+  const handleToggleOverclock = useCallback(() => {
+    if (isExamMode || submittedRecord) return;
+    setStance((prev) => {
+      const next = prev === 'overclock' ? 'standard' : 'overclock';
+      playOverclockToggleSound(next === 'overclock', muted);
+      return next;
     });
-  };
+  }, [isExamMode, submittedRecord, muted]);
 
-  const handleConfirm = () => {
+  const handleAdvance = useCallback(() => {
+    stopMasterSpeech();
+    if (currentIndex + 1 >= totalQuestions) {
+      playFeedbackSound('complete', muted);
+    }
+    onNextQuestion();
+  }, [currentIndex, totalQuestions, muted, onNextQuestion]);
+
+  const handleConfirm = useCallback(() => {
     if (!question || !canSubmit || !questionMonster) return;
 
-    const result = evaluateAnswer(question, selectedIds, streak, usedHint);
+    const activeStance: ExecutiveStance = isExamMode ? 'standard' : stance;
+    const responseTimeMs = Math.max(200, Date.now() - questionStartTimeRef.current);
+    const result = evaluateAnswer(question, selectedIds, streak, usedHint, activeStance);
 
     let nextHearts = hearts;
     let nextShields = shields;
     let nextStreak = result.nextStreak;
     let nextRecharges = rechargesUsed;
-    let outcome: CombatResolutionType = 'boss_hit';
-    let bannerText = `CRIATURA DESTRUÍDA! ${questionMonster.name} foi estilhaçado com ${questionMonster.finisherMoveName}!`;
+    let outcome: CombatResolutionType =
+      activeStance === 'overclock' ? 'overclock_crit' : 'boss_hit';
+    let shieldBlocked = false;
+    let bannerText =
+      activeStance === 'overclock'
+        ? `GOLPE EXECUTIVO CRÍTICO (2x)! ${questionMonster.name} neutralizado com ${questionMonster.finisherMoveName}!`
+        : `AMEAÇA CONTIDA! ${questionMonster.name} destruído com ${questionMonster.finisherMoveName}!`;
 
     if (result.isCorrect) {
-      setFxPhase('hero_strike');
+      const hitKind = activeStance === 'overclock' ? 'overclock_crit' : 'hero_strike';
+      setFxPhase(hitKind);
       if (nextStreak > 0 && nextStreak % 3 === 0 && shields < 2) {
         nextShields = shields + 1;
-        bannerText = `${questionMonster.name} ANIQUILADO + Novo Escudo Aegis Forjado!`;
+        bannerText = `${questionMonster.name} NEUTRALIZADO + Novo Escudo Aegis Forjado!`;
       }
-      playFeedbackSound('correct', muted);
+      if (!isExamMode) {
+        setVfxBurst({
+          id: Date.now(),
+          kind: hitKind,
+          accentColor: questionMonster.accentHex,
+          finisherType: questionMonster.finisherType,
+        });
+        playFeedbackSound(hitKind === 'overclock_crit' ? 'overclock_crit' : 'correct', muted, nextStreak);
+      } else {
+        playCardSelectSound(muted);
+      }
     } else {
-      if (shields > 0) {
+      if (!isExamMode && shields > 0 && activeStance !== 'overclock') {
+        shieldBlocked = true;
         setFxPhase('shield_parry');
         nextShields = shields - 1;
         nextStreak = streak;
         outcome = 'shield_blocked';
-        bannerText = `ESCUDO AÉGIS! O ataque de ${questionMonster.name} foi refletido e seu combo foi salvo!`;
+        bannerText = `ESCUDO AEGIS! Contra-ataque de ${questionMonster.name} refletido — combo e KPIs protegidos!`;
+        setVfxBurst({
+          id: Date.now(),
+          kind: 'shield_parry',
+          accentColor: '#38BDF8',
+        });
         playFeedbackSound('shield', muted);
-      } else if (hearts > 1) {
-        setFxPhase('boss_counter');
-        nextHearts = hearts - 1;
-        nextStreak = 0;
-        outcome = 'heart_lost';
-        bannerText = `${questionMonster.name} contra-atacou! Você perdeu 1 Coração — veja o ponto fraco dele abaixo!`;
-        playFeedbackSound('wrong', muted);
       } else {
-        setFxPhase('boss_counter');
-        nextHearts = 3;
-        nextShields = 1;
-        nextStreak = 0;
-        nextRecharges = rechargesUsed + 1;
-        outcome = 'tactical_recharge';
-        bannerText = `FÊNIX GAIL ATIVADA! Seus 3 Corações e 1 Escudo renasceram para você concluir a missão!`;
-        playFeedbackSound('wrong', muted);
+        const heartLoss = activeStance === 'overclock' ? 2 : 1;
+        if (hearts > heartLoss) {
+          setFxPhase('boss_counter');
+          nextHearts = hearts - heartLoss;
+          nextStreak = 0;
+          outcome = 'heart_lost';
+          bannerText =
+            activeStance === 'overclock'
+              ? `OVERCLOCK FALHOU (-2 ♥)! ${questionMonster.name} atingiu os KPIs da empresa!`
+              : `${questionMonster.name} contra-atacou! Veja a Pílula de Memória abaixo para nunca mais errar!`;
+        } else {
+          setFxPhase('boss_counter');
+          nextHearts = 3;
+          nextShields = 1;
+          nextStreak = 0;
+          nextRecharges = rechargesUsed + 1;
+          outcome = 'tactical_recharge';
+          bannerText = `FÊNIX GAIL ATIVADA! Energia restaurada — revise o diagnóstico e recupere seus KPIs!`;
+        }
+        if (!isExamMode) {
+          setVfxBurst({
+            id: Date.now(),
+            kind: 'boss_counter',
+            accentColor: '#F43F5E',
+          });
+        }
       }
+    }
+
+    const warRoomResolution = resolveWarRoomTurn({
+      question,
+      turnIndex: currentIndex,
+      monsterName: questionMonster.name,
+      isCorrect: result.isCorrect,
+      shieldBlocked,
+      stance: activeStance,
+      currentMeters: warRoomMeters,
+    });
+
+    if (!result.isCorrect && !shieldBlocked && !isExamMode) {
+      playFeedbackSound(
+        warRoomResolution.crisisWarningMeter ? 'crisis_alert' : 'wrong',
+        muted
+      );
     }
 
     const record: AnswerRecord = {
@@ -261,25 +443,90 @@ export function GameView({
       isCorrect: result.isCorrect,
       pointsEarned: result.pointsEarned,
       usedHint,
+      stance: activeStance,
+      responseTimeMs,
       combatOutcome: outcome,
+      meterDelta: warRoomResolution.delta,
     };
+
+    // Send lightweight anonymous playtest telemetry
+    reportAnswerTelemetry({
+      questionId: question.id,
+      category: question.category,
+      isCorrect: result.isCorrect,
+      responseTimeMs,
+      stance: activeStance,
+    });
 
     setSubmittedRecord(record);
     setPointsAwardedDelta(result.pointsEarned);
+    setLastMeterDelta(warRoomResolution.delta);
     setCombatBanner({ type: outcome, text: bannerText });
-    onSubmitAnswer(record, nextStreak, nextHearts, nextShields, nextRecharges);
-  };
 
-  const handleAdvance = () => {
-    if (currentIndex + 1 >= totalQuestions) {
-      playFeedbackSound('complete', muted);
+    onSubmitAnswer(
+      record,
+      nextStreak,
+      nextHearts,
+      nextShields,
+      nextRecharges,
+      warRoomResolution.nextMeters,
+      warRoomResolution.tickerEvent
+    );
+
+    // Auto-play Exam Memory Audio Pill after a brief beat (if enabled and not in Exam Mode)
+    if (!isExamMode && autoVoiceHook && visualMnemonic) {
+      window.setTimeout(() => {
+        speakExamMnemonic({
+          mnemonicId: visualMnemonic.id,
+          audioHook: visualMnemonic.audioHook,
+          soundSignature: visualMnemonic.soundSignature,
+          mutedFx: muted,
+        });
+      }, 420);
     }
-    onNextQuestion();
-  };
 
+    // In Official Exam Mode, advance immediately without revealing answer mid-exam
+    if (isExamMode) {
+      window.setTimeout(() => {
+        onNextQuestion();
+      }, 220);
+    }
+  }, [
+    question,
+    canSubmit,
+    questionMonster,
+    isExamMode,
+    stance,
+    selectedIds,
+    streak,
+    usedHint,
+    hearts,
+    shields,
+    rechargesUsed,
+    currentIndex,
+    warRoomMeters,
+    muted,
+    autoVoiceHook,
+    visualMnemonic,
+    onSubmitAnswer,
+    onNextQuestion,
+  ]);
+
+  // BUG #5 FIX: Keyboard shortcuts with proper deps & guarded against cutscene, modals, and inputs!
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!question || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!question || showMasterCutscene || hasOpenModal || e.metaKey || e.ctrlKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
 
       if (e.key >= '1' && e.key <= '5') {
         const idx = Number(e.key) - 1;
@@ -288,11 +535,14 @@ export function GameView({
           e.preventDefault();
           handleSelectOption(opt.id);
         }
+      } else if ((e.key === 'o' || e.key === 'O') && !submittedRecord && !isExamMode) {
+        e.preventDefault();
+        handleToggleOverclock();
       } else if (e.key === 'Enter') {
         if (!submittedRecord && canSubmit) {
           e.preventDefault();
           handleConfirm();
-        } else if (submittedRecord) {
+        } else if (submittedRecord && !isExamMode) {
           e.preventDefault();
           handleAdvance();
         }
@@ -301,7 +551,18 @@ export function GameView({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, [
+    question,
+    showMasterCutscene,
+    hasOpenModal,
+    submittedRecord,
+    canSubmit,
+    isExamMode,
+    handleSelectOption,
+    handleToggleOverclock,
+    handleConfirm,
+    handleAdvance,
+  ]);
 
   if (!question) {
     return null;
@@ -315,342 +576,405 @@ export function GameView({
     (o) => o.isCorrect && !submittedRecord?.selectedOptionIds.includes(o.id)
   );
 
-  const streakProgressToShield = streak % 3;
+  const modeBadgeLabel =
+    mode === 'exam'
+      ? 'SIMULADO OFICIAL (SEM DICAS)'
+      : mode === 'daily'
+      ? 'CRISE DO DIA · DAILY RAID'
+      : mode === 'review'
+      ? 'ARENA DE REVANCHE'
+      : 'WAR ROOM · CAMPANHA';
 
   return (
     <main
-      className={`mx-auto max-w-[1140px] px-4 sm:px-6 py-5 space-y-5 ${
+      className={`mx-auto max-w-[1200px] px-3 sm:px-6 py-3.5 space-y-3.5 ${
         fxPhase === 'boss_counter' ? 'animate-screen-shake' : ''
       }`}
     >
-      {/* Compact Game Stage Arcade HUD Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/95 px-4 py-2.5 text-slate-200 shadow-lg">
-        {/* Left: Mini Island Progression Nodes */}
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-1.5 mr-2">
-            {CATEGORIES.map((cat) => {
-              const stat = categoryStats.find((s) => s.categoryId === cat.id);
-              const isCurrent = cat.id === currentCategory;
-              const isDone = stat && stat.answered === stat.total && stat.total > 0;
-              return (
-                <div
-                  key={cat.id}
-                  title={`Ilha 0${cat.islandNumber}: ${cat.islandName}`}
-                  className={`flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-extrabold transition-all ${
-                    isCurrent
-                      ? 'bg-amber-400 text-slate-950 ring-2 ring-amber-300 scale-110'
-                      : isDone
-                      ? 'bg-emerald-500/30 border border-emerald-400 text-emerald-300'
-                      : 'bg-slate-800 text-slate-400'
-                  }`}
-                >
-                  {isDone ? '★' : `0${cat.islandNumber}`}
-                </div>
-              );
-            })}
-          </div>
+      {/* COMPACT TACTICAL TOP HUD */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-800 bg-slate-900/95 px-3.5 py-2 text-slate-200 shadow-lg">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`rounded-lg px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider ${
+              isExamMode
+                ? 'bg-rose-500 text-white'
+                : mode === 'daily'
+                ? 'bg-sky-400 text-slate-950'
+                : 'bg-amber-400 text-slate-950'
+            }`}
+          >
+            {modeBadgeLabel}
+          </span>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-            <span className="font-bold text-amber-400">{categoryInfo.islandName}</span>
-            <span className="rounded-lg bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-300">
-              Seção {categoryInfo.examSectionNumber} · {categoryInfo.examSectionWeightPercent}% da Prova ({categoryInfo.xpWeightMultiplier.toFixed(2)}x XP)
-            </span>
-            <span aria-hidden="true">·</span>
+          {(mode === 'full' || mode === 'category') && (
+            <div className="hidden md:flex items-center gap-1">
+              {CATEGORIES.map((cat) => {
+                const stat = categoryStats.find((s) => s.categoryId === cat.id);
+                const isCurrent = cat.id === currentCategory;
+                const isDone = stat && stat.answered === stat.total && stat.total > 0;
+                return (
+                  <div
+                    key={cat.id}
+                    title={`Ilha 0${cat.islandNumber}: ${cat.islandName}`}
+                    className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[10px] font-extrabold transition-all ${
+                      isCurrent
+                        ? 'bg-amber-400 text-slate-950 ring-2 ring-amber-300/70'
+                        : isDone
+                        ? 'bg-emerald-500/25 border border-emerald-400/60 text-emerald-300'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}
+                  >
+                    {isDone ? '★' : `0${cat.islandNumber}`}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="flex items-center gap-2 text-xs">
+            <span className="font-bold text-amber-300">{categoryInfo.islandName}</span>
             <span className="font-mono font-bold text-sky-300 tabular-nums">
-              Turno {currentIndex + 1}/{totalQuestions}
+              {currentIndex + 1}/{totalQuestions}
             </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono text-emerald-400 tabular-nums">
-              {correctCount} vitórias
-            </span>
+            {!isExamMode && (
+              <span className="font-mono text-emerald-400 tabular-nums">
+                · {correctCount} contidas
+              </span>
+            )}
           </div>
         </div>
 
-        {/* Right: Utility Buttons */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => setShowMasterCutscene((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              showMasterCutscene
-                ? 'border-sky-400 bg-sky-400 text-slate-950'
-                : 'border-sky-400/60 bg-sky-500/20 text-sky-300 hover:bg-sky-500/30'
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            {showMasterCutscene ? 'Fechar Mestre' : 'Mestre da IA (Áudio)'}
-          </button>
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          {isExamMode && remainingSeconds !== null && (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs font-black tabular-nums ${
+                remainingSeconds <= 300
+                  ? 'border-rose-500 bg-rose-500/20 text-rose-300 animate-pulse'
+                  : 'border-amber-400/50 bg-amber-400/15 text-amber-300'
+              }`}
+            >
+              <Clock className="h-3.5 w-3.5" />
+              {formatClock(remainingSeconds)}
+            </span>
+          )}
 
-          <button
-            type="button"
-            onClick={onOpenGrimoire}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-400/15 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-400/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            Grimório
-          </button>
+          {!isExamMode && (
+            <>
+              <button
+                type="button"
+                onClick={() => setShowMasterCutscene((prev) => !prev)}
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-extrabold transition-colors cursor-pointer ${
+                  showMasterCutscene
+                    ? 'border-sky-400 bg-sky-400 text-slate-950'
+                    : 'border-sky-400/45 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {showMasterCutscene ? 'Fechar Mestre' : 'Mestre Orion'}
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleAutoVoiceHook}
+                title="Ativa ou desativa a narração automática da Pílula de Memória após cada resposta"
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                  autoVoiceHook
+                    ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                    : 'border-slate-700 bg-slate-800 text-slate-400'
+                }`}
+              >
+                <Radio className="h-3.5 w-3.5" />
+                {autoVoiceHook ? 'Pílula Voz: ON' : 'Pílula Voz: OFF'}
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenGrimoire}
+                className="inline-flex items-center gap-1 rounded-xl border border-amber-400/45 bg-amber-400/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-300 hover:bg-amber-400/25 cursor-pointer"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                Grimório
+              </button>
+            </>
+          )}
 
           <button
             type="button"
             onClick={onToggleMuted}
             aria-label={muted ? 'Ativar sons' : 'Silenciar sons'}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 cursor-pointer"
           >
-            {muted ? (
-              <VolumeX className="h-3.5 w-3.5" />
-            ) : (
-              <Volume2 className="h-3.5 w-3.5 text-sky-400" />
-            )}
-            {muted ? 'Mudo' : 'Som FX'}
+            {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5 text-sky-400" />}
+            {muted ? 'Mudo' : 'FX'}
           </button>
 
           <button
             type="button"
             onClick={onPauseAndExit}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 cursor-pointer"
           >
             <Map className="h-3.5 w-3.5 text-amber-400" />
-            Mapa
+            Hub
           </button>
         </div>
       </div>
 
-      {/* MESTRE DA IA (MESTRE ORION) AUDIO & ANIMATED HOLOGRAM CUTSCENE AT START OF EACH STAGE */}
-      {showMasterCutscene && (
-        <MasterBriefingCutscene
-          category={categoryInfo}
-          questionCountInPhase={islandQuestionIds.length}
-          muted={muted}
-          commanderName={playerName}
-          onStartCombat={handleCloseMasterCutscene}
-        />
-      )}
+      {/* MESTRE ORION BRIEFING CUTSCENE */}
+      <AnimatePresence>
+        {showMasterCutscene && !isExamMode && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25 }}
+          >
+            <MasterBriefingCutscene
+              category={categoryInfo}
+              questionCountInPhase={islandQuestionIds.length}
+              muted={muted}
+              commanderName={playerName}
+              onStartCombat={handleCloseMasterCutscene}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* FULL-WIDTH CINEMATIC RPG BATTLE ARENA STAGE */}
+      {/* UNIFIED ZERO-SCROLL WAR ROOM BATTLE STAGE + 60FPS CANVAS VFX */}
       <section
-        aria-label="Palco de Duelo GAIL"
-        className={`relative overflow-hidden rounded-2xl border-2 shadow-2xl transition-all duration-300 ${
-          fxPhase === 'hero_strike'
-            ? 'border-emerald-400 ring-4 ring-emerald-500/30'
+        aria-label="Sala de Crise War Room GAIL"
+        className={`relative overflow-hidden rounded-2xl border transition-all duration-300 shadow-2xl ${
+          fxPhase === 'overclock_crit'
+            ? 'border-amber-400 ring-4 ring-amber-400/35 animate-hit-pop'
+            : fxPhase === 'hero_strike'
+            ? 'border-emerald-400 ring-4 ring-emerald-500/25 animate-hit-pop'
             : fxPhase === 'boss_counter'
-            ? 'border-rose-500 ring-4 ring-rose-500/30'
+            ? 'border-rose-500 ring-4 ring-rose-500/35'
             : fxPhase === 'shield_parry'
             ? 'border-sky-400 ring-4 ring-sky-400/30'
-            : 'border-amber-400/40'
+            : anyDangerMeter
+            ? 'border-rose-500/60'
+            : 'border-slate-700/90'
         }`}
       >
-        {/* Illustrated Arena Backdrop */}
+        {/* Backdrop */}
         <div className="absolute inset-0 bg-slate-950">
           <img
             src={ARENA_BG_PATH}
-            alt="Templo de Duelo GAIL"
+            alt="Sala de Crise GAIL"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover opacity-55"
+            className="h-full w-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-slate-950/90" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/95" />
         </div>
 
-        {/* Visual Combat Beam SVG Effect on Answer Submission */}
-        {fxPhase === 'hero_strike' && (
-          <svg
-            viewBox="0 0 800 180"
-            className="pointer-events-none absolute inset-0 h-full w-full z-10"
-          >
-            <defs>
-              <linearGradient id="heroBeam" x1="0%" y1="50%" x2="100%" y2="50%">
-                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-                <stop offset="40%" stopColor="#38BDF8" stopOpacity="0.9" />
-                <stop offset="80%" stopColor="#FBBF24" stopOpacity="1" />
-                <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M 160 90 Q 400 35 650 90"
-              fill="none"
-              stroke="url(#heroBeam)"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <circle cx="640" cy="90" r="38" fill="#FBBF24" fillOpacity="0.4" />
-            <circle cx="640" cy="90" r="18" fill="#FFFFFF" fillOpacity="0.9" />
-          </svg>
-        )}
+        {/* 60FPS Canvas VFX Layer (Beams, Shockwaves, Shards, Crimson Alert) */}
+        <CombatVfxOverlay
+          burst={vfxBurst}
+          crisisDangerActive={!isExamMode && anyDangerMeter}
+        />
 
-        {fxPhase === 'boss_counter' && (
-          <svg
-            viewBox="0 0 800 180"
-            className="pointer-events-none absolute inset-0 h-full w-full z-10"
-          >
-            <path
-              d="M 640 90 L 480 60 L 510 110 L 340 70 L 370 115 L 170 90"
-              fill="none"
-              stroke="#F43F5E"
-              strokeWidth="9"
-              strokeLinecap="round"
-            />
-            <circle cx="170" cy="90" r="34" fill="#F43F5E" fillOpacity="0.45" />
-          </svg>
-        )}
-
-        {fxPhase === 'shield_parry' && (
-          <svg
-            viewBox="0 0 800 180"
-            className="pointer-events-none absolute inset-0 h-full w-full z-10"
-          >
-            <path
-              d="M 250 35 Q 295 90 250 145"
-              fill="none"
-              stroke="#38BDF8"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <circle cx="265" cy="90" r="40" fill="#38BDF8" fillOpacity="0.3" />
-          </svg>
-        )}
-
-        {/* Fighter Platforms Content */}
-        <div className="relative z-20 p-5 sm:p-7 space-y-4">
-          <div className="grid gap-6 md:grid-cols-12 items-center">
-            {/* Left Platform: Commander GAIL Hero */}
-            <div className="md:col-span-5 flex items-center gap-4">
+        {/* Compact 3-Zone War Room Stage */}
+        <div className="relative z-20 px-3.5 sm:px-4 pt-5 pb-3.5 space-y-3">
+          <div className="grid gap-3 lg:grid-cols-12 items-center">
+            {/* LEFT: Leader Avatar + Hearts + Shields + Combo */}
+            <div className="lg:col-span-4 flex items-center gap-3">
               <div className="relative shrink-0">
                 <ExplorerAvatar
                   avatarId={avatarId}
-                  className="w-20 h-20 sm:w-24 sm:h-24"
-                  isAttacking={fxPhase === 'hero_strike'}
+                  className="w-16 h-16 sm:w-[70px] sm:h-[70px]"
+                  isAttacking={fxPhase === 'hero_strike' || fxPhase === 'overclock_crit'}
+                  isHit={fxPhase === 'boss_counter'}
                 />
                 {pointsAwardedDelta > 0 && (
-                  <span className="animate-damage-float absolute -top-3 -right-3 rounded-xl bg-emerald-400 px-2.5 py-1 font-mono text-xs sm:text-sm font-black text-slate-950 shadow-xl">
-                    +{pointsAwardedDelta} XP
+                  <span
+                    key={`xp-${question.id}-${pointsAwardedDelta}`}
+                    className={`animate-damage-float absolute top-1 -right-2 z-30 rounded-lg px-2 py-0.5 font-mono text-xs font-black shadow-xl ${
+                      fxPhase === 'overclock_crit'
+                        ? 'bg-amber-400 text-slate-950 ring-2 ring-white'
+                        : 'bg-emerald-400 text-slate-950'
+                    }`}
+                  >
+                    {fxPhase === 'overclock_crit' ? 'CRIT ' : ''}+{pointsAwardedDelta} XP
                   </span>
                 )}
                 {fxPhase === 'boss_counter' && (
-                  <span className="animate-damage-float absolute -top-3 -right-3 rounded-xl bg-rose-600 px-2.5 py-1 font-mono text-xs font-black text-white shadow-xl">
-                    -1 ♥
+                  <span className="animate-damage-float absolute top-1 -right-2 z-30 rounded-lg bg-rose-600 px-2 py-0.5 font-mono text-xs font-black text-white shadow-xl">
+                    {stance === 'overclock' ? '-2 ♥' : '-1 ♥'}
                   </span>
                 )}
                 {fxPhase === 'shield_parry' && (
-                  <span className="animate-damage-float absolute -top-3 -right-3 rounded-xl bg-sky-400 px-2.5 py-1 font-mono text-xs font-black text-slate-950 shadow-xl">
-                    BLOQUEADO!
+                  <span className="animate-damage-float absolute top-1 -right-2 z-30 rounded-lg bg-sky-400 px-2 py-0.5 font-mono text-[11px] font-black text-slate-950 shadow-xl">
+                    AEGIS!
                   </span>
                 )}
               </div>
 
-              <div className="space-y-2.5 flex-1 min-w-0">
+              <div className="flex-1 min-w-0 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-base sm:text-lg font-extrabold text-white truncate">
+                  <span className="font-display text-sm font-extrabold text-white truncate">
                     {playerName.trim()
                       ? isMestreGail
-                        ? `Mestre GAIL ${playerName.trim()}`
+                        ? `Mestre ${playerName.trim()}`
                         : `Comandante ${playerName.trim()}`
-                      : 'Comandante'}
+                      : 'Head de IA'}
                   </span>
-                  <span className="font-mono text-sm font-extrabold text-amber-400 tabular-nums shrink-0">
-                    {score.toLocaleString('pt-BR')} XP
-                  </span>
+                  {!isExamMode && (
+                    <span className="font-mono text-xs font-extrabold text-amber-400 tabular-nums shrink-0">
+                      {score.toLocaleString('pt-BR')} XP
+                    </span>
+                  )}
                 </div>
 
-                {/* Hearts & Shields Visual Bars */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <div
-                    className="flex items-center gap-1.5 rounded-xl bg-slate-950/85 border border-slate-800 px-3 py-1.5"
-                    aria-label={`Vida: ${hearts} de 3 corações`}
-                  >
-                    {[1, 2, 3].map((idx) => {
-                      const active = idx <= hearts;
-                      return (
+                {!isExamMode ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex items-center gap-1 rounded-lg bg-slate-950/90 border border-slate-800 px-2 py-1">
+                      {[1, 2, 3].map((idx) => (
                         <Heart
                           key={idx}
-                          className={`h-5 w-5 transition-transform duration-200 ${
-                            active
-                              ? 'text-rose-500 fill-rose-500 scale-100'
+                          className={`h-4 w-4 transition-transform ${
+                            idx <= hearts
+                              ? 'text-rose-500 fill-rose-500'
                               : 'text-slate-700 fill-slate-800 scale-90'
                           }`}
                         />
-                      );
-                    })}
-                  </div>
+                      ))}
+                    </div>
 
-                  <div
-                    className="flex items-center gap-1.5 rounded-xl bg-slate-950/85 border border-slate-800 px-3 py-1.5"
-                    aria-label={`Escudos: ${shields} de 2 ativos`}
-                  >
-                    {[1, 2].map((idx) => {
-                      const active = idx <= shields;
-                      return (
+                    <div className="flex items-center gap-1 rounded-lg bg-slate-950/90 border border-slate-800 px-2 py-1">
+                      {[1, 2].map((idx) => (
                         <Shield
                           key={idx}
-                          className={`h-5 w-5 transition-transform duration-200 ${
-                            active
-                              ? 'text-sky-400 fill-sky-400/35 scale-100'
+                          className={`h-4 w-4 ${
+                            idx <= shields
+                              ? 'text-sky-400 fill-sky-400/35'
                               : 'text-slate-700 fill-slate-800/40 scale-90'
                           }`}
                         />
-                      );
-                    })}
-                    <span className="font-mono text-xs font-bold tabular-nums text-sky-300">
-                      {shields}
-                    </span>
+                      ))}
+                    </div>
+
+                    <motion.div
+                      key={streak}
+                      initial={{ scale: 1.2 }}
+                      animate={{ scale: 1 }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-amber-400/50 bg-amber-400/15 px-2 py-1 font-mono text-[11px] font-black text-amber-300 tabular-nums"
+                    >
+                      <Flame className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      {currentMultiplier.toFixed(1)}x ({streak})
+                    </motion.div>
                   </div>
-                </div>
-
-                {/* Shield Charge Orbs */}
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <span>Forja Aegis:</span>
-                  <div className="flex items-center gap-1">
-                    {[1, 2, 3].map((step) => (
-                      <span
-                        key={step}
-                        className={`h-2 w-5 rounded-full transition-colors ${
-                          shields >= 2 || step <= streakProgressToShield
-                            ? 'bg-sky-400'
-                            : 'bg-slate-800'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Center Duel Emblem: Combo Surge */}
-            <div className="md:col-span-2 flex flex-col items-center justify-center">
-              <div className="rounded-2xl border-2 border-amber-400/70 bg-slate-950/90 px-5 py-2.5 text-center shadow-xl">
-                <div className="inline-flex items-center gap-1 text-amber-400 font-mono text-xl font-black tabular-nums">
-                  <Flame className="h-5 w-5 fill-amber-400" />
-                  <span>{currentMultiplier.toFixed(1)}x</span>
-                </div>
-                <p className="text-[11px] font-bold text-slate-300 tabular-nums">
-                  COMBO {streak}
-                </p>
-              </div>
-            </div>
-
-            {/* Right Platform: Guardian Boss & Animated HP Bar */}
-            <div className="md:col-span-5 flex items-center justify-end gap-4">
-              <div className="space-y-2.5 flex-1 min-w-0 text-right">
-                <div className="space-y-0.5">
-                  <p className="text-xs font-bold text-amber-400 truncate">
-                    {categoryInfo.bossTitle}
+                ) : (
+                  <p className="text-[11px] text-slate-400">
+                    Modo Simulado Oficial · Respostas e nota reveladas ao concluir.
                   </p>
-                  <h2 className="font-display text-base sm:text-lg font-extrabold text-white truncate">
+                )}
+              </div>
+            </div>
+
+            {/* CENTER: 4 LIVE CORPORATE WAR ROOM KPI METERS */}
+            <div className="lg:col-span-4 rounded-xl border border-slate-800/90 bg-slate-950/90 p-2.5 space-y-2">
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1 font-extrabold text-sky-300">
+                  <Gauge className="h-3.5 w-3.5" />
+                  SAÚDE DA EMPRESA (WAR ROOM)
+                </span>
+                {anyDangerMeter && !isExamMode && (
+                  <span className="inline-flex items-center gap-1 font-black text-rose-400 animate-pulse">
+                    <AlertTriangle className="h-3 w-3" />
+                    CRISE ATIVA
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+                {WAR_ROOM_METER_LIST.map((m) => {
+                  const val = warRoomMeters[m.key];
+                  const delta = lastMeterDelta?.[m.key] ?? 0;
+                  const isDanger = val <= 38;
+                  const isPrimaryForTurn =
+                    crisisProfile?.primaryMeter === m.key ||
+                    crisisProfile?.secondaryMeter === m.key;
+
+                  return (
+                    <div key={m.key} className="space-y-0.5">
+                      <div className="flex items-center justify-between text-[10px] font-mono">
+                        <span
+                          className={`font-bold truncate ${
+                            isDanger
+                              ? 'text-rose-400'
+                              : isPrimaryForTurn
+                              ? 'text-white'
+                              : 'text-slate-400'
+                          }`}
+                        >
+                          {m.shortLabel}
+                          {isPrimaryForTurn && !submittedRecord ? ' •' : ''}
+                        </span>
+                        <span className="flex items-center gap-1 tabular-nums">
+                          {delta !== 0 && !isExamMode && (
+                            <motion.span
+                              initial={{ opacity: 0, y: 4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className={`font-black ${
+                                delta > 0 ? 'text-emerald-400' : 'text-rose-400'
+                              }`}
+                            >
+                              {delta > 0 ? `+${delta}` : delta}
+                            </motion.span>
+                          )}
+                          <span
+                            className={`font-extrabold ${
+                              isDanger ? 'text-rose-400' : 'text-slate-200'
+                            }`}
+                          >
+                            {val}%
+                          </span>
+                        </span>
+                      </div>
+
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
+                        <motion.div
+                          initial={false}
+                          animate={{ width: `${val}%` }}
+                          transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                          className="h-full rounded-full"
+                          style={{
+                            backgroundColor: isDanger ? '#F43F5E' : m.accentHex,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* RIGHT: Island Guardian Boss + True HP Bar */}
+            <div className="lg:col-span-4 flex items-center justify-end gap-3">
+              <div className="flex-1 min-w-0 text-right space-y-1.5">
+                <div className="truncate">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400 truncate">
+                    {categoryInfo.bossTitle} · S{categoryInfo.examSectionNumber} (
+                    {categoryInfo.examSectionWeightPercent}%)
+                  </p>
+                  <h2 className="font-display text-sm font-extrabold text-white truncate">
                     {categoryInfo.bossName}
                   </h2>
                 </div>
 
-                {/* Boss HP Gauge */}
-                <div className="space-y-1.5 rounded-xl bg-slate-950/85 border border-slate-800 p-2.5">
-                  <div className="h-3.5 w-full overflow-hidden rounded-full bg-slate-800 p-0.5">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-rose-600 via-orange-500 to-amber-400 transition-all duration-300"
-                      style={{ width: `${Math.max(5, bossHpPercent)}%` }}
+                <div className="space-y-1 rounded-lg bg-slate-950/90 border border-slate-800 px-2.5 py-1.5">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <motion.div
+                      initial={false}
+                      animate={{ width: `${bossHpPercent}%` }}
+                      transition={{ type: 'spring', stiffness: 120, damping: 16 }}
+                      className="h-full rounded-full bg-gradient-to-r from-rose-600 via-orange-500 to-amber-400"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                    <span className="text-slate-400">HP DO GUARDIÃO</span>
+                  <div className="flex items-center justify-between text-[10px] font-mono tabular-nums">
+                    <span className="text-slate-400">HP REAL DO CHEFÃO</span>
                     <span className="text-rose-400 font-bold">
-                      {bossRemainingHp} / {bossMaxHp} HP
+                      {bossRemainingHp} / {bossMaxHp}
                     </span>
                   </div>
                 </div>
@@ -659,283 +983,359 @@ export function GameView({
               <div className="relative shrink-0">
                 <BossIllustration
                   categoryId={currentCategory}
-                  className="w-20 h-20 sm:w-24 sm:h-24"
-                  isHit={fxPhase === 'hero_strike'}
+                  className="w-16 h-16 sm:w-[70px] sm:h-[70px]"
+                  isHit={fxPhase === 'hero_strike' || fxPhase === 'overclock_crit'}
                   isAttacking={fxPhase === 'boss_counter'}
                 />
-                {fxPhase === 'hero_strike' && (
-                  <span className="animate-damage-float absolute -top-3 -left-3 rounded-xl bg-rose-600 px-2.5 py-1 font-mono text-xs sm:text-sm font-black text-white shadow-xl">
-                    -100 HP!
+                {(fxPhase === 'hero_strike' || fxPhase === 'overclock_crit') && (
+                  <span className="animate-damage-float absolute -top-3 -left-3 rounded-lg bg-rose-600 px-2 py-0.5 font-mono text-xs font-black text-white shadow-xl">
+                    {fxPhase === 'overclock_crit' ? '-100 CRIT!' : '-100 HP'}
                   </span>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Combat Action Telemetry Banner */}
-          {combatBanner && (
-            <div
-              className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-3 shadow ${
-                combatBanner.type === 'boss_hit'
-                  ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50'
-                  : combatBanner.type === 'shield_blocked'
-                  ? 'bg-sky-500/25 text-sky-200 border border-sky-400/50'
-                  : combatBanner.type === 'tactical_recharge'
-                  ? 'bg-amber-500/25 text-amber-200 border border-amber-400/50'
-                  : 'bg-rose-500/25 text-rose-200 border border-rose-400/50'
+          {/* LIVE BOARDROOM EXECUTIVE TICKER / COMBAT BANNER */}
+          {!isExamMode && (combatBanner || latestTicker) && (
+            <motion.div
+              key={combatBanner ? combatBanner.text : latestTicker?.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 ${
+                combatBanner
+                  ? combatBanner.type === 'overclock_crit'
+                    ? 'bg-amber-400/20 text-amber-200 border border-amber-400/60'
+                    : combatBanner.type === 'boss_hit'
+                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/45'
+                    : combatBanner.type === 'shield_blocked'
+                    ? 'bg-sky-500/20 text-sky-200 border border-sky-400/45'
+                    : combatBanner.type === 'tactical_recharge'
+                    ? 'bg-amber-500/20 text-amber-200 border border-amber-400/45'
+                    : 'bg-rose-500/25 text-rose-200 border border-rose-500/55'
+                  : 'bg-slate-950/85 text-slate-300 border border-slate-800'
               }`}
             >
-              <div className="flex items-center gap-2">
-                {combatBanner.type === 'boss_hit' && <Swords className="h-4 w-4 shrink-0" />}
-                {combatBanner.type === 'shield_blocked' && <Shield className="h-4 w-4 shrink-0" />}
-                {combatBanner.type === 'tactical_recharge' && (
-                  <RefreshCw className="h-4 w-4 shrink-0" />
+              <div className="flex items-center gap-2 min-w-0">
+                {combatBanner ? (
+                  <>
+                    {(combatBanner.type === 'boss_hit' ||
+                      combatBanner.type === 'overclock_crit') && (
+                      <Swords className="h-4 w-4 shrink-0" />
+                    )}
+                    {combatBanner.type === 'shield_blocked' && (
+                      <Shield className="h-4 w-4 shrink-0" />
+                    )}
+                    {combatBanner.type === 'tactical_recharge' && (
+                      <RefreshCw className="h-4 w-4 shrink-0" />
+                    )}
+                    {combatBanner.type === 'heart_lost' && <Zap className="h-4 w-4 shrink-0" />}
+                    <span className="truncate">{combatBanner.text}</span>
+                  </>
+                ) : (
+                  <>
+                    <Activity className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+                    <span className="truncate">{latestTicker?.headline}</span>
+                  </>
                 )}
-                {combatBanner.type === 'heart_lost' && <Zap className="h-4 w-4 shrink-0" />}
-                <span>{combatBanner.text}</span>
               </div>
-              {pointsAwardedDelta > 0 && (
-                <span className="font-mono tabular-nums shrink-0 text-amber-300">
-                  +{pointsAwardedDelta} XP
+              {latestTicker && (
+                <span className="font-mono text-[11px] font-extrabold text-amber-300 shrink-0">
+                  {latestTicker.impactSummary}
                 </span>
               )}
-            </div>
+            </motion.div>
           )}
         </div>
       </section>
 
-      {/* CENTERED TCG BATTLE DECK: Monster Encounter + Scenario Scroll + 2x2 Collectible Spell Cards */}
-      <section
-        key={question.id}
-        className="animate-card-deal rounded-2xl border-2 border-slate-800 bg-slate-900/95 p-5 sm:p-7 text-white shadow-2xl space-y-6"
-      >
-        {/* Unique Question Monster Encounter & Shattering Destruction Stage */}
-        {questionMonster && (
-          <QuestionMonsterEncounter
-            monster={questionMonster}
-            state={
-              fxPhase === 'hero_strike' || submittedRecord?.isCorrect
-                ? 'destroying'
-                : fxPhase === 'boss_counter'
-                ? 'countering'
-                : fxPhase === 'shield_parry'
-                ? 'parried'
-                : 'alive'
-            }
-            pointsEarned={pointsAwardedDelta}
-          />
-        )}
+      {/* ZERO-SCROLL INCIDENT DECK (Compact Threat + Prompt + Staggered 2x2 Cards + Overclock Control) */}
+      <AnimatePresence mode="wait">
+        <motion.section
+          key={question.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22 }}
+          className="war-surface rounded-2xl border border-slate-800 p-4 sm:p-5 text-white space-y-4"
+        >
+          {/* Compact Monster Threat Strip (hidden in strict Official Exam Mode) */}
+          {!isExamMode && questionMonster && crisisProfile && (
+            <QuestionMonsterEncounter
+              monster={questionMonster}
+              compact
+              departmentTag={crisisProfile.departmentTag}
+              urgencyLevel={crisisProfile.urgencyLevel}
+              incidentCode={crisisProfile.incidentCode}
+              state={
+                fxPhase === 'hero_strike' ||
+                fxPhase === 'overclock_crit' ||
+                submittedRecord?.isCorrect
+                  ? 'destroying'
+                  : fxPhase === 'boss_counter'
+                  ? 'countering'
+                  : fxPhase === 'shield_parry'
+                  ? 'parried'
+                  : 'alive'
+              }
+              pointsEarned={pointsAwardedDelta}
+            />
+          )}
 
-        {/* Boss Challenge Scroll */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-            <span className="text-sky-400">
-              {isMultiSelect
-                ? `FEITIÇO COMBINADO · Escolha exatamente ${question.requiredSelections} cartas para destruir ${questionMonster?.name}`
-                : `ESCOLHA SUA CARTA DE ATAQUE · Pistas para destruir ${questionMonster?.name} destacadas em dourado`}
-            </span>
-            <span className="font-mono tabular-nums text-amber-400">
-              Teclas [1–{question.options.length}] selecionam · [Enter] destrói
-            </span>
-          </div>
+          {/* Crisis Prompt Scroll */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+              <span className="text-sky-400">
+                {isMultiSelect
+                  ? `DECISÃO COMBINADA · Selecione exatamente ${question.requiredSelections} opções`
+                  : isExamMode
+                  ? `QUESTÃO ${currentIndex + 1} DE ${totalQuestions} · SEÇÃO ${categoryInfo.examSectionNumber}`
+                  : `CENÁRIO DE DECISÃO EXECUTIVA · Pistas-chave destacadas em dourado`}
+              </span>
+              <span className="hidden sm:inline font-mono text-slate-400">
+                [1–{question.options.length}] escolher {!isExamMode && '· [O] Overclock 2x '}· [Enter] confirmar
+              </span>
+            </div>
 
-          <div className="rounded-2xl border-2 border-slate-700/80 bg-slate-950 p-5 sm:p-6 shadow-inner">
-            <h1 className="font-display text-lg sm:text-xl font-semibold text-white leading-relaxed">
-              <HighlightedPrompt text={question.prompt} />
-            </h1>
-          </div>
-        </div>
-
-        {/* Tactical Oracle Hint Box */}
-        {usedHint && (
-          <div className="rounded-xl border border-amber-400/50 bg-amber-500/15 p-4 flex items-start gap-3">
-            <Lightbulb className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
-            <div className="text-sm text-amber-100 leading-relaxed">
-              <span className="font-bold text-amber-300">Visão do Oráculo (Dica): </span>
-              {question.hint}
+            <div className="rounded-xl border border-slate-700/80 bg-slate-950/90 p-4 sm:p-5">
+              <h1 className="font-display text-base sm:text-lg font-semibold text-white leading-relaxed">
+                {isExamMode ? question.prompt : <HighlightedPrompt text={question.prompt} />}
+              </h1>
             </div>
           </div>
-        )}
 
-        {/* 2x2 RPG Spell Cards Grid */}
-        <div
-          className="grid gap-3.5 md:grid-cols-2"
-          role="group"
-          aria-label="Cartas de resposta"
-        >
-          {question.options.map((option, idx) => {
-            const isSelected = selectedIds.includes(option.id);
-            const letter = OPTION_LETTERS[idx] ?? String(idx + 1);
+          {/* Oracle Hint */}
+          {!isExamMode && usedHint && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              className="rounded-xl border border-amber-400/45 bg-amber-500/10 p-3.5 flex items-start gap-2.5"
+            >
+              <Lightbulb className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="text-xs sm:text-sm text-amber-100 leading-relaxed">
+                <span className="font-bold text-amber-300">Briefing do Oráculo: </span>
+                {question.hint}
+              </div>
+            </motion.div>
+          )}
 
-            let cardClasses =
-              'border-slate-700/90 bg-gradient-to-b from-slate-800/95 to-slate-900 hover:border-sky-400 hover:-translate-y-1 hover:shadow-lg';
-            let runeClasses = 'border-slate-600 bg-slate-950 text-sky-300';
-            let statusLabel: string | null = null;
+          {/* 2x2 Staggered Decision Cards */}
+          <div
+            className="grid gap-3 md:grid-cols-2"
+            role="group"
+            aria-label="Cartas de decisão"
+          >
+            {question.options.map((option, idx) => {
+              const isSelected = selectedIds.includes(option.id);
+              const letter = OPTION_LETTERS[idx] ?? String(idx + 1);
 
-            if (!submittedRecord && isSelected) {
-              cardClasses =
-                'border-amber-400 bg-gradient-to-b from-sky-950 to-slate-900 ring-2 ring-amber-400/60 -translate-y-1 shadow-xl';
-              runeClasses = 'border-amber-300 bg-amber-400 text-slate-950';
-            } else if (submittedRecord) {
-              if (option.isCorrect && isSelected) {
+              let cardClasses =
+                'border-slate-700/85 war-card hover:border-sky-400/80 hover:-translate-y-0.5';
+              let runeClasses = 'border-slate-600 bg-slate-950 text-sky-300';
+              let statusLabel: string | null = null;
+
+              if (!submittedRecord && isSelected) {
                 cardClasses =
-                  'border-emerald-400 bg-gradient-to-b from-emerald-950/90 to-slate-900 ring-2 ring-emerald-400/60 shadow-xl';
-                runeClasses = 'border-emerald-200 bg-emerald-400 text-slate-950';
-                statusLabel = 'GOLPE CERTEIRO · Ponto Fraco Atingido!';
-              } else if (option.isCorrect && !isSelected) {
-                cardClasses =
-                  'border-emerald-400/85 bg-gradient-to-b from-emerald-950/60 to-slate-900';
-                runeClasses = 'border-emerald-300 bg-emerald-500 text-slate-950';
-                statusLabel = 'CARTA VENCEDORA · Este era o Ponto Fraco';
-              } else if (!option.isCorrect && isSelected) {
-                cardClasses =
-                  'border-rose-500 bg-gradient-to-b from-rose-950/85 to-slate-900 ring-2 ring-rose-500/50';
-                runeClasses = 'border-rose-300 bg-rose-500 text-white';
-                statusLabel = 'GOLPE BLOQUEADO · Veja o motivo abaixo';
-              } else {
-                cardClasses = 'border-slate-800/80 bg-slate-950/40 opacity-45';
-                runeClasses = 'border-slate-800 bg-slate-950 text-slate-600';
+                  stance === 'overclock'
+                    ? 'border-amber-400 bg-gradient-to-b from-amber-950/60 to-slate-950 ring-2 ring-amber-400/70 -translate-y-0.5 shadow-xl'
+                    : 'border-sky-400 bg-gradient-to-b from-sky-950/80 to-slate-950 ring-2 ring-sky-400/60 -translate-y-0.5 shadow-xl';
+                runeClasses =
+                  stance === 'overclock'
+                    ? 'border-amber-300 bg-amber-400 text-slate-950'
+                    : 'border-sky-300 bg-sky-400 text-slate-950';
+              } else if (submittedRecord && !isExamMode) {
+                if (option.isCorrect && isSelected) {
+                  cardClasses =
+                    'border-emerald-400 bg-gradient-to-b from-emerald-950/85 to-slate-950 ring-2 ring-emerald-400/60';
+                  runeClasses = 'border-emerald-200 bg-emerald-400 text-slate-950';
+                  statusLabel = 'DECISÃO CERTEIRA · Ameaça Contida';
+                } else if (option.isCorrect && !isSelected) {
+                  cardClasses =
+                    'border-emerald-400/80 bg-gradient-to-b from-emerald-950/55 to-slate-950';
+                  runeClasses = 'border-emerald-300 bg-emerald-500 text-slate-950';
+                  statusLabel = 'DECISÃO CORRETA · Ponto Fraco';
+                } else if (!option.isCorrect && isSelected) {
+                  cardClasses =
+                    'border-rose-500 bg-gradient-to-b from-rose-950/80 to-slate-950 ring-2 ring-rose-500/50';
+                  runeClasses = 'border-rose-300 bg-rose-500 text-white';
+                  statusLabel = 'DECISÃO ARRISCADA · Veja o diagnóstico';
+                } else {
+                  cardClasses = 'border-slate-800/75 bg-slate-950/40 opacity-45';
+                  runeClasses = 'border-slate-800 bg-slate-950 text-slate-600';
+                }
               }
-            }
 
-            return (
-              <button
-                key={option.id}
-                type="button"
-                disabled={Boolean(submittedRecord)}
-                onClick={() => handleSelectOption(option.id)}
-                className={`group relative flex flex-col justify-between text-left rounded-2xl border-2 p-4 sm:p-5 transition-all duration-150 ${cardClasses} ${
-                  submittedRecord ? 'cursor-default' : 'cursor-pointer'
-                } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400`}
-              >
-                <div className="flex items-start gap-3.5">
-                  <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-black transition-colors ${runeClasses}`}
-                  >
-                    {letter}
-                  </span>
+              return (
+                <motion.button
+                  key={option.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.04, duration: 0.2 }}
+                  whileTap={!submittedRecord ? { scale: 0.985 } : undefined}
+                  disabled={Boolean(submittedRecord)}
+                  onClick={() => handleSelectOption(option.id)}
+                  className={`group relative flex flex-col justify-between text-left rounded-xl border-2 p-3.5 sm:p-4 transition-all duration-150 ${cardClasses} ${
+                    submittedRecord ? 'cursor-default' : 'cursor-pointer'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-black transition-colors ${runeClasses}`}
+                    >
+                      {letter}
+                    </span>
+                    <p className="text-sm text-slate-100 leading-snug font-medium">
+                      {option.text}
+                    </p>
+                  </div>
 
-                  <p className="text-sm sm:text-[15px] text-slate-100 leading-relaxed font-medium">
-                    {option.text}
-                  </p>
+                  {statusLabel && (
+                    <div className="mt-2.5 pt-2 border-t border-slate-700/60 flex items-center gap-1.5">
+                      {option.isCorrect ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                      ) : (
+                        <XCircle className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                      )}
+                      <span
+                        className={`text-[11px] font-extrabold ${
+                          option.isCorrect ? 'text-emerald-300' : 'text-rose-300'
+                        }`}
+                      >
+                        {statusLabel}
+                      </span>
+                    </div>
+                  )}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* Action Bar + Executive Overclock Toggle */}
+          <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800">
+            {!submittedRecord ? (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  {!isExamMode && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={usedHint}
+                        onClick={() => setUsedHint(true)}
+                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors ${
+                          usedHint
+                            ? 'border-slate-800 bg-slate-950 text-slate-600 cursor-not-allowed'
+                            : 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 cursor-pointer'
+                        }`}
+                      >
+                        <Lightbulb className="h-3.5 w-3.5" />
+                        {usedHint ? 'Oráculo Usado (-30% XP)' : 'Dica do Oráculo'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleToggleOverclock}
+                        title="Aposta de Confiança: se acertar ganha +80% XP e quase o dobro de ganho nos KPIs; se errar sofre dano dobrado!"
+                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+                          stance === 'overclock'
+                            ? 'border-amber-400 bg-amber-400 text-slate-950 shadow-lg'
+                            : 'border-slate-700 bg-slate-800/90 text-slate-200 hover:border-amber-400/60'
+                        }`}
+                      >
+                        <Zap className="h-3.5 w-3.5" />
+                        {stance === 'overclock'
+                          ? 'Assinatura Executiva 2x: ARMADA!'
+                          : 'Assinatura Executiva (2x Risco)'}
+                      </button>
+                    </>
+                  )}
                 </div>
 
-                {statusLabel && (
-                  <div className="mt-3 pt-2.5 border-t border-slate-700/60 flex items-center gap-1.5">
-                    {option.isCorrect ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                    ) : (
-                      <XCircle className="h-4 w-4 text-rose-400 shrink-0" />
-                    )}
-                    <span
-                      className={`text-xs font-extrabold ${
-                        option.isCorrect ? 'text-emerald-300' : 'text-rose-300'
-                      }`}
-                    >
-                      {statusLabel}
-                    </span>
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
+                <button
+                  type="button"
+                  disabled={!canSubmit}
+                  onClick={handleConfirm}
+                  className={`inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm font-extrabold transition-all whitespace-nowrap shrink-0 ${
+                    canSubmit
+                      ? stance === 'overclock'
+                        ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 text-slate-950 hover:brightness-110 shadow-xl cursor-pointer'
+                        : 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:brightness-110 shadow-lg cursor-pointer'
+                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  }`}
+                >
+                  <Swords className="h-4 w-4" />
+                  {isExamMode
+                    ? currentIndex + 1 >= totalQuestions
+                      ? 'Confirmar e Finalizar Simulado'
+                      : 'Confirmar Resposta'
+                    : stance === 'overclock'
+                    ? 'Assinar Decisão Crítica (2x)!'
+                    : 'Executar Decisão!'}
+                </button>
+              </>
+            ) : !isExamMode ? (
+              <div className="w-full flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-slate-400">
+                  Pressione <kbd className="font-mono font-bold text-amber-400">Enter</kbd> para o próximo incidente
+                </span>
+                <button
+                  type="button"
+                  onClick={handleAdvance}
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-7 py-3 text-sm font-extrabold text-slate-950 hover:bg-amber-300 transition-colors cursor-pointer shadow-lg"
+                >
+                  {currentIndex + 1 >= totalQuestions
+                    ? 'Ver Veredito da Diretoria & Troféus'
+                    : 'Próximo Incidente'}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </motion.section>
+      </AnimatePresence>
 
-        {/* Action Deck Bar */}
-        <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800">
-          {!submittedRecord ? (
-            <>
-              <button
-                type="button"
-                disabled={usedHint}
-                onClick={() => setUsedHint(true)}
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
-                  usedHint
-                    ? 'border-slate-800 bg-slate-950 text-slate-600 cursor-not-allowed'
-                    : 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 cursor-pointer'
-                }`}
-              >
-                <Lightbulb className="h-4 w-4" />
-                {usedHint ? 'Oráculo Consultado (-30% XP)' : 'Consultar Oráculo (Dica)'}
-              </button>
-
-              <button
-                type="button"
-                disabled={!canSubmit}
-                onClick={handleConfirm}
-                className={`inline-flex items-center gap-2 rounded-xl px-8 py-3.5 text-sm font-extrabold transition-all whitespace-nowrap shrink-0 ${
-                  canSubmit
-                    ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:brightness-110 shadow-lg cursor-pointer'
-                    : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                }`}
-              >
-                <Swords className="h-4 w-4" />
-                Lançar Carta de Ataque!
-              </button>
-            </>
-          ) : (
-            <div className="w-full flex items-center justify-between gap-4">
-              <span className="text-xs text-slate-400">
-                Pressione <kbd className="font-mono font-bold text-amber-400">Enter</kbd> para o
-                próximo turno
-              </span>
-              <button
-                type="button"
-                onClick={handleAdvance}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-8 py-3.5 text-sm font-extrabold text-slate-950 hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-lg"
-              >
-                {currentIndex + 1 >= totalQuestions
-                  ? 'Concluir Campanha e Ver Troféus'
-                  : 'Próximo Desafio'}
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* VISUAL MEMORY ANCHOR + PEDAGOGICAL DIAGNOSIS */}
-      {submittedRecord && (
-        <section role="region" aria-live="polite" className="space-y-5">
+      {/* POST-TURN VISUAL & AUDIO MEMORY ANCHOR + PEDAGOGICAL DIAGNOSIS */}
+      {submittedRecord && !isExamMode && (
+        <section role="region" aria-live="polite" className="space-y-4">
           {visualMnemonic && (
             <VisualMemoryAnchor
               mnemonic={visualMnemonic}
               isSuccess={submittedRecord.isCorrect}
+              mutedFx={muted}
             />
           )}
 
           <div
-            className={`rounded-2xl border-2 p-6 sm:p-7 space-y-5 ${
+            className={`rounded-2xl border p-5 sm:p-6 space-y-4 ${
               submittedRecord.isCorrect
-                ? 'border-emerald-500/50 bg-slate-900 text-white'
-                : 'border-rose-500/60 bg-slate-900 text-white'
+                ? 'border-emerald-500/45 bg-slate-900 text-white'
+                : 'border-rose-500/55 bg-slate-900 text-white'
             }`}
           >
             {submittedRecord.isCorrect ? (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 text-emerald-400">
+                  <div className="flex items-center gap-2 text-emerald-400">
                     <Sparkles className="h-5 w-5 shrink-0" />
-                    <h2 className="font-display text-lg font-bold">
-                      Carta Selada no Grimório! Explicação Pedagógica GAIL:
+                    <h2 className="font-display text-base sm:text-lg font-bold">
+                      Decisão Validada! Explicação Pedagógica GAIL:
                     </h2>
                   </div>
                   <span className="font-mono text-sm font-bold tabular-nums text-emerald-400">
                     +{pointsAwardedDelta} XP
                   </span>
                 </div>
-
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p className="text-sm text-slate-200 leading-relaxed">
                   {question.pedagogicalExplanation}
                 </p>
               </>
             ) : (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 text-rose-400">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-rose-400">
                     <XCircle className="h-5 w-5 shrink-0" />
-                    <h2 className="font-display text-lg font-bold">
-                      Diagnóstico do Golpe — Por que sua carta falhou e qual é a resposta certa:
+                    <h2 className="font-display text-base sm:text-lg font-bold">
+                      Diagnóstico da Crise — Por que falhou e qual decisão resolve:
                     </h2>
                   </div>
                   <span className="text-xs font-semibold text-amber-300">
@@ -944,62 +1344,45 @@ export function GameView({
                 </div>
 
                 {wrongChosenOptions.length > 0 && (
-                  <div className="space-y-3 rounded-xl border border-rose-500/40 bg-rose-950/35 p-4">
-                    <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
-                      Por que a opção escolhida está errada:
+                  <div className="space-y-2.5 rounded-xl border border-rose-500/35 bg-rose-950/30 p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
+                      Por que sua escolha não resolve:
                     </p>
-                    <div className="space-y-3">
-                      {wrongChosenOptions.map((wrongOpt) => (
-                        <div key={wrongOpt.id} className="space-y-1">
-                          <p className="text-sm font-bold text-white">“{wrongOpt.text}”</p>
-                          <p className="text-sm text-rose-100/90 leading-relaxed">
-                            {wrongOpt.wrongReason ??
-                              'Esta alternativa não resolve o requisito central descrito no cenário.'}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+                    {wrongChosenOptions.map((wrongOpt) => (
+                      <div key={wrongOpt.id} className="space-y-0.5">
+                        <p className="text-sm font-bold text-white">“{wrongOpt.text}”</p>
+                        <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
+                          {wrongOpt.wrongReason ??
+                            'Esta alternativa não resolve o requisito central do cenário.'}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 )}
 
                 {isMultiSelect &&
                   missedCorrectOptions.length > 0 &&
                   wrongChosenOptions.length === 0 && (
-                    <div className="rounded-xl border border-rose-500/40 bg-rose-950/35 p-4">
-                      <p className="text-sm text-rose-100 leading-relaxed">
-                        Neste feitiço combinado, faltou selecionar todas as cartas corretas
-                        exigidas.
-                      </p>
+                    <div className="rounded-xl border border-rose-500/35 bg-rose-950/30 p-3.5 text-sm text-rose-100">
+                      Nesta decisão combinada, faltou selecionar todas as opções corretas exigidas.
                     </div>
                   )}
 
-                <div className="space-y-3 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4">
-                  <div className="space-y-1.5">
-                    <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>
-                        {correctOptions.length > 1
-                          ? 'Cartas Corretas (Ponto Fraco do Guardião)'
-                          : 'Carta Correta (Ponto Fraco do Guardião)'}
-                      </span>
-                    </p>
-                    <ul className="space-y-1">
-                      {correctOptions.map((cOpt) => (
-                        <li key={cOpt.id} className="text-sm sm:text-base font-bold text-white">
-                          {cOpt.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-2 border-t border-emerald-500/20 space-y-1">
-                    <p className="text-xs font-bold text-emerald-300">
-                      Explicação Pedagógica para a Prova GAIL:
-                    </p>
-                    <p className="text-sm text-slate-200 leading-relaxed">
-                      {question.pedagogicalExplanation}
-                    </p>
-                  </div>
+                <div className="space-y-2.5 rounded-xl border border-emerald-500/35 bg-emerald-950/25 p-4">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {correctOptions.length > 1 ? 'Decisões Corretas' : 'Decisão Correta'}
+                  </p>
+                  <ul className="space-y-1">
+                    {correctOptions.map((cOpt) => (
+                      <li key={cOpt.id} className="text-sm font-bold text-white">
+                        • {cOpt.text}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="pt-2 border-t border-emerald-500/20 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    {question.pedagogicalExplanation}
+                  </p>
                 </div>
               </>
             )}

@@ -10,6 +10,7 @@ import {
   Square,
   Swords,
   Volume2,
+  X,
 } from 'lucide-react';
 import { CategoryInfo, MasterAnimationType } from '../types/quiz';
 import {
@@ -26,6 +27,7 @@ interface MasterBriefingCutsceneProps {
   muted: boolean;
   commanderName?: string;
   onStartCombat: () => void;
+  onClose?: () => void;
 }
 
 const MASTER_PORTRAIT_PATH =
@@ -790,6 +792,7 @@ export function MasterBriefingCutscene({
   questionCountInPhase,
   muted,
   onStartCombat,
+  onClose,
 }: MasterBriefingCutsceneProps) {
   const { masterBriefing } = category;
   const [slideIndex, setSlideIndex] = useState<number>(0);
@@ -802,6 +805,12 @@ export function MasterBriefingCutscene({
     'Voz do Mestre Orion (pt-BR)'
   );
   const [voiceError, setVoiceError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSlideIndex(0);
+    setProgressPercent(0);
+    setVoiceError(null);
+  }, [category.id]);
 
   const currentSlide = masterBriefing.slides[slideIndex] ?? masterBriefing.slides[0];
 
@@ -884,12 +893,14 @@ export function MasterBriefingCutscene({
     if (!muted && currentSlide) {
       startMasterVoice(currentSlide, playbackRate);
     } else {
-      playMasterHologramChime(muted);
+      pauseCurrentAudio();
+      setIsSpeaking(false);
+      setIsLoadingAudio(false);
     }
     return () => {
       pauseCurrentAudio();
     };
-  }, [slideIndex, category.id]);
+  }, [slideIndex, category.id, muted]);
 
   const handleBeginBattle = () => {
     pauseCurrentAudio();
@@ -901,7 +912,7 @@ export function MasterBriefingCutscene({
   return (
     <section
       aria-label="Santuário do Mestre da IA"
-      className="relative overflow-hidden rounded-3xl border-2 border-amber-400/70 bg-slate-950 text-white shadow-2xl"
+      className="relative overflow-hidden rounded-3xl border border-amber-400/60 bg-slate-950 text-white shadow-2xl"
     >
       {/* Sanctuary Illustrated Background */}
       <div className="absolute inset-0">
@@ -909,12 +920,12 @@ export function MasterBriefingCutscene({
           src={SANCTUARY_BG_PATH}
           alt="Santuário do Mestre da IA"
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover opacity-40"
+          className="h-full w-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/80 to-slate-950/95" />
       </div>
 
-      <div className="relative z-10 p-5 sm:p-8 space-y-6">
+      <div className="relative z-10 p-5 sm:p-7 space-y-5">
         {/* Top Official Exam Guide Weight Banner */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -925,14 +936,26 @@ export function MasterBriefingCutscene({
             <span className="inline-flex items-center gap-1 rounded-xl border border-sky-400/50 bg-sky-500/15 px-3 py-1.5 font-mono text-xs font-bold text-sky-300">
               BÔNUS DE PESO: {category.xpWeightMultiplier.toFixed(2)}x XP POR ACERTO
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-bold text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              BRIEFING EM ÁUDIO PARA O COMANDANTE
-            </span>
           </div>
 
-          <div className="text-xs font-mono text-slate-300">
-            Ilha 0{category.islandNumber}: <strong className="text-white">{category.islandName}</strong> ({questionCountInPhase} desafios)
+          <div className="flex items-center gap-2.5">
+            <div className="text-xs font-mono text-slate-300">
+              Ilha 0{category.islandNumber}: <strong className="text-white">{category.islandName}</strong> ({questionCountInPhase} desafios)
+            </div>
+            {onClose && (
+              <button
+                type="button"
+                onClick={() => {
+                  pauseCurrentAudio();
+                  onClose();
+                }}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700 cursor-pointer"
+                aria-label="Fechar prévia do Mestre Orion"
+              >
+                <X className="h-4 w-4" />
+                Fechar
+              </button>
+            )}
           </div>
         </div>
 

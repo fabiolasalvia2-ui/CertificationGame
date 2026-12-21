@@ -10,8 +10,8 @@ import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Official selected voice from Google Cloud Chirp 3 HD / Gemini TTS catalog (kept internal, not shown in UI)
-const OFFICIAL_MASTER_VOICE = 'Schedar';
+// Official selected voice from Google Gemini 3.8 Flash TTS catalog (kept internal, not shown in UI)
+const OFFICIAL_MASTER_VOICE = 'Orus';
 
 let cachedApiKey: string | undefined;
 let ttsAiClient: GoogleGenAI | null = null;
@@ -68,11 +68,12 @@ function loadPrewarmedSlideAudio(): void {
 
 loadPrewarmedSlideAudio();
 
-// Team Leaderboard & Official Certificates persistent store
+// Persistent Playtest Data Stores (atomic writes + separated heavy certificate files)
 interface OfficialCertificateData {
   fileName: string;
   mimeType: string;
-  fileDataUrl: string;
+  fileDataUrl?: string;
+  hasFile?: boolean;
   credentialUrl?: string;
   examPassDate?: string;
   uploadedAt: number;
@@ -89,51 +90,143 @@ interface TeamMemberEntry {
   bestXpScore: number;
   conqueredIslandsCount: number;
   masteredQuestionsCount: number;
+  dailyStreak?: number;
   hasOfficialCertificate: boolean;
   officialCertificate?: OfficialCertificateData | null;
   updatedAt: number;
 }
 
-const TEAM_DATA_DIR = path.join(__dirname, 'data');
-const TEAM_DATA_FILE = path.join(TEAM_DATA_DIR, 'team_leaderboard.json');
+interface DailyRaidRecord {
+  playerId: string;
+  playerName: string;
+  avatarId?: string;
+  dateKey: string;
+  correctCount: number;
+  totalCount: number;
+  score: number;
+  warRoomAvg: number;
+  totalTimeSec: number;
+  submittedAt: number;
+}
 
-function loadTeamMembersFromDisk(): TeamMemberEntry[] {
-  try {
-    if (!fs.existsSync(TEAM_DATA_FILE)) {
-      return [];
-    }
-    const raw = fs.readFileSync(TEAM_DATA_FILE, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+interface BetaFeedbackRecord {
+  id: string;
+  playerId: string;
+  playerName: string;
+  category: 'bug' | 'jogabilidade' | 'ui_audio' | 'conteudo';
+  message: string;
+  screen: string;
+  mode?: string;
+  questionId?: string;
+  createdAt: number;
+}
+
+interface QuestionTelemetryRecord {
+  questionId: string;
+  category: string;
+  attempts: number;
+  misses: number;
+  totalTimeMs: number;
+}
+
+const DATA_DIR = path.join(__dirname, 'data');
+const CERT_DIR = path.join(DATA_DIR, 'certificates');
+const TEAM_DATA_FILE = path.join(DATA_DIR, 'team_leaderboard.json');
+const DAILY_DATA_FILE = path.join(DATA_DIR, 'daily_raid.json');
+const FEEDBACK_DATA_FILE = path.join(DATA_DIR, 'beta_feedback.json');
+const TELEMETRY_DATA_FILE = path.join(DATA_DIR, 'beta_telemetry.json');
+
+function ensureDir(dirPath: string): void {
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
   }
 }
 
-function saveTeamMembersToDisk(members: TeamMemberEntry[]): void {
+function readJsonFile<T>(filePath: string, fallback: T): T {
   try {
-    if (!fs.existsSync(TEAM_DATA_DIR)) {
-      fs.mkdirSync(TEAM_DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(TEAM_DATA_FILE, JSON.stringify(members, null, 2), 'utf-8');
+    if (!fs.existsSync(filePath)) return fallback;
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJsonAtomic(filePath: string, data: unknown): void {
+  try {
+    ensureDir(path.dirname(filePath));
+    const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
+    fs.renameSync(tmpPath, filePath);
   } catch {
     // Ignore disk write errors
   }
 }
 
+function safePlayerFileName(playerId: string): string {
+  return playerId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+}
+
+function sanitizeUrl(raw?: string): string | undefined {
+  if (!raw || typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function stripCertBinary(
+  cert?: OfficialCertificateData | null
+): OfficialCertificateData | null {
+  if (!cert) return null;
+  return {
+    fileName: cert.fileName,
+    mimeType: cert.mimeType,
+    hasFile: Boolean(cert.hasFile || (cert.fileDataUrl && cert.fileDataUrl.startsWith('data:'))),
+    credentialUrl: sanitizeUrl(cert.credentialUrl),
+    examPassDate: cert.examPassDate,
+    uploadedAt: cert.uploadedAt,
+  };
+}
+
+function loadTeamMembersFromDisk(): TeamMemberEntry[] {
+  const parsed = readJsonFile<TeamMemberEntry[]>(TEAM_DATA_FILE, []);
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+function saveTeamMembersToDisk(members: TeamMemberEntry[]): void {
+  const lightMembers = members.map((m) => ({
+    ...m,
+    officialCertificate: stripCertBinary(m.officialCertificate),
+  }));
+  writeJsonAtomic(TEAM_DATA_FILE, lightMembers);
+}
+
 function getSortedTeamMembers(members: TeamMemberEntry[]): TeamMemberEntry[] {
-  return [...members].sort((a, b) => {
-    if (b.hasOfficialCertificate !== a.hasOfficialCertificate) {
-      return b.hasOfficialCertificate ? 1 : -1;
-    }
-    if (b.isMestreGail !== a.isMestreGail) {
-      return b.isMestreGail ? 1 : -1;
-    }
-    if (b.highestWeightedScore !== a.highestWeightedScore) {
-      return b.highestWeightedScore - a.highestWeightedScore;
-    }
-    return b.bestXpScore - a.bestXpScore;
-  });
+  return [...members]
+    .map((m) => ({
+      ...m,
+      officialCertificate: stripCertBinary(m.officialCertificate),
+    }))
+    .sort((a, b) => {
+      if (b.hasOfficialCertificate !== a.hasOfficialCertificate) {
+        return b.hasOfficialCertificate ? 1 : -1;
+      }
+      if (b.isMestreGail !== a.isMestreGail) {
+        return b.isMestreGail ? 1 : -1;
+      }
+      if (b.highestWeightedScore !== a.highestWeightedScore) {
+        return b.highestWeightedScore - a.highestWeightedScore;
+      }
+      return b.bestXpScore - a.bestXpScore;
+    });
 }
 
 function ensureWavBuffer(base64Data: string): Buffer {
@@ -194,7 +287,7 @@ async function synthesizeFastPtBrNeuralMp3(text: string): Promise<Buffer> {
         }
         reject(new Error('Tempo limite excedido na síntese neural.'));
       }
-    }, 10000);
+    }, 8000);
 
     try {
       const { audioStream } = tts.toStream(text);
@@ -270,7 +363,7 @@ async function generateMasterAudio(
     return cached;
   }
 
-  // 1. Instant 0ms pre-warmed 24kHz neural audio from RAM (addresses all players universally as "Comandante")
+  // 1. Instant 0ms pre-warmed 24kHz neural audio from RAM
   if (resolvedSlideId && prewarmedSlideAudio.has(resolvedSlideId)) {
     const prewarmedBuf = prewarmedSlideAudio.get(resolvedSlideId)!;
     const payload = {
@@ -282,12 +375,12 @@ async function generateMasterAudio(
     return payload;
   }
 
-  // 2. Secondary: Google Chirp 3 HD / Gemini TTS if GEMINI_API_KEY is configured for custom text
+  // 2. Secondary: Google Chirp 3 HD / Gemini TTS if GEMINI_API_KEY is configured
   const client = getTtsAiClient();
   if (client) {
     try {
       const response = await client.models.generateContent({
-        model: 'gemini-3.8-flash-lite-tts',
+        model: 'gemini-3.8-flash-tts',
         contents: [
           {
             role: 'user',
@@ -296,7 +389,7 @@ async function generateMasterAudio(
                 text: text.trim(),
                 speechMetadata: {
                   style:
-                    'Balanced, warm, articulate and wise RPG Grand Master mentor speaking natural Brazilian Portuguese with clear cadence',
+                    'Narrador épico de jogo de estratégia medieval como Age of Empires falando português do Brasil natural e expressivo, voz grave, calorosa e cinematográfica, com pausas dramáticas curtas',
                 },
               },
             ],
@@ -329,7 +422,7 @@ async function generateMasterAudio(
     }
   }
 
-  // 3. Fast live synthesis fallback for any custom text
+  // 3. Fast live neural synthesis fallback for spoken Exam Memory Pills
   const mp3Buffer = await synthesizeFastPtBrNeuralMp3(text.trim());
   const payload = {
     audioBuffer: mp3Buffer,
@@ -342,11 +435,23 @@ async function generateMasterAudio(
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json({ limit: '15mb' }));
 
-  // Direct synchronous GET audio stream endpoint with byte-range support for HTMLAudioElement
+  // Serve project artwork and public assets reliably in both dev and production
+  app.use('/src/assets', express.static(path.join(__dirname, 'src', 'assets')));
+  app.use(express.static(path.join(__dirname, 'public')));
+  app.get('/favicon.ico', (_req, res) => {
+    const svgIcon = path.join(__dirname, 'public', 'favicon.svg');
+    if (fs.existsSync(svgIcon)) {
+      res.type('image/svg+xml').sendFile(svgIcon);
+    } else {
+      res.status(204).end();
+    }
+  });
+
+  // Direct GET audio stream endpoint
   app.get('/api/tts/stream', async (req, res) => {
     try {
       const text = String(req.query.text || '').trim();
@@ -418,7 +523,7 @@ async function startServer() {
     }
   });
 
-  // Team Leaderboard & Official Certificate Endpoints
+  // Team Leaderboard & On-Demand Certificates
   app.get('/api/team', (_req, res) => {
     const members = getSortedTeamMembers(loadTeamMembersFromDisk());
     res.json({ members });
@@ -436,7 +541,7 @@ async function startServer() {
         bestXpScore,
         conqueredIslandsCount,
         masteredQuestionsCount,
-        officialCertificate,
+        dailyStreak,
       } = req.body as Partial<TeamMemberEntry>;
 
       if (!playerId || !playerName || !playerName.trim()) {
@@ -444,21 +549,20 @@ async function startServer() {
         return;
       }
 
-      const cleanName = playerName.trim();
+      const cleanName = playerName.trim().slice(0, 40);
       const members = loadTeamMembersFromDisk();
       const existingIdx = members.findIndex((m) => m.playerId === playerId);
       const existing = existingIdx >= 0 ? members[existingIdx] : null;
 
       const mergedIsMestre = Boolean(isMestreGail || existing?.isMestreGail);
-      const mergedCert =
-        officialCertificate !== undefined
-          ? officialCertificate
-          : existing?.officialCertificate ?? null;
+      const existingCert = existing?.officialCertificate ?? null;
 
       const record: TeamMemberEntry = {
         playerId,
         playerName: cleanName,
-        teamRole: (teamRole || existing?.teamRole || 'Equipe Google Cloud').trim(),
+        teamRole: (teamRole || existing?.teamRole || 'Equipe Google Cloud')
+          .trim()
+          .slice(0, 45),
         avatarId: avatarId || existing?.avatarId || 'paladino_neural',
         rankTitle: mergedIsMestre
           ? `Mestre GAIL ${cleanName}`
@@ -468,10 +572,7 @@ async function startServer() {
           Number(highestWeightedScore || 0),
           existing?.highestWeightedScore || 0
         ),
-        bestXpScore: Math.max(
-          Number(bestXpScore || 0),
-          existing?.bestXpScore || 0
-        ),
+        bestXpScore: Math.max(Number(bestXpScore || 0), existing?.bestXpScore || 0),
         conqueredIslandsCount: Math.max(
           Number(conqueredIslandsCount || 0),
           existing?.conqueredIslandsCount || 0
@@ -480,8 +581,11 @@ async function startServer() {
           Number(masteredQuestionsCount || 0),
           existing?.masteredQuestionsCount || 0
         ),
-        hasOfficialCertificate: Boolean(mergedCert && mergedCert.fileDataUrl),
-        officialCertificate: mergedCert,
+        dailyStreak: Math.max(Number(dailyStreak || 0), existing?.dailyStreak || 0),
+        hasOfficialCertificate: Boolean(
+          existingCert && (existingCert.hasFile || existingCert.credentialUrl)
+        ),
+        officialCertificate: existingCert,
         updatedAt: Date.now(),
       };
 
@@ -510,13 +614,39 @@ async function startServer() {
         return;
       }
 
+      const safeUrl = sanitizeUrl(officialCertificate.credentialUrl);
+      const certFilePath = path.join(CERT_DIR, `${safePlayerFileName(playerId)}.json`);
+
+      // Store binary dataUrl separately so team_leaderboard.json stays tiny
+      if (officialCertificate.fileDataUrl?.startsWith('data:')) {
+        writeJsonAtomic(certFilePath, {
+          fileName: officialCertificate.fileName,
+          mimeType: officialCertificate.mimeType,
+          fileDataUrl: officialCertificate.fileDataUrl,
+          hasFile: true,
+          credentialUrl: safeUrl,
+          examPassDate: officialCertificate.examPassDate,
+          uploadedAt: officialCertificate.uploadedAt || Date.now(),
+        });
+      }
+
+      const lightCert = stripCertBinary({
+        ...officialCertificate,
+        credentialUrl: safeUrl,
+        hasFile: Boolean(
+          officialCertificate.hasFile ||
+            officialCertificate.fileDataUrl?.startsWith('data:') ||
+            fs.existsSync(certFilePath)
+        ),
+      });
+
       const members = loadTeamMembersFromDisk();
       const idx = members.findIndex((m) => m.playerId === playerId);
       if (idx >= 0) {
         members[idx] = {
           ...members[idx],
-          hasOfficialCertificate: Boolean(officialCertificate.fileDataUrl),
-          officialCertificate,
+          hasOfficialCertificate: Boolean(lightCert && (lightCert.hasFile || lightCert.credentialUrl)),
+          officialCertificate: lightCert,
           updatedAt: Date.now(),
         };
         saveTeamMembersToDisk(members);
@@ -528,17 +658,210 @@ async function startServer() {
     }
   });
 
+  app.get('/api/team/:playerId/certificate', (req, res) => {
+    try {
+      const certFilePath = path.join(
+        CERT_DIR,
+        `${safePlayerFileName(req.params.playerId)}.json`
+      );
+      if (fs.existsSync(certFilePath)) {
+        const cert = readJsonFile<OfficialCertificateData | null>(certFilePath, null);
+        res.json({ certificate: cert });
+        return;
+      }
+      const member = loadTeamMembersFromDisk().find(
+        (m) => m.playerId === req.params.playerId
+      );
+      res.json({ certificate: member?.officialCertificate ?? null });
+    } catch {
+      res.status(500).json({ error: 'Erro ao carregar certificado.' });
+    }
+  });
+
   app.delete('/api/team/:playerId', (req, res) => {
     try {
       const { playerId } = req.params;
-      const members = loadTeamMembersFromDisk().filter(
-        (m) => m.playerId !== playerId
-      );
+      const members = loadTeamMembersFromDisk().filter((m) => m.playerId !== playerId);
       saveTeamMembersToDisk(members);
+      const certFilePath = path.join(CERT_DIR, `${safePlayerFileName(playerId)}.json`);
+      if (fs.existsSync(certFilePath)) {
+        fs.unlinkSync(certFilePath);
+      }
       res.json({ members: getSortedTeamMembers(members) });
     } catch {
       res.status(500).json({ error: 'Erro ao remover perfil.' });
     }
+  });
+
+  // Daily Raid Leaderboard Endpoints
+  app.get('/api/daily', (req, res) => {
+    const dateKey = String(req.query.date || new Date().toISOString().slice(0, 10));
+    const all = readJsonFile<DailyRaidRecord[]>(DAILY_DATA_FILE, []);
+    const entries = all
+      .filter((e) => e.dateKey === dateKey)
+      .sort((a, b) => {
+        if (b.correctCount !== a.correctCount) return b.correctCount - a.correctCount;
+        if (b.score !== a.score) return b.score - a.score;
+        return a.totalTimeSec - b.totalTimeSec;
+      });
+    res.json({ entries });
+  });
+
+  app.post('/api/daily/submit', (req, res) => {
+    try {
+      const body = req.body as Partial<DailyRaidRecord>;
+      if (!body.playerId || !body.dateKey) {
+        res.status(400).json({ error: 'playerId e dateKey obrigatórios.' });
+        return;
+      }
+
+      const all = readJsonFile<DailyRaidRecord[]>(DAILY_DATA_FILE, []);
+      const record: DailyRaidRecord = {
+        playerId: body.playerId,
+        playerName: (body.playerName || 'Comandante').trim().slice(0, 40),
+        avatarId: body.avatarId || 'paladino_neural',
+        dateKey: body.dateKey,
+        correctCount: Number(body.correctCount || 0),
+        totalCount: Number(body.totalCount || 5),
+        score: Number(body.score || 0),
+        warRoomAvg: Number(body.warRoomAvg || 0),
+        totalTimeSec: Math.max(1, Number(body.totalTimeSec || 60)),
+        submittedAt: Date.now(),
+      };
+
+      const existingIdx = all.findIndex(
+        (e) => e.playerId === record.playerId && e.dateKey === record.dateKey
+      );
+      if (existingIdx >= 0) {
+        // Keep best daily attempt
+        const prev = all[existingIdx];
+        if (
+          record.correctCount > prev.correctCount ||
+          (record.correctCount === prev.correctCount && record.score >= prev.score)
+        ) {
+          all[existingIdx] = record;
+        }
+      } else {
+        all.push(record);
+      }
+
+      writeJsonAtomic(DAILY_DATA_FILE, all);
+      const entries = all
+        .filter((e) => e.dateKey === record.dateKey)
+        .sort((a, b) => {
+          if (b.correctCount !== a.correctCount) return b.correctCount - a.correctCount;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.totalTimeSec - b.totalTimeSec;
+        });
+      res.json({ entries });
+    } catch {
+      res.status(500).json({ error: 'Erro ao salvar resultado da Crise do Dia.' });
+    }
+  });
+
+  // Beta Playtest Feedback & Telemetry Endpoints
+  app.get('/api/beta/feedback', (_req, res) => {
+    const items = readJsonFile<BetaFeedbackRecord[]>(FEEDBACK_DATA_FILE, []);
+    res.json({ items: [...items].sort((a, b) => b.createdAt - a.createdAt) });
+  });
+
+  app.post('/api/beta/feedback', (req, res) => {
+    try {
+      const body = req.body as Partial<BetaFeedbackRecord>;
+      if (!body.message || !body.message.trim()) {
+        res.status(400).json({ error: 'Mensagem de feedback é obrigatória.' });
+        return;
+      }
+      const items = readJsonFile<BetaFeedbackRecord[]>(FEEDBACK_DATA_FILE, []);
+      const entry: BetaFeedbackRecord = {
+        id: `fb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+        playerId: body.playerId || 'anon',
+        playerName: (body.playerName || 'Testador Beta').trim().slice(0, 40),
+        category: body.category || 'jogabilidade',
+        message: body.message.trim().slice(0, 1200),
+        screen: body.screen || 'home',
+        mode: body.mode,
+        questionId: body.questionId,
+        createdAt: Date.now(),
+      };
+      items.push(entry);
+      writeJsonAtomic(FEEDBACK_DATA_FILE, items);
+      res.json({ items: [...items].sort((a, b) => b.createdAt - a.createdAt) });
+    } catch {
+      res.status(500).json({ error: 'Erro ao registrar feedback.' });
+    }
+  });
+
+  app.post('/api/beta/telemetry', (req, res) => {
+    try {
+      const { questionId, category, isCorrect, responseTimeMs } = req.body as {
+        questionId?: string;
+        category?: string;
+        isCorrect?: boolean;
+        responseTimeMs?: number;
+      };
+      if (!questionId || !category) {
+        res.status(400).json({ ok: false });
+        return;
+      }
+      const store = readJsonFile<Record<string, QuestionTelemetryRecord>>(
+        TELEMETRY_DATA_FILE,
+        {}
+      );
+      const current = store[questionId] ?? {
+        questionId,
+        category,
+        attempts: 0,
+        misses: 0,
+        totalTimeMs: 0,
+      };
+      current.attempts += 1;
+      if (!isCorrect) current.misses += 1;
+      current.totalTimeMs += Math.min(180000, Math.max(200, Number(responseTimeMs || 0)));
+      store[questionId] = current;
+      writeJsonAtomic(TELEMETRY_DATA_FILE, store);
+      res.json({ ok: true });
+    } catch {
+      res.status(500).json({ ok: false });
+    }
+  });
+
+  app.get('/api/beta/telemetry', (_req, res) => {
+    const store = readJsonFile<Record<string, QuestionTelemetryRecord>>(
+      TELEMETRY_DATA_FILE,
+      {}
+    );
+    const list = Object.values(store);
+    const totalAnswers = list.reduce((sum, r) => sum + r.attempts, 0);
+
+    const hardestQuestions = list
+      .filter((r) => r.attempts > 0 && r.misses > 0)
+      .map((r) => ({
+        questionId: r.questionId,
+        category: r.category,
+        attempts: r.attempts,
+        misses: r.misses,
+        errorRate: Math.round((r.misses / r.attempts) * 100),
+        avgTimeMs: Math.round(r.totalTimeMs / r.attempts),
+      }))
+      .sort((a, b) => b.errorRate - a.errorRate || b.misses - a.misses)
+      .slice(0, 10);
+
+    const byCat = new Map<string, { attempts: number; misses: number }>();
+    for (const r of list) {
+      const prev = byCat.get(r.category) ?? { attempts: 0, misses: 0 };
+      prev.attempts += r.attempts;
+      prev.misses += r.misses;
+      byCat.set(r.category, prev);
+    }
+    const categoryErrorRates = Array.from(byCat.entries()).map(([category, v]) => ({
+      category,
+      attempts: v.attempts,
+      misses: v.misses,
+      errorRate: v.attempts > 0 ? Math.round((v.misses / v.attempts) * 100) : 0,
+    }));
+
+    res.json({ totalAnswers, hardestQuestions, categoryErrorRates });
   });
 
   if (process.env.NODE_ENV !== 'production') {
@@ -556,7 +879,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`GAIL Quest server running on http://localhost:${PORT}`);
+    console.log(`GAIL Quest War Room server running on http://localhost:${PORT}`);
   });
 }
 

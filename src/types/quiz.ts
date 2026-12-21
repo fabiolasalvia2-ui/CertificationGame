@@ -79,11 +79,41 @@ export interface QuizQuestion {
   hint: string;
 }
 
-export type GameMode = 'full' | 'category' | 'review';
+export type GameMode = 'full' | 'category' | 'review' | 'daily' | 'exam';
 export type GameScreen = 'home' | 'playing' | 'summary';
+
+export type WarRoomMeterKey = 'ethics' | 'finops' | 'velocity' | 'accuracy';
+
+export interface WarRoomMeters {
+  ethics: number; // Ética & SAIF (0 - 100)
+  finops: number; // FinOps & Orçamento (0 - 100)
+  velocity: number; // Velocidade & Entrega (0 - 100)
+  accuracy: number; // Precisão Técnica (0 - 100)
+}
+
+export interface WarRoomDelta {
+  ethics: number;
+  finops: number;
+  velocity: number;
+  accuracy: number;
+}
+
+export type ExecutiveStance = 'standard' | 'overclock';
+
+export interface BoardroomTickerEvent {
+  id: string;
+  timestamp: number;
+  severity: 'positive' | 'shield' | 'warning' | 'critical';
+  headline: string;
+  impactSummary: string;
+  questionId: string;
+}
+
+export type IslandMedal = 'none' | 'bronze' | 'silver' | 'gold' | 'perfect';
 
 export type CombatResolutionType =
   | 'boss_hit'
+  | 'overclock_crit'
   | 'shield_blocked'
   | 'heart_lost'
   | 'tactical_recharge';
@@ -94,7 +124,10 @@ export interface AnswerRecord {
   isCorrect: boolean;
   pointsEarned: number;
   usedHint: boolean;
+  stance?: ExecutiveStance;
+  responseTimeMs?: number;
   combatOutcome?: CombatResolutionType;
+  meterDelta?: WarRoomDelta;
 }
 
 export interface SavedGameState {
@@ -110,13 +143,19 @@ export interface SavedGameState {
   rechargesUsed: number;
   answers: AnswerRecord[];
   missedQuestionIds: string[];
+  warRoomMeters: WarRoomMeters;
+  boardroomLog: BoardroomTickerEvent[];
+  flaggedQuestionIds?: string[];
+  timeLimitSeconds?: number | null;
+  startedAt?: number;
   completedAt: number | null;
 }
 
 export interface OfficialCertificateAttachment {
   fileName: string;
   mimeType: string;
-  fileDataUrl: string;
+  fileDataUrl?: string;
+  hasFile?: boolean;
   credentialUrl?: string;
   examPassDate?: string;
   uploadedAt: number;
@@ -130,6 +169,14 @@ export type CommanderAvatarId =
   | 'guardia_saif'
   | 'engenheiro_tensor';
 
+export interface ExamAttemptSummary {
+  date: number;
+  mode: GameMode;
+  weightedScore: number;
+  accuracy: number;
+  warRoomAvg: number;
+}
+
 export interface PlayerProfile {
   playerId: string;
   playerName: string;
@@ -141,6 +188,10 @@ export interface PlayerProfile {
   bestXpScore: number;
   conqueredIslandsCount: number;
   masteredQuestionsCount: number;
+  dailyStreak?: number;
+  lastDailyDate?: string;
+  islandMedals?: Partial<Record<CategoryId, IslandMedal>>;
+  examHistory?: ExamAttemptSummary[];
   officialCertificate?: OfficialCertificateAttachment | null;
   updatedAt: number;
 }
@@ -156,7 +207,33 @@ export interface TeamMemberRecord {
   bestXpScore: number;
   conqueredIslandsCount: number;
   masteredQuestionsCount: number;
+  dailyStreak?: number;
   hasOfficialCertificate: boolean;
   officialCertificate?: OfficialCertificateAttachment | null;
   updatedAt: number;
+}
+
+export interface DailyRaidEntry {
+  playerId: string;
+  playerName: string;
+  avatarId?: CommanderAvatarId;
+  dateKey: string;
+  correctCount: number;
+  totalCount: number;
+  score: number;
+  warRoomAvg: number;
+  totalTimeSec: number;
+  submittedAt: number;
+}
+
+export interface BetaFeedbackEntry {
+  id: string;
+  playerId: string;
+  playerName: string;
+  category: 'bug' | 'jogabilidade' | 'ui_audio' | 'conteudo';
+  message: string;
+  screen: GameScreen;
+  mode?: GameMode;
+  questionId?: string;
+  createdAt: number;
 }

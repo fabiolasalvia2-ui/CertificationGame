@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { CategoryId, CommanderAvatarId } from '../types/quiz';
 
 interface BossIllustrationProps {
@@ -41,7 +42,7 @@ export const COMMANDER_AVATARS: CommanderAvatarOption[] = [
     name: 'Arquiteta Quântica',
     archetype: 'Especialista em Modelos Gemini',
     imagePath: '/src/assets/images/avatar_arquiteta_quantica_1796320942578.jpg',
-    accentHex: '#C084FC',
+    accentHex: '#34D399',
   },
   {
     id: 'mago_prompts',
@@ -55,7 +56,7 @@ export const COMMANDER_AVATARS: CommanderAvatarOption[] = [
     name: 'Estrategista Vertex',
     archetype: 'Líder Executivo de Agentes',
     imagePath: '/src/assets/images/avatar_estrategista_vertex_1796320945452.jpg',
-    accentHex: '#34D399',
+    accentHex: '#10B981',
   },
   {
     id: 'guardia_saif',
@@ -102,48 +103,56 @@ export function BossIllustration({
 }: BossIllustrationProps) {
   const [imgError, setImgError] = useState(false);
 
-  const animClass = isHit
-    ? 'scale-90 -rotate-6 brightness-150'
-    : isAttacking
-    ? 'scale-110 -translate-x-3'
-    : 'animate-float-slow';
+  useEffect(() => {
+    setImgError(false);
+  }, [categoryId]);
 
   const imgSrc = BOSS_IMAGE_PATHS[categoryId];
 
-  if (imgSrc && !imgError) {
-    return (
-      <div
-        className={`relative overflow-hidden rounded-2xl border-2 border-amber-400/80 shadow-xl transition-all duration-200 ${animClass} ${className}`}
-      >
-        <img
-          src={imgSrc}
-          alt={`Guardião ${categoryId}`}
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="h-full w-full object-cover"
-        />
-        {isHit && (
-          <div className="absolute inset-0 bg-rose-500/50 mix-blend-screen" />
-        )}
-      </div>
-    );
-  }
-
   return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border-2 border-amber-400/50 bg-slate-950 shadow-lg transition-all duration-200 ${animClass} ${className}`}
+    <motion.div
+      animate={
+        isHit
+          ? { x: [0, 10, -8, 6, 0], scale: [1, 0.88, 1.03, 1], rotate: [0, 6, -5, 0] }
+          : isAttacking
+          ? { x: [0, -18, 4, 0], scale: [1, 1.14, 1] }
+          : { y: [0, -4, 0] }
+      }
+      transition={
+        isHit || isAttacking
+          ? { duration: 0.42, ease: 'easeOut' }
+          : { duration: 3.4, repeat: Infinity, ease: 'easeInOut' }
+      }
+      className={`relative overflow-hidden rounded-2xl border-2 border-amber-400/70 bg-slate-950 shadow-xl ${className}`}
     >
-      <svg viewBox="0 0 120 120" className="w-full h-full" fill="none">
-        <rect width="120" height="120" fill="#0F172A" />
-        <polygon
-          points="60,14 100,36 100,84 60,106 20,84 20,36"
-          fill="#1E293B"
-          stroke="#38BDF8"
-          strokeWidth="3.5"
-        />
-        <circle cx="60" cy="60" r="18" fill="#F59E0B" />
-      </svg>
-    </div>
+      {imgSrc && !imgError ? (
+        <>
+          <img
+            src={imgSrc}
+            alt={`Guardião ${categoryId}`}
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className={`h-full w-full object-cover transition-all duration-200 ${
+              isHit ? 'brightness-150 saturate-150' : ''
+            }`}
+          />
+          {isHit && (
+            <div className="absolute inset-0 bg-amber-300/45 mix-blend-screen" />
+          )}
+        </>
+      ) : (
+        <svg viewBox="0 0 120 120" className="w-full h-full" fill="none">
+          <rect width="120" height="120" fill="#0F172A" />
+          <polygon
+            points="60,14 100,36 100,84 60,106 20,84 20,36"
+            fill="#1E293B"
+            stroke="#38BDF8"
+            strokeWidth="3.5"
+          />
+          <circle cx="60" cy="60" r="18" fill="#F59E0B" />
+        </svg>
+      )}
+    </motion.div>
   );
 }
 
@@ -151,19 +160,35 @@ export function ExplorerAvatar({
   avatarId,
   className = 'w-16 h-16',
   isAttacking = false,
+  isHit = false,
 }: {
   avatarId?: CommanderAvatarId;
   className?: string;
   isAttacking?: boolean;
+  isHit?: boolean;
 }) {
   const [imgError, setImgError] = useState(false);
   const avatarOption = getCommanderAvatarOption(avatarId);
 
+  useEffect(() => {
+    setImgError(false);
+  }, [avatarId]);
+
   return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border-2 shadow-xl transition-transform duration-200 ${
-        isAttacking ? 'scale-110 translate-x-3' : 'animate-float-slow'
-      } ${className}`}
+    <motion.div
+      animate={
+        isAttacking
+          ? { x: [0, 18, -3, 0], scale: [1, 1.12, 1] }
+          : isHit
+          ? { x: [0, -10, 8, -5, 0], scale: [1, 0.92, 1] }
+          : { y: [0, -3, 0] }
+      }
+      transition={
+        isAttacking || isHit
+          ? { duration: 0.4, ease: 'easeOut' }
+          : { duration: 3.6, repeat: Infinity, ease: 'easeInOut' }
+      }
+      className={`relative overflow-hidden rounded-2xl border-2 shadow-xl ${className}`}
       style={{ borderColor: avatarOption.accentHex }}
     >
       {!imgError ? (
@@ -182,6 +207,7 @@ export function ExplorerAvatar({
           <rect x="38" y="37" width="24" height="9" rx="4.5" fill="#38BDF8" />
         </svg>
       )}
-    </div>
+      {isHit && <div className="absolute inset-0 bg-rose-500/45 mix-blend-screen" />}
+    </motion.div>
   );
 }

@@ -1,55 +1,121 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import { Square, Volume2 } from 'lucide-react';
+import { speakExamMnemonic, stopMasterSpeech } from '../utils/masterVoice';
 import { VisualMnemonic } from '../utils/visualMnemonics';
 
 interface VisualMemoryAnchorProps {
   mnemonic: VisualMnemonic;
   isSuccess: boolean;
+  mutedFx?: boolean;
 }
 
-export function VisualMemoryAnchor({ mnemonic, isSuccess }: VisualMemoryAnchorProps) {
+export function VisualMemoryAnchor({
+  mnemonic,
+  isSuccess,
+  mutedFx = false,
+}: VisualMemoryAnchorProps) {
+  const [isPlayingPill, setIsPlayingPill] = useState(false);
+
+  const handlePlayPill = () => {
+    if (isPlayingPill) {
+      stopMasterSpeech();
+      setIsPlayingPill(false);
+      return;
+    }
+    setIsPlayingPill(true);
+    speakExamMnemonic({
+      mnemonicId: mnemonic.id,
+      audioHook: mnemonic.audioHook,
+      soundSignature: mnemonic.soundSignature,
+      mutedFx,
+      onStart: () => setIsPlayingPill(true),
+      onEnd: () => setIsPlayingPill(false),
+    });
+  };
+
   return (
-    <div className="relative overflow-hidden rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-5 text-white shadow-lg">
-      {/* Ambient Radial Glow */}
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="relative overflow-hidden rounded-2xl border border-amber-400/45 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-5 text-white shadow-xl"
+    >
       <div
-        className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-25 blur-2xl"
+        className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-20 blur-2xl"
         style={{ backgroundColor: mnemonic.accentColor }}
       />
 
       <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-        {/* Animated Hologram Emblem */}
-        <div
+        {/* Animated Emblem */}
+        <motion.div
+          animate={isPlayingPill ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+          transition={isPlayingPill ? { duration: 0.9, repeat: Infinity } : undefined}
           className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 bg-slate-900/90 p-3 shadow-inner"
           style={{ borderColor: mnemonic.accentColor }}
         >
           <MnemonicSvgGlyph glyphType={mnemonic.glyphType} color={mnemonic.accentColor} />
-        </div>
+        </motion.div>
 
-        {/* Visual Memory Text Content */}
-        <div className="flex-1 space-y-2">
+        {/* Visual & Audio Memory Content */}
+        <div className="flex-1 space-y-2.5 w-full">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold tracking-wide text-amber-400">
-              ★ ÂNCORA VISUAL PARA A PROVA GAIL
+            <span className="text-xs font-extrabold tracking-wide text-amber-400">
+              ★ ÂNCORA VISUAL & SONORA PARA A PROVA GAIL
             </span>
-            <span className="text-xs font-medium text-slate-400">
-              {isSuccess ? 'Conceito Selado no Grimório' : 'Grave esta imagem para não errar mais'}
+            <button
+              type="button"
+              onClick={handlePlayPill}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer shrink-0 ${
+                isPlayingPill
+                  ? 'bg-rose-500 text-white shadow-md'
+                  : 'bg-amber-400 text-slate-950 hover:bg-amber-300 shadow'
+              }`}
+            >
+              {isPlayingPill ? (
+                <>
+                  <Square className="h-3.5 w-3.5 fill-current" />
+                  Parar Pílula de Áudio
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-3.5 w-3.5" />
+                  Ouvir Lembrete de Prova
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h3 className="font-display text-lg font-bold text-white leading-snug">
+              {mnemonic.title}
+            </h3>
+            <span className="text-[11px] font-semibold text-slate-400">
+              · {isSuccess ? 'Conceito Selado no Grimório' : 'Ouça e grave para não errar mais'}
             </span>
           </div>
 
-          <h3 className="font-display text-lg font-bold text-white leading-snug">
-            {mnemonic.title}
-          </h3>
-
-          <p className="text-sm text-sky-200 font-medium leading-relaxed">
+          <p className="text-sm text-sky-200/95 font-medium leading-relaxed">
             {mnemonic.mentalImage}
           </p>
 
-          <div className="pt-1">
-            <p className="rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-2 text-xs font-mono text-amber-300">
-              Gatilho de Prova: {mnemonic.examTrigger}
+          <div className="grid gap-2 sm:grid-cols-2 pt-1">
+            <p className="rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2 text-xs font-mono text-amber-300">
+              <strong className="text-slate-400 block text-[10px] uppercase mb-0.5">
+                Gatilho de Prova
+              </strong>
+              {mnemonic.examTrigger}
+            </p>
+            <p className="rounded-xl bg-slate-950/90 border border-sky-500/30 px-3 py-2 text-xs text-sky-200 italic">
+              <strong className="text-sky-400 not-italic block text-[10px] font-mono uppercase mb-0.5">
+                Pílula Sonora (Mestre Orion)
+              </strong>
+              “{mnemonic.audioHook}”
             </p>
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
