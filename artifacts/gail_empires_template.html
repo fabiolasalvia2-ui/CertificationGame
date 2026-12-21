@@ -138,6 +138,82 @@
     .rts-scroll::-webkit-scrollbar-track { background: #120d09; }
     .rts-scroll::-webkit-scrollbar-thumb { background: #6b5227; border-radius: 3px; }
 
+    .orion-portrait {
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .epic-boss-card {
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #b88c3a;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.35), 0 4px 14px rgba(0, 0, 0, 0.65);
+    }
+    .epic-boss-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 9, 6, 0.25) 0%, rgba(14, 10, 7, 0.82) 48%, rgba(14, 10, 7, 0.94) 100%);
+      pointer-events: none;
+    }
+    .epic-boss-sprite {
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 10px var(--boss-glow, rgba(251, 191, 36, 0.35)));
+      transition: transform 0.25s ease, filter 0.2s ease;
+    }
+    .epic-boss-sprite.boss-defeated {
+      filter: grayscale(0.85) brightness(0.65) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+      transform: scale(0.92);
+    }
+
+    .relic-collector-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 102px;
+      background: linear-gradient(180deg, #211912 0%, #14100c 100%);
+      border: 1px solid #8a6a32;
+      box-shadow: inset 0 1px 0 rgba(255, 226, 160, 0.2), 0 4px 12px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .relic-collector-card.unlocked {
+      border-color: #dfb253;
+      box-shadow: inset 0 1px 0 rgba(255, 238, 178, 0.35), 0 0 16px rgba(217, 152, 34, 0.18);
+    }
+    .relic-thumb-stage {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+    .relic-thumb-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.08) 25%, rgba(10,8,6,0.72) 100%);
+      pointer-events: none;
+    }
+    .relic-silhouette {
+      filter: brightness(0) contrast(1.25) drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+      opacity: 0.78;
+    }
+
+    .brief-hero-strip {
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid #7f6230;
+    }
+    .brief-hero-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 9, 6, 0.42) 0%, rgba(18, 13, 9, 0.92) 100%);
+      pointer-events: none;
+    }
+
     @keyframes pulseBanner {
       0%, 100% { box-shadow: 0 0 14px rgba(245, 180, 48, 0.25); }
       50% { box-shadow: 0 0 26px rgba(245, 180, 48, 0.55); }
@@ -190,10 +266,12 @@
     <main class="relative flex-1 min-h-[220px] overflow-hidden bg-[#0c1a24]">
       <canvas id="world-canvas" class="block w-full h-full"></canvas>
 
-      <!-- Floating Top-Left Mestre Orion Card (shown during on-demand hints, codex, or summary) -->
-      <div id="narrator-card" class="hidden absolute top-2.5 left-2.5 z-20 max-w-[300px] rts-panel rounded-md p-2 border border-[#e0b254] shadow-2xl">
+      <!-- Floating Bottom-Left Mestre Orion Card (shown during on-demand hints, codex, or summary) -->
+      <div id="narrator-card" class="hidden absolute bottom-2 left-2.5 z-20 max-w-[310px] rts-panel rounded-md p-2 border border-[#e0b254] shadow-2xl">
         <div class="flex items-center gap-2">
-          <div id="narrator-avatar" class="h-8 w-8 shrink-0 rounded border border-[#f5c762] bg-gradient-to-b from-[#312e81] to-[#1e1b4b] flex items-center justify-center text-base shadow speaking-ring">🧙‍♂️</div>
+          <div id="narrator-avatar" class="h-10 w-10 shrink-0 rounded-md overflow-hidden border-2 border-[#f5c762] bg-[#1e1b4b] shadow speaking-ring">
+            <img id="narrator-avatar-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
+          </div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-1">
               <span id="narrator-speaker" class="text-xs font-extrabold gold-text truncate">Mestre Orion</span>
@@ -209,7 +287,7 @@
 
       <!-- Floating Top-Center Wave Crest -->
       <div class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-        <div id="wave-crest" class="px-3.5 py-1 rounded-full border border-[#c79d4b] bg-[#16100a]/85 backdrop-blur-sm text-xs font-bold tracking-wide gold-text shadow-lg whitespace-nowrap">
+        <div id="wave-crest" class="px-3.5 py-1 rounded-full border border-[#d6aa54] bg-[#140e09]/88 backdrop-blur-sm text-xs font-bold tracking-wide gold-text shadow-xl whitespace-nowrap">
           ⚔️ ILHA 01 · ILHA DA GÊNESE · ONDA 1/10
         </div>
       </div>
@@ -218,42 +296,50 @@
       <div id="event-banner" class="pointer-events-none hidden absolute top-12 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
 
       <!-- Floating Bottom-Right Shortcuts Hint -->
-      <div class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-black/55 border border-[#6e5428]/70 text-[#d6c29f]">
+      <div class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-black/62 border border-[#7c5f2d]/80 text-[#e2cfa9]">
         Atalhos: [1-4] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
       <!-- TITLE / CAMPAIGN START OVERLAY -->
-      <div id="title-overlay" class="absolute inset-0 z-30 flex items-center justify-center bg-[#090d12]/66 backdrop-blur-[2px] p-4">
-        <div class="rts-panel era-glow max-w-xl w-full rounded-lg p-5 sm:p-6 text-center space-y-4 border-2 border-[#c89f4e]">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#a8823c] bg-[#2a1d0f] text-xs font-bold tracking-widest gold-text">
-            ⚔️ CAMPANHA DO ARQUIPÉLAGO GAIL
+      <div id="title-overlay" class="absolute inset-0 z-30 flex items-center justify-center p-3 bg-cover bg-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#090d12]/72 via-[#120d08]/78 to-[#090d12]/88 backdrop-blur-[2px]"></div>
+        <div class="relative rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg p-4 sm:p-5 text-center space-y-3 border-2 border-[#d9ae56]">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+            <div class="h-16 w-16 shrink-0 rounded-lg overflow-hidden border-2 border-[#f2c96b] shadow-xl bg-[#1a1410]">
+              <img id="title-orion-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
+            </div>
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#b99042] bg-[#2a1d0f]/90 text-[11px] font-bold tracking-widest gold-text">
+                ⚔️ CAMPANHA DO ARQUIPÉLAGO GAIL · EDIÇÃO DEFINITIVA
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-text leading-none">GAIL EMPIRES</h1>
+              <p class="text-xs sm:text-sm text-[#e5d5b7]">
+                Ouça os ensinamentos do <strong>Mestre Orion</strong> antes de cada território, comande a defesa da sua <strong>Cidadela</strong> e conquiste as sete ilhas do arquipélago.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-text">GAIL EMPIRES</h1>
-            <p class="text-sm text-[#d9c7a8] mt-1.5">
-              Ouça os ensinamentos do <strong>Mestre Orion</strong> antes de cada território, comande a defesa da sua <strong>Cidadela</strong> e conquiste as sete ilhas do arquipélago.
-            </p>
-          </div>
+
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-left">
-            <div class="rts-scroll-box rounded p-2">
+            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#f472b6]">
               <div class="font-bold text-[#f472b6]">🧙‍♂️ Ouça o Mestre</div>
-              <div class="text-[#b8a586] mt-0.5">Antes de cada ilha, o Mestre explica os conceitos da batalha.</div>
+              <div class="text-[#c5b394] mt-0.5 leading-snug">Antes de cada ilha, o Mestre explica os conceitos da batalha.</div>
             </div>
-            <div class="rts-scroll-box rounded p-2">
-              <div class="font-bold text-[#34d399]">🏰 Defenda a Cidadela</div>
-              <div class="text-[#b8a586] mt-0.5">Acerte as ordens para repelir o cerco e evoluir seu castelo por 4 Eras.</div>
+            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#34d399]">
+              <div class="font-bold text-[#34d399]">🏰 Evolua o Castelo</div>
+              <div class="text-[#c5b394] mt-0.5 leading-snug">Acerte as ordens para repelir o cerco e evoluir pelas 4 Eras.</div>
             </div>
-            <div class="rts-scroll-box rounded p-2">
+            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#fbbf24]">
               <div class="font-bold text-[#fbbf24]">💡 Peça Ajuda</div>
-              <div class="text-[#b8a586] mt-0.5">Em dúvida no combate? Chame o Mestre para uma dica sem spoiler.</div>
+              <div class="text-[#c5b394] mt-0.5 leading-snug">Em dúvida no combate? Chame o Mestre para uma dica sem spoiler.</div>
             </div>
-            <div class="rts-scroll-box rounded p-2">
-              <div class="font-bold text-[#38bdf8]">🗺️ Conquiste o Mapa</div>
-              <div class="text-[#b8a586] mt-0.5">Domine os 7 territórios e colete todas as Relíquias da jornada.</div>
+            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#38bdf8]">
+              <div class="font-bold text-[#38bdf8]">🗺️ 7 Ilhas Épicas</div>
+              <div class="text-[#c5b394] mt-0.5 leading-snug">Domine os 7 biomas e colete todas as Relíquias da jornada.</div>
             </div>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-            <button id="btn-start-campaign" class="rts-btn-gold px-6 py-2.5 rounded text-sm tracking-wide">
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
+            <button id="btn-start-campaign" class="rts-btn-gold px-7 py-2.5 rounded text-sm tracking-wider shadow-xl">
               ⚔️ INICIAR CAMPANHA
             </button>
           </div>
@@ -262,74 +348,88 @@
 
       <!-- PRE-BATTLE ISLAND BRIEFING OVERLAY (Spoiler-Free Teaching Before Combat!) -->
       <div id="briefing-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-[#090d12]/72 backdrop-blur-[3px] p-2">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] p-3 sm:p-3.5 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#5a4321] pb-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="brief-island-badge" class="px-2.5 py-0.5 rounded-full border border-[#c89f4e] bg-[#2a1d0f] text-xs font-extrabold gold-text">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+          <!-- Atmospheric Island Arena Banner Strip -->
+          <div id="brief-hero-banner" class="brief-hero-strip px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="relative z-10 flex flex-wrap items-center gap-2">
+              <span id="brief-island-badge" class="px-2.5 py-0.5 rounded-full border border-[#e0b65c] bg-[#1e140a]/90 text-xs font-extrabold gold-text shadow">
                 🗺️ ILHA 01 · ILHA DA GÊNESE
               </span>
-              <span id="brief-section-badge" class="px-2 py-0.5 rounded bg-[#141a24] border border-[#475569] text-xs font-semibold text-[#93c5fd]">
+              <span id="brief-section-badge" class="px-2 py-0.5 rounded bg-[#0f172a]/85 border border-[#475569] text-xs font-semibold text-[#93c5fd]">
                 Seção 1 · 30%
               </span>
             </div>
-            <span id="brief-status-chip" class="text-xs font-bold text-[#86efac]">🎙️ Conselho Pré-Batalha</span>
+            <span id="brief-status-chip" class="relative z-10 text-xs font-bold text-[#86efac] bg-[#0d1912]/80 px-2 py-0.5 rounded border border-[#34d399]/40">🎙️ Conselho Pré-Batalha</span>
           </div>
 
-          <!-- Mestre Orion Lesson Scroll -->
-          <div class="rts-scroll-box rounded-md p-2.5 space-y-2">
-            <div class="flex items-start gap-2.5">
-              <div id="brief-avatar" class="h-10 w-10 shrink-0 rounded-md border-2 border-[#f5c762] bg-gradient-to-b from-[#312e81] to-[#1e1b4b] flex items-center justify-center text-xl shadow-lg">🧙‍♂️</div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold uppercase tracking-wider gold-text">Mestre Orion</span>
-                  <button id="btn-brief-play" class="rts-btn px-2.5 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap">⏹️ Parar</button>
+          <div class="p-3 sm:p-3.5 space-y-2">
+            <!-- Mestre Orion Lesson Scroll -->
+            <div class="rts-scroll-box rounded-md p-2.5 space-y-2">
+              <div class="flex items-start gap-3">
+                <div id="brief-avatar" class="h-14 w-14 shrink-0 rounded-md overflow-hidden border-2 border-[#f5c762] bg-[#1e1b4b] shadow-lg">
+                  <img id="brief-avatar-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
                 </div>
-                <div id="brief-headline" class="text-sm font-bold text-[#fef3c7] leading-snug"></div>
-                <p id="brief-script" class="text-xs sm:text-[13px] leading-snug text-[#e6d7bb]"></p>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider gold-text">Mestre Orion · Conselho da Ilha</span>
+                    <button id="btn-brief-play" class="rts-btn px-2.5 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap">⏹️ Parar</button>
+                  </div>
+                  <div id="brief-headline" class="text-sm font-bold text-[#fef3c7] leading-snug"></div>
+                  <p id="brief-script" class="text-xs sm:text-[13px] leading-snug text-[#e6d7bb]"></p>
+                </div>
+              </div>
+
+              <div id="brief-rule" class="rounded bg-[#130f0b] border border-[#6e5428] px-2.5 py-1 text-xs text-[#fde68a] font-semibold"></div>
+
+              <!-- Live Audio Progress Bar -->
+              <div class="h-1.5 w-full rounded-full bg-[#0d0a07] border border-[#5a4321] overflow-hidden">
+                <div id="brief-progress" class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:0%"></div>
               </div>
             </div>
 
-            <div id="brief-rule" class="rounded bg-[#130f0b] border border-[#6e5428] px-2.5 py-1 text-xs text-[#fde68a] font-semibold"></div>
+            <!-- Lesson Tabs for this Territory -->
+            <div id="brief-tabs" class="flex flex-wrap gap-1.5"></div>
 
-            <!-- Live Audio Progress Bar -->
-            <div class="h-1.5 w-full rounded-full bg-[#0d0a07] border border-[#5a4321] overflow-hidden">
-              <div id="brief-progress" class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:0%"></div>
+            <!-- Enter Battle CTA -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#4c3a1d]">
+              <span class="text-xs text-[#bfa984]">
+                Durante o ataque você joga sem interrupções — chame o Mestre se precisar de ajuda.
+              </span>
+              <button id="btn-enter-battle" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
+                ⚔️ IR PARA A BATALHA [Enter]
+              </button>
             </div>
-          </div>
-
-          <!-- Lesson Tabs for this Territory -->
-          <div id="brief-tabs" class="flex flex-wrap gap-1.5"></div>
-
-          <!-- Enter Battle CTA -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#4c3a1d]">
-            <span class="text-xs text-[#bfa984]">
-              Durante o ataque você joga sem interrupções — chame o Mestre se precisar de ajuda.
-            </span>
-            <button id="btn-enter-battle" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
-              ⚔️ IR PARA A BATALHA [Enter]
-            </button>
           </div>
         </div>
       </div>
 
-      <!-- CODEX / RELICS MODAL (Anti-Spoiler) -->
-      <div id="codex-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/75 p-3">
-        <div class="rts-panel max-w-3xl w-full max-h-full flex flex-col rounded-lg border-2 border-[#b78e41] overflow-hidden">
-          <div class="rts-bar px-4 py-2.5 flex items-center justify-between">
-            <div class="font-bold text-sm gold-text">📜 SALÃO DAS RELÍQUIAS</div>
+      <!-- CODEX / RELICS MODAL (Recreated Collector Cards · Anti-Spoiler) -->
+      <div id="codex-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/78 backdrop-blur-[2px] p-3">
+        <div class="rts-panel max-w-4xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+          <div class="rts-bar shrink-0 px-4 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm gold-text tracking-wide">📜 SALÃO DAS RELÍQUIAS & BESTIÁRIO DO CERCO</span>
+            </div>
             <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
           </div>
-          <div id="codex-list" class="p-3 overflow-y-auto rts-scroll grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
+            <div id="codex-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+          </div>
         </div>
       </div>
 
       <!-- CAMPAIGN VICTORY / AUDIT MODAL -->
-      <div id="summary-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/78 p-3">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-5 space-y-4">
-          <div class="text-center space-y-1">
-            <div id="sum-badge" class="inline-block px-3 py-0.5 rounded-full border border-[#e2b659] bg-[#2f210e] text-xs font-extrabold gold-text"></div>
-            <h2 id="sum-title" class="text-xl sm:text-2xl font-black gold-text"></h2>
-            <p id="sum-desc" class="text-xs sm:text-sm text-[#d9c7a8]"></p>
+      <div id="summary-modal" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-[2px] p-3">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-full overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+            <div class="relative h-20 w-20 shrink-0 rounded-lg border-2 border-[#e2b659] bg-gradient-to-b from-[#2c2115] to-[#130d09] p-1 flex items-center justify-center shadow-xl">
+              <img id="sum-castle-img" alt="Cidadela Evoluída" class="w-full h-full object-contain drop-shadow-lg" />
+            </div>
+            <div class="space-y-1">
+              <div id="sum-badge" class="inline-block px-3 py-0.5 rounded-full border border-[#e2b659] bg-[#2f210e] text-xs font-extrabold gold-text"></div>
+              <h2 id="sum-title" class="text-xl sm:text-2xl font-black gold-text leading-tight"></h2>
+              <p id="sum-desc" class="text-xs sm:text-sm text-[#d9c7a8]"></p>
+            </div>
           </div>
           <div id="sum-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
           <div id="sum-review" class="space-y-1.5 text-xs"></div>
@@ -344,13 +444,13 @@
     <!-- BOTTOM COMMAND DOCK -->
     <section class="rts-dock shrink-0 px-2.5 py-2 z-20 max-h-[48vh] lg:max-h-none overflow-y-auto lg:overflow-visible rts-scroll">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
-        <!-- LEFT PANEL: ISOMETRIC MINIMAP (FOG OF WAR) -->
+        <!-- LEFT PANEL: HAND-PAINTED ARCHIPELAGO MINIMAP -->
         <div class="hidden lg:flex lg:col-span-3 rts-panel rounded p-2 flex-col justify-between gap-1.5">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold gold-text tracking-wide">🗺️ MAPA DO IMPÉRIO</span>
             <span id="map-conquered-txt" class="font-mono text-[#a3e635] font-bold">0/7</span>
           </div>
-          <div class="relative flex-1 min-h-[118px] rounded overflow-hidden border border-[#5e4722] bg-[#0a1822]">
+          <div class="relative flex-1 min-h-[120px] rounded overflow-hidden border border-[#8e6d32] bg-[#0a1822] shadow-inner">
             <canvas id="minimap-canvas" class="block w-full h-full cursor-pointer"></canvas>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
@@ -383,7 +483,10 @@
 
             <!-- On-Demand Master Help Box -->
             <div id="hint-box" class="hidden rts-scroll-box rounded px-2.5 py-1.5 text-xs text-[#fde68a] border-l-2 border-l-[#f59e0b] flex items-center justify-between gap-2">
-              <span id="hint-text" class="leading-snug"></span>
+              <div class="flex items-center gap-2 min-w-0">
+                <img id="hint-orion-img" alt="Mestre Orion" class="h-6 w-6 rounded-full border border-[#f5c762] orion-portrait shrink-0" />
+                <span id="hint-text" class="leading-snug"></span>
+              </div>
               <button id="btn-replay-hint" class="rts-btn px-2 py-0.5 rounded text-xs font-bold text-[#86efac] shrink-0" title="Ouvir conselho novamente">🎙️ Ouvir</button>
             </div>
 
@@ -415,45 +518,49 @@
           </div>
         </div>
 
-        <!-- RIGHT PANEL: ENEMY UNIT & RELIC CARD -->
-        <div class="lg:col-span-3 rts-panel rounded p-2.5 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-2 border-b border-[#4c3a1d] pb-1.5">
-            <div class="min-w-0">
-              <div id="enemy-name" class="text-xs font-extrabold gold-text truncate">Aríete de Rotas Cegas</div>
-              <div id="enemy-role" class="text-xs text-[#bfa984] truncate">Cerco da Ilha 01</div>
+        <!-- RIGHT PANEL: EPIC RECREATED BOSS PORTRAIT & RELIC CARD -->
+        <div class="lg:col-span-3 rts-panel rounded p-2 flex flex-col justify-between gap-1.5">
+          <!-- Illustrated Boss Collectible Card -->
+          <div id="boss-card-stage" class="epic-boss-card rounded-md p-2 flex items-center gap-2.5">
+            <div class="relative z-10 h-[72px] w-[72px] shrink-0 flex items-center justify-center">
+              <img id="boss-card-img" alt="Chefe da Onda" class="max-h-full max-w-full object-contain epic-boss-sprite" />
             </div>
-            <div id="garrison-pills" class="flex items-center gap-1 text-xs shrink-0 font-bold"></div>
-          </div>
-
-          <!-- Enemy HP Bar + Relic Box -->
-          <div class="space-y-1.5">
-            <div>
-              <div class="flex justify-between text-xs mb-0.5">
-                <span class="text-[#d6c29f] font-semibold">Força do Cerco</span>
-                <span id="enemy-hp-txt" class="font-mono font-bold text-[#fb7185] tabular-nums">100%</span>
+            <div class="relative z-10 min-w-0 flex-1 space-y-1">
+              <div class="min-w-0">
+                <div id="enemy-name" class="text-xs font-extrabold gold-text truncate leading-tight">Aríete de Rotas Cegas</div>
+                <div id="enemy-role" class="text-[11px] text-[#d8c6a6] truncate">Cerco da Ilha 01</div>
               </div>
-              <div class="h-2.5 rounded-sm bg-[#0c0907] border border-[#5a4321] overflow-hidden p-[1px]">
-                <div id="enemy-hp-bar" class="h-full bg-gradient-to-r from-[#dc2626] via-[#f97316] to-[#facc15] transition-all duration-300" style="width:100%"></div>
-              </div>
-            </div>
-
-            <!-- Tactical Relic / Briefing Review Box -->
-            <div id="relic-box" class="rts-scroll-box rounded p-2 text-xs space-y-1.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-bold text-[#fbbf24] truncate">✨ Relíquia & Briefing</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button id="btn-open-briefing" class="rts-btn px-2 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap" title="Reabrir os ensinamentos do Mestre Orion para esta ilha">📖 Briefing</button>
-                  <button id="btn-relic-chime" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047] hidden shrink-0" title="Ouvir assinatura sonora da Relíquia">🔔</button>
+              <!-- Enemy Siege Force HP Bar + Garrison Hearts/Shields -->
+              <div>
+                <div class="flex items-center justify-between gap-1 text-[11px] mb-0.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-[#e6d7bb] font-semibold">Cerco</span>
+                    <span id="enemy-hp-txt" class="font-mono font-bold text-[#fb7185] tabular-nums">100%</span>
+                  </div>
+                  <div id="garrison-pills" class="flex items-center gap-0.5 text-[11px] shrink-0 font-bold bg-black/55 px-1.5 py-0.2 rounded border border-[#6e5428]"></div>
+                </div>
+                <div class="h-2 rounded-sm bg-[#0c0907]/90 border border-[#7c5f2d] overflow-hidden p-[1px]">
+                  <div id="enemy-hp-bar" class="h-full bg-gradient-to-r from-[#dc2626] via-[#f97316] to-[#facc15] transition-all duration-300" style="width:100%"></div>
                 </div>
               </div>
-              <div id="relic-text" class="text-[#cfc0a3] leading-snug">
-                Derrote esta unidade de cerco para capturar a Relíquia da prova!
-              </div>
             </div>
           </div>
 
-          <div id="move-tag" class="text-xs text-[#93c5fd] font-semibold truncate">
-            ⚡ Golpe da Guarnição: —
+          <!-- Tactical Relic / Briefing Review Box -->
+          <div id="relic-box" class="rts-scroll-box rounded p-2 text-xs space-y-1 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-[#fbbf24] truncate">✨ Relíquia & Briefing</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="btn-open-briefing" class="rts-btn px-2 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap" title="Reabrir os ensinamentos do Mestre Orion para esta ilha">📖 Briefing</button>
+                <button id="btn-relic-chime" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047] hidden shrink-0" title="Ouvir assinatura sonora da Relíquia">🔔</button>
+              </div>
+            </div>
+            <div id="relic-text" class="text-[#cfc0a3] leading-snug text-[11px] sm:text-xs">
+              Derrote esta unidade de cerco para capturar a Relíquia da prova!
+            </div>
+            <div id="move-tag" class="text-[11px] text-[#93c5fd] font-semibold truncate border-t border-[#4c3a1d]/70 pt-1">
+              ⚡ Golpe da Guarnição: —
+            </div>
           </div>
         </div>
       </div>
@@ -881,11 +988,11 @@
 
       const card = document.getElementById('narrator-card');
       const spkEl = document.getElementById('narrator-speaker');
-      const avEl = document.getElementById('narrator-avatar');
+      const avImgEl = document.getElementById('narrator-avatar-img');
       const titleEl = document.getElementById('narrator-title');
       const progEl = document.getElementById('narrator-progress');
       if (spkEl) spkEl.textContent = speakerLabel;
-      if (avEl) avEl.textContent = '🧙‍♂️';
+      if (avImgEl && !avImgEl.src) avImgEl.src = artDataUrl('mestre_orion');
       if (titleEl) titleEl.textContent = title || 'Conselho do Mestre Orion';
       if (progEl) progEl.style.width = '2%';
 
@@ -957,16 +1064,80 @@
     }
 
     // =========================================================================
+    // 1D. HD PAINTERLY ART ENGINE (25 EMBEDDED NANO BANANA WEBP ASSETS)
+    // =========================================================================
+    const ART_ASSETS_B64 = __ART_ASSETS_B64__;
+    const artUrlCache = new Map();
+    const artImgCache = new Map();
+    const flashSpriteCache = new Map();
+
+    function artDataUrl(key) {
+      if (artUrlCache.has(key)) return artUrlCache.get(key);
+      const b64 = ART_ASSETS_B64[key];
+      if (!b64) return '';
+      const url = 'data:image/webp;base64,' + b64;
+      artUrlCache.set(key, url);
+      return url;
+    }
+
+    function artImg(key) {
+      let img = artImgCache.get(key);
+      if (!img) {
+        const url = artDataUrl(key);
+        if (!url) return null;
+        img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        artImgCache.set(key, img);
+      }
+      return (img.complete && img.naturalWidth > 0) ? img : null;
+    }
+
+    function getWhiteFlashCanvas(key) {
+      if (flashSpriteCache.has(key)) return flashSpriteCache.get(key);
+      const img = artImg(key);
+      if (!img) return null;
+      const off = document.createElement('canvas');
+      off.width = img.naturalWidth;
+      off.height = img.naturalHeight;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0);
+      octx.globalCompositeOperation = 'source-in';
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, off.width, off.height);
+      flashSpriteCache.set(key, off);
+      return off;
+    }
+
+    // Preload all embedded WebP artworks immediately
+    Object.keys(ART_ASSETS_B64).forEach(k => artImg(k));
+
+    function hydrateStaticArt() {
+      const orionUrl = artDataUrl('mestre_orion');
+      if (orionUrl) {
+        ['title-orion-img', 'brief-avatar-img', 'narrator-avatar-img', 'hint-orion-img'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.src = orionUrl;
+        });
+      }
+      const mapUrl = artDataUrl('archipelago_map');
+      const titleOv = document.getElementById('title-overlay');
+      if (titleOv && mapUrl) {
+        titleOv.style.backgroundImage = `url("${mapUrl}")`;
+      }
+    }
+
+    // =========================================================================
     // 2. GAME DATA (7 TERRITORIES, BRIEFINGS, 4 AGES, 10 AUTHENTIC GAIL ENCOUNTERS)
     // =========================================================================
     const TERRITORIES = [
-      { id: 'fundamentos', num: 1, name: 'Ilha da Gênese', short: 'Dados & ML', col: '#38bdf8', mx: 0.18, my: 0.65 },
-      { id: 'modelos', num: 2, name: 'Pico das Quimeras', short: 'Modelos', col: '#f472b6', mx: 0.31, my: 0.32 },
-      { id: 'prompts_workspace', num: 3, name: 'Oráculo dos Prompts', short: 'Prompts', col: '#fbbf24', mx: 0.46, my: 0.68 },
-      { id: 'rag_embasamento', num: 4, name: 'Porto das Âncoras', short: 'RAG', col: '#34d399', mx: 0.54, my: 0.28 },
-      { id: 'agentes', num: 5, name: 'Cidadela Autônoma', short: 'Agentes', col: '#ec4899', mx: 0.68, my: 0.64 },
-      { id: 'cloud_mlops', num: 6, name: 'Núcleo de Tensores', short: 'Vertex/TPU', col: '#60a5fa', mx: 0.77, my: 0.34 },
-      { id: 'etica_seguranca', num: 7, name: 'Fortaleza SAIF', short: 'Ética SAIF', col: '#14b8a6', mx: 0.86, my: 0.55 },
+      { id: 'fundamentos', num: 1, name: 'Ilha da Gênese', short: 'Dados & ML', col: '#38bdf8', mx: 0.15, my: 0.78, cx: 0.17, cy: 0.56, ex: 0.80, ey: 0.56 },
+      { id: 'modelos', num: 2, name: 'Pico das Quimeras', short: 'Modelos', col: '#f472b6', mx: 0.22, my: 0.57, cx: 0.16, cy: 0.60, ex: 0.81, ey: 0.58 },
+      { id: 'prompts_workspace', num: 3, name: 'Oráculo dos Prompts', short: 'Prompts', col: '#fbbf24', mx: 0.34, my: 0.45, cx: 0.17, cy: 0.56, ex: 0.81, ey: 0.57 },
+      { id: 'rag_embasamento', num: 4, name: 'Porto das Âncoras', short: 'RAG', col: '#34d399', mx: 0.48, my: 0.44, cx: 0.18, cy: 0.57, ex: 0.81, ey: 0.60 },
+      { id: 'agentes', num: 5, name: 'Cidadela Autônoma', short: 'Agentes', col: '#ec4899', mx: 0.64, my: 0.34, cx: 0.16, cy: 0.57, ex: 0.81, ey: 0.58 },
+      { id: 'cloud_mlops', num: 6, name: 'Núcleo de Tensores', short: 'Vertex/TPU', col: '#60a5fa', mx: 0.78, my: 0.26, cx: 0.16, cy: 0.56, ex: 0.81, ey: 0.55 },
+      { id: 'etica_seguranca', num: 7, name: 'Fortaleza SAIF', short: 'Ética SAIF', col: '#14b8a6', mx: 0.90, my: 0.44, cx: 0.15, cy: 0.58, ex: 0.81, ey: 0.56 },
     ];
     const TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
 
@@ -1334,7 +1505,7 @@
     }
 
     // =========================================================================
-    // 4. LIVE 2.5D ISOMETRIC WORLD ENGINE (HTML5 CANVAS 60 FPS)
+    // 4. LIVE 2.5D PAINTERLY WORLD ENGINE (NANO BANANA ARENAS + SPRITES + VFX)
     // =========================================================================
     const canvas = document.getElementById('world-canvas');
     const ctx = canvas.getContext('2d');
@@ -1349,7 +1520,7 @@
       shake: 0,
       flashAlpha: 0,
       flashCol: '#ffffff',
-      enemyX: 0.77, // normalized screen progress (0.77 is siege position, >1.02 walks in)
+      enemyX: 0.77, // normalized siege approach (0.77 = locked in siege position, >0.95 walks in)
       enemyRecoil: 0,
       enemyFlash: 0,
       enemyDead: false,
@@ -1360,22 +1531,22 @@
       eraBeamT: 0,
       paladinCharge: 0,
       trebuchetArm: 0,
+      curArenaKey: 'arena_fundamentos',
+      prevArenaKey: null,
+      arenaFade: 1,
       projectiles: [],
       particles: [],
       waves: [],
       bolts: [],
       floatTexts: [],
-      clouds: [
-        { x: 0.12, y: 0.16, r: 95, s: 0.008 },
-        { x: 0.48, y: 0.24, r: 120, s: 0.006 },
-        { x: 0.84, y: 0.14, r: 85, s: 0.01 },
-      ],
-      trees: [
-        { gx: 1.5, gy: 1.4, sz: 1.0 }, { gx: 2.3, gy: 0.9, sz: 0.85 }, { gx: 0.8, gy: 2.6, sz: 0.95 },
-        { gx: 4.1, gy: 0.8, sz: 1.05 }, { gx: 5.5, gy: 0.7, sz: 0.9 }, { gx: 7.4, gy: 0.9, sz: 1.0 },
-        { gx: 1.1, gy: 6.7, sz: 1.0 }, { gx: 2.7, gy: 7.3, sz: 0.9 }, { gx: 5.8, gy: 7.4, sz: 1.05 },
-        { gx: 8.6, gy: 6.9, sz: 0.9 }, { gx: 9.7, gy: 1.5, sz: 0.95 }, { gx: 10.5, gy: 5.9, sz: 0.85 },
-      ],
+      motes: Array.from({ length: 28 }, (_, i) => ({
+        x: (i * 0.37) % 1,
+        y: (i * 0.29) % 1,
+        vx: 0.008 + (i % 5) * 0.003,
+        vy: -0.006 - (i % 4) * 0.0025,
+        sz: 1.4 + (i % 4) * 0.7,
+        phase: i * 1.1,
+      })),
     };
 
     function resizeCanvases() {
@@ -1398,264 +1569,203 @@
     }
     window.addEventListener('resize', resizeCanvases);
 
-    // Isometric projection helpers (12x8 island grid centered in viewport)
-    function isoProj(gx, gy) {
-      const tileW = Math.min(world.w / 10.5, world.h / 4.8);
-      const tileH = tileW * 0.48;
-      const originX = world.w * 0.50;
-      const originY = world.h * 0.14;
-      const cx = gx - 5.5;
-      const cy = gy - 3.8;
+    // Compute exact cover-fit box for 16:9 painted arena so bastion & siege anchors stay locked on road!
+    function getArenaCoverRect(imgW = 1152, imgH = 648) {
+      const cw = world.w, ch = world.h;
+      const scale = Math.max(cw / imgW, ch / imgH);
+      const dw = imgW * scale;
+      const dh = imgH * scale;
+      const ox = (cw - dw) * 0.5;
+      const oy = (ch - dh) * 0.5;
+      return { ox, oy, dw, dh, scale };
+    }
+
+    function arenaToScreen(nx, ny) {
+      const rect = getArenaCoverRect();
       return {
-        x: originX + (cx - cy) * (tileW * 0.5),
-        y: originY + (cx + cy) * (tileH * 0.5) + world.h * 0.36,
-        tw: tileW,
-        th: tileH
+        x: rect.ox + nx * rect.dw,
+        y: rect.oy + ny * rect.dh,
+        scale: rect.scale,
       };
     }
 
-    function drawDiamond(x, y, w, h, fill, stroke = null) {
+    function drawCoverImage(c, img, w, h, alpha = 1) {
+      if (!img) return;
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const ox = (w - dw) * 0.5;
+      const oy = (h - dh) * 0.5;
+      c.save();
+      c.globalAlpha = alpha;
+      c.drawImage(img, ox, oy, dw, dh);
+      c.restore();
+    }
+
+    function drawNameplate(x, y, label, hpPct, barCol, width = 128) {
+      const clampedY = Math.max(52, y);
+      const padX = 8;
+      ctx.save();
+      ctx.font = '800 11px system-ui, sans-serif';
+      const tw = ctx.measureText(label).width;
+      const pillW = Math.max(width, tw + padX * 2);
+
+      // Ornate dark-gold nameplate backing
+      ctx.fillStyle = 'rgba(13, 10, 7, 0.84)';
+      ctx.strokeStyle = 'rgba(214, 170, 84, 0.82)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(x, y - h * 0.5);
-      ctx.lineTo(x + w * 0.5, y);
-      ctx.lineTo(x, y + h * 0.5);
-      ctx.lineTo(x - w * 0.5, y);
-      ctx.closePath();
-      ctx.fillStyle = fill;
+      ctx.roundRect(x - pillW * 0.5, clampedY - 22, pillW, 18, 4);
       ctx.fill();
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.8; ctx.stroke(); }
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillText(label, x, clampedY - 9);
+
+      // Crisp HP bar directly beneath nameplate
+      const bw = Math.max(88, width - 8);
+      ctx.fillStyle = 'rgba(10, 8, 6, 0.9)';
+      ctx.fillRect(x - bw * 0.5, clampedY - 1, bw, 7);
+      ctx.strokeStyle = 'rgba(142, 109, 50, 0.9)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x - bw * 0.5, clampedY - 1, bw, 7);
+      ctx.fillStyle = barCol;
+      ctx.fillRect(x - bw * 0.5 + 1, clampedY, Math.max(0, (bw - 2) * (hpPct / 100)), 5);
+      ctx.restore();
     }
 
-    // 3D Isometric Extruded Box (Buildings, Towers, Battlements, Siege Engines!)
-    function drawIsoBox(x, y, rx, ry, h, topCol, leftCol, rightCol, strokeCol = 'rgba(0,0,0,0.35)') {
-      // Top face
-      ctx.beginPath();
-      ctx.moveTo(x, y - h - ry);
-      ctx.lineTo(x + rx, y - h);
-      ctx.lineTo(x, y - h + ry);
-      ctx.lineTo(x - rx, y - h);
-      ctx.closePath();
-      ctx.fillStyle = topCol; ctx.fill();
-      if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 0.8; ctx.stroke(); }
-      // Left face
-      ctx.beginPath();
-      ctx.moveTo(x - rx, y - h);
-      ctx.lineTo(x, y - h + ry);
-      ctx.lineTo(x, y + ry);
-      ctx.lineTo(x - rx, y);
-      ctx.closePath();
-      ctx.fillStyle = leftCol; ctx.fill();
-      if (strokeCol) ctx.stroke();
-      // Right face
-      ctx.beginPath();
-      ctx.moveTo(x + rx, y - h);
-      ctx.lineTo(x, y - h + ry);
-      ctx.lineTo(x, y + ry);
-      ctx.lineTo(x + rx, y);
-      ctx.closePath();
-      ctx.fillStyle = rightCol; ctx.fill();
-      if (strokeCol) ctx.stroke();
-    }
-
-    function drawPyramidRoof(x, y, rx, ry, peakH, leftCol, rightCol) {
-      ctx.beginPath();
-      ctx.moveTo(x, y - peakH);
-      ctx.lineTo(x - rx, y);
-      ctx.lineTo(x, y + ry);
-      ctx.closePath();
-      ctx.fillStyle = leftCol; ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(x, y - peakH);
-      ctx.lineTo(x + rx, y);
-      ctx.lineTo(x, y + ry);
-      ctx.closePath();
-      ctx.fillStyle = rightCol; ctx.fill();
-    }
-
-    function drawBanner(x, y, col, wavePhase) {
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 22); ctx.stroke();
-      const sway = Math.sin(world.t * 5 + wavePhase) * 3.5;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.moveTo(x, y - 22);
-      ctx.quadraticCurveTo(x + 9, y - 20 + sway, x + 17, y - 17 + sway * 0.7);
-      ctx.lineTo(x + 13, y - 13 + sway * 0.6);
-      ctx.lineTo(x + 17, y - 10 + sway * 0.5);
-      ctx.quadraticCurveTo(x + 8, y - 12, x, y - 11);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    function drawTree(gx, gy, sz) {
-      const p = isoProj(gx, gy);
-      const sway = Math.sin(world.t * 1.9 + gx * 2.1) * 1.8 * sz;
-      const s = Math.max(0.65, p.tw / 78) * sz;
-      // Ground shadow
-      ctx.fillStyle = 'rgba(8, 22, 12, 0.34)';
-      ctx.beginPath(); ctx.ellipse(p.x + 5 * s, p.y + 3 * s, 11 * s, 5.5 * s, 0, 0, Math.PI * 2); ctx.fill();
-      // Trunk
-      ctx.fillStyle = '#5c3b1e';
-      ctx.fillRect(p.x - 2.2 * s, p.y - 12 * s, 4.4 * s, 13 * s);
-      // Layered AoE Pine/Oak foliage
-      const layers = [
-        { dy: 12, rx: 12, ry: 9, c: '#1b4d2b' },
-        { dy: 19, rx: 10, ry: 8, c: '#256b3a' },
-        { dy: 25, rx: 7, ry: 6, c: '#358c4d' },
-      ];
-      layers.forEach((l, i) => {
-        ctx.fillStyle = l.c;
-        ctx.beginPath();
-        ctx.ellipse(p.x + sway * (i * 0.35), p.y - l.dy * s, l.rx * s, l.ry * s, 0, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-
-    function drawResourceNodes() {
-      // Gold FinOps Mine (North-West)
-      const gp = isoProj(2.3, 2.2);
-      const s = Math.max(0.7, gp.tw / 80);
-      ctx.fillStyle = 'rgba(0,0,0,0.3)';
-      ctx.beginPath(); ctx.ellipse(gp.x, gp.y + 4 * s, 18 * s, 8 * s, 0, 0, Math.PI * 2); ctx.fill();
-      [[-8, 0, 10, '#ca8a04'], [5, 2, 12, '#eab308'], [0, -4, 14, '#facc15']].forEach(([dx, dy, h, col]) => {
-        drawIsoBox(gp.x + dx * s, gp.y + dy * s, 6 * s, 3 * s, h * s, '#fef08a', col, '#854d0e');
-      });
-      // Blue TPU Crystal Cluster (South-West)
-      const cp = isoProj(2.4, 5.8);
-      ctx.fillStyle = 'rgba(14,165,233,0.22)';
-      ctx.beginPath(); ctx.ellipse(cp.x, cp.y + 2 * s, 19 * s, 9 * s, 0, 0, Math.PI * 2); ctx.fill();
-      const pulse = 0.75 + Math.sin(world.t * 4) * 0.25;
-      [[-7, 1, 15], [6, 2, 13], [0, -3, 21]].forEach(([dx, dy, h]) => {
-        ctx.fillStyle = `rgba(56,189,248,${pulse})`;
-        ctx.beginPath();
-        ctx.moveTo(cp.x + dx * s, cp.y + (dy - h) * s);
-        ctx.lineTo(cp.x + (dx + 4.5) * s, cp.y + dy * s);
-        ctx.lineTo(cp.x + dx * s, cp.y + (dy + 3) * s);
-        ctx.lineTo(cp.x + (dx - 4.5) * s, cp.y + dy * s);
-        ctx.closePath(); ctx.fill();
-      });
-    }
-
-    // PLAYER'S EVOLVING CITADEL (4 AGES!)
+    // PLAYER'S EVOLVING CITADEL (4 PAINTERLY ERAS + ROYAL GARRISON!)
     function getCitadelPos() {
-      return isoProj(3.1, 4.0);
+      const q = currentQ();
+      const terr = q ? TERR_BY_ID[q.terr] : TERRITORIES[0];
+      const p = arenaToScreen(terr ? terr.cx : 0.17, terr ? terr.cy : 0.56);
+      const spriteH = Math.max(118, Math.min(world.h * 0.56, 232));
+      return { x: Math.max(world.w * 0.14, Math.min(world.w * 0.25, p.x)), y: Math.max(world.h * 0.52, Math.min(world.h * 0.72, p.y)), h: spriteH };
     }
 
     function drawCitadel() {
-      const p = getCitadelPos();
-      const s = Math.max(0.74, p.tw / 74);
+      const cp = getCitadelPos();
+      const x = cp.x, y = cp.y, spriteH = cp.h;
       const age = state.age;
-      const x = p.x, y = p.y;
+      const castleKey = `castle_era${age}`;
+      const img = artImg(castleKey);
 
-      // Ground stone plaza
-      drawDiamond(x, y + 6 * s, 126 * s, 62 * s, age >= 2 ? '#59554d' : '#6c5a3d', '#3e382e');
-      drawDiamond(x, y + 6 * s, 108 * s, 52 * s, age >= 3 ? '#6b675e' : '#7a694e', null);
+      ctx.save();
+      // Ground ambient occlusion contact shadow
+      const shGrad = ctx.createRadialGradient(x, y + 6, spriteH * 0.08, x, y + 6, spriteH * 0.58);
+      shGrad.addColorStop(0, 'rgba(6, 5, 4, 0.62)');
+      shGrad.addColorStop(0.65, 'rgba(6, 5, 4, 0.28)');
+      shGrad.addColorStop(1, 'rgba(6, 5, 4, 0)');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 6, spriteH * 0.58, spriteH * 0.21, 0, 0, Math.PI * 2);
+      ctx.fill();
 
       // Overclock Golden Rally Aura!
       if (state.overclock && !state.submitted) {
-        const pr = (52 + Math.sin(world.t * 7) * 6) * s;
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.ellipse(x, y + 6 * s, pr * 1.25, pr * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
-      }
-
-      if (age === 1) {
-        // ERA I: Wooden Palisade & Stone Keep
-        drawIsoBox(x, y + 2 * s, 32 * s, 16 * s, 26 * s, '#9c7848', '#78552d', '#5c3f1f');
-        drawPyramidRoof(x, y - 24 * s, 34 * s, 17 * s, 20 * s, '#1d4ed8', '#1e3a8a');
-        // Watchtower
-        drawIsoBox(x - 28 * s, y - 8 * s, 12 * s, 6 * s, 38 * s, '#a68250', '#7c5930', '#5a3f20');
-        drawPyramidRoof(x - 28 * s, y - 46 * s, 14 * s, 7 * s, 14 * s, '#2563eb', '#1e40af');
-        drawBanner(x - 28 * s, y - 59 * s, '#3b82f6', 0);
-      } else if (age === 2) {
-        // ERA II: Reinforced Stone Castle with Twin Towers
-        drawIsoBox(x, y + 4 * s, 38 * s, 19 * s, 34 * s, '#a8a29e', '#78716c', '#57534e');
-        drawPyramidRoof(x, y - 30 * s, 36 * s, 18 * s, 22 * s, '#2563eb', '#1d4ed8');
-        // Front & Back Towers
-        drawIsoBox(x - 32 * s, y - 6 * s, 13 * s, 7 * s, 46 * s, '#d6d3d1', '#8c867f', '#5e5a54');
-        drawPyramidRoof(x - 32 * s, y - 52 * s, 15 * s, 8 * s, 16 * s, '#1d4ed8', '#1e3a8a');
-        drawIsoBox(x + 28 * s, y + 10 * s, 13 * s, 7 * s, 40 * s, '#d6d3d1', '#8c867f', '#5e5a54');
-        drawPyramidRoof(x + 28 * s, y - 30 * s, 15 * s, 8 * s, 14 * s, '#1d4ed8', '#1e3a8a');
-        drawBanner(x - 32 * s, y - 67 * s, '#38bdf8', 0);
-        drawBanner(x + 28 * s, y - 43 * s, '#fbbf24', 1.5);
-      } else if (age === 3) {
-        // ERA III: Grand Citadel + TPU Crystal Spire + RAG Dome
-        drawIsoBox(x, y + 6 * s, 42 * s, 21 * s, 40 * s, '#cbd5e1', '#7c8594', '#4e5663');
-        drawPyramidRoof(x, y - 34 * s, 40 * s, 20 * s, 25 * s, '#0284c7', '#0369a1');
-        // Left TPU Spire
-        drawIsoBox(x - 36 * s, y - 6 * s, 13 * s, 7 * s, 56 * s, '#e2e8f0', '#94a3b8', '#64748b');
-        const orbY = y - 72 * s + Math.sin(world.t * 4) * 3 * s;
-        ctx.fillStyle = '#38bdf8'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 14;
-        ctx.beginPath(); ctx.arc(x - 36 * s, orbY, 6.5 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
-        // Right RAG Golden Observatory
-        drawIsoBox(x + 32 * s, y + 12 * s, 15 * s, 8 * s, 44 * s, '#e2e8f0', '#94a3b8', '#64748b');
-        ctx.fillStyle = '#10b981';
-        ctx.beginPath(); ctx.arc(x + 32 * s, y - 32 * s, 12 * s, Math.PI, 0); ctx.fill();
-        drawBanner(x, y - 58 * s, '#f59e0b', 0.4);
-        drawBanner(x + 32 * s, y - 44 * s, '#34d399', 2.0);
-      } else {
-        // ERA IV: IMPERIAL WONDER VERTEX & SAIF (Gleaming Marble & Gold!)
-        drawIsoBox(x, y + 6 * s, 46 * s, 23 * s, 44 * s, '#f8fafc', '#cbd5e1', '#94a3b8');
-        drawIsoBox(x, y - 38 * s, 30 * s, 15 * s, 24 * s, '#fef3c7', '#eab308', '#a16207');
-        drawPyramidRoof(x, y - 62 * s, 28 * s, 14 * s, 26 * s, '#facc15', '#ca8a04');
-        // 4 Corner Golden Obelisks
-        [[-40, -6], [38, 12], [0, -24]].forEach(([dx, dy], i) => {
-          drawIsoBox(x + dx * s, y + dy * s, 11 * s, 6 * s, 54 * s, '#fef9c3', '#d4af37', '#854d0e');
-          drawBanner(x + dx * s, y + (dy - 54) * s, i === 1 ? '#14b8a6' : '#f59e0b', i);
-        });
-        // Floating Imperial Halo Ring
-        ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
-        ctx.lineWidth = 2.5;
+        const pulse = 1 + Math.sin(world.t * 7) * 0.06;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 16;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
-        ctx.ellipse(x, y - 94 * s + Math.sin(world.t * 3) * 3, 20 * s, 7 * s, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, y + 4, spriteH * 0.56 * pulse, spriteH * 0.2 * pulse, 0, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.restore();
       }
 
-      // Arched Citadel Gate (facing East toward enemy road!)
-      ctx.fillStyle = '#1c1209';
-      ctx.beginPath();
-      ctx.arc(x + 17 * s, y + 10 * s, 7 * s, Math.PI, 0);
-      ctx.lineTo(x + 24 * s, y + 18 * s);
-      ctx.lineTo(x + 10 * s, y + 18 * s);
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.4; ctx.stroke();
+      // Draw Royal Trebuchet slightly behind/below-left of the Castle!
+      const trebImg = artImg('ally_trebuchet');
+      if (trebImg) {
+        const th = spriteH * 0.46;
+        const tw = th * (trebImg.naturalWidth / trebImg.naturalHeight);
+        const recoilX = -world.trebuchetArm * 9;
+        const tx = x - spriteH * 0.36 + recoilX;
+        const ty = y + spriteH * 0.16;
+        ctx.fillStyle = 'rgba(0,0,0,0.42)';
+        ctx.beginPath(); ctx.ellipse(tx, ty + 2, tw * 0.42, tw * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(-world.trebuchetArm * 0.08);
+        ctx.drawImage(trebImg, -tw * 0.5, -th * 0.92, tw, th);
+        ctx.restore();
+      }
 
-      // Flickering Gate Torches
-      [x + 8 * s, x + 26 * s].forEach((tx, i) => {
-        const fl = 4 + Math.sin(world.t * 14 + i * 3) * 1.5;
-        ctx.fillStyle = 'rgba(251, 146, 60, 0.35)';
-        ctx.beginPath(); ctx.arc(tx, y + 6 * s, fl * 2.1, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(tx, y + 6 * s, fl * 0.7, 0, Math.PI * 2); ctx.fill();
-      });
+      // Draw Evolving Castle Sprite!
+      if (img) {
+        const drawH = spriteH;
+        const drawW = drawH * (img.naturalWidth / img.naturalHeight);
+        const eraLift = world.eraBeamT > 0 ? Math.sin(world.eraBeamT * Math.PI) * 5 : 0;
+        ctx.drawImage(img, x - drawW * 0.5, y - drawH * 0.86 - eraLift, drawW, drawH);
+      }
+
+      // Warm torch flicker glow near castle gate
+      const gateX = x + spriteH * 0.15, gateY = y - spriteH * 0.12;
+      const fl = 14 + Math.sin(world.t * 14) * 3;
+      const tGrad = ctx.createRadialGradient(gateX, gateY, 2, gateX, gateY, fl * 1.9);
+      tGrad.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+      tGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = tGrad;
+      ctx.beginPath(); ctx.arc(gateX, gateY, fl * 1.9, 0, Math.PI * 2); ctx.fill();
 
       // Burning Fire on Castle if Walls Damaged!
       if (state.castleFireIntensity > 0) {
-        const spots = [[x - 12 * s, y - 20 * s], [x + 14 * s, y - 14 * s], [x - 26 * s, y - 34 * s]];
+        const spots = [
+          [x - spriteH * 0.14, y - spriteH * 0.38],
+          [x + spriteH * 0.14, y - spriteH * 0.28],
+          [x - spriteH * 0.02, y - spriteH * 0.52]
+        ];
         const count = state.castleFireIntensity > 0.6 ? 3 : state.castleFireIntensity > 0.3 ? 2 : 1;
         for (let i = 0; i < count; i++) {
           const [fx, fy] = spots[i];
-          const flick = Math.sin(world.t * 18 + i * 4) * 3;
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.72)';
-          ctx.beginPath(); ctx.ellipse(fx, fy, 7 * s, (12 + flick) * s, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(251, 191, 36, 0.9)';
-          ctx.beginPath(); ctx.ellipse(fx, fy + 2 * s, 4 * s, (7 + flick * 0.6) * s, 0, 0, Math.PI * 2); ctx.fill();
+          const flick = Math.sin(world.t * 18 + i * 4) * 4;
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.78)';
+          ctx.beginPath(); ctx.ellipse(fx, fy, 9, 15 + flick, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.92)';
+          ctx.beginPath(); ctx.ellipse(fx, fy + 3, 5, 9 + flick * 0.6, 0, 0, Math.PI * 2); ctx.fill();
         }
       }
 
-      // Friendly Garrison Units (Trebuchet, Archers, Paladin, Monk, Repairing Villagers)
-      drawFriendlyUnits(x, y, s);
+      // Royal Mounted Paladin Knight charging down the road on attack!
+      const palImg = artImg('ally_paladin');
+      if (palImg) {
+        const ph = spriteH * 0.44;
+        const pw = ph * (palImg.naturalWidth / palImg.naturalHeight);
+        const chargeArc = Math.sin(world.paladinCharge * Math.PI);
+        const chargeDist = chargeArc * Math.min(world.w * 0.28, 260);
+        const idleBob = Math.sin(world.t * 3.4) * 1.6;
+        const gallopBounce = world.paladinCharge > 0.03 ? Math.abs(Math.sin(world.t * 20)) * -7 : 0;
+        const px = x + spriteH * 0.48 + chargeDist;
+        const py = y + spriteH * 0.12 + idleBob + gallopBounce;
+
+        // Dust puffs under hooves while charging!
+        if (world.paladinCharge > 0.08 && Math.random() < 0.65) {
+          world.particles.push({
+            x: px - pw * 0.22, y: py - 2,
+            vx: -1.4 - Math.random() * 1.5, vy: -0.6 - Math.random() * 0.8,
+            sz: 3 + Math.random() * 3.5, col: 'rgba(226, 204, 158, 0.55)', life: 0.7, dec: 0.04, g: -0.02
+          });
+        }
+
+        ctx.fillStyle = 'rgba(0,0,0,0.44)';
+        ctx.beginPath(); ctx.ellipse(px, y + spriteH * 0.14, pw * 0.36, pw * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(palImg, px - pw * 0.5, py - ph * 0.94, pw, ph);
+      }
 
       // Aegis Shield Dome when blocking!
       if (world.shieldDomeT > 0) {
         const a = Math.min(1, world.shieldDomeT * 1.6);
+        const rad = spriteH * 0.58;
         ctx.save();
         ctx.strokeStyle = `rgba(56, 189, 248, ${a})`;
-        ctx.fillStyle = `rgba(56, 189, 248, ${a * 0.18})`;
-        ctx.lineWidth = 3;
+        ctx.fillStyle = `rgba(56, 189, 248, ${a * 0.22})`;
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
-        ctx.arc(x, y - 10 * s, 68 * s, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.arc(x, y - spriteH * 0.25, rad, Math.PI * 1.05, Math.PI * 1.95);
         ctx.closePath();
         ctx.fill(); ctx.stroke();
         ctx.restore();
@@ -1663,210 +1773,113 @@
 
       // Era Advance Golden Sky Pillar!
       if (world.eraBeamT > 0) {
-        const a = Math.min(0.8, world.eraBeamT);
-        const grad = ctx.createLinearGradient(x, 0, x, y + 20 * s);
-        grad.addColorStop(0, `rgba(254, 240, 138, 0)`);
-        grad.addColorStop(0.5, `rgba(250, 204, 21, ${a * 0.55})`);
-        grad.addColorStop(1, `rgba(254, 240, 138, ${a * 0.15})`);
+        const a = Math.min(0.88, world.eraBeamT);
+        const grad = ctx.createLinearGradient(x, 0, x, y + 24);
+        grad.addColorStop(0, 'rgba(254, 240, 138, 0)');
+        grad.addColorStop(0.5, `rgba(250, 204, 21, ${a * 0.62})`);
+        grad.addColorStop(1, `rgba(254, 240, 138, ${a * 0.12})`);
         ctx.fillStyle = grad;
-        ctx.fillRect(x - 42 * s, 0, 84 * s, y + 20 * s);
+        ctx.fillRect(x - spriteH * 0.36, 0, spriteH * 0.72, y + 24);
       }
 
-      // Castle HP / Wall Integrity Bar above Citadel
+      // Ornate Castle Nameplate + Wall Integrity Bar
       const wall = state.meters.ethics;
-      const bw = 72 * s;
-      ctx.fillStyle = 'rgba(10, 10, 14, 0.78)';
-      ctx.fillRect(x - bw / 2, y - 84 * s, bw, 6);
-      ctx.fillStyle = wall <= 35 ? '#f43f5e' : wall <= 60 ? '#f59e0b' : '#22c55e';
-      ctx.fillRect(x - bw / 2 + 1, y - 84 * s + 1, Math.max(0, (bw - 2) * (wall / 100)), 4);
-    }
-
-    function drawFriendlyUnits(cx, cy, s) {
-      // 1. Friendly Trebuchet behind the Citadel
-      const tx = cx - 44 * s, ty = cy + 28 * s;
-      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3 * s;
-      // Base frame
-      ctx.beginPath(); ctx.moveTo(tx - 12 * s, ty); ctx.lineTo(tx + 12 * s, ty); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(tx - 8 * s, ty); ctx.lineTo(tx, ty - 18 * s); ctx.lineTo(tx + 8 * s, ty); ctx.stroke();
-      // Swinging throwing arm
-      const ang = -2.3 + world.trebuchetArm * 1.9;
-      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.6 * s;
-      ctx.beginPath();
-      ctx.moveTo(tx, ty - 17 * s);
-      ctx.lineTo(tx + Math.cos(ang) * 24 * s, ty - 17 * s + Math.sin(ang) * 24 * s);
-      ctx.stroke();
-
-      // 2. Paladin Guard (charges forward on attack!)
-      const px = cx + (52 + world.paladinCharge * 64) * s;
-      const py = cy + (18 - world.paladinCharge * 8) * s + Math.abs(Math.sin(world.t * 8)) * (world.paladinCharge > 0.05 ? -3 : 0);
-      drawHeroUnit(px, py, s, '#2563eb', '#facc15', 'sword');
-
-      // 3. Archer Squad (2 archers)
-      drawHeroUnit(cx + 42 * s, cy - 6 * s, s * 0.92, '#0284c7', '#fbbf24', 'bow');
-      drawHeroUnit(cx + 50 * s, cy + 4 * s, s * 0.92, '#0284c7', '#fbbf24', 'bow');
-
-      // 4. RAG Monk (emerald robe + golden staff)
-      drawHeroUnit(cx + 32 * s, cy + 32 * s, s * 0.95, '#059669', '#fde047', 'staff');
-
-      // 5. Repairing Villagers with swinging hammers after victory!
-      if (state.repairTimer > 0) {
-        const swing = Math.sin(world.t * 24) * 0.9;
-        [0, 1].forEach(i => {
-          const vx = cx + (12 + i * 18) * s, vy = cy + (26 - i * 4) * s;
-          drawHeroUnit(vx, vy, s * 0.85, '#b45309', '#fde68a', 'hammer', swing);
-        });
-      }
-    }
-
-    function drawHeroUnit(x, y, s, robeCol, accentCol, weapon, swing = 0) {
-      // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.beginPath(); ctx.ellipse(x, y + 3 * s, 7 * s, 3.2 * s, 0, 0, Math.PI * 2); ctx.fill();
-      // Body / Cloak
-      ctx.fillStyle = robeCol;
-      ctx.beginPath();
-      ctx.moveTo(x - 5 * s, y + 2 * s);
-      ctx.lineTo(x + 5 * s, y + 2 * s);
-      ctx.lineTo(x + 3.5 * s, y - 11 * s);
-      ctx.lineTo(x - 3.5 * s, y - 11 * s);
-      ctx.closePath(); ctx.fill();
-      // Head / Helm
-      ctx.fillStyle = '#fde68a';
-      ctx.beginPath(); ctx.arc(x, y - 14 * s, 3.8 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = accentCol;
-      ctx.fillRect(x - 4 * s, y - 17 * s, 8 * s, 2.6 * s);
-
-      // Weapon
-      ctx.save();
-      ctx.translate(x + 4 * s, y - 8 * s);
-      ctx.rotate(swing);
-      if (weapon === 'sword') {
-        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2 * s;
-        ctx.beginPath(); ctx.moveTo(0, 2 * s); ctx.lineTo(8 * s, -9 * s); ctx.stroke();
-        // Shield
-        ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = accentCol; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(-7 * s, 2 * s, 4.5 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      } else if (weapon === 'bow') {
-        ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.8 * s;
-        ctx.beginPath(); ctx.arc(2 * s, 0, 6 * s, -1.1, 1.1); ctx.stroke();
-      } else if (weapon === 'staff') {
-        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2 * s;
-        ctx.beginPath(); ctx.moveTo(1 * s, 9 * s); ctx.lineTo(2 * s, -12 * s); ctx.stroke();
-        ctx.fillStyle = '#34d399';
-        ctx.beginPath(); ctx.arc(2 * s, -13 * s, 3 * s, 0, Math.PI * 2); ctx.fill();
-      } else if (weapon === 'hammer') {
-        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2 * s;
-        ctx.beginPath(); ctx.moveTo(0, 3 * s); ctx.lineTo(7 * s, -6 * s); ctx.stroke();
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(5 * s, -9 * s, 5 * s, 3.5 * s);
-      }
+      const barCol = wall <= 35 ? '#f43f5e' : wall <= 60 ? '#f59e0b' : '#22c55e';
+      const ageTitle = AGES[age - 1] ? AGES[age - 1].badge : 'Cidadela';
+      drawNameplate(x, y - spriteH * 0.88, `🏰 ${ageTitle}`, wall, barCol, 118);
       ctx.restore();
     }
 
     // ENEMY SIEGE UNIT / BOSS (East Side)
     function getEnemyPos() {
-      const p = isoProj(8.3, 4.1);
+      const q = currentQ();
+      const terr = q ? TERR_BY_ID[q.terr] : TERRITORIES[0];
+      const base = arenaToScreen(terr ? terr.ex : 0.80, terr ? terr.ey : 0.56);
       const slide = (world.enemyX - 0.77) * world.w;
-      const lunge = -Math.sin(world.enemyAttackT * Math.PI) * 36;
-      return { x: p.x + slide + world.enemyRecoil + lunge, y: p.y, tw: p.tw };
+      const lunge = -Math.sin(world.enemyAttackT * Math.PI) * 52;
+      const spriteH = Math.max(104, Math.min(world.h * 0.47, 198));
+      const clampedX = Math.max(world.w * 0.70, Math.min(world.w * 0.87, base.x));
+      const clampedY = Math.max(world.h * 0.52, Math.min(world.h * 0.74, base.y));
+      return { x: clampedX + slide + world.enemyRecoil + lunge, y: clampedY, h: spriteH };
     }
 
     function drawEnemyUnit() {
       const q = currentQ();
       if (!q) return;
-      const p = getEnemyPos();
-      const s = Math.max(0.76, p.tw / 74);
-      const x = p.x, y = p.y;
+      const ep = getEnemyPos();
+      const x = ep.x, y = ep.y, spriteH = ep.h;
       const en = q.enemy;
-      const bob = Math.sin(world.t * 3.2) * 2.5 * s;
+      const bossKey = `boss_${q.id}`;
+      const img = artImg(bossKey);
+      const isFloating = en.kind === 'chimera' || en.kind === 'archon';
+      const bob = isFloating
+        ? Math.sin(world.t * 3.1) * 7
+        : Math.sin(world.t * 2.6) * 2.2;
 
       ctx.save();
       if (world.enemyDead) {
-        ctx.globalAlpha = Math.max(0, 1 - world.enemyDeadT * 1.4);
-        ctx.translate(x, y + world.enemyDeadT * 18);
-        ctx.rotate(world.enemyDeadT * 0.65);
+        ctx.globalAlpha = Math.max(0, 1 - world.enemyDeadT * 1.35);
+        ctx.translate(x, y + world.enemyDeadT * 24);
+        ctx.rotate(world.enemyDeadT * 0.52);
         ctx.translate(-x, -y);
       }
 
-      // Ground shadow + Crimson Siege Ring
-      ctx.fillStyle = 'rgba(0,0,0,0.42)';
-      ctx.beginPath(); ctx.ellipse(x, y + 10 * s, 36 * s, 16 * s, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = en.col + '88'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(x, y + 10 * s, 40 * s, 18 * s, 0, 0, Math.PI * 2); ctx.stroke();
+      // Ground ambient shadow + Pulsing Elemental Siege Ring
+      const shGrad = ctx.createRadialGradient(x, y + 6, spriteH * 0.06, x, y + 6, spriteH * 0.46);
+      shGrad.addColorStop(0, 'rgba(5, 4, 3, 0.65)');
+      shGrad.addColorStop(0.65, 'rgba(5, 4, 3, 0.28)');
+      shGrad.addColorStop(1, 'rgba(5, 4, 3, 0)');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 6, spriteH * 0.46, spriteH * 0.17, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-      const flash = world.enemyFlash > 0;
-      const mainCol = flash ? '#ffffff' : en.col;
+      const ringPulse = 1 + Math.sin(world.t * 4.2) * 0.05;
+      ctx.save();
+      ctx.strokeStyle = en.col + 'cc';
+      ctx.shadowColor = en.col;
+      ctx.shadowBlur = 12;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 5, spriteH * 0.42 * ringPulse, spriteH * 0.15 * ringPulse, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
 
-      if (en.kind === 'ram') {
-        // Armored Battering Ram with wheels & iron head
-        drawIsoBox(x, y + 4 * s, 32 * s, 16 * s, 24 * s, flash ? '#fff' : '#78350f', flash ? '#fff' : '#57280a', flash ? '#fff' : '#3b1905');
-        drawPyramidRoof(x, y - 20 * s, 34 * s, 17 * s, 14 * s, flash ? '#fff' : '#991b1b', flash ? '#fff' : '#7f1d1d');
-        // Iron ram tip pointing West
-        ctx.fillStyle = flash ? '#fff' : '#cbd5e1';
-        ctx.beginPath(); ctx.moveTo(x - 42 * s, y - 4 * s); ctx.lineTo(x - 24 * s, y - 10 * s); ctx.lineTo(x - 24 * s, y + 2 * s); ctx.closePath(); ctx.fill();
-        // Wheels
-        [-18, 12].forEach(dx => {
-          ctx.fillStyle = '#29170a'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(x + dx * s, y + 12 * s, 7 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        });
-      } else if (en.kind === 'catapult') {
-        // Enemy Flaming Siege Onager
-        drawIsoBox(x, y + 5 * s, 28 * s, 14 * s, 14 * s, flash ? '#fff' : '#92400e', '#652f09', '#451d05');
-        ctx.strokeStyle = flash ? '#fff' : '#d97706'; ctx.lineWidth = 4 * s;
-        ctx.beginPath(); ctx.moveTo(x + 12 * s, y - 6 * s); ctx.lineTo(x - 16 * s, y - 34 * s); ctx.stroke();
-        // Flaming pot in sling
-        ctx.fillStyle = '#f97316'; ctx.shadowColor = '#f97316'; ctx.shadowBlur = 12;
-        ctx.beginPath(); ctx.arc(x - 16 * s, y - 36 * s, 7.5 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
-      } else if (en.kind === 'golem' || en.kind === 'colossus') {
-        // Towering Stone/Obsidian Siege Titan
-        drawIsoBox(x - 10 * s, y + 8 * s, 9 * s, 5 * s, 22 * s, '#475569', '#334155', '#1e293b');
-        drawIsoBox(x + 10 * s, y + 10 * s, 9 * s, 5 * s, 22 * s, '#475569', '#334155', '#1e293b');
-        drawIsoBox(x, y - 12 * s + bob, 24 * s, 13 * s, 32 * s, flash ? '#fff' : '#64748b', flash ? '#fff' : '#475569', flash ? '#fff' : '#334155');
-        // Glowing core & eyes
-        ctx.fillStyle = mainCol; ctx.shadowColor = en.col; ctx.shadowBlur = 14;
-        ctx.beginPath(); ctx.arc(x - 6 * s, y - 26 * s + bob, 6 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.fillRect(x - 12 * s, y - 42 * s + bob, 14 * s, 4 * s);
-        ctx.shadowBlur = 0;
-      } else {
-        // Chimera / Archon Floating Boss with wings & spectral aura
-        const wingFlap = Math.sin(world.t * 6.5) * 10 * s;
-        ctx.fillStyle = flash ? '#ffffff' : en.col + 'aa';
-        // Left & Right Wings
+      // Draw Painted Boss Sprite!
+      if (img) {
+        const drawH = spriteH;
+        const drawW = drawH * (img.naturalWidth / img.naturalHeight);
+        const dx = x - drawW * 0.5;
+        const dy = y - drawH * 0.90 + bob;
+
+        // Subtle elemental backlight behind boss
+        ctx.save();
+        const aura = ctx.createRadialGradient(x, dy + drawH * 0.48, drawW * 0.08, x, dy + drawH * 0.48, drawW * 0.56);
+        aura.addColorStop(0, en.col + '33');
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.moveTo(x, y - 26 * s + bob);
-        ctx.lineTo(x - 36 * s, y - 48 * s + wingFlap);
-        ctx.lineTo(x - 24 * s, y - 16 * s + bob);
-        ctx.closePath(); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(x, y - 26 * s + bob);
-        ctx.lineTo(x + 36 * s, y - 48 * s + wingFlap);
-        ctx.lineTo(x + 24 * s, y - 16 * s + bob);
-        ctx.closePath(); ctx.fill();
-        // Armored Torso & Crown
-        drawIsoBox(x, y - 8 * s + bob, 18 * s, 10 * s, 34 * s, flash ? '#fff' : '#312e81', flash ? '#fff' : '#1e1b4b', '#0f172a');
-        ctx.fillStyle = mainCol; ctx.shadowColor = en.col; ctx.shadowBlur = 16;
-        ctx.beginPath(); ctx.arc(x, y - 48 * s + bob, 10 * s, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.arc(x, dy + drawH * 0.48, drawW * 0.56, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.drawImage(img, dx, dy, drawW, drawH);
+
+        // Crisp white hit-flash silhouette overlay on impact!
+        if (world.enemyFlash > 0.02) {
+          const whiteMask = getWhiteFlashCanvas(bossKey);
+          if (whiteMask) {
+            ctx.save();
+            ctx.globalAlpha = Math.min(0.88, world.enemyFlash);
+            ctx.drawImage(whiteMask, dx, dy, drawW, drawH);
+            ctx.restore();
+          }
+        }
       }
 
-      // Enemy Banner & Escort Soldiers (2 dark pikemen!)
-      drawBanner(x + 28 * s, y + 6 * s, '#dc2626', 2.2);
+      // Enemy Overhead Ornate Nameplate + HP Bar
       if (!world.enemyDead) {
-        drawHeroUnit(x - 34 * s, y + 18 * s, s * 0.85, '#7f1d1d', '#f87171', 'sword');
-        drawHeroUnit(x - 24 * s, y - 10 * s, s * 0.82, '#7f1d1d', '#f87171', 'sword');
-      }
-
-      // Enemy Overhead HP Bar
-      if (!world.enemyDead) {
-        const bw = 74 * s;
-        ctx.fillStyle = 'rgba(10, 10, 14, 0.82)';
-        ctx.fillRect(x - bw / 2, y - 72 * s, bw, 7);
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(x - bw / 2 + 1, y - 72 * s + 1, Math.max(0, (bw - 2) * (state.enemyHp / 100)), 5);
-        ctx.font = 'bold 12px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#fef3c7';
-        ctx.fillText(en.name, x, y - 78 * s);
+        drawNameplate(x, y - spriteH * 0.94, en.name, state.enemyHp, '#ef4444', 132);
       }
       ctx.restore();
     }
@@ -1880,7 +1893,7 @@
         const sp = (0.4 + Math.random() * 0.9) * speed;
         world.particles.push({
           x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
-          sz: 2.5 + Math.random() * 4.5, col, life: 1, dec: 0.02 + Math.random() * 0.02, g: gravity
+          sz: 2.5 + Math.random() * 4.8, col, life: 1, dec: 0.02 + Math.random() * 0.02, g: gravity
         });
       }
     }
@@ -1892,29 +1905,35 @@
     function launchPlayerAttack(weapon, isCrit, ptsText) {
       const cp = getCitadelPos();
       const ep = getEnemyPos();
+      const targetX = ep.x;
+      const targetY = ep.y - ep.h * 0.45;
+      const trebX = cp.x - cp.h * 0.34;
+      const trebY = cp.y - cp.h * 0.18;
+
       world.castleAttackT = 1;
       world.paladinCharge = 1;
 
       if (weapon === 'trebuchet' || isCrit) {
         sfxTrebuchetBoom();
         world.trebuchetArm = 1;
+        addBurst(trebX + 12, trebY - 12, '#fbbf24', 14, 3.2, 0.06);
         const count = isCrit ? 2 : 1;
         for (let i = 0; i < count; i++) {
           world.projectiles.push({
             kind: 'boulder',
-            sx: cp.x - 40, sy: cp.y - 12,
-            tx: ep.x + (i ? -16 : 6), ty: ep.y - 16,
-            p: -i * 0.14, speed: 0.032, arc: 125, col: isCrit ? '#fbbf24' : '#f97316',
+            sx: trebX + 10, sy: trebY - 14,
+            tx: targetX + (i ? -20 : 8), ty: targetY,
+            p: -i * 0.14, speed: 0.032, arc: 130, col: isCrit ? '#fbbf24' : '#f97316',
             onHit: () => {
-              world.shake = isCrit ? 15 : 10;
+              world.shake = isCrit ? 16 : 11;
               world.enemyFlash = 1;
-              world.enemyRecoil = 16;
+              world.enemyRecoil = 18;
               world.flashAlpha = isCrit ? 0.34 : 0.2;
               world.flashCol = '#fbbf24';
-              world.waves.push({ x: ep.x, y: ep.y - 10, r: 8, maxR: isCrit ? 115 : 82, col: '#fbbf24', a: 1 });
-              addBurst(ep.x, ep.y - 14, '#f97316', isCrit ? 42 : 28, 6.2, 0.16);
-              addBurst(ep.x, ep.y - 14, '#fde047', 18, 4.5, 0.1);
-              addFloatText(ep.x, ep.y - 54, isCrit ? `💥 CRÍTICO ${ptsText}` : ptsText, '#fde047');
+              world.waves.push({ x: targetX, y: targetY + 12, r: 10, maxR: isCrit ? 130 : 94, col: '#fbbf24', a: 1 });
+              addBurst(targetX, targetY, '#f97316', isCrit ? 48 : 32, 6.5, 0.16);
+              addBurst(targetX, targetY, '#fde047', 22, 4.8, 0.1);
+              addFloatText(targetX, targetY - 46, isCrit ? `💥 CRÍTICO ${ptsText}` : ptsText, '#fde047');
             }
           });
         }
@@ -1922,18 +1941,18 @@
 
       if (weapon === 'arrows' || isCrit) {
         sfxArrowVolley();
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 10; i++) {
           world.projectiles.push({
             kind: 'arrow',
-            sx: cp.x + 36, sy: cp.y - 14 + (Math.random() - 0.5) * 16,
-            tx: ep.x + (Math.random() - 0.5) * 34, ty: ep.y - 18 + (Math.random() - 0.5) * 20,
-            p: -i * 0.06, speed: 0.055, arc: 62 + Math.random() * 25, col: '#fef08a',
-            onHit: i === 4 ? () => {
-              world.shake = Math.max(world.shake, 7);
+            sx: cp.x + cp.h * 0.22, sy: cp.y - cp.h * 0.36 + (Math.random() - 0.5) * 24,
+            tx: targetX + (Math.random() - 0.5) * 44, ty: targetY + (Math.random() - 0.5) * 32,
+            p: -i * 0.055, speed: 0.055, arc: 68 + Math.random() * 28, col: '#fef08a',
+            onHit: i === 5 ? () => {
+              world.shake = Math.max(world.shake, 8);
               world.enemyFlash = 1;
-              world.enemyRecoil = 11;
-              addBurst(ep.x, ep.y - 14, '#fbbf24', 22, 4.8, 0.13);
-              if (!isCrit) addFloatText(ep.x, ep.y - 52, ptsText, '#fde047');
+              world.enemyRecoil = 13;
+              addBurst(targetX, targetY, '#fbbf24', 26, 5.2, 0.13);
+              if (!isCrit) addFloatText(targetX, targetY - 44, ptsText, '#fde047');
             } : null
           });
         }
@@ -1941,82 +1960,99 @@
 
       if (weapon === 'lightning') {
         sfxLightning();
-        world.bolts.push({ sx: cp.x - 24, sy: cp.y - 55, tx: ep.x, ty: ep.y - 20, life: 1, col: '#38bdf8' });
-        world.bolts.push({ sx: cp.x + 12, sy: cp.y - 42, tx: ep.x + 10, ty: ep.y - 10, life: 0.85, col: '#e0f2fe' });
-        world.shake = 10;
+        world.bolts.push({ sx: cp.x, sy: cp.y - cp.h * 0.65, tx: targetX, ty: targetY, life: 1, col: '#38bdf8' });
+        world.bolts.push({ sx: cp.x + 18, sy: cp.y - cp.h * 0.5, tx: targetX + 12, ty: targetY + 8, life: 0.88, col: '#e0f2fe' });
+        world.shake = 11;
         world.enemyFlash = 1;
-        world.enemyRecoil = 14;
-        world.waves.push({ x: ep.x, y: ep.y - 16, r: 8, maxR: 92, col: '#38bdf8', a: 1 });
-        addBurst(ep.x, ep.y - 16, '#38bdf8', 32, 5.5, 0.08);
-        if (!isCrit) addFloatText(ep.x, ep.y - 54, `⚡ ${ptsText}`, '#7dd3fc');
+        world.enemyRecoil = 16;
+        world.waves.push({ x: targetX, y: targetY, r: 10, maxR: 108, col: '#38bdf8', a: 1 });
+        addBurst(targetX, targetY, '#38bdf8', 36, 5.8, 0.08);
+        if (!isCrit) addFloatText(targetX, targetY - 48, `⚡ ${ptsText}`, '#7dd3fc');
       }
 
       if (weapon === 'monk') {
         sfxMonkChime();
         for (let i = 0; i < 3; i++) {
-          world.waves.push({ x: ep.x, y: ep.y - 10, r: 10 + i * 16, maxR: 110 + i * 14, col: i === 1 ? '#fde047' : '#34d399', a: 1 });
+          world.waves.push({ x: targetX, y: targetY + 8, r: 12 + i * 18, maxR: 122 + i * 16, col: i === 1 ? '#fde047' : '#34d399', a: 1 });
         }
         world.enemyFlash = 1;
-        world.enemyRecoil = 9;
-        addBurst(ep.x, ep.y - 16, '#34d399', 28, 4.4, -0.04);
-        if (!isCrit) addFloatText(ep.x, ep.y - 54, `✨ EMBASADO! ${ptsText}`, '#6ee7b7');
+        world.enemyRecoil = 11;
+        addBurst(targetX, targetY, '#34d399', 32, 4.8, -0.04);
+        if (!isCrit) addFloatText(targetX, targetY - 48, `✨ EMBASADO! ${ptsText}`, '#6ee7b7');
       }
 
-      // Repair hammers if castle was damaged!
+      // Repair if castle was damaged!
       if (state.castleFireIntensity > 0) {
         state.castleFireIntensity = Math.max(0, state.castleFireIntensity - 0.45);
         state.repairTimer = 1.6;
         setTimeout(() => sfxHammerRepair(), 320);
-        addFloatText(cp.x, cp.y - 48, '🔨 MURALHA REPARADA!', '#86efac');
+        addBurst(cp.x, cp.y - cp.h * 0.35, '#86efac', 18, 3.6, -0.04);
+        addFloatText(cp.x, cp.y - cp.h * 0.65, '🔨 MURALHA REPARADA!', '#86efac');
       }
     }
 
     function launchEnemyAttack(shielded, isOverclockFail) {
       const cp = getCitadelPos();
       const ep = getEnemyPos();
+      const sx = ep.x - ep.h * 0.22;
+      const sy = ep.y - ep.h * 0.44;
+      const tx = cp.x + cp.h * 0.14;
+      const ty = cp.y - cp.h * 0.36;
       world.enemyAttackT = 1;
 
       world.projectiles.push({
         kind: 'boulder',
-        sx: ep.x - 16, sy: ep.y - 24,
-        tx: cp.x + 12, ty: cp.y - 14,
-        p: 0, speed: 0.042, arc: 95, col: '#f43f5e',
+        sx, sy, tx, ty,
+        p: 0, speed: 0.042, arc: 100, col: '#f43f5e',
         onHit: () => {
           if (shielded) {
             sfxShieldParry();
             world.shieldDomeT = 1.1;
-            world.waves.push({ x: cp.x + 14, y: cp.y - 12, r: 12, maxR: 86, col: '#38bdf8', a: 1 });
-            addBurst(cp.x + 20, cp.y - 16, '#38bdf8', 26, 5.2, 0.1);
-            addFloatText(cp.x + 10, cp.y - 62, '🛡️ ESCUDO AEGIS BLOQUEOU!', '#7dd3fc');
+            world.waves.push({ x: tx, y: ty, r: 14, maxR: 98, col: '#38bdf8', a: 1 });
+            addBurst(tx + 8, ty, '#38bdf8', 30, 5.4, 0.1);
+            addFloatText(cp.x + 10, cp.y - cp.h * 0.72, '🛡️ ESCUDO AEGIS BLOQUEOU!', '#7dd3fc');
           } else {
             sfxWallImpact();
-            world.shake = isOverclockFail ? 16 : 11;
+            world.shake = isOverclockFail ? 17 : 12;
             world.flashAlpha = 0.28;
             world.flashCol = '#e11d48';
             state.castleFireIntensity = Math.min(1, state.castleFireIntensity + (isOverclockFail ? 0.65 : 0.42));
-            world.waves.push({ x: cp.x + 10, y: cp.y - 12, r: 8, maxR: 88, col: '#f43f5e', a: 1 });
-            addBurst(cp.x + 12, cp.y - 14, '#ef4444', 30, 5.5, 0.14);
-            addBurst(cp.x + 12, cp.y - 14, '#78716c', 18, 4.2, 0.18);
-            addFloatText(cp.x + 10, cp.y - 62, isOverclockFail ? '🔥 MURALHA ROMPIDA (-2 ♥)' : '💥 IMPACTO NA MURALHA!', '#fda4af');
+            world.waves.push({ x: tx, y: ty, r: 10, maxR: 96, col: '#f43f5e', a: 1 });
+            addBurst(tx, ty, '#ef4444', 34, 5.8, 0.14);
+            addBurst(tx, ty, '#78716c', 20, 4.4, 0.18);
+            addFloatText(cp.x + 10, cp.y - cp.h * 0.72, isOverclockFail ? '🔥 MURALHA ROMPIDA (-2 ♥)' : '💥 IMPACTO NA MURALHA!', '#fda4af');
           }
         }
       });
     }
 
     // =========================================================================
-    // 6. MAIN 60 FPS RENDER LOOP (ISOMETRIC WORLD + MINIMAP)
+    // 6. MAIN 60 FPS RENDER LOOP (2.5D PAINTERLY WORLD + ARCHIPELAGO MINIMAP)
     // =========================================================================
     function renderWorld() {
       world.t += 0.016;
       const w = world.w, h = world.h;
 
+      // Track territory arena crossfade
+      const qCur = currentQ();
+      const terrCur = qCur ? TERR_BY_ID[qCur.terr] : TERRITORIES[0];
+      const desiredArena = `arena_${terrCur ? terrCur.id : 'fundamentos'}`;
+      if (desiredArena !== world.curArenaKey) {
+        world.prevArenaKey = world.curArenaKey;
+        world.curArenaKey = desiredArena;
+        world.arenaFade = 0;
+      }
+      if (world.arenaFade < 1) {
+        world.arenaFade = Math.min(1, world.arenaFade + 0.04);
+      }
+
       // Update motion states
       if (world.enemyX > 0.77) world.enemyX = Math.max(0.77, world.enemyX - 0.012);
       world.enemyRecoil *= 0.82;
-      world.enemyFlash = Math.max(0, world.enemyFlash - 0.08);
+      world.enemyFlash = Math.max(0, world.enemyFlash - 0.075);
       world.enemyAttackT = Math.max(0, world.enemyAttackT - 0.04);
       world.castleAttackT = Math.max(0, world.castleAttackT - 0.04);
-      world.paladinCharge = Math.max(0, world.paladinCharge - 0.025);
+      world.paladinCharge = Math.max(0, world.paladinCharge - 0.022);
       world.trebuchetArm = Math.max(0, world.trebuchetArm - 0.035);
       world.shieldDomeT = Math.max(0, world.shieldDomeT - 0.022);
       world.eraBeamT = Math.max(0, world.eraBeamT - 0.014);
@@ -2030,73 +2066,36 @@
         ctx.translate((Math.random() - 0.5) * world.shake, (Math.random() - 0.5) * world.shake);
       }
 
-      // 1. Deep Isometric Ocean Background + Animated Shimmer Waves
-      const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#0d2538');
-      bg.addColorStop(0.55, '#11344d');
-      bg.addColorStop(1, '#0a1f30');
-      ctx.fillStyle = bg;
+      // 1. Hand-Painted 2.5D Territory Battlefield Arena (with smooth crossfade!)
+      ctx.fillStyle = '#0c1822';
+      ctx.fillRect(0, 0, w, h);
+      if (world.arenaFade < 1 && world.prevArenaKey) {
+        drawCoverImage(ctx, artImg(world.prevArenaKey), w, h, 1);
+      }
+      drawCoverImage(ctx, artImg(world.curArenaKey), w, h, world.arenaFade);
+
+      // Subtle atmospheric golden-dark edge vignette so characters & HUD pop!
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.52, Math.min(w, h) * 0.28, w * 0.5, h * 0.52, Math.max(w, h) * 0.72);
+      vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      vig.addColorStop(1, 'rgba(7, 6, 5, 0.44)');
+      ctx.fillStyle = vig;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
-      ctx.lineWidth = 1.4;
-      for (let i = 0; i < 16; i++) {
-        const wy = ((i * 39 + world.t * 10) % (h + 40)) - 20;
-        const wx = ((i * 173) % w) + Math.sin(world.t * 1.4 + i) * 18;
-        ctx.beginPath(); ctx.moveTo(wx - 22, wy); ctx.quadraticCurveTo(wx, wy - 4, wx + 22, wy); ctx.stroke();
-      }
-
-      // 2. Isometric 12x8 Island Tiles (Sand shore + Lush AoE Grass + Cobblestone Siege Road!)
-      for (let gy = 0; gy < 8; gy++) {
-        for (let gx = 0; gx < 12; gx++) {
-          const p = isoProj(gx, gy);
-          const edge = gx === 0 || gx === 11 || gy === 0 || gy === 7;
-          const road = gy === 4 && gx >= 2 && gx <= 9;
-          const checker = (gx + gy) % 2 === 0;
-          let fill = edge
-            ? (checker ? '#c2a66b' : '#b89b60')
-            : road
-            ? (checker ? '#8f8572' : '#837968')
-            : (checker ? '#3a6e38' : '#336332');
-
-          // Island edge depth skirt
-          if (gx === 11 || gy === 7) {
-            ctx.fillStyle = '#5c4930';
-            ctx.beginPath();
-            ctx.moveTo(p.x - p.tw * 0.5, p.y);
-            ctx.lineTo(p.x, p.y + p.th * 0.5);
-            ctx.lineTo(p.x + p.tw * 0.5, p.y);
-            ctx.lineTo(p.x + p.tw * 0.5, p.y + 10);
-            ctx.lineTo(p.x, p.y + p.th * 0.5 + 10);
-            ctx.lineTo(p.x - p.tw * 0.5, p.y + 10);
-            ctx.closePath(); ctx.fill();
-          }
-          drawDiamond(p.x, p.y, p.tw + 0.6, p.th + 0.6, fill, 'rgba(0,0,0,0.08)');
-        }
-      }
-
-      // 3. Back Trees & Resource Veins
-      world.trees.filter(tr => tr.gy < 4).forEach(tr => drawTree(tr.gx, tr.gy, tr.sz));
-      drawResourceNodes();
-
-      // 4. Player Citadel (West) & Enemy Siege Force (East)
+      // 2. Player Citadel (West) & Enemy Siege Force (East)
       drawCitadel();
       drawEnemyUnit();
 
-      // 5. Foreground Trees
-      world.trees.filter(tr => tr.gy >= 4).forEach(tr => drawTree(tr.gx, tr.gy, tr.sz));
-
-      // 6. Smoke particles if castle is burning
-      if (state.castleFireIntensity > 0.1 && Math.random() < 0.35) {
+      // 3. Smoke particles if castle is burning
+      if (state.castleFireIntensity > 0.1 && Math.random() < 0.4) {
         const cp = getCitadelPos();
         world.particles.push({
-          x: cp.x + (Math.random() - 0.5) * 32, y: cp.y - 24,
+          x: cp.x + (Math.random() - 0.5) * 44, y: cp.y - cp.h * 0.45,
           vx: 0.4 + Math.random() * 0.6, vy: -1.1 - Math.random() * 0.8,
-          sz: 5 + Math.random() * 5, col: 'rgba(80,75,70,0.55)', life: 1, dec: 0.018, g: -0.01
+          sz: 5 + Math.random() * 6, col: 'rgba(55,50,46,0.58)', life: 1, dec: 0.016, g: -0.01
         });
       }
 
-      // 7. Projectiles (Arrows & Parabolic Boulders!)
+      // 4. Projectiles (Arrows & Parabolic Flaming Boulders!)
       for (let i = world.projectiles.length - 1; i >= 0; i--) {
         const pr = world.projectiles[i];
         pr.p += pr.speed;
@@ -2109,53 +2108,69 @@
         const t = pr.p;
         const x = pr.sx + (pr.tx - pr.sx) * t;
         const y = pr.sy + (pr.ty - pr.sy) * t - Math.sin(t * Math.PI) * pr.arc;
-        const prevT = Math.max(0, t - 0.05);
+        const prevT = Math.max(0, t - 0.055);
         const px = pr.sx + (pr.tx - pr.sx) * prevT;
         const py = pr.sy + (pr.ty - pr.sy) * prevT - Math.sin(prevT * Math.PI) * pr.arc;
 
         if (pr.kind === 'arrow') {
-          ctx.strokeStyle = pr.col; ctx.lineWidth = 2;
+          ctx.save();
+          ctx.strokeStyle = pr.col;
+          ctx.shadowColor = '#fbbf24';
+          ctx.shadowBlur = 6;
+          ctx.lineWidth = 2.4;
           ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+          ctx.restore();
         } else {
-          // Flaming Trebuchet Boulder + Fire Trail
-          ctx.fillStyle = 'rgba(249,115,22,0.45)';
-          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = pr.col; ctx.shadowColor = pr.col; ctx.shadowBlur = 12;
-          ctx.beginPath(); ctx.arc(x, y, 7.5, 0, Math.PI * 2); ctx.fill();
-          ctx.shadowBlur = 0;
+          // Flaming Trebuchet Boulder + Ember Trail
+          if (Math.random() < 0.7) {
+            world.particles.push({
+              x: px, y: py,
+              vx: (Math.random() - 0.5) * 0.8, vy: -0.4 - Math.random() * 0.6,
+              sz: 3 + Math.random() * 3, col: '#fb923c', life: 0.65, dec: 0.04, g: 0.02
+            });
+          }
+          ctx.save();
+          ctx.fillStyle = 'rgba(249,115,22,0.5)';
+          ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pr.col; ctx.shadowColor = pr.col; ctx.shadowBlur = 16;
+          ctx.beginPath(); ctx.arc(x, y, 8.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
         }
       }
 
-      // 8. Lightning Bolts
+      // 5. Lightning Bolts
       for (let i = world.bolts.length - 1; i >= 0; i--) {
         const b = world.bolts[i];
-        b.life -= 0.065;
+        b.life -= 0.06;
         if (b.life <= 0) { world.bolts.splice(i, 1); continue; }
         ctx.save();
         ctx.strokeStyle = b.col; ctx.globalAlpha = b.life;
-        ctx.lineWidth = 3.5; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 16;
+        ctx.lineWidth = 4; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 20;
         ctx.beginPath(); ctx.moveTo(b.sx, b.sy);
-        for (let k = 1; k < 7; k++) {
-          const f = k / 7;
-          ctx.lineTo(b.sx + (b.tx - b.sx) * f + (Math.random() - 0.5) * 26, b.sy + (b.ty - b.sy) * f + (Math.random() - 0.5) * 24);
+        for (let k = 1; k < 8; k++) {
+          const f = k / 8;
+          ctx.lineTo(b.sx + (b.tx - b.sx) * f + (Math.random() - 0.5) * 30, b.sy + (b.ty - b.sy) * f + (Math.random() - 0.5) * 26);
         }
         ctx.lineTo(b.tx, b.ty); ctx.stroke();
         ctx.restore();
       }
 
-      // 9. Shockwave Rings
+      // 6. Shockwave Rings
       for (let i = world.waves.length - 1; i >= 0; i--) {
         const wv = world.waves[i];
         wv.r += (wv.maxR - wv.r) * 0.14;
-        wv.a -= 0.035;
+        wv.a -= 0.032;
         if (wv.a <= 0) { world.waves.splice(i, 1); continue; }
         ctx.save();
-        ctx.strokeStyle = wv.col; ctx.globalAlpha = wv.a; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(wv.x, wv.y, wv.r, wv.r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = wv.col; ctx.globalAlpha = wv.a; ctx.lineWidth = 3.2;
+        ctx.shadowColor = wv.col; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.ellipse(wv.x, wv.y, wv.r, wv.r * 0.48, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
 
-      // 10. Particles
+      // 7. Combat Particles
       for (let i = world.particles.length - 1; i >= 0; i--) {
         const pt = world.particles[i];
         pt.x += pt.vx; pt.y += pt.vy; pt.vy += pt.g; pt.life -= pt.dec;
@@ -2167,31 +2182,38 @@
         ctx.restore();
       }
 
-      // 11. Drifting Soft Cloud Shadows
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
-      world.clouds.forEach(cl => {
-        cl.x = (cl.x + cl.s * 0.04) % 1.25;
-        const cx = (cl.x - 0.12) * w, cy = cl.y * h;
-        ctx.beginPath(); ctx.ellipse(cx, cy, cl.r, cl.r * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+      // 8. Atmospheric Floating Sun-Motes & Biome Embers
+      const moteCol = terrCur ? terrCur.col : '#fbbf24';
+      world.motes.forEach((m, idx) => {
+        m.x = (m.x + m.vx * 0.016 + 1) % 1;
+        m.y = (m.y + m.vy * 0.016 + 1) % 1;
+        const mx = m.x * w;
+        const my = m.y * h + Math.sin(world.t * 1.8 + m.phase) * 6;
+        const a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(world.t * 2.4 + m.phase));
+        ctx.fillStyle = idx % 2 === 0 ? `rgba(254, 240, 138, ${a})` : moteCol;
+        ctx.globalAlpha = idx % 2 === 0 ? 1 : a * 0.75;
+        ctx.beginPath(); ctx.arc(mx, my, m.sz, 0, Math.PI * 2); ctx.fill();
       });
+      ctx.globalAlpha = 1;
 
-      // 12. Floating Combat Callout Numbers
+      // 9. Floating Combat Callout Numbers
       for (let i = world.floatTexts.length - 1; i >= 0; i--) {
         const ft = world.floatTexts[i];
-        ft.y -= 0.9; ft.life -= 0.015;
+        ft.y -= 0.95; ft.life -= 0.015;
         if (ft.life <= 0) { world.floatTexts.splice(i, 1); continue; }
         ctx.save();
         ctx.globalAlpha = Math.min(1, ft.life * 1.4);
-        ctx.font = '900 14px system-ui, sans-serif';
+        ctx.font = '900 15px system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#000000';
-        ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+        ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(ft.text, ft.x, ft.y);
         ctx.fillStyle = ft.col;
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       }
 
-      // 13. Impact Flash Overlay
+      // 10. Impact Flash Overlay
       if (world.flashAlpha > 0.01) {
         ctx.fillStyle = world.flashCol;
         ctx.globalAlpha = world.flashAlpha;
@@ -2213,16 +2235,20 @@
       if (mw < 20 || mh < 20) return;
 
       mctx.clearRect(0, 0, mw, mh);
-      // Dark tactical ocean + diamond frame
-      mctx.fillStyle = '#091824'; mctx.fillRect(0, 0, mw, mh);
-      mctx.strokeStyle = 'rgba(212, 175, 55, 0.22)'; mctx.lineWidth = 1;
-      mctx.beginPath();
-      mctx.moveTo(mw * 0.5, 6); mctx.lineTo(mw - 8, mh * 0.5);
-      mctx.lineTo(mw * 0.5, mh - 6); mctx.lineTo(8, mh * 0.5);
-      mctx.closePath(); mctx.fillStyle = '#122922'; mctx.fill(); mctx.stroke();
+      const mapImg = artImg('archipelago_map');
+      if (mapImg) {
+        drawCoverImage(mctx, mapImg, mw, mh, 0.94);
+        // Subtle antique shadow frame
+        mctx.fillStyle = 'rgba(8, 12, 18, 0.22)';
+        mctx.fillRect(0, 0, mw, mh);
+      } else {
+        mctx.fillStyle = '#091824';
+        mctx.fillRect(0, 0, mw, mh);
+      }
 
-      // Trade route lines
-      mctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+      // Golden dotted sea campaign route
+      mctx.strokeStyle = 'rgba(254, 240, 138, 0.58)';
+      mctx.lineWidth = 1.4;
       mctx.setLineDash([3, 3]);
       mctx.beginPath();
       TERRITORIES.forEach((t, i) => {
@@ -2240,21 +2266,28 @@
         const conquered = state.conqueredTerrs.has(t.id);
         const active = t.id === activeTerr;
 
-        // Fog of war shroud for untouched islands
         if (!conquered && !active) {
-          mctx.fillStyle = 'rgba(6, 10, 14, 0.72)';
-          mctx.beginPath(); mctx.arc(tx, ty, 13, 0, Math.PI * 2); mctx.fill();
+          mctx.fillStyle = 'rgba(8, 12, 18, 0.52)';
+          mctx.beginPath(); mctx.arc(tx, ty, 11, 0, Math.PI * 2); mctx.fill();
         }
         if (active) {
-          const pulse = 9 + Math.sin(world.t * 6) * 3.5;
-          mctx.strokeStyle = '#ef4444'; mctx.lineWidth = 1.8;
+          const pulse = 8 + Math.sin(world.t * 6) * 3.5;
+          mctx.strokeStyle = '#ef4444';
+          mctx.lineWidth = 2.2;
           mctx.beginPath(); mctx.arc(tx, ty, pulse, 0, Math.PI * 2); mctx.stroke();
         }
-        mctx.fillStyle = conquered ? '#22c55e' : active ? '#fbbf24' : '#475569';
-        mctx.beginPath(); mctx.arc(tx, ty, active ? 5.5 : 4.5, 0, Math.PI * 2); mctx.fill();
+        // Dark ring behind pin for crisp legibility over painted islands
+        mctx.fillStyle = 'rgba(10, 8, 6, 0.88)';
+        mctx.beginPath(); mctx.arc(tx, ty, active ? 7.2 : 6, 0, Math.PI * 2); mctx.fill();
+        mctx.fillStyle = conquered ? '#22c55e' : active ? '#fbbf24' : '#64748b';
+        mctx.beginPath(); mctx.arc(tx, ty, active ? 5.2 : 4.2, 0, Math.PI * 2); mctx.fill();
+
         mctx.font = 'bold 10px monospace';
         mctx.textAlign = 'center';
-        mctx.fillStyle = conquered || active ? '#fef3c7' : '#94a3b8';
+        mctx.strokeStyle = 'rgba(0,0,0,0.9)';
+        mctx.lineWidth = 2.5;
+        mctx.strokeText(String(t.num), tx, ty - 8);
+        mctx.fillStyle = conquered || active ? '#fef3c7' : '#cbd5e1';
         mctx.fillText(String(t.num), tx, ty - 8);
       });
     }
@@ -2342,6 +2375,11 @@
       const lessonIdx = Math.max(0, Math.min(state.briefingLessonIdx, lessons.length - 1));
       const lesson = lessons[lessonIdx] || lessons[0];
 
+      const heroBanner = document.getElementById('brief-hero-banner');
+      if (heroBanner) {
+        const arenaUrl = artDataUrl('arena_' + terrId);
+        if (arenaUrl) heroBanner.style.backgroundImage = `url("${arenaUrl}")`;
+      }
       document.getElementById('brief-island-badge').textContent =
         `🗺️ ILHA 0${terr.num} · ${terr.name.toUpperCase()}`;
       document.getElementById('brief-section-badge').textContent = brief.sectionBadge;
@@ -2612,6 +2650,8 @@
       const won = score1000 >= 700;
 
       sfxEraAdvance();
+      const sumCastle = document.getElementById('sum-castle-img');
+      if (sumCastle) sumCastle.src = artDataUrl('castle_era' + state.age);
       document.getElementById('sum-badge').textContent = won
         ? `🏆 VITÓRIA IMPERIAL · ${AGES[state.age - 1].name.toUpperCase()}`
         : '⚔️ CERCO ENCERRADO · REFORCE A GUARNIÇÃO';
@@ -2634,11 +2674,18 @@
 
       document.getElementById('sum-review').innerHTML = state.answers.map((a, i) => {
         const q = Q_BY_ID[a.id];
+        const bossSrc = artDataUrl('boss_' + q.id);
+        const arenaSrc = artDataUrl('arena_' + q.terr);
         return `
-          <div class="rts-scroll-box rounded px-2.5 py-1.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1}:</span>
-              <span class="text-[#f3e8d2] ml-1">${q.relic}</span>
+          <div class="rts-scroll-box rounded px-2 py-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="relic-thumb-stage h-9 w-9 shrink-0 rounded border border-[#7f6230] flex items-center justify-center p-0.5" style="background-image:url('${arenaSrc}')">
+                <img src="${bossSrc}" alt="${q.enemy.name}" class="relative z-10 max-h-full max-w-full object-contain drop-shadow" />
+              </div>
+              <div class="min-w-0">
+                <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1}:</span>
+                <span class="text-[#f3e8d2] ml-1">${q.relic}</span>
+              </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button data-voice="${q.audioId}" data-vtitle="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-[#86efac]" title="Ouvir Mestre Orion">🎙️</button>
@@ -2740,7 +2787,7 @@
       const ht = document.getElementById('hint-text');
       if (state.usedHint) {
         hb.classList.remove('hidden');
-        if (ht) ht.textContent = `🧙‍♂️ Conselho do Mestre: ${q.hint}`;
+        if (ht) ht.textContent = `Conselho do Mestre: ${q.hint}`;
       } else {
         hb.classList.add('hidden');
       }
@@ -2809,7 +2856,22 @@
         btnFire.disabled = !state.selected;
       }
 
-      // Right Enemy & Relic Panel
+      // Right Epic Boss Portrait Card & Relic Panel
+      const bossStage = document.getElementById('boss-card-stage');
+      if (bossStage) {
+        const arenaUrl = artDataUrl('arena_' + q.terr);
+        if (arenaUrl) bossStage.style.backgroundImage = `url("${arenaUrl}")`;
+        bossStage.style.borderColor = q.enemy.col + 'cc';
+      }
+      const bossImgEl = document.getElementById('boss-card-img');
+      if (bossImgEl) {
+        const bossUrl = artDataUrl('boss_' + q.id);
+        if (bossUrl && bossImgEl.src !== bossUrl) bossImgEl.src = bossUrl;
+        bossImgEl.alt = q.enemy.name;
+        bossImgEl.style.setProperty('--boss-glow', q.enemy.col + '88');
+        if (state.enemyHp <= 0) bossImgEl.classList.add('boss-defeated');
+        else bossImgEl.classList.remove('boss-defeated');
+      }
       document.getElementById('enemy-name').textContent = q.enemy.name;
       document.getElementById('enemy-role').textContent = q.enemy.role;
       document.getElementById('garrison-pills').innerHTML =
@@ -2835,18 +2897,38 @@
       document.getElementById('codex-list').innerHTML = QUESTIONS.map((q, idx) => {
         const unlocked = state.unlockedRelics.has(q.id);
         const t = TERR_BY_ID[q.terr];
+        const arenaUrl = artDataUrl('arena_' + q.terr);
+        const bossUrl = artDataUrl('boss_' + q.id);
         return `
-          <div class="rts-scroll-box rounded p-2.5 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold gold-text">0${t.num} · ${q.enemy.name}</span>
-              <div class="flex items-center gap-1 shrink-0">
-                <button data-codex-voice="${q.audioId}" data-codex-title="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>
-                ${unlocked
-                  ? `<button data-codex-chime="${q.sig}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#fde047]" title="Ouvir assinatura sonora da Relíquia">🔔 Som</button>`
-                  : `<span class="text-[#94a3b8]">🔒</span>`}
+          <div class="relic-collector-card ${unlocked ? 'unlocked' : ''} rounded-md flex items-stretch gap-2.5 p-2">
+            <!-- Illustrated Bestiary Boss Portrait -->
+            <div class="relic-thumb-stage w-[78px] shrink-0 rounded border ${unlocked ? 'border-[#e2b659]' : 'border-[#4a3a22]'} flex items-center justify-center p-1" style="background-image:url('${arenaUrl}')">
+              <img src="${bossUrl}" alt="${q.enemy.name}" class="relative z-10 max-h-[70px] max-w-[70px] object-contain ${unlocked ? 'epic-boss-sprite' : 'relic-silhouette'}" style="--boss-glow:${q.enemy.col}88" />
+              ${unlocked
+                ? `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#0c261a]/90 border border-[#34d399]/70 text-[10px] font-bold text-[#6ee7b7]">✓</span>`
+                : `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#14100b]/90 border border-[#7c5f2d] text-[10px]">🔒</span>`}
+            </div>
+            <!-- Relic Knowledge Plaque -->
+            <div class="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
+              <div>
+                <div class="flex items-start justify-between gap-1.5">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-[#b8a586]">Ilha 0${t.num} · ${t.name}</div>
+                    <div class="font-extrabold gold-text truncate leading-tight">${q.enemy.name}</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button data-codex-voice="${q.audioId}" data-codex-title="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>
+                    ${unlocked
+                      ? `<button data-codex-chime="${q.sig}" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047]" title="Ouvir assinatura sonora da Relíquia">🔔</button>`
+                      : ''}
+                  </div>
+                </div>
+                <div class="text-[#dfd0b4] leading-snug mt-1">${unlocked ? `<span class="text-[#fef08a] font-semibold">✨ ${q.relic}</span>` : `Derrote a onda #${idx + 1} (${t.name}) para revelar a Relíquia sem spoiler.`}</div>
+              </div>
+              <div class="text-[11px] text-[#93c5fd]/90 truncate border-t border-[#4c3a1d]/70 pt-1">
+                ${unlocked ? `⚡ ${q.move}` : `🛡️ ${q.enemy.role}`}
               </div>
             </div>
-            <div class="text-[#d6c29f]">${unlocked ? q.relic : `Derrote a onda #${idx + 1} (${t.name}) para revelar a Relíquia sem spoiler.`}</div>
           </div>
         `;
       }).join('');
@@ -2896,7 +2978,7 @@
       const a = document.createElement('a');
       a.href = url; a.download = 'gail-empires-aoe.html'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('gail-empires-aoe.html baixado com trilha sonora e dublagem completa do Mestre Orion! Dê duplo clique para jogar.');
+      showToast('gail-empires-aoe.html baixado com artes HD, trilha sonora e dublagem completa do Mestre Orion! Dê duplo clique para jogar.');
     }
 
     // =========================================================================
@@ -3000,6 +3082,7 @@
       }
     });
 
+    hydrateStaticArt();
     resizeCanvases();
     renderHud();
     requestAnimationFrame(renderWorld);
