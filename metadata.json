@@ -1,0 +1,6 @@
+{
+  "name": "Academia IA Generativa — Desafio Educativo",
+  "description": "Jogo educativo interativo sobre Inteligência Artificial Generativa e Google Cloud com pontuação, combos e feedback pedagógico detalhado para cada alternativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
