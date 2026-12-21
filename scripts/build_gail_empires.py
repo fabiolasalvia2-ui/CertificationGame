@@ -6,7 +6,7 @@ Injects:
       (88 official GAIL questions, 4 official exam sections, 7 territories,
        14 hashed Mestre Orion briefings, 10 HD Boss roster)
   - ART_ASSETS_B64: 25 optimized WebP visual assets from public/assets/empires/
-  - BGM_AUDIO_B64: 3 Age of Empires instrumental loops from public/audio/bgm/
+  - BGM_AUDIO_B64: 4 instrumental loops from public/audio/bgm/ (campanha, cerco, simulado, vitoria)
   - MASTER_AUDIO_B64: 14 Mestre Orion briefing lessons + 7 hints + 5 campaign cues
 
 Keeping content packs and binary assets outside artifacts/gail_empires_template.html
@@ -32,6 +32,7 @@ ART_DIR = ROOT / "public" / "assets" / "empires"
 BGM_FILES = {
     "campanha": ROOT / "public" / "audio" / "bgm" / "bgm_campanha.mp3",
     "cerco": ROOT / "public" / "audio" / "bgm" / "bgm_cerco.mp3",
+    "simulado": ROOT / "public" / "audio" / "bgm" / "bgm_simulado.mp3",
     "vitoria": ROOT / "public" / "audio" / "bgm" / "bgm_vitoria.mp3",
 }
 

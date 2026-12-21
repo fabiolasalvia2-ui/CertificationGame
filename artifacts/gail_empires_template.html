@@ -893,7 +893,11 @@
         const ok = state.answers.filter(a => a.ok).length;
         const score1000 = Math.round((ok / Math.max(1, state.answers.length)) * 1000);
         if (score1000 >= 700) { switchBgm('vitoria', false); return; }
-        switchBgm('campanha', true);
+        switchBgm(state.mode === 'simulado' ? 'simulado' : 'campanha', true);
+        return;
+      }
+      if (state.mode === 'simulado') {
+        switchBgm('simulado', true);
         return;
       }
       const q = currentQ();
