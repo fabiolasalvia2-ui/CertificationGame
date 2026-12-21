@@ -33,7 +33,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Uma empresa planeja integrar IA generativa às operações, mas não quer ficar dependente de um único fornecedor de tecnologia. A empresa prioriza a capacidade de escolher e integrar diferentes ferramentas e plataformas de IA à medida que as necessidades evoluem. Qual característica do Google Cloud acabaria com essa preocupação?",
         "hint": "Qual alternativa trata diretamente de evitar o aprisionamento (lock-in) e manter liberdade de escolha?",
@@ -110,7 +110,7 @@
         "NotebookLM"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "A equipe de pesquisa de uma empresa de consultoria precisa analisar diversos relatórios e documentos extensos para identificar tendências importantes e fazer recomendações aos clientes. A equipe precisa de um método para entender rapidamente as principais conclusões de cada documento, conectar informações de diferentes fontes e organizar as ideias para o relatório. Qual produto do Google Cloud deve ser usado?",
         "hint": "A equipe precisa carregar vários relatórios, fazer perguntas baseadas neles e organizar notas de pesquisa.",
@@ -186,7 +186,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Uma rede de supermercados tem dados em diversos sistemas internos, como vendas, estoque e marketing. Os funcionários perdem tempo procurando informações sobre desempenho de produtos, estoque e eficácia de campanhas. Eles precisam de uma maneira centralizada de acessar e compreender dados facilmente em todos esses sistemas para tomar decisões melhores e aumentar a eficiência. Qual produto do Google Cloud deve ser usado?",
         "hint": "Pense na plataforma centralizada voltada para capacitar colaboradores internos com agentes conectados aos dados da empresa.",
@@ -262,7 +262,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Uma empresa de tecnologia tem equipes separadas que usam diferentes ferramentas para projetos de machine learning, o que gera retrabalho e problemas de escalabilidade. A empresa precisa de uma plataforma central para gerenciar o desenvolvimento, a implantação e o monitoramento da IA de forma eficiente. Qual produto do Google Cloud deve ser usado?",
         "hint": "Qual é a plataforma unificada de ponta a ponta para times de Ciência de Dados e ML no Google Cloud?",
@@ -338,7 +338,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Uma empresa varejista em crescimento, com suporte fragmentado por telefone, e-mail e chat básico no site, precisa de uma solução unificada em nuvem. A empresa precisa de canais de comunicação integrados, experiências consistentes para os clientes e suporte escalonável que garanta segurança e privacidade. Qual produto do Google Cloud deve ser usado?",
         "hint": "A varejista precisa unificar atendimento telefônico, e-mail e chat em uma única solução de contact center na nuvem.",
@@ -414,7 +414,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Uma organização quer melhorar a forma como os funcionários acessam e usam informações internas espalhadas em diversos sistemas. Ela quer disponibilizar ferramentas que compreendam e aproveitem esses dados para aprimorar a produtividade e a tomada de decisões. Qual é o principal benefício de usar o Gemini Enterprise nesse cenário?",
         "hint": "Relacione a necessidade de funcionários acessarem dados espalhados internamente com agentes personalizados.",
@@ -490,7 +490,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Um desenvolvedor de jogos quer criar personagens não jogáveis (NPCs) mais realistas e interativos. Qual camada do cenário de IA generativa seria MAIS crucial para definir os comportamentos e recursos desses NPCs com tecnologia de IA?",
         "hint": "Qual camada do stack de IA é responsável por definir ações, metas e comportamentos autônomos?",
@@ -566,7 +566,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual é o papel das MLOps na Agent Platform?",
         "hint": "Assim como DevOps no software, o que \"ML + Ops\" faz pelo ciclo de vida dos modelos?",
@@ -642,7 +642,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual das seguintes afirmações melhor descreve o Model Garden na Agent Platform?",
         "hint": "Procure a opção mais completa que inclui descobrir, personalizar e implantar.",
@@ -718,7 +718,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual é a finalidade do AutoML da Agent Platform?",
         "hint": "Como o AutoML ajuda a democratizar a criação de modelos personalizados?",
@@ -794,7 +794,7 @@
         "NotebookLM"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Você é gerente de produtos e está se preparando para uma reunião sobre o lançamento de um novo produto. Você tem relatórios de pesquisa de mercado, análises de concorrentes e pesquisas com o feedback do cliente armazenados no Google Drive. Como o NotebookLM pode ajudar você a se preparar para essa reunião?",
         "hint": "Qual opção descreve síntese e insights extraídos diretamente dos seus documentos?",
@@ -870,7 +870,7 @@
         "NotebookLM"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual é a principal vantagem de usar o NotebookLM Enterprise para projetos em equipe?",
         "hint": "O que torna uma ferramenta segura para compartilhar documentos sensíveis em equipe?",
@@ -947,7 +947,7 @@
         "Vertex AI Studio"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual é a principal diferença entre o Google AI Studio e o Vertex AI Studio em termos de usuários-alvo?",
         "hint": "Compare prototipagem ágil/experimentação versus escala e governança de produção corporativa.",
@@ -1023,7 +1023,7 @@
         "Vertex AI"
       ],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual recurso principal da Vertex AI para Pesquisa ajuda a mitigar o problema de alucinações na IA generativa, garantindo que os resultados da pesquisa sejam baseados em informações confiáveis?",
         "hint": "Qual técnica ancora respostas generativas em dados reais verificáveis?",
@@ -1097,7 +1097,7 @@
       "reason": "Substituição do termo legado de atendimento pelo nome oficial Customer Engagement Suite de 2026.",
       "legacyTermsFound": [],
       "playerFlagged": false,
-      "approved": false,
+      "approved": true,
       "before": {
         "prompt": "Qual é uma das principais vantagens de usar uma abordagem híbrida (combinando IA determinista e generativa) ao criar agentes de conversação com o Pacote de engajamento do cliente do Google Cloud?",
         "hint": "Por que juntar regras previsíveis (deterministas) com criatividade controlada (generativa)?",
@@ -1217,7 +1217,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Fecha lacuna crítica da Seção 4 sobre segurança em tempo real contra prompt injection e vazamento de dados usando a tecnologia oficial Model Armor do Google Cloud (2026).",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q89",
         "terr": "etica_seguranca",
@@ -1286,7 +1286,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Aborda o requisito regulatório e ético de privacidade de dados exigido no syllabus de 2026 (Anonimização irreversível vs Pseudonimização reversível).",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q90",
         "terr": "etica_seguranca",
@@ -1355,7 +1355,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Testa a visão estratégica de negócios (FinOps e matriz Buy vs Configure vs Build) indispensável para a Seção 4 do exame de liderança.",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q91",
         "terr": "etica_seguranca",
@@ -1424,7 +1424,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Aborda governança de segurança de IA corporativa com o Secure AI Framework (SAIF) e Security Command Center.",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q92",
         "terr": "etica_seguranca",
@@ -1493,7 +1493,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Diferencia os dois principais produtos da marca Gemini 2026: Gemini Enterprise (para o usuário de negócio) vs Gemini Enterprise Agent Platform (para a equipe de engenharia e MLOps).",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q93",
         "terr": "cloud_mlops",
@@ -1562,7 +1562,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Clarifica a diferença de propósito e governança entre Google AI Studio (prototipagem) e Agent Studio (produção corporativa).",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q94",
         "terr": "cloud_mlops",
@@ -1631,7 +1631,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Cobre o tópico de IA na Borda (Edge AI) e o ecossistema LiteRT + Gemini Nano, presente no currículo oficial de 2026.",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q95",
         "terr": "modelos",
@@ -1700,7 +1700,7 @@
       "severity": "high",
       "category": "new_syllabus_gap",
       "reason": "Aborda a suíte especializada Customer Engagement Suite (evolução do Contact Center AI / Dialogflow CX no programa de 2026).",
-      "approved": false,
+      "approved": true,
       "question": {
         "id": "q96",
         "terr": "agentes",

@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   Compass,
   Construction,
+  ExternalLink,
   Layers,
   Lock,
   Shield,
@@ -21,6 +22,8 @@ export function UnderConstructionScenarioView({
   commanderDisplayName,
   onReturnToGail,
 }: UnderConstructionScenarioViewProps) {
+  const isAnthropic = scenario.provider === 'anthropic';
+
   return (
     <div className="space-y-8">
       {/* Scenario Environment Hero Banner */}
@@ -43,28 +46,35 @@ export function UnderConstructionScenarioView({
                 style={{ backgroundColor: scenario.accentHex }}
               >
                 <Construction className="h-4 w-4" />
-                CENÁRIO EM CONSTRUÇÃO · {scenario.code}
+                {scenario.providerLabel.toUpperCase()} · {scenario.code}
               </span>
 
               <span className="rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-1.5 font-mono text-xs font-bold text-slate-200">
-                Nível Google Cloud: {scenario.tier}
+                Nível: {scenario.tier}
               </span>
 
               <span className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 font-mono text-xs font-bold text-amber-300">
                 Título Final: {scenario.masterTitle}
               </span>
+
+              <span className="rounded-xl border border-sky-400/35 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-bold text-sky-300">
+                {scenario.examGuideVersion}
+              </span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-              Cenário Google Cloud: {scenario.title} ({scenario.code})
+              {scenario.title} ({scenario.code})
             </h1>
 
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
               Saudações, <strong className="text-amber-300">{commanderDisplayName}</strong>! Este
-              ambiente da certificação <strong className="text-white">{scenario.title}</strong> já
-              foi estruturado com seus domínios oficiais e ilhas temáticas, e encontra-se{' '}
-              <strong className="text-amber-300">Em Construção</strong> aguardando a alimentação do
-              banco de questões e briefings do Mestre Orion.
+              ambiente da certificação{' '}
+              <strong className="text-white">
+                {scenario.providerLabel} — {scenario.title}
+              </strong>{' '}
+              já está mapeado com os domínios e pesos oficiais ({scenario.examFormatLabel}) e
+              aguarda apenas o pacote de questões (<code className="text-amber-200">{scenario.packFile}</code>)
+              para liberar o arquipélago.
             </p>
           </div>
 
@@ -75,16 +85,26 @@ export function UnderConstructionScenarioView({
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 hover:bg-amber-300 transition-colors shadow-lg cursor-pointer whitespace-nowrap"
             >
               <ArrowLeft className="h-4 w-4" />
-              Voltar ao Cenário Ativo (Generative AI Leader)
+              Voltar ao Cenário Ativo (GAIL · 96 Qs)
             </button>
+
+            {scenario.officialUrl && (
+              <a
+                href={scenario.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-950/90 px-5 py-3 text-xs font-extrabold text-slate-100 hover:border-amber-400/60 hover:text-amber-200 transition-colors whitespace-nowrap"
+              >
+                <ExternalLink className="h-4 w-4" />
+                {isAnthropic ? 'Abrir na Anthropic Partner Academy' : 'Abrir Página Oficial Google Cloud'}
+              </a>
+            )}
 
             <div className="rounded-xl border border-amber-400/40 bg-slate-950/90 px-4 py-3 text-center">
               <p className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">
-                STATUS DO BANCO DE QUESTÕES
+                FORMATO OFICIAL DO EXAME
               </p>
-              <p className="text-xs text-slate-300 mt-0.5">
-                Em Construção · Pronto para importação de PDF/Questões
-              </p>
+              <p className="text-xs text-slate-300 mt-0.5">{scenario.examFormatLabel}</p>
             </div>
           </div>
         </div>
@@ -96,16 +116,18 @@ export function UnderConstructionScenarioView({
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-sky-400">
               <Layers className="h-4 w-4" />
-              <span>ESTRUTURA OFICIAL DO EXAME · {scenario.title.toUpperCase()}</span>
+              <span>
+                ESTRUTURA OFICIAL · {scenario.providerLabel.toUpperCase()} · {scenario.code}
+              </span>
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">
-              Domínios Mapeados para este Ambiente
+              {scenario.domains.length} Domínios Oficiais Mapeados ({scenario.examGuideVersion})
             </h2>
           </div>
 
           <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 text-xs font-bold text-amber-300">
             <Construction className="h-4 w-4" />
-            Aguardando Questões
+            Pronto para receber pacote JSON / PDF
           </span>
         </div>
 
@@ -121,9 +143,9 @@ export function UnderConstructionScenarioView({
                     className="rounded-lg px-2.5 py-1 font-mono text-xs font-black text-slate-950"
                     style={{ backgroundColor: scenario.accentHex }}
                   >
-                    DOMÍNIO 0{dom.sectionNumber}
+                    DOMÍNIO {String(dom.sectionNumber).padStart(2, '0')}
                   </span>
-                  <span className="font-mono text-xs font-bold text-slate-400">
+                  <span className="font-mono text-xs font-bold text-slate-300">
                     {dom.weightLabel}
                   </span>
                 </div>
@@ -168,8 +190,8 @@ export function UnderConstructionScenarioView({
               Arquipélago {scenario.shortTitle} (Em Construção)
             </h2>
             <p className="text-xs sm:text-sm text-slate-300">
-              Assim que as questões desta certificação forem adicionadas, estas ilhas serão
-              desbloqueadas para combate:
+              Assim que você importar o banco de questões ou guia oficial desta certificação, estas
+              ilhas serão desbloqueadas para combate no mesmo motor do GAIL Empires:
             </p>
           </div>
         </div>
@@ -216,12 +238,12 @@ export function UnderConstructionScenarioView({
             <Sparkles className="h-5 w-5 text-sky-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-bold text-white">
-                Quer treinar agora mesmo para conquistar o título de Mestre GAIL?
+                Quer treinar agora enquanto preparamos o banco de {scenario.code}?
               </p>
               <p className="text-xs text-slate-300">
-                O cenário <strong className="text-amber-300">Generative AI Leader (GAIL)</strong>{' '}
-                está 100% ativo com 88 questões oficiais, aulas em áudio do Mestre Orion e o
-                Painel Geral da Equipe.
+                O cenário <strong className="text-amber-300">Generative AI Leader (GAIL v2026.2)</strong>{' '}
+                está 100% ativo com 96 questões atualizadas, aulas narradas pelo Mestre Orion e
+                Simulado Oficial ponderado.
               </p>
             </div>
           </div>

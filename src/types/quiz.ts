@@ -7,6 +7,8 @@ export type CategoryId =
   | 'cloud_mlops'
   | 'etica_seguranca';
 
+export type CertificationProvider = 'google_cloud' | 'anthropic';
+
 export type CertificationScenarioId =
   | 'gail'
   | 'cdl'
@@ -14,7 +16,12 @@ export type CertificationScenarioId =
   | 'pca'
   | 'pmle'
   | 'pde'
-  | 'pcse';
+  | 'pcse'
+  | 'ccao_f'
+  | 'ccar_f'
+  | 'ccar_p'
+  | 'ccdv_f'
+  | 'ccdv_p';
 
 export type ExamSectionNumber = 1 | 2 | 3 | 4;
 

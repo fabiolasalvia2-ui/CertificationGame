@@ -115,6 +115,7 @@ export function HomeView({
   onOpenTeamDashboard,
 }: HomeViewProps) {
   const [activeTab, setActiveTab] = useState<HomeTabId>('map');
+  const [providerFilter, setProviderFilter] = useState<'all' | 'google_cloud' | 'anthropic'>('all');
   const [selectedIslandId, setSelectedIslandId] = useState<CategoryId>('fundamentos');
   const [previewMasterForIsland, setPreviewMasterForIsland] = useState<CategoryId | null>(null);
 
@@ -365,7 +366,7 @@ export function HomeView({
             icon: Swords,
           },
           { id: 'readiness' as const, label: 'Prontidão p/ Prova (4 Seções)', icon: Gauge },
-          { id: 'certs' as const, label: 'Outras Certificações Cloud', icon: Layers },
+          { id: 'certs' as const, label: 'Certificações (Google & Anthropic)', icon: Layers },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -1102,24 +1103,56 @@ export function HomeView({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
-                    EXPANSÃO DO ECOSSISTEMA GOOGLE CLOUD
+                    HUB MULTI-CERTIFICAÇÃO · GOOGLE CLOUD &amp; ANTHROPIC CLAUDE
                   </p>
                   <h2 className="font-display text-lg sm:text-xl font-extrabold text-white">
-                    7 Trilhas de Certificação Planejadas
+                    {CERTIFICATION_SCENARIOS.length} Trilhas de Certificação Mapeadas
                   </h2>
                 </div>
-                <button
-                  type="button"
-                  onClick={onOpenTeamDashboard}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
-                >
-                  <FileBadge className="h-4 w-4" />
-                  Certificados da Equipe
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {(
+                    [
+                      { id: 'all', label: `Todas (${CERTIFICATION_SCENARIOS.length})` },
+                      {
+                        id: 'google_cloud',
+                        label: `Google Cloud (${CERTIFICATION_SCENARIOS.filter((s) => s.provider === 'google_cloud').length})`,
+                      },
+                      {
+                        id: 'anthropic',
+                        label: `Anthropic Claude (${CERTIFICATION_SCENARIOS.filter((s) => s.provider === 'anthropic').length})`,
+                      },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setProviderFilter(f.id)}
+                      className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer border ${
+                        providerFilter === f.id
+                          ? f.id === 'anthropic'
+                            ? 'border-orange-400/70 bg-orange-500/25 text-orange-200'
+                            : 'border-amber-400/70 bg-amber-400/20 text-amber-200'
+                          : 'border-slate-700 bg-slate-950/70 text-slate-300 hover:border-slate-600'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={onOpenTeamDashboard}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-extrabold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+                  >
+                    <FileBadge className="h-4 w-4" />
+                    Certificados da Equipe
+                  </button>
+                </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-                {CERTIFICATION_SCENARIOS.map((scen) => {
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {CERTIFICATION_SCENARIOS.filter(
+                  (scen) => providerFilter === 'all' || scen.provider === providerFilter
+                ).map((scen) => {
                   const isSelected = scen.id === activeScenarioId;
                   const isActive = scen.status === 'active';
                   return (
@@ -1135,12 +1168,17 @@ export function HomeView({
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-1">
-                          <span
-                            className="rounded-md px-2 py-0.5 font-mono text-[11px] font-black text-slate-950"
-                            style={{ backgroundColor: scen.accentHex }}
-                          >
-                            {scen.code}
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="rounded-md px-2 py-0.5 font-mono text-[11px] font-black text-slate-950"
+                              style={{ backgroundColor: scen.accentHex }}
+                            >
+                              {scen.code}
+                            </span>
+                            <span className="rounded-md border border-slate-700/80 bg-slate-900 px-1.5 py-0.5 font-mono text-[9px] font-bold text-slate-300">
+                              {scen.providerLabel}
+                            </span>
+                          </div>
                           {isActive ? (
                             <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-emerald-300">
                               ATIVO
@@ -1157,9 +1195,9 @@ export function HomeView({
                         </p>
                       </div>
                       <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>{scen.tier}</span>
+                        <span>{scen.tier} · {scen.domains.length} domínios</span>
                         <span className={isActive ? 'text-amber-400 font-bold' : ''}>
-                          {isActive ? '88 Qs' : 'Roadmap'}
+                          {isActive ? '96 Qs' : 'Roadmap'}
                         </span>
                       </div>
                     </button>

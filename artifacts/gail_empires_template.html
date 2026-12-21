@@ -251,6 +251,7 @@
         <button id="btn-bgm" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fde68a]" title="Trilha sonora da campanha">🎵 Música: ON</button>
         <button id="btn-sfx" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Efeitos sonoros de batalha">🔊 Som: ON</button>
         <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
+        <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Hub Multi-Certificação: Google Cloud & Anthropic Claude">🌍 Reinos (12)</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
         <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
       </div>
@@ -314,7 +315,7 @@
                   ⚔️ ARQUIPÉLAGO GAIL · EDIÇÃO DEFINITIVA
                 </span>
                 <span id="title-pack-badge" class="inline-flex items-center px-2 py-0.5 rounded-full border border-[#34d399]/60 bg-[#0d241b]/90 text-[11px] font-bold text-[#86efac]">
-                  📚 88 questões · v2026.1
+                  📚 96 questões · v2026.2
                 </span>
               </div>
               <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-text leading-none">GAIL EMPIRES</h1>
@@ -344,11 +345,14 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
-            <button id="btn-start-campaign" class="rts-btn-gold px-6 py-2 rounded text-sm tracking-wide shadow-xl">
+            <button id="btn-start-campaign" class="rts-btn-gold px-5 py-2 rounded text-sm tracking-wide shadow-xl">
               ⚔️ INICIAR CAMPANHA (14 ONDAS)
             </button>
             <button id="btn-start-simulado" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova (sem pausas de briefing)">
               🎓 Simulado Oficial (45)
+            </button>
+            <button id="btn-title-hub" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fdba74]" title="Explorar as 12 certificações (7 Google Cloud + 5 Anthropic Claude)">
+              🌍 Reinos (Google &amp; Anthropic)
             </button>
             <button id="btn-start-weak" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]" title="Treinar suas questões erradas recentemente">
               🛡️ Revisar Erros
@@ -432,6 +436,28 @@
           <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
             <div id="codex-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
             <div id="codex-xray" class="hidden space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTI-VENDOR CERTIFICATION HUB MODAL (GOOGLE CLOUD + ANTHROPIC CLAUDE) -->
+      <div id="hub-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-3">
+        <div class="rts-panel max-w-5xl w-full h-full max-h-full flex flex-col rounded-lg border-2 border-[#d97757] overflow-hidden">
+          <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-sm gold-text tracking-wide">🌍 HUB DE REINOS · GOOGLE CLOUD &amp; ANTHROPIC CLAUDE</span>
+              <span id="hub-meta" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#fdba74]">12 trilhas</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="hub-filter-all" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (12)</button>
+              <button id="hub-filter-google" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">Google Cloud (7)</button>
+              <button id="hub-filter-anthropic" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">Anthropic Claude (5)</button>
+              <button id="btn-close-hub" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+            </div>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3 space-y-3">
+            <div id="hub-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+            <div id="hub-detail" class="rts-scroll-box rounded-lg p-3 border border-[#7c5f2d] space-y-2.5 text-xs"></div>
           </div>
         </div>
       </div>
@@ -1153,9 +1179,11 @@
     }
 
     // =========================================================================
-    // 2. VERSIONED EXAM CONTENT PACK (88 QUESTIONS + 4 OFFICIAL EXAM SECTIONS)
+    // 2. VERSIONED EXAM CONTENT PACK & MULTI-VENDOR CERTIFICATIONS CATALOG
     // =========================================================================
     const EXAM_PACK = __EXAM_PACK_JSON__;
+    const CERT_CATALOG = __CERT_CATALOG_JSON__;
+    const CERT_LIST = CERT_CATALOG.certifications || [];
     const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
     const TERRITORIES = EXAM_PACK.territories || [];
     const TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
@@ -3157,7 +3185,149 @@
       if (q) sfxRelicSignature(q.sig);
     });
     document.getElementById('btn-sfx').addEventListener('click', () => { soundOn = !soundOn; updateTopControls(); });
+    // =========================================================================
+    // MULTI-VENDOR CERTIFICATION HUB (GOOGLE CLOUD + ANTHROPIC CLAUDE)
+    // =========================================================================
+    let hubFilter = 'all';
+    let hubSelectedId = 'ccao_f';
+
+    function escHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function openHub(initialFilter = 'all', initialId = null) {
+      sfxClick();
+      hubFilter = initialFilter;
+      if (initialId) hubSelectedId = initialId;
+      document.getElementById('hub-modal').classList.remove('hidden');
+      renderHub();
+    }
+
+    function closeHub() {
+      sfxClick();
+      document.getElementById('hub-modal').classList.add('hidden');
+    }
+
+    function renderHub() {
+      const gCount = CERT_LIST.filter(c => c.provider === 'google_cloud').length;
+      const aCount = CERT_LIST.filter(c => c.provider === 'anthropic').length;
+      const fAll = document.getElementById('hub-filter-all');
+      const fG = document.getElementById('hub-filter-google');
+      const fA = document.getElementById('hub-filter-anthropic');
+      if (fAll) { fAll.textContent = `Todas (${CERT_LIST.length})`; fAll.classList.toggle('rts-btn-active', hubFilter === 'all'); }
+      if (fG) { fG.textContent = `Google Cloud (${gCount})`; fG.classList.toggle('rts-btn-active', hubFilter === 'google_cloud'); }
+      if (fA) { fA.textContent = `Anthropic Claude (${aCount})`; fA.classList.toggle('rts-btn-active', hubFilter === 'anthropic'); }
+      const meta = document.getElementById('hub-meta');
+      if (meta) meta.textContent = `${CERT_LIST.length} trilhas · ${gCount} Google + ${aCount} Anthropic`;
+
+      const filtered = CERT_LIST.filter(c => hubFilter === 'all' || c.provider === hubFilter);
+      if (!filtered.some(c => c.id === hubSelectedId) && filtered.length) {
+        hubSelectedId = filtered[0].id;
+      }
+
+      const grid = document.getElementById('hub-grid');
+      grid.innerHTML = '';
+      filtered.forEach(c => {
+        const isSel = c.id === hubSelectedId;
+        const isActive = c.status === 'active';
+        const isAnth = c.provider === 'anthropic';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-left rounded-md p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
+          (isSel ? 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/60' : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]');
+        btn.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'ATIVO' : 'EM BREVE'}</span>
+            </div>
+            <div class="font-extrabold text-[#fef3c7] leading-snug">${escHtml(c.title)}</div>
+          </div>
+          <div class="pt-1.5 border-t border-[#4c3a1d]/70 flex items-center justify-between text-[10px] font-mono text-[#bfa984]">
+            <span>${escHtml(c.tier)} · ${(c.domains || []).length} domínios</span>
+            <span class="${isActive ? 'text-[#86efac] font-bold' : 'text-[#fdba74]'}">${isActive ? QUESTIONS.length + ' Qs · v' + escHtml(EXAM_PACK.examVersion || '2026.2') : 'Roadmap'}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => { sfxClick(); hubSelectedId = c.id; renderHub(); });
+        grid.appendChild(btn);
+      });
+
+      const sel = CERT_LIST.find(c => c.id === hubSelectedId) || filtered[0];
+      const detail = document.getElementById('hub-detail');
+      if (!sel || !detail) return;
+      const isActive = sel.status === 'active';
+      const isAnth = sel.provider === 'anthropic';
+      const domainsHtml = (sel.domains || []).map(d => `
+        <div class="rounded bg-[#120d08]/90 border border-[#5a4321] p-2 space-y-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(sel.accentHex)}">D${String(d.sectionNumber).padStart(2, '0')}</span>
+            <span class="font-mono text-[10px] font-bold text-[#fde68a]">${escHtml(d.weightLabel)}</span>
+          </div>
+          <div class="font-bold text-[#fef3c7] leading-snug">${escHtml(d.title)}</div>
+          <ul class="space-y-0.5 text-[11px] text-[#cbb896]">
+            ${(d.topics || []).map(t => `<li>• ${escHtml(t)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const islandsHtml = (sel.plannedIslands && sel.plannedIslands.length)
+        ? `<div class="space-y-1.5 pt-2 border-t border-[#4c3a1d]">
+             <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fbbf24]">🗺️ Ilhas & Guardiões Planejados (${sel.plannedIslands.length})</div>
+             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+               ${sel.plannedIslands.map(isl => `
+                 <div class="rounded bg-[#120d08]/80 border border-[#4c3a1d] p-2">
+                   <div class="font-bold text-[#fde68a]">Ilha 0${isl.islandNumber} · ${escHtml(isl.name)}</div>
+                   <div class="text-[10px] text-[#f472b6] font-semibold">⚔️ ${escHtml(isl.bossName)}</div>
+                   <div class="text-[10px] text-[#bfa984] mt-0.5">${escHtml(isl.focus)}</div>
+                 </div>
+               `).join('')}
+             </div>
+           </div>`
+        : '';
+
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-[#4c3a1d]">
+          <div class="space-y-1 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded font-mono text-[11px] font-black text-[#120d08]" style="background:${escHtml(sel.accentHex)}">${escHtml(sel.code)}</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold border ${isAnth ? 'border-[#d97757]/70 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/60 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(sel.providerLabel)}</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#1c140c] border border-[#6e5428] text-[#e5d5b7]">${escHtml(sel.examGuideVersion || sel.tier)}</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#1c140c] border border-[#6e5428] text-[#86efac]">${escHtml(sel.examFormatLabel || '')}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-black gold-text leading-tight">${escHtml(sel.title)}</h3>
+            <p class="text-[11px] sm:text-xs text-[#e5d5b7] leading-relaxed">${escHtml(sel.description)}</p>
+            <div class="text-[10px] font-mono text-[#a89574]">Pacote de questões alvo: <span class="text-[#fde68a]">${escHtml(sel.packFile || '')}</span> · Título final: <span class="text-[#86efac]">${escHtml(sel.masterTitle)}</span></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${sel.officialUrl ? `<a href="${escHtml(sel.officialUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">🔗 Página Oficial ↗</a>` : ''}
+            ${isActive ? `<button id="btn-hub-play-active" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">⚔️ Jogar ${escHtml(sel.code)} Agora</button>` : `<span class="px-2.5 py-1.5 rounded bg-[#2a1d0f] border border-[#a17830] text-[11px] font-bold text-[#fcd34d]">🛠️ Aguardando banco de questões</span>`}
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#93c5fd]">📊 Domínios Oficiais do Exame (${(sel.domains || []).length})</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${domainsHtml}</div>
+        </div>
+        ${islandsHtml}
+      `;
+      const playBtn = document.getElementById('btn-hub-play-active');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          closeHub();
+          if (!state.started) startMode('campaign', pickAdaptiveCampaignIds());
+        });
+      }
+    }
+
     document.getElementById('btn-codex').addEventListener('click', () => openCodex('bestiary'));
+    document.getElementById('btn-hub').addEventListener('click', () => openHub('all', 'ccao_f'));
+    document.getElementById('btn-title-hub').addEventListener('click', () => openHub('anthropic', 'ccao_f'));
+    document.getElementById('hub-filter-all').addEventListener('click', () => { sfxClick(); hubFilter = 'all'; renderHub(); });
+    document.getElementById('hub-filter-google').addEventListener('click', () => { sfxClick(); hubFilter = 'google_cloud'; renderHub(); });
+    document.getElementById('hub-filter-anthropic').addEventListener('click', () => { sfxClick(); hubFilter = 'anthropic'; renderHub(); });
+    document.getElementById('btn-close-hub').addEventListener('click', closeHub);
     document.getElementById('tab-codex-bestiary')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'bestiary'; renderCodexBody(); });
     document.getElementById('tab-codex-xray')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'xray'; renderCodexBody(); });
     document.getElementById('btn-export-flags')?.addEventListener('click', exportFlagsJson);
@@ -3173,6 +3343,10 @@
     });
 
     window.addEventListener('keydown', e => {
+      if (!document.getElementById('hub-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeHub();
+        return;
+      }
       if (!state.started) return;
       if (!document.getElementById('codex-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') document.getElementById('codex-modal').classList.add('hidden');

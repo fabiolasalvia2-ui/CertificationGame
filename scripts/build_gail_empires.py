@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = ROOT / "artifacts" / "gail_empires_template.html"
 DEFAULT_OUTPUT = ROOT / "artifacts" / "gail_empires_aoe_preview.html"
 DEFAULT_PACK = ROOT / "content" / "gail-pack.json"
+DEFAULT_CATALOG = ROOT / "content" / "certifications_catalog.json"
 
 ART_DIR = ROOT / "public" / "assets" / "empires"
 
@@ -46,15 +47,23 @@ def encode_file(path: Path) -> str:
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def build(template_path: Path, pack_path: Path, output_paths: list[Path]) -> None:
+def build(template_path: Path, pack_path: Path, catalog_path: Path, output_paths: list[Path]) -> None:
     if not template_path.is_file():
         raise FileNotFoundError(f"Missing template file: {template_path}")
     if not pack_path.is_file():
         raise FileNotFoundError(f"Missing exam pack file: {pack_path}")
+    if not catalog_path.is_file():
+        raise FileNotFoundError(f"Missing certifications catalog file: {catalog_path}")
 
     template = template_path.read_text(encoding="utf-8")
 
-    for placeholder in ("__EXAM_PACK_JSON__", "__ART_ASSETS_B64__", "__BGM_AUDIO_B64__", "__MASTER_AUDIO_B64__"):
+    for placeholder in (
+        "__EXAM_PACK_JSON__",
+        "__CERT_CATALOG_JSON__",
+        "__ART_ASSETS_B64__",
+        "__BGM_AUDIO_B64__",
+        "__MASTER_AUDIO_B64__",
+    ):
         if placeholder not in template:
             raise ValueError(f"Expected placeholder {placeholder} not found in {template_path}")
 
@@ -64,6 +73,10 @@ def build(template_path: Path, pack_path: Path, output_paths: list[Path]) -> Non
         raise RuntimeError(f"Exam pack {pack_path} has unexpectedly few questions ({q_count})")
     # Escape </script> defensively when embedding JSON inside a <script> tag
     pack_json = json.dumps(pack_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    catalog_data = json.loads(catalog_path.read_text(encoding="utf-8"))
+    cert_count = len(catalog_data.get("certifications", []))
+    catalog_json = json.dumps(catalog_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     art_files = sorted(ART_DIR.glob("*.webp"))
     if len(art_files) < 25:
@@ -103,6 +116,7 @@ def build(template_path: Path, pack_path: Path, output_paths: list[Path]) -> Non
 
     html = (
         template.replace("__EXAM_PACK_JSON__", pack_json, 1)
+        .replace("__CERT_CATALOG_JSON__", catalog_json, 1)
         .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
@@ -119,7 +133,8 @@ def build(template_path: Path, pack_path: Path, output_paths: list[Path]) -> Non
 
     print(
         f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
-        f"({q_count} questions) + {len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
+        f"({q_count} questions) + Multi-Cert Catalog ({cert_count} tracks) + "
+        f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
         f"({master_raw_bytes / 1024:.0f} KB raw)."
@@ -127,9 +142,10 @@ def build(template_path: Path, pack_path: Path, output_paths: list[Path]) -> Non
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with exam pack, art & audio.")
+    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with exam pack, catalog, art & audio.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="Path to HTML template.")
     parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Path to versioned exam pack JSON.")
+    parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG, help="Path to multi-vendor certifications catalog JSON.")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="Primary output HTML path.")
     parser.add_argument(
         "--extra-out",
@@ -141,7 +157,7 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     outputs = [args.out, *args.extra_out]
-    build(args.template, args.pack, outputs)
+    build(args.template, args.pack, args.catalog, outputs)
     return 0
 
 
