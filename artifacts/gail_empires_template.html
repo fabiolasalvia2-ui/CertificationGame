@@ -1454,18 +1454,47 @@
             <div id="auth-panel-setup" class="hidden space-y-3">
               <div id="fb-setup-status" class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-1.5"></div>
 
-              <!-- AI Avatar Engine (Firebase AI Logic · Gemini Nano Banana) Master Controls -->
-              <div class="rts-scroll-box rounded-md p-3 border border-[#a855f7]/70 space-y-2.5">
+              <!-- FREE PRIMARY AI ENGINE: CLOUDFLARE WORKERS AI (FLUX.2 KLEIN 4B · 10,000 NEURONS/DAY FREE) -->
+              <div class="rts-scroll-box rounded-md p-3 border-2 border-[#34d399]/75 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="font-extrabold text-sm text-[#e9d5ff]">🪄 Motor IA de Avatares · Firebase AI Logic (Gemini Nano Banana)</div>
-                  <span id="fb-ai-status-pill" class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#1f1333] border border-[#c084fc]/60 text-[#e9d5ff]">⏳ Verificando SDK IA...</span>
+                  <div class="font-extrabold text-sm text-[#86efac]">⚡ Motor IA Grátis · Cloudflare Workers AI (FLUX.2 Klein 4B)</div>
+                  <span id="cf-ai-status-pill" class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#2b1e0a] border border-[#f59e0b]/60 text-[#fde68a]">⚙️ Aguardando URL do Worker</span>
                 </div>
                 <p class="text-[11px] text-[#d6c29f] leading-relaxed">
-                  Gera retratos 3D/pintados direto no jogo a partir da foto do jogador via <strong>Firebase AI Logic</strong> (sem expor nenhuma chave de API no código). Se o AI Logic ainda não estiver ativo no console, o jogo aplica automaticamente a <strong>Forja Artística Local</strong> como fallback elegante.
+                  <strong>100% gratuito sem cartão de crédito</strong> (10.000 Neurons/dia ≈ 150–250 avatares 512×512 por dia). Transforma a <strong>foto real do jogador</strong> em retrato épico da classe ou cria do zero, sem pedir conta extra ao jogador e sem expor nenhuma chave no GitHub.
                 </p>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                  <div class="sm:col-span-7">
+                    <label for="cf-ai-worker-url" class="block text-[10px] text-[#bfa984] mb-0.5">URL do seu Cloudflare Worker (ex.: https://jogo-certificacao-avatar-ai.SEU-USER.workers.dev)</label>
+                    <input id="cf-ai-worker-url" type="url" placeholder="https://jogo-certificacao-avatar-ai.seu-subdominio.workers.dev" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-mono text-[#fef3c7] focus:outline-none focus:border-[#34d399]" />
+                  </div>
+                  <div class="sm:col-span-5">
+                    <label for="cf-ai-model-select" class="block text-[10px] text-[#bfa984] mb-0.5">Modelo Gratuito Cloudflare</label>
+                    <select id="cf-ai-model-select" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-mono text-[#fef3c7]">
+                      <option value="@cf/black-forest-labs/flux-2-klein-4b">FLUX.2 Klein 4B (Recomendado · Foto + Do Zero)</option>
+                      <option value="@cf/black-forest-labs/flux-2-klein-9b">FLUX.2 Klein 9B (Máxima Qualidade · Foto)</option>
+                      <option value="@cf/black-forest-labs/flux-1-schnell">FLUX.1 Schnell (Ultra Rápido · Do Zero)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="btn-cf-save-url" type="button" class="rts-btn-gold px-3 py-1.5 rounded text-xs font-extrabold">💾 Salvar URL</button>
+                  <button id="btn-cf-test-ai" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#86efac]">🧪 Testar Worker IA</button>
+                  <button id="btn-cf-copy-worker" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">📋 Copiar Código do Worker</button>
+                  <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fde68a] inline-block">🚀 Abrir Cloudflare ↗</a>
+                </div>
+                <div id="cf-ai-test-result" class="hidden rounded px-2.5 py-1.5 text-[11px] font-mono"></div>
+              </div>
+
+              <!-- OPTIONAL SECONDARY AI ENGINE (FIREBASE AI LOGIC · GEMINI NANO BANANA - REQUIRES BLAZE) -->
+              <div class="rts-scroll-box rounded-md p-3 border border-[#a855f7]/50 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-xs text-[#e9d5ff]">🪄 Alternativa Opcional · Firebase AI Logic (Gemini Nano Banana · Plano Blaze)</div>
+                  <span id="fb-ai-status-pill" class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#1f1333] border border-[#c084fc]/60 text-[#e9d5ff]">⏳ Verificando SDK IA...</span>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
                   <div>
-                    <label for="fb-ai-model-select" class="block text-[10px] text-[#bfa984] mb-0.5">Modelo de Imagem Gemini (Nano Banana)</label>
+                    <label for="fb-ai-model-select" class="block text-[10px] text-[#bfa984] mb-0.5">Modelo de Imagem Gemini (se tiver Blaze)</label>
                     <select id="fb-ai-model-select" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-mono text-[#fef3c7]">
                       <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Nano Banana 2 · Rápido)</option>
                       <option value="gemini-nano-banana-3">gemini-nano-banana-3 (Nano Banana 3 · Máxima Qualidade)</option>
@@ -1475,8 +1504,8 @@
                     </select>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button id="btn-fb-test-ai" type="button" class="rts-btn-gold px-3 py-1.5 rounded text-xs font-extrabold">🧪 Testar IA Agora</button>
-                    <a id="link-fb-ai-console" href="https://console.firebase.google.com/project/jogodacertificacao/ailogic" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#c4b5fd] inline-block">⚙️ Abrir AI Logic ↗</a>
+                    <button id="btn-fb-test-ai" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#e9d5ff]">🧪 Testar Gemini</button>
+                    <a id="link-fb-ai-console" href="https://console.firebase.google.com/project/jogodacertificacao/ailogic" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#c4b5fd] inline-block">⚙️ AI Logic ↗</a>
                   </div>
                 </div>
                 <div id="fb-ai-test-result" class="hidden rounded px-2.5 py-1.5 text-[11px] font-mono"></div>
@@ -6050,6 +6079,13 @@
     const FB_SDK_VER = '13.4.0';
     const FB_CUSTOM_CFG_KEY = 'gail_fb_custom_cfg_override_v1';
     const FB_AI_MODEL_KEY = 'jdc_master_ai_model_v1';
+    const CF_AI_WORKER_URL_KEY = 'jdc_cf_ai_worker_url_v1';
+    const CF_AI_MODEL_KEY = 'jdc_cf_ai_model_v1';
+    const CF_AI_MODELS = [
+      '@cf/black-forest-labs/flux-2-klein-4b',
+      '@cf/black-forest-labs/flux-2-klein-9b',
+      '@cf/black-forest-labs/flux-1-schnell',
+    ];
     const MASTER_ADMIN_EMAILS = ['fabiolasalvia2@gmail.com'];
     const FB_AI_MODEL_CASCADE = [
       'gemini-3.1-flash-image',
@@ -6098,9 +6134,15 @@ service cloud.firestore {
 }`;
 
     let savedAiModel = 'gemini-3.1-flash-image';
+    let savedCfWorkerUrl = '';
+    let savedCfModel = '@cf/black-forest-labs/flux-2-klein-4b';
     try {
       const m = localStorage.getItem(FB_AI_MODEL_KEY);
       if (m && FB_AI_MODEL_CASCADE.includes(m)) savedAiModel = m;
+      const u = (localStorage.getItem(CF_AI_WORKER_URL_KEY) || '').trim();
+      if (/^https?:\/\//i.test(u)) savedCfWorkerUrl = u.replace(/\/+$/, '');
+      const cm = localStorage.getItem(CF_AI_MODEL_KEY);
+      if (cm && CF_AI_MODELS.includes(cm)) savedCfModel = cm;
     } catch {}
 
     const fb = {
@@ -6116,6 +6158,8 @@ service cloud.firestore {
       aiReady: false,
       aiError: null,
       aiModel: savedAiModel,
+      cfWorkerUrl: savedCfWorkerUrl,
+      cfModel: savedCfModel,
       authMod: null,
       fs: null,
       user: null,
@@ -6132,6 +6176,14 @@ service cloud.firestore {
       lastSyncAt: null,
       leaderboard: [],
     };
+
+    function fbGetCfWorkerUrl() {
+      const override = String(fb.cfWorkerUrl || '').trim();
+      if (/^https?:\/\//i.test(override)) return override.replace(/\/+$/, '');
+      const embedded = String(fb.config?.avatarWorkerUrl || EMBEDDED_FIREBASE_CONFIG?.avatarWorkerUrl || '').trim();
+      if (/^https?:\/\//i.test(embedded)) return embedded.replace(/\/+$/, '');
+      return '';
+    }
 
     function isMasterUser() {
       const email = String(fb.user?.email || fb.profile?.email || '').trim().toLowerCase();
@@ -6799,6 +6851,22 @@ service cloud.firestore {
         ${fb.initError ? `<div class="text-[11px] text-[#fda4af] pt-1">Detalhe: ${escHtml(fb.initError)}</div>` : ''}
       `;
 
+      const cfUrl = fbGetCfWorkerUrl();
+      const cfPill = document.getElementById('cf-ai-status-pill');
+      if (cfPill) {
+        if (cfUrl) {
+          cfPill.textContent = `🟢 Worker Ativo · ${fb.cfModel.split('/').pop()}`;
+          cfPill.className = 'px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#0d241b] border border-[#34d399]/70 text-[#86efac]';
+        } else {
+          cfPill.textContent = '⚙️ Aguardando URL do Worker';
+          cfPill.className = 'px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#2b1e0a] border border-[#f59e0b]/60 text-[#fde68a]';
+        }
+      }
+      const cfInput = document.getElementById('cf-ai-worker-url');
+      if (cfInput && document.activeElement !== cfInput) cfInput.value = cfUrl;
+      const cfSel = document.getElementById('cf-ai-model-select');
+      if (cfSel && cfSel.value !== fb.cfModel) cfSel.value = fb.cfModel;
+
       const aiPill = document.getElementById('fb-ai-status-pill');
       if (aiPill) {
         if (fb.aiReady) {
@@ -7197,7 +7265,8 @@ service cloud.firestore {
           import(`https://www.gstatic.com/firebasejs/${FB_SDK_VER}/firebase-firestore.js`),
         ]);
         const existing = appMod.getApps ? appMod.getApps() : [];
-        fb.app = existing.length ? existing[0] : appMod.initializeApp(fb.config);
+        const { avatarWorkerUrl: _cfUrl, ...fbInitCfg } = fb.config || {};
+        fb.app = existing.length ? existing[0] : appMod.initializeApp(fbInitCfg);
         fb.auth = authMod.getAuth(fb.app);
         fb.db = fsMod.getFirestore(fb.app);
         fb.authMod = authMod;
@@ -7834,7 +7903,9 @@ service cloud.firestore {
       if (badgeEl) {
         badgeEl.classList.toggle('hidden', !isForged);
         if (isForged) {
-          badgeEl.textContent = forge.aiEngineUsed === 'gemini' ? '✨ IA Generativa' : '✨ Forja Artística';
+          badgeEl.textContent = (forge.aiEngineUsed === 'cloudflare' || forge.aiEngineUsed === 'gemini')
+            ? '✨ IA Generativa'
+            : '✨ Forja Artística';
         }
       }
       if (quotaPill) {
@@ -7887,8 +7958,8 @@ service cloud.firestore {
 
       const parts = [
         hasPhoto
-          ? 'Transform the exact person in this reference photo into an epic game commander avatar portrait. Strictly preserve the person\'s real face, facial proportions, eyes, skin tone, hair, glasses (if any), and unmistakable likeness.'
-          : 'Create an original, charismatic, diverse epic game commander avatar bust portrait.',
+          ? 'Transform the exact person in image 0 into an epic game commander avatar portrait. Strictly preserve the real face, facial structure, eyes, skin tone, hair, glasses (if any), and unmistakable likeness of the person from image 0.'
+          : 'Create an original, charismatic, heroic epic game commander avatar bust portrait.',
         `Art direction: ${stylePrompts[forge.style] || stylePrompts.cinema}`,
         `Character class & outfit: ${classArmor[cls.id] || cls.name}.`,
         `Progression rank (${stageInfo.title}): ${stageRegalia}.`,
@@ -7904,25 +7975,71 @@ service cloud.firestore {
       const srcImg = forge.rawPhotoImg;
       if (!srcImg || !srcImg.complete || !srcImg.naturalWidth) return null;
       try {
+        // Keep reference photo strictly below 512x512 (480x480) for Cloudflare FLUX.2 Klein compatibility!
+        const dim = 480;
         const off = document.createElement('canvas');
-        off.width = 512;
-        off.height = 512;
+        off.width = dim;
+        off.height = dim;
         const ctx = off.getContext('2d');
         ctx.fillStyle = '#0d0906';
-        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillRect(0, 0, dim, dim);
         const iw = srcImg.naturalWidth;
         const ih = srcImg.naturalHeight;
-        const coverScale = Math.max(512 / iw, 512 / ih);
+        const coverScale = Math.max(dim / iw, dim / ih);
         const z = forge.sourceType === 'upload' || forge.sourceType === 'google' ? forge.zoom : 1.05;
         const dw = iw * coverScale * z;
         const dh = ih * coverScale * z;
-        const px = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? (forge.panX * (512 / 360)) : 0;
-        const py = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? (forge.panY * (512 / 360)) : 0;
-        ctx.drawImage(srcImg, (512 - dw) / 2 + px, (512 - dh) / 2 + py, dw, dh);
-        const dataUrl = off.toDataURL('image/jpeg', 0.88);
+        const px = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? (forge.panX * (dim / 360)) : 0;
+        const py = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? (forge.panY * (dim / 360)) : 0;
+        ctx.drawImage(srcImg, (dim - dw) / 2 + px, (dim - dh) / 2 + py, dw, dh);
+        const dataUrl = off.toDataURL('image/jpeg', 0.86);
         return dataUrl.split(',')[1] || null;
       } catch {
         return null;
+      }
+    }
+
+    async function fbCallCloudflareFluxWorker({ prompt, imageBase64 = null, seed = 0, preferredModel = '' }) {
+      const workerUrl = fbGetCfWorkerUrl();
+      if (!workerUrl) {
+        return { ok: false, reason: 'worker_not_configured', detail: 'URL do Cloudflare Worker ainda não configurada.' };
+      }
+      if (!fb.user || typeof fb.user.getIdToken !== 'function') {
+        return { ok: false, reason: 'not_signed_in', detail: 'Faça login primeiro para chamar o Worker de IA.' };
+      }
+      try {
+        const idToken = await fb.user.getIdToken();
+        const model = preferredModel || fb.cfModel || '@cf/black-forest-labs/flux-2-klein-4b';
+        const res = await fetch(workerUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({
+            prompt,
+            imageBase64: imageBase64 || '',
+            model,
+            seed: Number.isFinite(seed) && seed > 0 ? seed : Math.floor(Math.random() * 999999),
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok || !data?.image) {
+          return {
+            ok: false,
+            reason: 'worker_error',
+            detail: data?.error || `HTTP ${res.status} ao chamar Worker Cloudflare`,
+            model,
+          };
+        }
+        const mime = data.mimeType || 'image/jpeg';
+        return {
+          ok: true,
+          dataUrl: data.image.startsWith('data:') ? data.image : `data:${mime};base64,${data.image}`,
+          model: data.model || model,
+        };
+      } catch (err) {
+        return { ok: false, reason: 'network_error', detail: String(err?.message || err || 'Falha de rede') };
       }
     }
 
@@ -8193,6 +8310,8 @@ service cloud.firestore {
       }
     }
 
+    const CF_WORKER_SOURCE_CODE = __CF_WORKER_CODE_JSON__;
+
     async function forgeGenerateAiAvatar(isVariation = false) {
       if (forge.aiGenerating) return;
       if (isVariation) forge.aiVariationSeed += 1;
@@ -8220,14 +8339,36 @@ service cloud.firestore {
         let engineUsed = 'local';
         let aiDiagNote = '';
 
-        // Primary path: Real Firebase AI Logic (Gemini Nano Banana) for signed-in users
-        if (fb.user && fb.aiReady) {
+        const cfUrl = fbGetCfWorkerUrl();
+        const prompt = fb.user ? forgeBuildInternalAiPrompt(forge.aiVariationSeed) : '';
+        const photoB64 = fb.user ? forgeCaptureRawPhotoBase64() : null;
+
+        // Engine 1 (FREE Primary): Cloudflare Workers AI (FLUX.2 Klein 4B · 10k Neurons/day free!)
+        if (fb.user && cfUrl) {
+          if (loadTitle) loadTitle.textContent = '⚡ FORJANDO AVATAR COM IA (FLUX.2)...';
+          if (loadSub) loadSub.textContent = photoB64
+            ? 'Transformando sua foto em retrato épico da classe (~5s)'
+            : 'Criando retrato exclusivo da sua classe de mestre (~5s)';
+          const cfRes = await fbCallCloudflareFluxWorker({
+            prompt,
+            imageBase64: photoB64,
+            seed: Math.floor(Math.random() * 900000) + (forge.aiVariationSeed * 7919) + 1,
+          });
+          if (cfRes.ok && cfRes.dataUrl) {
+            resultDataUrl = cfRes.dataUrl;
+            engineUsed = 'cloudflare';
+            forgeConsumeQuota();
+          } else {
+            aiDiagNote = `Cloudflare Worker: ${cfRes.detail || cfRes.reason || 'erro'}`;
+          }
+        }
+
+        // Engine 2 (Optional Secondary): Firebase AI Logic (Gemini Nano Banana, if enabled)
+        if (!resultDataUrl && fb.user && fb.aiReady && !cfUrl) {
           if (loadTitle) loadTitle.textContent = '✨ FORJANDO AVATAR COM IA...';
-          if (loadSub) loadSub.textContent = forge.rawPhotoImg
+          if (loadSub) loadSub.textContent = photoB64
             ? 'Transformando sua foto em retrato épico da classe (~8s)'
             : 'Criando retrato exclusivo da sua classe de mestre (~8s)';
-          const prompt = forgeBuildInternalAiPrompt(forge.aiVariationSeed);
-          const photoB64 = forgeCaptureRawPhotoBase64();
           const aiRes = await fbCallGeminiImageModel({ prompt, imageBase64: photoB64 });
           if (aiRes.ok && aiRes.dataUrl) {
             resultDataUrl = aiRes.dataUrl;
@@ -8238,7 +8379,7 @@ service cloud.firestore {
           }
         }
 
-        // Graceful built-in fallback: High-craft Canvas Artistic Forge (works 100% in-game!)
+        // Engine 3 (Always-Available Built-In Fallback): High-craft Canvas Artistic Forge
         if (!resultDataUrl) {
           if (loadTitle) loadTitle.textContent = '🎨 ESCULPINDO RETRATO NA FORJA...';
           if (loadSub) loadSub.textContent = 'Aplicando pintura épica, iluminação de estúdio e armadura da classe';
@@ -8253,7 +8394,7 @@ service cloud.firestore {
           img.onload = () => {
             forge.sourceImg = img;
             forge.sourceDataUrl = resultDataUrl;
-            forge.sourceType = engineUsed === 'gemini' ? 'ai' : 'stylized';
+            forge.sourceType = (engineUsed === 'cloudflare' || engineUsed === 'gemini') ? 'ai' : 'stylized';
             forge.aiEngineUsed = engineUsed;
             forge.zoom = 1.0;
             forge.panX = 0;
@@ -8269,15 +8410,22 @@ service cloud.firestore {
         if (typeof sfxEra === 'function') sfxEra(); else sfxClick();
         forgeRenderCanvas();
 
-        if (engineUsed === 'gemini') {
+        if (engineUsed === 'cloudflare' || engineUsed === 'gemini') {
           forgeSetAiStatus('✨ Avatar épico forjado com IA generativa! Gostou? Clique em "SALVAR AVATAR DO COMANDANTE" abaixo ou tente uma Nova Variação.', 'ok');
           showToast('✨ Avatar forjado com IA direto no jogo! Clique em Salvar para aplicá-lo.');
         } else if (!fb.user) {
           forgeSetAiStatus('🎨 Retrato estilizado criado na Forja do Jogo! Entre na sua conta para salvar e liberar a geração com IA generativa.', 'ok');
           showToast('🎨 Retrato estilizado criado na Forja!');
+        } else if (isMasterUser() && !cfUrl) {
+          forgeSetAiStatus(
+            '🎨 Forja Artística aplicada. <span class="text-[#fde68a]">(Master: cole a URL do seu Cloudflare Worker grátis na aba <strong>👑 Master · Nuvem</strong> para ativar a IA FLUX.2 para todos!)</span>',
+            'warn',
+            true
+          );
+          showToast('🎨 Avatar estilizado criado! Configure a URL do Worker grátis no Painel Master.');
         } else if (isMasterUser() && aiDiagNote) {
           forgeSetAiStatus(
-            `🎨 Forja Artística aplicada como fallback. <span class="text-[#fde68a]">(Master: IA Gemini retornou "${escHtml(aiDiagNote.slice(0, 120))}" — confira na aba <strong>👑 Master · Nuvem</strong>.)</span>`,
+            `🎨 Forja Artística aplicada como fallback. <span class="text-[#fde68a]">(Master: "${escHtml(aiDiagNote.slice(0, 140))}" — teste na aba <strong>👑 Master · Nuvem</strong>.)</span>`,
             'warn',
             true
           );
@@ -8291,6 +8439,54 @@ service cloud.firestore {
       } finally {
         forge.aiGenerating = false;
         forgeUpdateAiControls();
+      }
+    }
+
+    async function fbRunMasterCfAiTest() {
+      if (!isMasterUser()) return;
+      const out = document.getElementById('cf-ai-test-result');
+      const btn = document.getElementById('btn-cf-test-ai');
+      if (!out) return;
+      const url = fbGetCfWorkerUrl();
+      out.classList.remove('hidden');
+      if (!url) {
+        out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#2b1e0a] border border-[#f59e0b]/70 text-[#fde68a]';
+        out.textContent = '⚠️ Cole primeiro a URL do seu Cloudflare Worker acima e clique em "💾 Salvar URL".';
+        return;
+      }
+      out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#102033] border border-[#38bdf8]/70 text-[#bae6fd]';
+      out.textContent = `⏳ 1/2 Verificando saúde do Worker (${url})...`;
+      if (btn) btn.disabled = true;
+      try {
+        const hRes = await fetch(url, { method: 'GET' });
+        const hJson = await hRes.json().catch(() => null);
+        if (!hRes.ok || !hJson?.ok) {
+          out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#3b1219] border border-[#fb7185]/70 text-[#fecdd3]';
+          out.textContent = `🔴 Worker respondeu HTTP ${hRes.status}. Confira se você colou a URL completa (https://...workers.dev) e clicou em Deploy na Cloudflare.`;
+          return;
+        }
+        if (!hJson.aiBindingReady) {
+          out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#2b1e0a] border border-[#f59e0b]/70 text-[#fde68a]';
+          out.textContent = '⚠️ Worker online, mas falta o binding "AI"! Na Cloudflare: Settings → Bindings → Add → Workers AI → Variable name: AI → Deploy.';
+          return;
+        }
+        out.textContent = `⏳ 2/2 Binding AI OK! Gerando imagem de teste com ${fb.cfModel.split('/').pop()} (~5s)...`;
+        const genRes = await fbCallCloudflareFluxWorker({
+          prompt: 'Heroic golden owl knight emblem on dark obsidian background, epic 3D game art, crisp lighting, no text.',
+          preferredModel: fb.cfModel,
+        });
+        if (genRes.ok && genRes.dataUrl) {
+          out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#0d241b] border border-[#34d399]/70 text-[#86efac]';
+          out.innerHTML = `<div class="flex items-center gap-2.5"><img src="${genRes.dataUrl}" alt="Teste FLUX.2" class="h-12 w-12 rounded-md border border-[#fde047] object-cover shrink-0" /><div>🟢 <strong>Sucesso total!</strong> Cloudflare Workers AI gerou imagem real com <code>${escHtml(genRes.model)}</code> (100% gratuito). Agora mande essa URL no chat para gravarmos como padrão para todos os jogadores!</div></div>`;
+        } else {
+          out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#2b1e0a] border border-[#f59e0b]/70 text-[#fde68a]';
+          out.textContent = `⚠️ Health OK, mas geração retornou erro: ${genRes.detail}`;
+        }
+      } catch (err) {
+        out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#3b1219] border border-[#fb7185]/70 text-[#fecdd3]';
+        out.textContent = `🔴 Erro de conexão com o Worker: ${err?.message || err}. Confira se o código do Worker está publicado e a URL começa com https://.`;
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -8310,10 +8506,10 @@ service cloud.firestore {
         });
         if (res.ok) {
           out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#0d241b] border border-[#34d399]/70 text-[#86efac]';
-          out.textContent = `🟢 Sucesso! Firebase AI Logic respondeu com imagem real usando o modelo "${res.model}". A geração de avatares com IA já está 100% ativa para todos os jogadores!`;
+          out.textContent = `🟢 Sucesso! Firebase AI Logic respondeu com imagem real usando o modelo "${res.model}".`;
         } else {
           out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#2b1e0a] border border-[#f59e0b]/70 text-[#fde68a]';
-          out.textContent = `⚠️ IA ainda não liberada no projeto (${res.detail}). Passo único: abra "Abrir AI Logic ↗", clique em "Começar → Gemini Developer API" (e confirme o plano Blaze para modelos Nano Banana). Enquanto isso, a Forja Artística Local mantém o botão 100% funcional!`;
+          out.textContent = `⚠️ Gemini Nano Banana requer plano Blaze (${res.detail}). Use o Motor IA Grátis da Cloudflare acima para geração 100% gratuita!`;
         }
       } finally {
         if (btn) btn.disabled = false;
@@ -8793,6 +8989,41 @@ service cloud.firestore {
     document.getElementById('btn-fb-test-ai')?.addEventListener('click', () => {
       sfxClick();
       fbRunMasterAiTest();
+    });
+    document.getElementById('btn-cf-save-url')?.addEventListener('click', () => {
+      if (!isMasterUser()) return;
+      sfxClick();
+      const raw = String(document.getElementById('cf-ai-worker-url')?.value || '').trim().replace(/\/+$/, '');
+      if (raw && !/^https?:\/\/[a-z0-9.-]+/i.test(raw)) {
+        showToast('⚠️ Informe uma URL válida começando com https:// (ex.: https://jogo-certificacao-avatar-ai.seu-user.workers.dev).');
+        return;
+      }
+      fb.cfWorkerUrl = raw;
+      try {
+        if (raw) localStorage.setItem(CF_AI_WORKER_URL_KEY, raw);
+        else localStorage.removeItem(CF_AI_WORKER_URL_KEY);
+      } catch {}
+      fbRenderSetupStatus();
+      showToast(raw ? '✅ URL do Cloudflare Worker salva! Clique em "🧪 Testar Worker IA" para validar.' : '↩️ URL customizada limpa.');
+    });
+    document.getElementById('cf-ai-model-select')?.addEventListener('change', (e) => {
+      if (!isMasterUser()) return;
+      const val = String(e.target?.value || '').trim();
+      if (CF_AI_MODELS.includes(val)) {
+        fb.cfModel = val;
+        try { localStorage.setItem(CF_AI_MODEL_KEY, val); } catch {}
+        fbRenderSetupStatus();
+        showToast(`⚡ Modelo Cloudflare definido para ${val.split('/').pop()}`);
+      }
+    });
+    document.getElementById('btn-cf-test-ai')?.addEventListener('click', () => {
+      sfxClick();
+      fbRunMasterCfAiTest();
+    });
+    document.getElementById('btn-cf-copy-worker')?.addEventListener('click', () => {
+      if (!isMasterUser()) return;
+      sfxClick();
+      mpCopyText(CF_WORKER_SOURCE_CODE, '📋 Código do Cloudflare Worker copiado! Cole no editor do Worker na Cloudflare e clique em Deploy.');
     });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden' && fb.user && fb.syncTimer) {

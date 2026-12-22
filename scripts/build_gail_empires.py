@@ -69,6 +69,7 @@ def build(
         "__EXAM_PACK_JSON__",
         "__CERT_CATALOG_JSON__",
         "__FIREBASE_CONFIG_JSON__",
+        "__CF_WORKER_CODE_JSON__",
         "__INTRO_TIMELINE_JSON__",
         "__INTRO_VIDEOS_B64_JSON__",
         "__ART_ASSETS_B64__",
@@ -94,6 +95,10 @@ def build(
     else:
         fb_data = {}
     fb_json = json.dumps(fb_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    cf_worker_path = ROOT / "cloudflare-worker" / "avatar-ai-worker.js"
+    cf_worker_src = cf_worker_path.read_text(encoding="utf-8") if cf_worker_path.is_file() else ""
+    cf_worker_json = json.dumps(cf_worker_src, ensure_ascii=False).replace("</", "<\\/")
 
     timeline_path = ROOT / "content" / "intro_timeline.json"
     if timeline_path.is_file():
@@ -153,6 +158,7 @@ def build(
         template.replace("__EXAM_PACK_JSON__", pack_json, 1)
         .replace("__CERT_CATALOG_JSON__", catalog_json, 1)
         .replace("__FIREBASE_CONFIG_JSON__", fb_json, 1)
+        .replace("__CF_WORKER_CODE_JSON__", cf_worker_json, 1)
         .replace("__INTRO_TIMELINE_JSON__", timeline_json, 1)
         .replace("__INTRO_VIDEOS_B64_JSON__", intro_videos_json, 1)
         .replace("__ART_ASSETS_B64__", art_json, 1)
