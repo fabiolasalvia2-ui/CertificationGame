@@ -378,14 +378,14 @@
                   <!-- Click-to-Play Overlay (exibido antes de assistir ou ao terminar) -->
                   <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#070b14]/82 via-[#070b14]/25 to-[#070b14]/55 p-4 text-center transition-opacity">
                     <div class="mb-2 px-3 py-0.5 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/90 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text">
-                      ✨ ABERTURA OFICIAL · 24s · ANIMAÇÃO &amp; TRILHA ÉPICA
+                      🎬 ABERTURA OFICIAL · 43s · ANIMAÇÃO 3D &amp; NARRAÇÃO
                     </div>
                     <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-6 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
                       <span>▶</span>
                       <span>ASSISTIR ABERTURA</span>
                     </button>
                     <p class="mt-2.5 text-[11px] sm:text-xs text-[#e5d5b7] max-w-md drop-shadow">
-                      Conheça o <strong>Jogo da Certificação</strong> em movimento — estude jogando, domine a prova e conquiste Google Cloud e Anthropic Claude.
+                      Conheça o <strong>Jogo da Certificação</strong> em 3D — estude jogando, domine a prova e conquiste suas trilhas de certificações.
                     </p>
                   </div>
                 </div>
@@ -403,7 +403,7 @@
                       <button id="btn-intro-fs" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#93c5fd]" title="Apresentar a abertura em tela cheia para a equipe">⛶ Tela Cheia</button>
                     </div>
                     <div class="flex items-center gap-2">
-                      <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:24</span>
+                      <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:43</span>
                       <button id="btn-intro-skip" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">Ir para Trilhas →</button>
                     </div>
                   </div>
@@ -6687,11 +6687,12 @@ service cloud.firestore {
       ctx.restore();
     }
 
-    function introDrawMotionGraphics(t, ambientOnly = false) {
+    function introDrawMotionGraphics(rawSec, ambientOnly = false) {
       const canvas = document.getElementById('intro-mg-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
+      const t = ambientOnly ? rawSec : (rawSec / Math.max(1, introTotalSec())) * 24.0;
       const W = 1280, H = 720;
 
       // Rich deep sapphire-gold-obsidian backdrop
