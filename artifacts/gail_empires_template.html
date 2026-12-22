@@ -1933,6 +1933,7 @@
     const CERT_CATALOG = __CERT_CATALOG_JSON__;
     const EMBEDDED_FIREBASE_CONFIG = __FIREBASE_CONFIG_JSON__;
     const INTRO_TIMELINE = __INTRO_TIMELINE_JSON__;
+    const INTRO_VIDEO_B64 = "__INTRO_VIDEO_B64__";
     const CERT_LIST = CERT_CATALOG.certifications || [];
     const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
     const TERRITORIES = EXAM_PACK.territories || [];
@@ -7243,16 +7244,42 @@ service cloud.firestore {
       } catch {}
     }
 
+    function introLoadEmbeddedBlob(v) {
+      if (!v || !INTRO_VIDEO_B64 || INTRO_VIDEO_B64.length < 100 || intro.triedBlob) return false;
+      intro.triedBlob = true;
+      try {
+        if (!intro.blobUrl) {
+          const bin = atob(INTRO_VIDEO_B64);
+          const len = bin.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+          intro.blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+        }
+        intro.mode = 'mp4';
+        v.src = intro.blobUrl;
+        v.load();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     function introInit() {
       intro.cinemaOpen = true;
+      intro.blobUrl = null;
+      intro.triedBlob = false;
       introPreloadMgSprites();
       const v = document.getElementById('intro-video');
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      if (v && isHttp && INTRO_TIMELINE?.videoPath) {
-        intro.mode = 'mp4';
-        v.src = INTRO_TIMELINE.videoPath;
+      const hasEmbedded = Boolean(INTRO_VIDEO_B64 && INTRO_VIDEO_B64.length > 100);
+
+      if (v) {
         v.addEventListener('error', () => {
           const wasPlaying = intro.playing;
+          if (hasEmbedded && !intro.triedBlob && introLoadEmbeddedBlob(v)) {
+            if (wasPlaying) introPlay(false);
+            return;
+          }
           introActivateFallback();
           if (wasPlaying) introPlay(false);
         });
@@ -7270,6 +7297,15 @@ service cloud.firestore {
           setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
         });
         v.addEventListener('loadedmetadata', () => introSyncControlsUi());
+      }
+
+      if (v && hasEmbedded) {
+        // Standalone artifact / offline preview with embedded 43s 3D Veo video!
+        if (!introLoadEmbeddedBlob(v)) introActivateFallback();
+      } else if (v && isHttp && INTRO_TIMELINE?.videoPath) {
+        // Firebase Hosting / Express server: streams full 720p HD /video/intro.mp4
+        intro.mode = 'mp4';
+        v.src = INTRO_TIMELINE.videoPath;
       } else {
         introActivateFallback();
       }
