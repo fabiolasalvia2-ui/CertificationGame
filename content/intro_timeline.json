@@ -1,5 +1,5 @@
 {
-  "version": "3.0-veo-hybrid-narrated",
+  "version": "3.1-david-cinema-quente",
   "title": "JOGO DA CERTIFICAÇÃO",
   "subtitle": "DE PROFISSIONAL A MESTRE CERTIFICADO",
   "totalDurationSec": 43.2,
@@ -11,20 +11,20 @@
       "tag": "PORTAL DA TRANSFORMAÇÃO",
       "headline": "ESTUDE JOGANDO · TORNE-SE UM MESTRE",
       "startSec": 0.0,
-      "endSec": 10.5
+      "endSec": 12.0
     },
     {
       "id": "a2",
       "tag": "BATALHA PELO CONHECIMENTO",
       "headline": "CHEFES REAIS DE PROVA · EVOLUA SUA CIDADELA",
-      "startSec": 10.5,
-      "endSec": 19.5
+      "startSec": 12.0,
+      "endSec": 20.3
     },
     {
       "id": "a3",
       "tag": "EQUIPE & TRILHAS DE CERTIFICAÇÕES",
       "headline": "DESAFIE SEUS COLEGAS · CONQUISTE NOVOS REINOS",
-      "startSec": 19.5,
+      "startSec": 20.3,
       "endSec": 30.0
     },
     {

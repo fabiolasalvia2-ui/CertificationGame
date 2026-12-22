@@ -320,32 +320,32 @@ def main() -> None:
         #       29.6 - 40.0s: 100% PURE untouched Presenter lip-synced speech & orchestral climax!
         #       39.8 - 43.2s: gentle warm orchestral outro pad from bgm_campanha fading smoothly to silence!
         filter_complex = (
-            # Prepare overlays with clean alpha fade-in / fade-out
-            "[2:v]format=rgba,fade=t=in:st=0.6:d=0.45:alpha=1,fade=t=out:st=9.5:d=0.5:alpha=1[o1];"
-            "[3:v]format=rgba,fade=t=in:st=11.0:d=0.45:alpha=1,fade=t=out:st=18.6:d=0.5:alpha=1[o2];"
-            "[4:v]format=rgba,fade=t=in:st=20.2:d=0.45:alpha=1,fade=t=out:st=28.8:d=0.5:alpha=1[o3];"
+            # Prepare overlays with clean alpha fade-in / fade-out aligned to spacious David narration
+            "[2:v]format=rgba,fade=t=in:st=0.5:d=0.45:alpha=1,fade=t=out:st=10.9:d=0.5:alpha=1[o1];"
+            "[3:v]format=rgba,fade=t=in:st=12.4:d=0.45:alpha=1,fade=t=out:st=19.3:d=0.5:alpha=1[o2];"
+            "[4:v]format=rgba,fade=t=in:st=20.9:d=0.45:alpha=1,fade=t=out:st=28.8:d=0.5:alpha=1[o3];"
             "[5:v]format=rgba,fade=t=in:st=30.4:d=0.4:alpha=1,fade=t=out:st=35.4:d=0.4:alpha=1[o4];"
             "[6:v]format=rgba,fade=t=in:st=36.0:d=0.45:alpha=1,fade=t=out:st=39.3:d=0.4:alpha=1[o5];"
             # Base Veo video + subtle fade-in + overlays
             "[0:v]scale=1280:720,fps=24,setsar=1,fade=t=in:st=0:d=0.35[v0];"
-            "[v0][o1]overlay=0:0:enable='between(t,0.5,10.1)'[v1];"
-            "[v1][o2]overlay=0:0:enable='between(t,10.9,19.2)'[v2];"
-            "[v2][o3]overlay=0:0:enable='between(t,20.1,29.4)'[v3];"
+            "[v0][o1]overlay=0:0:enable='between(t,0.4,11.5)'[v1];"
+            "[v1][o2]overlay=0:0:enable='between(t,12.3,19.9)'[v2];"
+            "[v2][o3]overlay=0:0:enable='between(t,20.8,29.4)'[v3];"
             "[v3][o4]overlay=0:0:enable='between(t,30.3,35.9)'[v4];"
             "[v4][o5]overlay=0:0:enable='between(t,35.9,39.8)'[vmain];"
             # Crossfade seamlessly into radiant End-Card at 39.4s
             "[1:v]scale=1280:720,fps=24,setsar=1[vend];"
             "[vmain][vend]xfade=transition=fade:duration=0.6:offset=39.4,format=yuv420p[vout];"
-            # Mastered Hollywood Action-Trailer Narration (already mastered in media_inputs/narration/seg*.mp3)
-            # Placed cleanly over Scenes 1, 2, 3 (0.35s-10.41s, 11.30s-18.00s, 20.80s-25.60s) -> digital silence after 25.7s!
-            "[7:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,adelay=350|350[n1];"
-            "[8:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,adelay=11300|11300[n2];"
-            "[9:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,adelay=20800|20800[n3];"
+            # Mastered #2 David PT-BR Trailer Narration (Take A · 1.04x · Cinema Quente + wider sentence pauses)
+            # Placed cleanly over Scenes 1, 2, 3 (0.25s-11.36s, 12.90s-19.28s, 21.40s-26.46s) -> digital silence after 26.5s!
+            "[7:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.22,adelay=250|250[n1];"
+            "[8:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.22,adelay=12900|12900[n2];"
+            "[9:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.22,adelay=21400|21400[n3];"
             "[n1][n2][n3]amix=inputs=3:duration=longest:normalize=0,apad=whole_dur=43.2[nmix];"
-            # ZERO-LATENCY UNBROKEN ORIGINAL VEO AUDIO (never split/concat/sidechained -> 0.000ms lip-sync lock on Presenter 30s-40s!)
-            # Ducks smoothly during narration windows (0.3-10.5s, 11.2-18.1s, 20.7-25.7s), 100% pure original at 27.5s-39.4s!
+            # ZERO-LATENCY UNBROKEN ORIGINAL VEO AUDIO (never split/concat/sidechained -> <15ms lip-sync lock on Presenter 30s-40s!)
+            # Ducks smoothly during narration windows (0.20-11.45s, 12.80-19.38s, 21.30-26.55s), 100% pure original at 27.5s-39.4s!
             "[0:a]aresample=48000,aformat=channel_layouts=stereo,"
-            "volume='if(lt(t,27.5), if(between(t,0.25,10.50)+between(t,11.20,18.15)+between(t,20.70,25.75), 0.30, 0.78), 1.08)':eval=frame,"
+            "volume='if(lt(t,27.5), if(between(t,0.20,11.45)+between(t,12.80,19.38)+between(t,21.30,26.55), 0.30, 0.78), 1.08)':eval=frame,"
             "afade=t=out:st=39.3:d=0.7,apad=whole_dur=43.2[va_full];"
             # Subtle orchestral end-card resolve tail (39.3s -> 43.2s)
             "[10:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:4.0,asetpts=PTS-STARTPTS,"
@@ -359,8 +359,8 @@ def main() -> None:
             "ffmpeg", "-y",
             "-i", str(SRC_VIDEO),
             "-i", str(endcard_mp4),
-            "-loop", "1", "-t", "10.5", "-i", str(ov1),
-            "-loop", "1", "-t", "19.5", "-i", str(ov2),
+            "-loop", "1", "-t", "11.8", "-i", str(ov1),
+            "-loop", "1", "-t", "20.2", "-i", str(ov2),
             "-loop", "1", "-t", "29.6", "-i", str(ov3),
             "-loop", "1", "-t", "36.2", "-i", str(ov4),
             "-loop", "1", "-t", "40.0", "-i", str(ov5),
