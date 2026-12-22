@@ -1,0 +1,30 @@
+name: Deploy automático — Firebase Hosting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'artifacts/**'
+      - 'firebase.json'
+      - '.github/workflows/firebase-hosting-live.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: true
+
+jobs:
+  deploy_live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Publicar em https://jogodacertificacao.web.app
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JOGODACERTIFICACAO }}
+          channelId: live
+          projectId: jogodacertificacao
