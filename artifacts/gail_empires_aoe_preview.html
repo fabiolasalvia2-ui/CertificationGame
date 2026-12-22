@@ -735,7 +735,7 @@
 
       <!-- PRE-BATTLE ISLAND BRIEFING OVERLAY (Spoiler-Free Teaching Before Combat!) -->
       <div id="briefing-overlay" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-[#090d12]/80 backdrop-blur-[3px] p-3 sm:p-4">
-        <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+        <div id="brief-panel-scroll" class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f]">
           <!-- Atmospheric Island Arena Banner Strip -->
           <div id="brief-hero-banner" class="brief-hero-strip px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="relative z-10 flex flex-wrap items-center gap-2">
@@ -746,7 +746,12 @@
                 Seção 1 · 30%
               </span>
             </div>
-            <span id="brief-status-chip" class="relative z-10 text-xs font-bold text-[#86efac] bg-[#0d1912]/80 px-2 py-0.5 rounded border border-[#34d399]/40">🎙️ Conselho Pré-Batalha</span>
+            <div class="relative z-10 flex items-center gap-1.5">
+              <span id="brief-status-chip" class="text-xs font-bold text-[#86efac] bg-[#0d1912]/80 px-2 py-0.5 rounded border border-[#34d399]/40">🎙️ Conselho Pré-Batalha</span>
+              <button id="btn-brief-exit-top" type="button" class="rts-btn px-2.5 py-0.5 rounded text-xs font-extrabold text-[#fecdd3] border-[#fb7185]/70 bg-[#2a1215]/90 whitespace-nowrap cursor-pointer" title="Sair da aula e voltar ao Salão dos Reinos">
+                ✕ Sair ao Salão
+              </button>
+            </div>
           </div>
 
           <div class="p-3 sm:p-4 space-y-2.5">
@@ -789,14 +794,17 @@
               </div>
             </div>
 
-            <!-- Enter Battle CTA -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#4c3a1d]">
-              <span id="brief-footer-tip" class="text-xs text-[#bfa984]">
-                Estude todas as abas deste módulo antes de atacar — você pode reabrir esta aula a qualquer momento!
-              </span>
-              <div class="flex items-center gap-1.5">
-                <button id="btn-brief-next-lesson" type="button" class="hidden rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd] whitespace-nowrap">
-                  Próxima Aula →
+            <!-- Navigation & Enter Battle CTA -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#4c3a1d]">
+              <button id="btn-brief-exit-bottom" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fda4af] border-[#fb7185]/60 whitespace-nowrap cursor-pointer" title="Voltar ao Salão dos Reinos">
+                🌍 Sair ao Salão
+              </button>
+              <div class="flex flex-wrap items-center justify-end gap-1.5">
+                <button id="btn-brief-prev-lesson" type="button" class="hidden rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fde68a] whitespace-nowrap cursor-pointer" title="Voltar para a aula anterior [←]">
+                  ← Etapa Anterior
+                </button>
+                <button id="btn-brief-next-lesson" type="button" class="hidden rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd] whitespace-nowrap cursor-pointer" title="Avançar para a próxima aula [→]">
+                  Próxima Etapa →
                 </button>
                 <button id="btn-enter-battle" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
                   ⚔️ IR PARA A BATALHA [Enter]
@@ -820,10 +828,10 @@
               <button id="tab-codex-bestiary" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">👹 Bestiário</button>
               <button id="tab-codex-xray" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">📊 Raio-X</button>
               <button id="btn-export-flags" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fda4af]" title="Baixar JSON com questões sinalizadas como desatualizadas">🚩 Flags</button>
-              <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+              <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-extrabold text-[#fecdd3] border-[#fb7185]/70">✕ Sair / Voltar</button>
             </div>
           </div>
-          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
+          <div id="codex-scroll-body" class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
             <div id="codex-guide" class="hidden space-y-3 text-xs"></div>
             <div id="codex-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
             <div id="codex-xray" class="hidden space-y-2.5 text-xs"></div>
@@ -3896,11 +3904,21 @@
         });
       }
 
+      const prevLsBtn = document.getElementById('btn-brief-prev-lesson');
+      if (prevLsBtn) {
+        if (lessonIdx > 0) {
+          prevLsBtn.classList.remove('hidden');
+          prevLsBtn.textContent = `← Etapa Anterior (${lessonIdx}/${lessons.length})`;
+        } else {
+          prevLsBtn.classList.add('hidden');
+        }
+      }
+
       const nextLsBtn = document.getElementById('btn-brief-next-lesson');
       if (nextLsBtn) {
         if (lessonIdx < lessons.length - 1) {
           nextLsBtn.classList.remove('hidden');
-          nextLsBtn.textContent = `Próxima Aula (${lessonIdx + 2}/${lessons.length}) →`;
+          nextLsBtn.textContent = `Próxima Etapa (${lessonIdx + 2}/${lessons.length}) →`;
         } else {
           nextLsBtn.classList.add('hidden');
         }
@@ -3926,6 +3944,8 @@
       const chip = document.getElementById('brief-status-chip');
       if (chip) chip.textContent = MASTER_AUDIO_B64[lesson?.audioId] ? '🎙️ Conselho Pré-Batalha' : '📖 Guia Didático PT';
       renderBriefingOverlay();
+      const scroller = document.getElementById('brief-panel-scroll');
+      if (scroller) scroller.scrollTop = 0;
       if (playNow && lesson && MASTER_AUDIO_B64[lesson.audioId]) {
         playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
       }
@@ -4677,6 +4697,9 @@
         `).join('');
 
         const terrQIds = QUESTIONS.filter(q => q.terr === activeTerr?.id).map(q => q.id);
+        const curTerrIdx = Math.max(0, TERRITORIES.findIndex(t => t.id === activeTerr?.id));
+        const prevTerr = curTerrIdx > 0 ? TERRITORIES[curTerrIdx - 1] : null;
+        const nextTerr = curTerrIdx < TERRITORIES.length - 1 ? TERRITORIES[curTerrIdx + 1] : null;
         guideEl.innerHTML = `
           <div class="rts-scroll-box rounded-md p-2.5 flex flex-wrap items-center justify-between gap-2 border border-[#d97757]/60">
             <div>
@@ -4689,14 +4712,44 @@
           </div>
           <div class="flex flex-wrap gap-1.5">${navBtns}</div>
           <div class="space-y-3">${lessonsHtml}</div>
+          <div class="rts-scroll-box rounded-md p-2.5 border border-[#5a4321] flex flex-wrap items-center justify-between gap-2">
+            <button id="btn-guide-exit-bottom" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fda4af] border-[#fb7185]/60 cursor-pointer">
+              ✕ Sair / Voltar
+            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${prevTerr ? `<button id="btn-guide-prev-mod" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fde68a] cursor-pointer">← 0${prevTerr.num} · ${escHtml(prevTerr.short || prevTerr.name)}</button>` : ''}
+              ${nextTerr ? `<button id="btn-guide-next-mod" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd] cursor-pointer">0${nextTerr.num} · ${escHtml(nextTerr.short || nextTerr.name)} →</button>` : ''}
+              <button id="btn-guide-train-bottom" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold whitespace-nowrap cursor-pointer">
+                ⚔️ Treinar Módulo (${terrQIds.length} Qs)
+              </button>
+            </div>
+          </div>
         `;
 
+        const switchGuideTerr = (nextId) => {
+          sfxClick();
+          stopMasterVoice();
+          state.codexGuideTerrId = nextId;
+          renderCodexBody();
+          const scroller = document.getElementById('codex-scroll-body');
+          if (scroller) scroller.scrollTop = 0;
+        };
+        const launchGuidePractice = () => {
+          if (!terrQIds.length) return;
+          stopMasterVoice();
+          document.getElementById('codex-modal').classList.add('hidden');
+          fbRequireAccountOrDemo(() => startMode('review', pickTopAdaptive(QUESTIONS.filter(q => q.terr === activeTerr.id), Math.min(8, terrQIds.length)).map(q => q.id)));
+        };
+
         guideEl.querySelectorAll('[data-guide-terr]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            sfxClick();
-            state.codexGuideTerrId = btn.getAttribute('data-guide-terr');
-            renderCodexBody();
-          });
+          btn.addEventListener('click', () => switchGuideTerr(btn.getAttribute('data-guide-terr')));
+        });
+        document.getElementById('btn-guide-prev-mod')?.addEventListener('click', () => prevTerr && switchGuideTerr(prevTerr.id));
+        document.getElementById('btn-guide-next-mod')?.addEventListener('click', () => nextTerr && switchGuideTerr(nextTerr.id));
+        document.getElementById('btn-guide-exit-bottom')?.addEventListener('click', () => {
+          sfxClick();
+          stopMasterVoice();
+          document.getElementById('codex-modal').classList.add('hidden');
         });
         guideEl.querySelectorAll('[data-guide-voice]').forEach(b => {
           b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-guide-voice'), b.getAttribute('data-guide-vtitle'), 'Mestre Orion', false, { forceFloatingCard: true }));
@@ -4708,11 +4761,8 @@
             if (ls) speakLessonPt(`${ls.headline}. ${ls.script}. ${ls.rule}`, ls.headline);
           });
         });
-        document.getElementById('btn-guide-train-island')?.addEventListener('click', () => {
-          if (!terrQIds.length) return;
-          document.getElementById('codex-modal').classList.add('hidden');
-          fbRequireAccountOrDemo(() => startMode('review', pickTopAdaptive(QUESTIONS.filter(q => q.terr === activeTerr.id), Math.min(8, terrQIds.length)).map(q => q.id)));
-        });
+        document.getElementById('btn-guide-train-island')?.addEventListener('click', launchGuidePractice);
+        document.getElementById('btn-guide-train-bottom')?.addEventListener('click', launchGuidePractice);
       } else if (state.codexTab === 'bestiary') {
         guideEl?.classList.add('hidden');
         listEl.classList.remove('hidden');
@@ -4986,10 +5036,16 @@
         speakLessonPt(`${lesson.headline}. ${lesson.script}. ${lesson.examTrap || ''} ${lesson.rule}`, lesson.headline);
       }
     });
+    document.getElementById('btn-brief-prev-lesson')?.addEventListener('click', () => {
+      sfxClick();
+      selectBriefingLesson(state.briefingLessonIdx - 1, true);
+    });
     document.getElementById('btn-brief-next-lesson')?.addEventListener('click', () => {
       sfxClick();
       selectBriefingLesson(state.briefingLessonIdx + 1, true);
     });
+    document.getElementById('btn-brief-exit-top')?.addEventListener('click', portalReturnFromGame);
+    document.getElementById('btn-brief-exit-bottom')?.addEventListener('click', portalReturnFromGame);
     document.getElementById('btn-enter-battle').addEventListener('click', closeBriefingAndEnterBattle);
 
     document.getElementById('btn-stop-voice').addEventListener('click', stopMasterVoice);
@@ -5165,7 +5221,7 @@
     document.getElementById('tab-codex-xray')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'xray'; renderCodexBody(); });
     document.getElementById('btn-export-flags')?.addEventListener('click', exportFlagsJson);
     document.getElementById('btn-close-codex').addEventListener('click', () => {
-      sfxClick(); document.getElementById('codex-modal').classList.add('hidden');
+      sfxClick(); stopMasterVoice(); document.getElementById('codex-modal').classList.add('hidden');
     });
     document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
     document.getElementById('btn-dl').addEventListener('click', downloadHtml);
@@ -11003,15 +11059,32 @@ service cloud.firestore {
         return;
       }
       if (!document.getElementById('codex-modal').classList.contains('hidden')) {
-        if (e.key === 'Escape') document.getElementById('codex-modal').classList.add('hidden');
+        if (e.key === 'Escape') {
+          stopMasterVoice();
+          document.getElementById('codex-modal').classList.add('hidden');
+        }
         return;
       }
       if (!state.started) return;
       if (!document.getElementById('summary-modal').classList.contains('hidden')) return;
       if (state.briefingOpen) {
-        if (e.key === 'Enter' || e.key === 'Escape') {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (state.briefingLessonIdx > 0) selectBriefingLesson(state.briefingLessonIdx - 1, true);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const fallbackTerrId = TERRITORIES[0]?.id || 'fundamentos';
+          const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : fallbackTerrId);
+          const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS[fallbackTerrId];
+          const maxIdx = Math.max(0, (brief?.lessons?.length || 1) - 1);
+          if (state.briefingLessonIdx < maxIdx) selectBriefingLesson(state.briefingLessonIdx + 1, true);
+        } else if (e.key === 'Enter') {
           e.preventDefault();
           closeBriefingAndEnterBattle();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          if (state.idx === 0 && !state.submitted && state.answers.length === 0) portalReturnFromGame();
+          else closeBriefingAndEnterBattle();
         }
         return;
       }
