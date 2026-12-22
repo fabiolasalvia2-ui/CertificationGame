@@ -426,7 +426,7 @@
       </aside>
 
       <!-- Floating Bottom-Right Shortcuts Hint -->
-      <div class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-black/62 border border-[#7c5f2d]/80 text-[#e2cfa9]">
+      <div id="shortcuts-hint-bar" class="pointer-events-none absolute bottom-2 right-2.5 z-10 text-xs px-2 py-0.5 rounded bg-[#0b0907]/80 border border-[#7c5f2d]/80 text-[#e2cfa9]">
         Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
@@ -680,7 +680,7 @@
 
               <!-- Selected Trail Launch / Blueprint Panel -->
               <div id="trails-launch-panel" class="rts-scroll-box rounded-lg p-3.5 border-2 border-[#d9ae56] space-y-3 text-xs">
-                <!-- Active GAIL Launch Card (shown when GAIL is selected) -->
+                <!-- Active Playable Track Launch Card (supports GAIL, CCAO-F, and future active packs!) -->
                 <div id="trails-active-gail" class="space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -689,12 +689,13 @@
                       </div>
                       <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">🟦 GOOGLE CLOUD · TRILHA ATIVA</span>
+                          <span id="active-trail-provider-pill" class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">🟦 GOOGLE CLOUD · TRILHA ATIVA</span>
                           <span id="title-pack-badge" class="px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">📚 96 questões · v2026.2</span>
+                          <span id="active-trail-bilingual-pill" class="hidden px-2 py-0.5 rounded bg-[#2b170d] border border-[#d97757]/80 text-[10px] font-extrabold text-[#fdba74]">🇺🇸 Questões em Inglês + 🌐 Traduzir PT · Aulas 100% PT</span>
                           <span id="gail-official-cert-slot" class="hidden"></span>
                         </div>
-                        <h2 class="text-lg sm:text-xl font-black gold-text leading-none">IMPÉRIO GAIL · Líder em IA Generativa</h2>
-                        <p class="text-[#d6c29f]">Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.</p>
+                        <h2 id="active-trail-title" class="text-lg sm:text-xl font-black gold-text leading-none">IMPÉRIO GAIL · Líder em IA Generativa</h2>
+                        <p id="active-trail-desc" class="text-[#d6c29f]">Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.</p>
                       </div>
                     </div>
                   </div>
@@ -702,8 +703,11 @@
                     <button id="btn-start-campaign" type="button" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm font-extrabold tracking-wide shadow-xl">
                       ⚔️ INICIAR CAMPANHA GAIL (14 ONDAS)
                     </button>
-                    <button id="btn-start-simulado" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova">
+                    <button id="btn-start-simulado" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="Questões proporcionais aos pesos oficiais da prova">
                       🎓 Simulado Oficial (45)
+                    </button>
+                    <button id="btn-trails-guide" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#93c5fd]" title="Estudar todos os módulos, tabelas de decisão e pegadinhas em português">
+                      📖 Guia de Estudo (PT)
                     </button>
                     <button id="btn-title-mp" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]">
                       ⚔️ Multijogador
@@ -711,7 +715,7 @@
                     <button id="btn-trails-codex" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]">
                       📜 Bestiário &amp; Raio-X
                     </button>
-                    <button id="btn-gail-mark-cert" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]" title="Registrar ou visualizar sua certificação oficial Generative AI Leader">
+                    <button id="btn-gail-mark-cert" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]" title="Registrar ou visualizar sua certificação oficial conquistada">
                       🏅 Já tenho GAIL
                     </button>
                     <button id="btn-title-hub" type="button" class="hidden rts-btn px-3 py-2 rounded text-xs font-bold text-[#fdba74]">🌍 Reinos</button>
@@ -730,8 +734,8 @@
       </div>
 
       <!-- PRE-BATTLE ISLAND BRIEFING OVERLAY (Spoiler-Free Teaching Before Combat!) -->
-      <div id="briefing-overlay" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-[#090d12]/78 backdrop-blur-[3px] p-4">
-        <div class="rts-panel era-glow max-w-2xl w-full max-h-[90vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+      <div id="briefing-overlay" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-[#090d12]/80 backdrop-blur-[3px] p-3 sm:p-4">
+        <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#d4a84f] overflow-hidden">
           <!-- Atmospheric Island Arena Banner Strip -->
           <div id="brief-hero-banner" class="brief-hero-strip px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="relative z-10 flex flex-wrap items-center gap-2">
@@ -745,63 +749,82 @@
             <span id="brief-status-chip" class="relative z-10 text-xs font-bold text-[#86efac] bg-[#0d1912]/80 px-2 py-0.5 rounded border border-[#34d399]/40">🎙️ Conselho Pré-Batalha</span>
           </div>
 
-          <div class="p-3 sm:p-3.5 space-y-2">
+          <div class="p-3 sm:p-4 space-y-2.5">
+            <!-- Lesson Tabs for this Territory (at top so multi-lesson modules are immediately obvious!) -->
+            <div id="brief-tabs" class="flex flex-wrap gap-1.5"></div>
+
             <!-- Mestre Orion Lesson Scroll -->
-            <div class="rts-scroll-box rounded-md p-2.5 space-y-2">
+            <div class="rts-scroll-box rounded-md p-3 space-y-2.5">
               <div class="flex items-start gap-3">
                 <div id="brief-avatar" class="h-14 w-14 shrink-0 rounded-md overflow-hidden border-2 border-[#f5c762] bg-[#1e1b4b] shadow-lg">
                   <img id="brief-avatar-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
                 </div>
                 <div class="min-w-0 flex-1 space-y-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold uppercase tracking-wider gold-text">Mestre Orion · Conselho da Ilha</span>
+                    <span id="brief-speaker-label" class="text-xs font-extrabold uppercase tracking-wider gold-text">Mestre Orion · Aula Explicativa (PT-BR)</span>
                     <button id="btn-brief-play" class="rts-btn px-2.5 py-0.5 rounded text-xs font-bold text-[#86efac] whitespace-nowrap">⏹️ Parar</button>
                   </div>
-                  <div id="brief-headline" class="text-sm font-bold text-[#fef3c7] leading-snug"></div>
-                  <p id="brief-script" class="text-xs sm:text-[13px] leading-snug text-[#e6d7bb]"></p>
+                  <div id="brief-headline" class="text-sm sm:text-[15px] font-extrabold text-[#fef3c7] leading-snug"></div>
+                  <p id="brief-script" class="text-xs sm:text-[13px] leading-relaxed text-[#ece0c8] whitespace-pre-line"></p>
                 </div>
               </div>
 
-              <div id="brief-rule" class="rounded bg-[#130f0b] border border-[#6e5428] px-2.5 py-1 text-xs text-[#fde68a] font-semibold"></div>
+              <!-- Optional Practical Workplace Example (CCAO-F super-explanatory blocks) -->
+              <div id="brief-example" class="hidden rounded-md bg-[#0f1722]/90 border border-[#38bdf8]/45 px-3 py-2 text-xs text-[#e0f2fe] leading-relaxed whitespace-pre-line"></div>
+
+              <!-- Optional Exam Decision Table ("If the exam says X -> Pick Y, NOT Z") -->
+              <div id="brief-decision-table" class="hidden rounded-md bg-[#120e0a] border border-[#7c5f2d] overflow-hidden"></div>
+
+              <!-- Optional English Exam Keywords Glossary -->
+              <div id="brief-glossary" class="hidden rounded-md bg-[#14100b] border border-[#d97757]/55 p-2.5 space-y-1.5"></div>
+
+              <!-- Optional Exam Trap Callout -->
+              <div id="brief-trap" class="hidden rounded-md bg-[#2a1215]/90 border border-[#fb7185]/60 px-3 py-2 text-xs text-[#fecdd3] leading-snug font-medium"></div>
+
+              <div id="brief-rule" class="rounded bg-[#130f0b] border border-[#d4a84f]/80 px-3 py-1.5 text-xs text-[#fde68a] font-bold"></div>
 
               <!-- Live Audio Progress Bar -->
-              <div class="h-1.5 w-full rounded-full bg-[#0d0a07] border border-[#5a4321] overflow-hidden">
+              <div id="brief-progress-wrap" class="h-1.5 w-full rounded-full bg-[#0d0a07] border border-[#5a4321] overflow-hidden">
                 <div id="brief-progress" class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:0%"></div>
               </div>
             </div>
 
-            <!-- Lesson Tabs for this Territory -->
-            <div id="brief-tabs" class="flex flex-wrap gap-1.5"></div>
-
             <!-- Enter Battle CTA -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#4c3a1d]">
-              <span class="text-xs text-[#bfa984]">
-                Durante o ataque você joga sem interrupções — chame o Mestre se precisar de ajuda.
+              <span id="brief-footer-tip" class="text-xs text-[#bfa984]">
+                Estude todas as abas deste módulo antes de atacar — você pode reabrir esta aula a qualquer momento!
               </span>
-              <button id="btn-enter-battle" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
-                ⚔️ IR PARA A BATALHA [Enter]
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-brief-next-lesson" type="button" class="hidden rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd] whitespace-nowrap">
+                  Próxima Aula →
+                </button>
+                <button id="btn-enter-battle" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap">
+                  ⚔️ IR PARA A BATALHA [Enter]
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- CODEX / RELICS & EXAM READINESS X-RAY MODAL -->
+      <!-- CODEX / RELICS, STUDY GUIDE & EXAM READINESS X-RAY MODAL -->
       <div id="codex-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/82 backdrop-blur-[2px] p-4">
-        <div class="rts-panel max-w-4xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
+        <div class="rts-panel max-w-5xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">📜 SALÃO DAS RELÍQUIAS & RAIO-X</span>
+              <span class="font-extrabold text-sm gold-text tracking-wide">📜 GRIMÓRIO · GUIA DE ESTUDO, RELÍQUIAS &amp; RAIO-X</span>
               <span id="codex-pack-meta" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#86efac]"></span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="tab-codex-bestiary" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">👹 Bestiário (10)</button>
-              <button id="tab-codex-xray" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">📊 Raio-X (4 Seções)</button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="tab-codex-guide" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">📖 Guia PT</button>
+              <button id="tab-codex-bestiary" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">👹 Bestiário</button>
+              <button id="tab-codex-xray" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">📊 Raio-X</button>
               <button id="btn-export-flags" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fda4af]" title="Baixar JSON com questões sinalizadas como desatualizadas">🚩 Flags</button>
               <button id="btn-close-codex" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
             </div>
           </div>
           <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
+            <div id="codex-guide" class="hidden space-y-3 text-xs"></div>
             <div id="codex-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
             <div id="codex-xray" class="hidden space-y-2.5 text-xs"></div>
           </div>
@@ -835,7 +858,7 @@
         <div class="rts-panel max-w-4xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#a78bfa] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">⚔️ ARENA MULTIPLAYER · GAIL EMPIRES</span>
+              <span class="font-extrabold text-sm gold-text tracking-wide">⚔️ ARENA MULTIPLAYER · JOGO DA CERTIFICAÇÃO</span>
               <span id="mp-server-pill" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#cbd5e1]">⚪ Verificando servidor...</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
@@ -919,7 +942,8 @@
                     <div>
                       <div class="text-[11px] text-[#bfa984] mb-1">Certificação</div>
                       <select id="mp-create-cert" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-xs text-[#fef3c7]">
-                        <option value="gail">GAIL v2026.2 (96 Qs)</option>
+                        <option value="gail">GAIL v2026.2 (96 Qs · PT)</option>
+                        <option value="ccao_f">CCAO-F v1.1 (80 Qs · EN/PT)</option>
                       </select>
                     </div>
                   </div>
@@ -1585,10 +1609,16 @@
           <div id="battle-dock-content" class="flex flex-col justify-between gap-2 flex-1">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5 text-xs mb-1">
-                  <span id="q-dept" class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[#fbbf24]"></span>
-                  <span id="q-island-tag" class="text-[#c5b08c] font-semibold"></span>
-                  <span id="q-req-badge" class="hidden px-1.5 py-0.5 rounded bg-[#3b1f47] border border-[#d946ef] text-[11px] font-bold text-[#f5d0fe]">Selecione 2 opções</span>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-1">
+                  <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <span id="q-dept" class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[#fbbf24]"></span>
+                    <span id="q-island-tag" class="text-[#c5b08c] font-semibold"></span>
+                    <span id="q-req-badge" class="hidden px-1.5 py-0.5 rounded bg-[#3b1f47] border border-[#d946ef] text-[11px] font-bold text-[#f5d0fe]">Selecione 2 opções</span>
+                    <span id="q-lang-badge" class="hidden px-1.5 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/70 text-[10px] font-extrabold text-[#93c5fd]">🇺🇸 EN · Prova Real</span>
+                  </div>
+                  <button id="btn-toggle-translate" type="button" class="hidden rts-btn px-2.5 py-0.5 rounded text-[11px] font-extrabold text-[#fde68a] border-[#d97757] whitespace-nowrap shrink-0 cursor-pointer" title="Alternar pergunta e alternativas entre Inglês (prova real) e Português [Tecla T]">
+                    🌐 Traduzir PT [T]
+                  </button>
                 </div>
                 <p id="q-prompt" class="text-xs sm:text-[13px] leading-snug text-[#f7ebd4] font-medium"></p>
               </div>
@@ -2039,6 +2069,7 @@
     let voiceStartAt = 0;
     let voiceDuration = 1;
     let voiceGen = 0;
+    let voiceSpeechActive = false;
 
     function stopMasterVoice() {
       voiceGen++;
@@ -2050,6 +2081,10 @@
         try { voiceHtmlAudio.pause(); voiceHtmlAudio.currentTime = 0; } catch {}
         voiceHtmlAudio = null;
       }
+      if (voiceSpeechActive && typeof window !== 'undefined' && window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+      voiceSpeechActive = false;
       voicePlaying = false;
       voiceCurrentId = null;
       setBgmDucked(false);
@@ -2062,12 +2097,44 @@
       updateVoiceBtnState();
     }
 
+    function speakLessonPt(text, title = 'Leitura da Aula (PT-BR)') {
+      if (!text || typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+        showToast('Leitura em voz alta indisponível neste navegador — aproveite o guia completo escrito em português!');
+        return;
+      }
+      stopMasterVoice();
+      const myGen = ++voiceGen;
+      const utt = new SpeechSynthesisUtterance(String(text).replace(/[🚨⭐💼❌✅]/g, ' '));
+      utt.lang = 'pt-BR';
+      utt.rate = 1.02;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const ptVoice = voices.find(v => /pt[-_]BR/i.test(v.lang)) || voices.find(v => /^pt/i.test(v.lang));
+      if (ptVoice) utt.voice = ptVoice;
+      voiceSpeechActive = true;
+      voicePlaying = true;
+      voiceCurrentId = '__tts__';
+      setBgmDucked(true);
+      updateVoiceBtnState();
+      utt.onend = () => { if (myGen === voiceGen) stopMasterVoice(); };
+      utt.onerror = () => { if (myGen === voiceGen) stopMasterVoice(); };
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
+      } catch {
+        stopMasterVoice();
+      }
+    }
+
     function updateVoiceBtnState() {
       const q = currentQ();
       const briefBtn = document.getElementById('btn-brief-play');
       if (briefBtn) {
         const activeBrief = state.briefingOpen && voicePlaying;
-        briefBtn.textContent = activeBrief ? '⏹️ Parar' : '🎙️ Ouvir';
+        const terrId = state.briefingTerrId || (q ? q.terr : (TERRITORIES[0]?.id || 'fundamentos'));
+        const brief = TERRITORY_BRIEFINGS[terrId] || Object.values(TERRITORY_BRIEFINGS)[0];
+        const ls = brief?.lessons?.[state.briefingLessonIdx] || brief?.lessons?.[0];
+        const hasMp3 = Boolean(ls && MASTER_AUDIO_B64[ls.audioId]);
+        briefBtn.textContent = activeBrief ? '⏹️ Parar' : (hasMp3 ? '🎙️ Ouvir Orion' : '🔊 Ler Aula (PT)');
       }
       const briefAv = document.getElementById('brief-avatar');
       if (briefAv) {
@@ -2076,16 +2143,19 @@
       }
       const replayHintBtn = document.getElementById('btn-replay-hint');
       if (replayHintBtn) {
-        const hintId = q ? 'hint_' + q.terr : null;
-        const activeHint = Boolean(hintId && voicePlaying && voiceCurrentId === hintId);
-        replayHintBtn.textContent = activeHint ? '⏹️ Parar' : '🎙️ Ouvir';
+        const hintId = q ? (TERRITORY_BRIEFINGS[q.terr]?.hintAudioId || ('hint_' + q.terr)) : null;
+        const hasHintMp3 = Boolean(hintId && MASTER_AUDIO_B64[hintId]);
+        const activeHint = Boolean(voicePlaying && (voiceCurrentId === hintId || voiceCurrentId === '__tts__'));
+        replayHintBtn.textContent = activeHint ? '⏹️ Parar' : (hasHintMp3 ? '🎙️ Ouvir' : '🔊 Ler Dica');
       }
     }
 
     function updateVoiceProgress() {
       if (!voicePlaying) return;
       let pct = 0;
-      if (voiceHtmlAudio && voiceHtmlAudio.duration > 0) {
+      if (voiceSpeechActive) {
+        pct = 55;
+      } else if (voiceHtmlAudio && voiceHtmlAudio.duration > 0) {
         pct = (voiceHtmlAudio.currentTime / voiceHtmlAudio.duration) * 100;
       } else if (audioCtx && voiceDuration > 0) {
         pct = ((audioCtx.currentTime - voiceStartAt) / voiceDuration) * 100;
@@ -2406,41 +2476,199 @@
     }
 
     // =========================================================================
-    // 2. VERSIONED EXAM CONTENT PACK & MULTI-VENDOR CERTIFICATIONS CATALOG
+    // 2. VERSIONED MULTI-TRACK EXAM PACKS & CERTIFICATIONS CATALOG
     // =========================================================================
-    const EXAM_PACK = __EXAM_PACK_JSON__;
+    const DEFAULT_EXAM_PACK = __EXAM_PACK_JSON__;
+    const EXAM_PACKS = __EXAM_PACKS_JSON__;
+    if (!EXAM_PACKS.gail) EXAM_PACKS.gail = DEFAULT_EXAM_PACK;
     const CERT_CATALOG = __CERT_CATALOG_JSON__;
     const EMBEDDED_FIREBASE_CONFIG = __FIREBASE_CONFIG_JSON__;
     const INTRO_TIMELINE = __INTRO_TIMELINE_JSON__;
     const INTRO_VIDEOS_B64 = __INTRO_VIDEOS_B64_JSON__;
     const CERT_LIST = CERT_CATALOG.certifications || [];
-    const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
-    const TERRITORIES = EXAM_PACK.territories || [];
-    const TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
-    const TERRITORY_BRIEFINGS = EXAM_PACK.briefings || {};
-    const BOSS_ROSTER = EXAM_PACK.bossRoster || [];
-    const QUESTIONS = EXAM_PACK.questions || [];
-    const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
 
-    const AGES = [
+    const DEFAULT_GAIL_AGES = [
       { id: 1, name: 'Era I · Dados Brutos', minRatio: 0, badge: 'Paliçada de Madeira' },
       { id: 2, name: 'Era II · Modelos de Pedra', minRatio: 0.2, badge: 'Castelo Fortificado' },
       { id: 3, name: 'Era III · Cidadela dos Agentes', minRatio: 0.48, badge: 'Torres Arcanas & TPUs' },
       { id: 4, name: 'Era IV · Império Vertex & SAIF', minRatio: 0.76, badge: 'Maravilha Imperial' },
     ];
+    const DEFAULT_GAIL_RES_META = [
+      { key: 'ethics', icon: '🛡️', name: 'Muralha SAIF', col: '#14b8a6' },
+      { key: 'finops', icon: '🪙', name: 'Ouro FinOps', col: '#f59e0b' },
+      { key: 'velocity', icon: '⚡', name: 'Energia TPU', col: '#38bdf8' },
+      { key: 'accuracy', icon: '📜', name: 'Relíquias', col: '#34d399' },
+    ];
+
+    let activeCertId = 'gail';
+    let EXAM_PACK = EXAM_PACKS[activeCertId] || DEFAULT_EXAM_PACK;
+    let OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
+    let TERRITORIES = EXAM_PACK.territories || [];
+    let TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
+    let TERRITORY_BRIEFINGS = EXAM_PACK.briefings || {};
+    let BOSS_ROSTER = EXAM_PACK.bossRoster || [];
+    let QUESTIONS = EXAM_PACK.questions || [];
+    let Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+    let AGES = EXAM_PACK.ages || DEFAULT_GAIL_AGES;
+    let RES_META = EXAM_PACK.resMeta || DEFAULT_GAIL_RES_META;
+
+    function getPackByCertId(certId) {
+      return EXAM_PACKS[certId] || null;
+    }
+
+    function getPackDocId(packObj) {
+      return String(packObj?.packId || 'gail').toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    }
+
+    function getSimuladoConfig(packObj = EXAM_PACK) {
+      if (packObj && packObj.simuladoConfig && Array.isArray(packObj.simuladoConfig.quotas)) {
+        return packObj.simuladoConfig;
+      }
+      return {
+        total: 45,
+        durationMin: 90,
+        weightsLabel: '30/35/20/15%',
+        quotas: [
+          { sec: 1, n: 14 },
+          { sec: 2, n: 16 },
+          { sec: 3, n: 9 },
+          { sec: 4, n: 6 },
+        ],
+      };
+    }
+
+    function getActiveTrailDisplayName(packObj = EXAM_PACK) {
+      return packObj.shortName || (packObj.certCode === 'GAIL' ? 'IMPÉRIO GAIL' : `REINO ${packObj.certCode || 'CERT'}`);
+    }
 
     // =========================================================================
     // 2B. ADAPTIVE LEARNING & SPACED REPETITION STORE (100% CLOUD FIRESTORE)
     // =========================================================================
     // Zero local campaign persistence: mastery & flags live strictly in Cloud
-    // Firestore under users/{uid}/campaigns/{certId} so every player has their
-    // own isolated campaign across any device.
+    // Firestore under users/{uid}/campaigns/{packId} so every player has their
+    // own isolated campaign per certification across any device.
     let masteryStore = {};
     let flagStore = {};
+    const sessionStoresByCert = {};
 
     function resetCloudStoresInMemory() {
       masteryStore = {};
       flagStore = {};
+      Object.keys(sessionStoresByCert).forEach(k => delete sessionStoresByCert[k]);
+    }
+
+    function getTrackMasteryCount(certId) {
+      const pack = getPackByCertId(certId);
+      if (!pack) return 0;
+      const qs = pack.questions || [];
+      let store = {};
+      if (certId === activeCertId) {
+        store = masteryStore || {};
+      } else if (typeof fb !== 'undefined' && fb.campaignsByCert && fb.campaignsByCert[certId]?.mastery) {
+        store = fb.campaignsByCert[certId].mastery;
+      } else if (sessionStoresByCert[certId]?.mastery) {
+        store = sessionStoresByCert[certId].mastery;
+      }
+      return qs.filter(q => {
+        const m = store[q.id];
+        return Boolean(m && m.ok > 0 && m.lastOk === true);
+      }).length;
+    }
+
+    function getTotalMasteredAcrossTracks() {
+      return Object.keys(EXAM_PACKS).reduce((acc, cid) => acc + getTrackMasteryCount(cid), 0);
+    }
+
+    function switchActiveTrack(certId, opts = {}) {
+      const nextPack = getPackByCertId(certId);
+      if (!nextPack) return false;
+      const changed = certId !== activeCertId;
+
+      if (changed) {
+        // Save current track's in-memory mastery/flags before switching
+        sessionStoresByCert[activeCertId] = {
+          mastery: { ...masteryStore },
+          flags: { ...flagStore },
+        };
+        if (typeof fb !== 'undefined' && fb.campaignsByCert) {
+          if (fb.campaign) {
+            fb.campaign.mastery = { ...masteryStore };
+            fb.campaign.flags = { ...flagStore };
+            fb.campaign.masteredCount = getMasteredCount();
+            fb.campaignsByCert[activeCertId] = fb.campaign;
+          }
+          if (fb.user && fb.syncTimer && typeof fbFlushCampaignToCloud === 'function') {
+            fbFlushCampaignToCloud('track_switch');
+          }
+        }
+      }
+
+      activeCertId = certId;
+      EXAM_PACK = nextPack;
+      OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
+      TERRITORIES = EXAM_PACK.territories || [];
+      TERR_BY_ID = Object.fromEntries(TERRITORIES.map(t => [t.id, t]));
+      TERRITORY_BRIEFINGS = EXAM_PACK.briefings || {};
+      BOSS_ROSTER = EXAM_PACK.bossRoster || [];
+      QUESTIONS = EXAM_PACK.questions || [];
+      Q_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+      AGES = EXAM_PACK.ages || DEFAULT_GAIL_AGES;
+      RES_META = EXAM_PACK.resMeta || DEFAULT_GAIL_RES_META;
+
+      // Hydrate mastery & flags for the newly active track
+      if (typeof fb !== 'undefined' && fb.user && fb.campaignsByCert && fb.campaignsByCert[certId]) {
+        fb.campaign = fb.campaignsByCert[certId];
+        masteryStore = { ...(fb.campaign.mastery || {}) };
+        flagStore = { ...(fb.campaign.flags || {}) };
+      } else if (sessionStoresByCert[certId]) {
+        masteryStore = { ...(sessionStoresByCert[certId].mastery || {}) };
+        flagStore = { ...(sessionStoresByCert[certId].flags || {}) };
+        if (typeof fb !== 'undefined' && !fb.user) fb.campaign = null;
+      } else {
+        masteryStore = {};
+        flagStore = {};
+        if (typeof fb !== 'undefined' && fb.user && typeof fbDefaultCampaignObj === 'function') {
+          fb.campaign = fbDefaultCampaignObj(nextPack);
+          fb.campaignsByCert[certId] = fb.campaign;
+        }
+      }
+
+      if (typeof state !== 'undefined') {
+        state.qIds = pickAdaptiveCampaignIds();
+        state.idx = 0;
+        state.selected = [];
+        state.submitted = null;
+        state.usedHint = false;
+        state.overclock = false;
+        state.showTranslation = false;
+        state.conqueredTerrs = new Set(TERRITORIES.filter(t => QUESTIONS.some(q => q.terr === t.id && isQuestionMastered(q.id))).map(t => t.id));
+        state.unlockedRelics = new Set(QUESTIONS.filter(q => isQuestionMastered(q.id)).map(q => q.id));
+        state.missedIds = getWeakQuestionIds();
+        state.briefedTerrs = new Set();
+        state.briefingTerrId = TERRITORIES[0]?.id || null;
+        state.briefingLessonIdx = 0;
+        state.codexGuideTerrId = TERRITORIES[0]?.id || null;
+      }
+
+      const headerName = document.getElementById('header-trail-name');
+      if (headerName) headerName.textContent = getActiveTrailDisplayName(EXAM_PACK);
+      const mpCertSel = document.getElementById('mp-create-cert');
+      if (mpCertSel && Array.from(mpCertSel.options).some(o => o.value === certId)) {
+        mpCertSel.value = certId;
+      }
+      const shortcutsEl = document.getElementById('shortcuts-hint-bar');
+      if (shortcutsEl) {
+        shortcutsEl.textContent = EXAM_PACK.bilingual
+          ? 'Atalhos: [1-5] Ordem · [T] Traduzir EN/PT · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar'
+          : 'Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar';
+      }
+
+      if (!opts.silent) {
+        if (typeof updateTopControls === 'function') updateTopControls();
+        if (typeof renderHud === 'function' && typeof currentQ === 'function' && currentQ()) renderHud();
+        if (typeof fbRenderAuthUi === 'function') fbRenderAuthUi();
+      }
+      return true;
     }
 
     function recordQuestionResult(qId, ok, usedHint) {
@@ -2454,6 +2682,12 @@
         lastOk: ok,
         lastSeen: Date.now(),
       };
+      sessionStoresByCert[activeCertId] = { mastery: { ...masteryStore }, flags: { ...flagStore } };
+      if (typeof fb !== 'undefined' && fb.campaign) {
+        fb.campaign.mastery = { ...masteryStore };
+        fb.campaign.masteredCount = getMasteredCount();
+        if (fb.campaignsByCert) fb.campaignsByCert[activeCertId] = fb.campaign;
+      }
       if (typeof fbScheduleCampaignSync === 'function') fbScheduleCampaignSync('answer');
     }
 
@@ -2487,8 +2721,9 @@
           packVersion: EXAM_PACK.examVersion,
           flaggedAt: new Date().toISOString(),
         };
-        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada e salva na nuvem! Exporte as flags no Salão das Relíquias para atualizar o pack.`);
+        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada e salva na nuvem! Exporte as flags no Grimório para atualizar o pack.`);
       }
+      sessionStoresByCert[activeCertId] = { mastery: { ...masteryStore }, flags: { ...flagStore } };
       if (typeof fbScheduleCampaignSync === 'function') fbScheduleCampaignSync('flag');
       renderHud();
     }
@@ -2513,7 +2748,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `gail-flagged-questions-v${EXAM_PACK.examVersion}.json`;
+      a.download = `${(EXAM_PACK.certCode || 'cert').toLowerCase()}-flagged-questions-v${String(EXAM_PACK.examVersion || '1').replace(/[^a-zA-Z0-9._-]/g, '_')}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast(`Exportadas ${entries.length} questão(ões) sinalizadas para revisão no auditor de prova!`);
@@ -2569,12 +2804,8 @@
     }
 
     function pickOfficialSimuladoIds() {
-      const quotas = [
-        { sec: 1, n: 14 },
-        { sec: 2, n: 16 },
-        { sec: 3, n: 9 },
-        { sec: 4, n: 6 },
-      ];
+      const cfg = getSimuladoConfig(EXAM_PACK);
+      const quotas = cfg.quotas || [];
       const chosen = [];
       for (const { sec, n } of quotas) {
         const pool = QUESTIONS.filter(q => q.sectionNumber === sec);
@@ -2599,6 +2830,7 @@
       submitted: null, // { ok, shielded, overclock, pts }
       usedHint: false,
       overclock: false,
+      showTranslation: false,
       xp: 0,
       streak: 0,
       bestStreak: 0,
@@ -2619,14 +2851,8 @@
       briefingLessonIdx: 0,
       briefedTerrs: new Set(),
       codexTab: 'bestiary',
+      codexGuideTerrId: TERRITORIES[0]?.id || null,
     };
-
-    const RES_META = [
-      { key: 'ethics', icon: '🛡️', name: 'Muralha SAIF', col: '#14b8a6' },
-      { key: 'finops', icon: '🪙', name: 'Ouro FinOps', col: '#f59e0b' },
-      { key: 'velocity', icon: '⚡', name: 'Energia TPU', col: '#38bdf8' },
-      { key: 'accuracy', icon: '📜', name: 'Relíquias', col: '#34d399' },
-    ];
 
     function clamp(v, a = 0, b = 100) { return Math.max(a, Math.min(b, Math.round(v))); }
     function currentQ() { return Q_BY_ID[state.qIds[state.idx]]; }
@@ -3370,7 +3596,7 @@
       if (mw < 20 || mh < 20) return;
 
       mctx.clearRect(0, 0, mw, mh);
-      const mapImg = artImg('archipelago_map');
+      const mapImg = artImg(EXAM_PACK.mapArtKey || 'archipelago_map') || artImg('archipelago_map');
       if (mapImg) {
         drawCoverImage(mctx, mapImg, mw, mh, 0.94);
         // Subtle antique shadow frame
@@ -3394,7 +3620,7 @@
       mctx.setLineDash([]);
 
       const q = currentQ();
-      const activeTerr = q ? q.terr : 'fundamentos';
+      const activeTerr = q ? q.terr : (TERRITORIES[0]?.id || 'fundamentos');
 
       TERRITORIES.forEach(t => {
         const tx = t.mx * mw, ty = t.my * mh;
@@ -3439,7 +3665,7 @@
           if (d < bestD) { bestD = d; best = t; }
         });
         if (best && bestD < 26) {
-          const targetIdx = state.qIds.findIndex(id => Q_BY_ID[id].terr === best.id);
+          const targetIdx = state.qIds.findIndex(id => Q_BY_ID[id]?.terr === best.id);
           if (targetIdx >= 0) {
             stopMasterVoice();
             sfxWarHorn(false);
@@ -3481,10 +3707,19 @@
       state.submitted = null;
       state.usedHint = false;
       state.overclock = false;
+      state.showTranslation = false;
       state.enemyHp = 100;
       world.enemyX = 1.06; // Enemy marches in from East!
       world.enemyDead = false;
       world.enemyDeadT = 0;
+    }
+
+    function toggleTranslationMode() {
+      const q = currentQ();
+      if (!q || !q.promptPt) return;
+      sfxClick();
+      state.showTranslation = !state.showTranslation;
+      renderHud();
     }
 
     function toggleOptionSelection(optId) {
@@ -3522,17 +3757,65 @@
       }
     }
 
+    function buildDecisionTableHtml(rows) {
+      if (!Array.isArray(rows) || !rows.length) return '';
+      return `
+        <div class="px-2.5 py-1.5 bg-[#20160c] border-b border-[#5a4321] text-[11px] font-extrabold uppercase tracking-wider text-[#fbbf24]">
+          📋 Quadro de Decisão da Prova ("Se o enunciado disser...")
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-[#18110b] text-[#bfa984] border-b border-[#4c3a1d]">
+                <th class="px-2.5 py-1.5 font-bold">Situação na Prova</th>
+                <th class="px-2.5 py-1.5 font-bold text-[#86efac]">✅ Escolha</th>
+                <th class="px-2.5 py-1.5 font-bold text-[#fda4af]">❌ Não escolha</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#332614]">
+              ${rows.map(r => `
+                <tr>
+                  <td class="px-2.5 py-1.5 text-[#f3e6cc] font-medium align-top">${escHtml(r.when)}</td>
+                  <td class="px-2.5 py-1.5 text-[#bbf7d0] font-semibold align-top">${escHtml(r.pick)}</td>
+                  <td class="px-2.5 py-1.5 text-[#fecdd3]/90 align-top">${escHtml(r.avoid)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildGlossaryHtml(items) {
+      if (!Array.isArray(items) || !items.length) return '';
+      return `
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fdba74]">🇺🇸 Termos em Inglês que caem no enunciado</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+          ${items.map(g => `
+            <div class="rounded bg-[#0f0b08] border border-[#5a4321] p-2 space-y-0.5">
+              <div class="font-mono text-[11px] font-extrabold text-[#fde68a]">${escHtml(g.en)}</div>
+              <div class="text-[11px] font-bold text-[#86efac]">→ ${escHtml(g.pt)}</div>
+              <div class="text-[10px] text-[#cbb896] leading-snug">${escHtml(g.tip)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function renderBriefingOverlay() {
-      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : 'fundamentos');
+      const fallbackTerrId = TERRITORIES[0]?.id || 'fundamentos';
+      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : fallbackTerrId);
       const terr = TERR_BY_ID[terrId] || TERRITORIES[0];
-      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS[fallbackTerrId] || Object.values(TERRITORY_BRIEFINGS)[0];
+      if (!brief) return;
       const lessons = brief.lessons || [];
       const lessonIdx = Math.max(0, Math.min(state.briefingLessonIdx, lessons.length - 1));
       const lesson = lessons[lessonIdx] || lessons[0];
+      if (!lesson) return;
 
       const heroBanner = document.getElementById('brief-hero-banner');
       if (heroBanner) {
-        const arenaUrl = artDataUrl('arena_' + terrId);
+        const arenaUrl = artDataUrl('arena_' + terrId) || artDataUrl('arena_fundamentos');
         if (arenaUrl) heroBanner.style.backgroundImage = `url("${arenaUrl}")`;
       }
       document.getElementById('brief-island-badge').textContent =
@@ -3542,19 +3825,85 @@
       document.getElementById('brief-script').textContent = lesson.script;
       document.getElementById('brief-rule').textContent = lesson.rule;
 
+      const spkLbl = document.getElementById('brief-speaker-label');
+      if (spkLbl) {
+        spkLbl.textContent = EXAM_PACK.bilingual
+          ? `Mestre Orion · Aula Explicativa 100% PT (${lessonIdx + 1}/${lessons.length})`
+          : 'Mestre Orion · Conselho da Ilha';
+      }
+
+      const exEl = document.getElementById('brief-example');
+      if (exEl) {
+        if (lesson.realExample) {
+          exEl.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] mb-1">💼 Na Prática (Errado vs. Certo)</div><div>${escHtml(lesson.realExample)}</div>`;
+          exEl.classList.remove('hidden');
+        } else {
+          exEl.classList.add('hidden');
+        }
+      }
+
+      const tblEl = document.getElementById('brief-decision-table');
+      if (tblEl) {
+        if (lesson.decisionTable && lesson.decisionTable.length) {
+          tblEl.innerHTML = buildDecisionTableHtml(lesson.decisionTable);
+          tblEl.classList.remove('hidden');
+        } else {
+          tblEl.classList.add('hidden');
+        }
+      }
+
+      const glEl = document.getElementById('brief-glossary');
+      if (glEl) {
+        if (lesson.glossaryEn && lesson.glossaryEn.length) {
+          glEl.innerHTML = buildGlossaryHtml(lesson.glossaryEn);
+          glEl.classList.remove('hidden');
+        } else {
+          glEl.classList.add('hidden');
+        }
+      }
+
+      const trapEl = document.getElementById('brief-trap');
+      if (trapEl) {
+        if (lesson.examTrap) {
+          trapEl.textContent = lesson.examTrap;
+          trapEl.classList.remove('hidden');
+        } else {
+          trapEl.classList.add('hidden');
+        }
+      }
+
+      const progWrap = document.getElementById('brief-progress-wrap');
+      if (progWrap) {
+        const hasMp3 = Boolean(MASTER_AUDIO_B64[lesson.audioId]);
+        progWrap.classList.toggle('hidden', !hasMp3 && !voiceSpeechActive);
+      }
+
       const tabsEl = document.getElementById('brief-tabs');
       if (tabsEl) {
-        tabsEl.innerHTML = lessons.map((ls, i) => `
-          <button data-brief-tab="${i}" class="${i === lessonIdx ? 'rts-btn rts-btn-active' : 'rts-btn'} px-3 py-1.5 rounded text-xs font-bold">
-            🎙️ ${ls.tabLabel}
-          </button>
-        `).join('');
+        tabsEl.innerHTML = lessons.map((ls, i) => {
+          const icon = MASTER_AUDIO_B64[ls.audioId] ? '🎙️' : '📖';
+          return `
+            <button data-brief-tab="${i}" class="${i === lessonIdx ? 'rts-btn rts-btn-active' : 'rts-btn'} px-3 py-1.5 rounded text-xs font-bold">
+              ${icon} ${escHtml(ls.tabLabel)}
+            </button>
+          `;
+        }).join('');
         tabsEl.querySelectorAll('[data-brief-tab]').forEach(btn => {
           btn.addEventListener('click', () => {
             sfxClick();
             selectBriefingLesson(Number(btn.getAttribute('data-brief-tab')), true);
           });
         });
+      }
+
+      const nextLsBtn = document.getElementById('btn-brief-next-lesson');
+      if (nextLsBtn) {
+        if (lessonIdx < lessons.length - 1) {
+          nextLsBtn.classList.remove('hidden');
+          nextLsBtn.textContent = `Próxima Aula (${lessonIdx + 2}/${lessons.length}) →`;
+        } else {
+          nextLsBtn.classList.add('hidden');
+        }
       }
 
       const enterBtn = document.getElementById('btn-enter-battle');
@@ -3567,15 +3916,17 @@
     }
 
     function selectBriefingLesson(idx, playNow = true) {
-      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : 'fundamentos');
-      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
-      const lessons = brief.lessons || [];
+      const fallbackTerrId = TERRITORIES[0]?.id || 'fundamentos';
+      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : fallbackTerrId);
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS[fallbackTerrId] || Object.values(TERRITORY_BRIEFINGS)[0];
+      const lessons = brief?.lessons || [];
+      stopMasterVoice();
       state.briefingLessonIdx = Math.max(0, Math.min(idx, lessons.length - 1));
       const lesson = lessons[state.briefingLessonIdx];
       const chip = document.getElementById('brief-status-chip');
-      if (chip) chip.textContent = '🎙️ Conselho Pré-Batalha';
+      if (chip) chip.textContent = MASTER_AUDIO_B64[lesson?.audioId] ? '🎙️ Conselho Pré-Batalha' : '📖 Guia Didático PT';
       renderBriefingOverlay();
-      if (playNow && lesson) {
+      if (playNow && lesson && MASTER_AUDIO_B64[lesson.audioId]) {
         playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
       }
     }
@@ -3590,11 +3941,13 @@
       renderBriefingOverlay();
       syncDesiredBgm();
 
-      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
-      const firstLesson = brief.lessons[0];
+      const fallbackTerrId = TERRITORIES[0]?.id || 'fundamentos';
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS[fallbackTerrId] || Object.values(TERRITORY_BRIEFINGS)[0];
+      const firstLesson = brief?.lessons?.[0];
       const chip = document.getElementById('brief-status-chip');
+      const isGail = activeCertId === 'gail';
 
-      if (opts.playIntro && narratorAuto && MASTER_AUDIO_B64['camp_intro']) {
+      if (isGail && opts.playIntro && narratorAuto && MASTER_AUDIO_B64['camp_intro']) {
         if (chip) chip.textContent = '🎙️ Abertura da Campanha';
         playMasterVoice('camp_intro', 'Abertura da Campanha', 'Mestre Orion', true, {
           onComplete: () => {
@@ -3604,11 +3957,11 @@
             }
           }
         });
-      } else if (opts.autoPlay !== false && narratorAuto && firstLesson) {
+      } else if (opts.autoPlay !== false && narratorAuto && firstLesson && MASTER_AUDIO_B64[firstLesson.audioId]) {
         if (chip) chip.textContent = '🎙️ Conselho Pré-Batalha';
         playMasterVoice(firstLesson.audioId, firstLesson.headline, 'Mestre Orion', true);
       } else {
-        if (chip) chip.textContent = '📖 Conselho Pré-Batalha';
+        if (chip) chip.textContent = EXAM_PACK.bilingual ? '📖 Aula 100% PT · Sem Spoiler' : '📖 Conselho Pré-Batalha';
       }
     }
 
@@ -3622,7 +3975,7 @@
       renderHud();
 
       const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1 && !state.submitted;
-      if (isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
+      if (activeCertId === 'gail' && isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
         setTimeout(() => {
           if (!state.briefingOpen && !state.submitted && state.idx === state.qIds.length - 1) {
             playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
@@ -3637,14 +3990,16 @@
       sfxClick();
       state.usedHint = true;
       renderHud();
-      const hintAudioId = 'hint_' + q.terr;
+      const hintAudioId = TERRITORY_BRIEFINGS[q.terr]?.hintAudioId || ('hint_' + q.terr);
       const terr = TERR_BY_ID[q.terr];
-      playMasterVoice(
-        hintAudioId,
-        `Dica: ${terr ? terr.name : 'Conselho Tático'}`,
-        'Mestre Orion · Ajuda',
-        true
-      );
+      if (activeCertId === 'gail' && MASTER_AUDIO_B64[hintAudioId]) {
+        playMasterVoice(
+          hintAudioId,
+          `Dica: ${terr ? terr.name : 'Conselho Tático'}`,
+          'Mestre Orion · Ajuda',
+          true
+        );
+      }
     }
 
     function startMode(mode, ids) {
@@ -3681,19 +4036,20 @@
       renderHud();
 
       const q0 = currentQ();
+      const simCfg = getSimuladoConfig(EXAM_PACK);
       if (mode === 'campaign' && q0) {
-        showBanner(`⚔️ CAMPANHA ADAPTATIVA (${ids.length} ONDAS) · OUÇA O MESTRE ORION!`);
-        openTerritoryBriefing(q0.terr, { playIntro: true, autoPlay: true });
+        showBanner(`⚔️ CAMPANHA ${EXAM_PACK.certCode} (${ids.length} ONDAS) · ESTUDE O MÓDULO ANTES DO COMBATE!`);
+        openTerritoryBriefing(q0.terr, { playIntro: activeCertId === 'gail', autoPlay: true });
       } else if (mode === 'simulado') {
         sfxWarHorn(true);
-        showBanner(`🎓 SIMULADO OFICIAL (${ids.length} ONDAS · PESOS 30/35/20/15%)!`);
+        showBanner(`🎓 SIMULADO OFICIAL ${EXAM_PACK.certCode} (${ids.length} ONDAS · PESOS ${simCfg.weightsLabel})!`);
         syncDesiredBgm();
       } else if (mode === 'mp') {
         sfxWarHorn(true);
         syncDesiredBgm();
       } else {
         sfxWarHorn(mode === 'siege');
-        showBanner(mode === 'siege' ? `🔥 CERCO ADAPTATIVO (${ids.length} ONDAS) INICIADO!` : `🛡️ CONTRA-ATAQUE (${ids.length} ERROS) INICIADO!`);
+        showBanner(mode === 'siege' ? `🔥 CERCO ADAPTATIVO ${EXAM_PACK.certCode} (${ids.length} ONDAS) INICIADO!` : `🛡️ CONTRA-ATAQUE (${ids.length} ERROS) INICIADO!`);
         syncDesiredBgm();
       }
     }
@@ -3807,7 +4163,7 @@
         } else {
           syncDesiredBgm();
           const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1;
-          if (isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
+          if (activeCertId === 'gail' && isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
             setTimeout(() => {
               if (!state.briefingOpen && !state.submitted && state.idx === state.qIds.length - 1) {
                 playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
@@ -3828,8 +4184,8 @@
       const ok = state.answers.filter(a => a.ok).length;
       const pct = Math.round((ok / Math.max(1, state.answers.length)) * 100);
       const score1000 = Math.round(pct * 10);
-      const avgRes = Math.round((state.meters.ethics + state.meters.finops + state.meters.velocity + state.meters.accuracy) / 4);
-      const won = score1000 >= 700;
+      const passMark = Number(EXAM_PACK.passingScore1000 || 700);
+      const won = score1000 >= passMark;
 
       if (typeof fbRecordCompletedRun === 'function') {
         fbRecordCompletedRun({
@@ -3850,14 +4206,14 @@
       if (sumCastle) sumCastle.src = artDataUrl('castle_era' + state.age);
       document.getElementById('sum-badge').textContent = won
         ? `🏆 VITÓRIA IMPERIAL · ${AGES[state.age - 1].name.toUpperCase()}`
-        : '⚔️ CERCO ENCERRADO · REFORCE A GUARNIÇÃO';
+        : `⚔️ CERCO ENCERRADO · META ${passMark}/1000`;
       document.getElementById('sum-title').textContent = won
-        ? 'Império GAIL Conquistado com Êxito!'
+        ? `${getActiveTrailDisplayName()} Conquistado com Êxito!`
         : 'A Muralha Resistiu, mas Precisa de Reforço!';
-      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} ondas com ${pct}% de precisão (${score1000}/1000 pontos) · Domínio total do banco: ${getMasteredCount()}/${QUESTIONS.length} questões.`;
+      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} ondas de ${EXAM_PACK.certCode} com ${pct}% de precisão (${score1000}/1000 · corte ${passMark}) · Domínio total do banco: ${getMasteredCount()}/${QUESTIONS.length} questões.`;
 
       document.getElementById('sum-stats').innerHTML = [
-        ['Nota GAIL', `${score1000}/1000`, won ? '#34d399' : '#fbbf24'],
+        [`Nota ${EXAM_PACK.certCode}`, `${score1000}/1000`, won ? '#34d399' : '#fbbf24'],
         ['XP Imperial', `${state.xp}`, '#fbbf24'],
         ['Maior Combo', `${state.bestStreak}x`, '#fb923c'],
         ['Banco Dominado', `${getMasteredCount()}/${QUESTIONS.length}`, '#38bdf8'],
@@ -3868,27 +4224,29 @@
         </div>
       `).join('');
 
-      // Official Exam Section Breakdown (30% / 35% / 20% / 15%)
+      // Official Exam Section / Domain Breakdown
       const secEl = document.getElementById('sum-sections');
       if (secEl) {
+        const secPrefix = activeCertId === 'gail' ? 'Seção' : 'Domínio';
         secEl.innerHTML = OFFICIAL_SECTIONS.map(sec => {
           const runItems = state.answers.filter(a => Q_BY_ID[a.id]?.sectionNumber === sec.sectionNumber);
           const runOk = runItems.filter(a => a.ok).length;
           const runPct = runItems.length ? Math.round((runOk / runItems.length) * 100) : null;
-          const barCol = runPct === null ? '#64748b' : runPct >= 70 ? '#34d399' : runPct >= 50 ? '#fbbf24' : '#fb7185';
-          const firstTerr = sec.categoryIds[0] || 'fundamentos';
+          const passPct = Math.round(passMark / 10);
+          const barCol = runPct === null ? '#64748b' : runPct >= passPct ? '#34d399' : runPct >= 50 ? '#fbbf24' : '#fb7185';
+          const firstTerr = sec.categoryIds[0] || TERRITORIES[0]?.id || 'fundamentos';
           return `
             <div class="rts-scroll-box rounded p-2 space-y-1">
               <div class="flex items-center justify-between gap-1.5">
-                <span class="font-bold text-[#fef3c7] truncate">Seção ${sec.sectionNumber} (${sec.weightPercent}%)</span>
+                <span class="font-bold text-[#fef3c7] truncate">${secPrefix} ${sec.sectionNumber} (${sec.weightPercent}%)</span>
                 <span class="font-mono font-bold shrink-0" style="color:${barCol}">${runPct === null ? '—' : `${runOk}/${runItems.length} (${runPct}%)`}</span>
               </div>
               <div class="h-1.5 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
                 <div class="h-full" style="width:${runPct || 0}%;background:${barCol}"></div>
               </div>
               <div class="flex items-center justify-between gap-1 text-[11px] text-[#bfa984]">
-                <span class="truncate">${sec.title.replace(/^Seção \d+:\s*/, '')}</span>
-                ${runPct !== null && runPct < 70
+                <span class="truncate">${sec.title.replace(/^(Seção|Domínio)\s*\d+:\s*/i, '')}</span>
+                ${runPct !== null && runPct < passPct
                   ? `<button data-sum-brief="${firstTerr}" class="rts-btn px-1.5 py-0.5 rounded text-[10px] text-[#86efac] shrink-0">📖 Revisar</button>`
                   : ''}
               </div>
@@ -3905,21 +4263,23 @@
 
       document.getElementById('sum-review').innerHTML = state.answers.map((a, i) => {
         const q = Q_BY_ID[a.id];
+        if (!q) return '';
         const bossSrc = artDataUrl(q.bossKey || ('boss_' + q.id));
         const arenaSrc = artDataUrl('arena_' + q.terr);
+        const hasMp3 = Boolean(MASTER_AUDIO_B64[q.audioId]);
         return `
           <div class="rts-scroll-box rounded px-2 py-1.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <div class="relic-thumb-stage h-9 w-9 shrink-0 rounded border border-[#7f6230] flex items-center justify-center p-0.5" style="background-image:url('${arenaSrc}')">
-                <img src="${bossSrc}" alt="${q.enemy.name}" class="relative z-10 max-h-full max-w-full object-contain drop-shadow" />
+                <img src="${bossSrc}" alt="${escHtml(q.enemy.name)}" class="relative z-10 max-h-full max-w-full object-contain drop-shadow" />
               </div>
               <div class="min-w-0">
                 <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1} (${q.id.toUpperCase()}):</span>
-                <span class="text-[#f3e8d2] ml-1">${q.relic}</span>
+                <span class="text-[#f3e8d2] ml-1">${escHtml(q.relic)}</span>
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button data-voice="${q.audioId}" data-vtitle="${q.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-[#86efac]" title="Ouvir Mestre Orion">🎙️</button>
+              ${hasMp3 ? `<button data-voice="${q.audioId}" data-vtitle="${escHtml(q.audioTitle)}" class="rts-btn px-2 py-0.5 rounded text-[#86efac]" title="Ouvir Mestre Orion">🎙️</button>` : `<button data-sum-lesson="${q.terr}" class="rts-btn px-2 py-0.5 rounded text-[#93c5fd]" title="Abrir aula em português">📖</button>`}
               <button data-chime="${q.sig}" class="rts-btn px-2 py-0.5 rounded" title="Assinatura sonora">🔔</button>
             </div>
           </div>
@@ -3928,6 +4288,12 @@
 
       document.querySelectorAll('#sum-review [data-voice]').forEach(b => {
         b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-voice'), b.getAttribute('data-vtitle')));
+      });
+      document.querySelectorAll('#sum-review [data-sum-lesson]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById('summary-modal').classList.add('hidden');
+          openTerritoryBriefing(b.getAttribute('data-sum-lesson'), { playIntro: false, autoPlay: false });
+        });
       });
       document.querySelectorAll('#sum-review [data-chime]').forEach(b => {
         b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-chime')));
@@ -3944,7 +4310,7 @@
       document.getElementById('summary-modal').classList.remove('hidden');
       syncDesiredBgm();
 
-      if (narratorAuto) {
+      if (activeCertId === 'gail' && narratorAuto) {
         const endVoice = won ? 'camp_victory' : 'camp_defeat';
         const endTitle = won ? 'Vitória do Império!' : 'Reagrupe e Contra-Ataque!';
         setTimeout(() => {
@@ -3974,9 +4340,15 @@
       const mcBtn = document.getElementById('mode-campaign');
       const msBtn = document.getElementById('mode-siege');
       const msimBtn = document.getElementById('mode-simulado');
-      if (mcBtn) mcBtn.className = state.mode === 'campaign' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
+      if (mcBtn) {
+        mcBtn.className = state.mode === 'campaign' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
+        mcBtn.title = `${TERRITORIES.length * 2} ondas adaptativas (2 por ilha) priorizando questões inéditas e erros`;
+      }
       if (msBtn) msBtn.className = state.mode === 'siege' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold' : 'rts-btn flex-1 py-1 rounded text-xs font-bold';
-      if (msimBtn) msimBtn.className = state.mode === 'simulado' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold text-[#fde68a]' : 'rts-btn flex-1 py-1 rounded text-xs font-bold text-[#fde68a]';
+      if (msimBtn) {
+        msimBtn.className = state.mode === 'simulado' ? 'rts-btn rts-btn-active flex-1 py-1 rounded text-xs font-bold text-[#fde68a]' : 'rts-btn flex-1 py-1 rounded text-xs font-bold text-[#fde68a]';
+        msimBtn.title = `${getSimuladoConfig().total} questões proporcionais aos pesos oficiais da prova ${EXAM_PACK.certCode || ''}`;
+      }
 
       // Title screen pack & weak spot badges
       const tBadge = document.getElementById('title-pack-badge');
@@ -4000,11 +4372,15 @@
     function renderHud() {
       const q = currentQ();
       if (!q) return;
-      const terr = TERR_BY_ID[q.terr];
-      const ageObj = AGES[state.age - 1];
+      const terr = TERR_BY_ID[q.terr] || TERRITORIES[0];
+      const ageObj = AGES[state.age - 1] || AGES[0];
       const req = q.requiredSelections || 1;
+      const hasTranslation = Boolean(q.promptPt);
+      const showPt = hasTranslation && Boolean(state.showTranslation);
 
       // Top bar
+      const hdrName = document.getElementById('header-trail-name');
+      if (hdrName) hdrName.textContent = getActiveTrailDisplayName(EXAM_PACK);
       document.getElementById('era-label').textContent = `${ageObj.name} (${ageObj.badge})`;
       document.getElementById('xp-pill').textContent = `🏆 ${state.xp} XP`;
       const sp = document.getElementById('streak-pill');
@@ -4030,27 +4406,49 @@
       document.getElementById('wave-crest').textContent =
         `⚔️ ${modeTag}ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
       const mc = document.getElementById('map-conquered-txt');
-      if (mc) mc.textContent = `${state.conqueredTerrs.size}/7 · ${getMasteredCount()}/${QUESTIONS.length}`;
+      if (mc) mc.textContent = `${state.conqueredTerrs.size}/${TERRITORIES.length} · ${getMasteredCount()}/${QUESTIONS.length}`;
 
-      // Center Command Panel
+      // Center Command Panel (English exam prompt + 1-click Portuguese translation toggle!)
       document.getElementById('q-dept').textContent = q.dept;
       document.getElementById('q-island-tag').textContent = `· ${terr.name} · ${q.id.toUpperCase()}`;
       const reqBadge = document.getElementById('q-req-badge');
       if (reqBadge) {
         if (req > 1) {
           reqBadge.classList.remove('hidden');
-          reqBadge.textContent = `Selecione ${req} opções (${state.selected.length}/${req})`;
+          reqBadge.textContent = showPt ? `Selecione ${req} opções (${state.selected.length}/${req})` : `Select ${req} (${state.selected.length}/${req})`;
         } else {
           reqBadge.classList.add('hidden');
         }
       }
-      document.getElementById('q-prompt').textContent = q.prompt;
+      const langBadge = document.getElementById('q-lang-badge');
+      const trBtn = document.getElementById('btn-toggle-translate');
+      if (langBadge && trBtn) {
+        if (hasTranslation) {
+          langBadge.classList.remove('hidden');
+          trBtn.classList.remove('hidden');
+          if (showPt) {
+            langBadge.textContent = '🇧🇷 Tradução PT ativa';
+            langBadge.className = 'px-1.5 py-0.5 rounded bg-[#0c261a] border border-[#34d399]/70 text-[10px] font-extrabold text-[#86efac]';
+            trBtn.textContent = '🇺🇸 Original EN [T]';
+            trBtn.className = 'rts-btn rts-btn-active px-2.5 py-0.5 rounded text-[11px] font-extrabold text-[#86efac] whitespace-nowrap shrink-0 cursor-pointer';
+          } else {
+            langBadge.textContent = '🇺🇸 EN · Prova Real';
+            langBadge.className = 'px-1.5 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/70 text-[10px] font-extrabold text-[#93c5fd]';
+            trBtn.textContent = '🌐 Traduzir PT [T]';
+            trBtn.className = 'rts-btn px-2.5 py-0.5 rounded text-[11px] font-extrabold text-[#fde68a] border-[#d97757] whitespace-nowrap shrink-0 cursor-pointer';
+          }
+        } else {
+          langBadge.classList.add('hidden');
+          trBtn.classList.add('hidden');
+        }
+      }
+      document.getElementById('q-prompt').textContent = showPt ? (q.promptPt || q.prompt) : q.prompt;
 
       const hb = document.getElementById('hint-box');
       const ht = document.getElementById('hint-text');
       if (state.usedHint) {
         hb.classList.remove('hidden');
-        if (ht) ht.textContent = `Conselho do Mestre: ${q.hint}`;
+        if (ht) ht.textContent = `Conselho do Mestre (PT): ${q.hint}`;
       } else {
         hb.classList.add('hidden');
       }
@@ -4066,10 +4464,11 @@
         } else if (isPicked) {
           cls += ' selected';
         }
+        const optLabel = showPt ? (o.tPt || o.t) : o.t;
         return `
           <button data-opt="${o.id}" class="${cls}" ${state.submitted ? 'disabled' : ''}>
             <span class="shrink-0 inline-flex h-5 w-5 items-center justify-center rounded border border-[#8e6d32] bg-[#140f0a] font-mono font-bold text-[#fbbf24]">${i + 1}</span>
-            <span class="leading-snug">${o.t}</span>
+            <span class="leading-snug">${escHtml(optLabel)}</span>
           </button>
         `;
       }).join('');
@@ -4078,7 +4477,7 @@
         btn.addEventListener('click', () => toggleOptionSelection(btn.getAttribute('data-opt')));
       });
 
-      // Debrief box with rich wrongReason distractor explanation + Outdated Flag Radar!
+      // Debrief box (ALWAYS 100% Portuguese!) with skillRef, wrongReason explanations & quick lesson review
       const db = document.getElementById('debrief-box');
       if (state.submitted) {
         db.classList.remove('hidden');
@@ -4088,26 +4487,37 @@
           ? `<span class="text-[#38bdf8] font-extrabold">🛡️ ESCUDO AEGIS REFLETIU O CERCO!</span>`
           : `<span class="text-[#fb7185] font-extrabold">💥 A MURALHA SOFREU DANO!</span>`;
 
+        const skillChip = q.skillRef
+          ? `<span class="inline-block px-1.5 py-0.5 rounded bg-[#21150c] border border-[#d97757]/70 text-[10px] font-mono font-bold text-[#fdba74] mr-1">📘 ${escHtml(q.skillRef)}</span>`
+          : '';
+
         const wrongReasons = !state.submitted.ok
           ? q.opts
               .filter(o => state.selected.includes(o.id) && !o.ok && o.why)
-              .map(o => `<div class="text-[#fda4af] mt-1 leading-snug"><strong>Por que "${o.t.slice(0, 48)}${o.t.length > 48 ? '...' : ''}" errou:</strong> ${o.why}</div>`)
+              .map(o => {
+                const txt = (o.tPt || o.t || '');
+                return `<div class="text-[#fda4af] mt-1 leading-snug"><strong>Por que "${escHtml(txt.slice(0, 56))}${txt.length > 56 ? '...' : ''}" errou:</strong> ${escHtml(o.why)}</div>`;
+              })
               .join('')
           : '';
 
         const isFlagged = Boolean(flagStore[q.id]);
         db.innerHTML = `
           <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 leading-snug">
-              ${tag} <span class="text-[#e8d9bd]">${q.exp}</span>
+            <div class="min-w-0 leading-snug space-y-1">
+              <div>${tag} ${skillChip}<span class="text-[#e8d9bd]">${escHtml(q.exp)}</span></div>
               ${wrongReasons}
             </div>
-            <button id="btn-flag-q" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold shrink-0 whitespace-nowrap ${isFlagged ? 'text-[#fda4af] border-[#f43f5e]' : 'text-[#bfa984]'}" title="Sinalizar esta questão se notar mudança no exame oficial">
-              ${isFlagged ? '🚩 Sinalizada' : '🚩 Desatualizada?'}
-            </button>
+            <div class="flex flex-col gap-1 shrink-0">
+              <button id="btn-debrief-lesson" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd] whitespace-nowrap" title="Reabrir a aula explicativa em português deste módulo">📖 Ver Aula</button>
+              <button id="btn-flag-q" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold whitespace-nowrap ${isFlagged ? 'text-[#fda4af] border-[#f43f5e]' : 'text-[#bfa984]'}" title="Sinalizar esta questão se notar mudança no exame oficial">
+                ${isFlagged ? '🚩 Sinalizada' : '🚩 Desatualizada?'}
+              </button>
+            </div>
           </div>
         `;
         document.getElementById('btn-flag-q')?.addEventListener('click', () => toggleFlagQuestion(q.id));
+        document.getElementById('btn-debrief-lesson')?.addEventListener('click', () => openTerritoryBriefing(q.terr, { playIntro: false, autoPlay: false }));
       } else {
         db.classList.add('hidden');
       }
@@ -4183,10 +4593,10 @@
       const relicTxt = document.getElementById('relic-text');
       if (state.submitted || state.unlockedRelics.has(q.id)) {
         relicBtn.classList.remove('hidden');
-        relicTxt.innerHTML = `<span class="text-[#fef08a] font-semibold">${q.relic}</span>`;
+        relicTxt.innerHTML = `<span class="text-[#fef08a] font-semibold">${escHtml(q.relic)}</span>`;
       } else {
         relicBtn.classList.add('hidden');
-        relicTxt.textContent = 'Clique em "📖 Briefing" para revisar a aula desta ilha ou derrote o cerco para capturar a Relíquia!';
+        relicTxt.textContent = 'Clique em "📖 Briefing" para revisar a aula em PT desta ilha ou derrote o cerco para capturar a Relíquia!';
       }
       updateTopControls();
     }
@@ -4194,7 +4604,7 @@
     function renderCodexBody() {
       const metaEl = document.getElementById('codex-pack-meta');
       if (metaEl) {
-        metaEl.textContent = `Pack v${EXAM_PACK.examVersion} · ${getMasteredCount()}/${QUESTIONS.length} dominadas`;
+        metaEl.textContent = `${EXAM_PACK.certCode} v${EXAM_PACK.examVersion} · ${getMasteredCount()}/${QUESTIONS.length} dominadas`;
       }
       const flagCount = Object.keys(flagStore).length;
       const exportFlagsBtn = document.getElementById('btn-export-flags');
@@ -4207,15 +4617,104 @@
         }
       }
 
+      const totalLessons = TERRITORIES.reduce((s, t) => s + ((TERRITORY_BRIEFINGS[t.id]?.lessons || []).length), 0);
+      const guideTab = document.getElementById('tab-codex-guide');
       const bestiaryTab = document.getElementById('tab-codex-bestiary');
       const xrayTab = document.getElementById('tab-codex-xray');
+      const guideEl = document.getElementById('codex-guide');
       const listEl = document.getElementById('codex-list');
       const xrayEl = document.getElementById('codex-xray');
 
-      if (bestiaryTab) bestiaryTab.className = state.codexTab === 'bestiary' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold';
-      if (xrayTab) xrayTab.className = state.codexTab === 'xray' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold';
+      if (guideTab) {
+        guideTab.textContent = `📖 Guia PT (${totalLessons})`;
+        guideTab.className = state.codexTab === 'guide' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]';
+      }
+      if (bestiaryTab) {
+        bestiaryTab.textContent = `👹 Bestiário (${BOSS_ROSTER.length})`;
+        bestiaryTab.className = state.codexTab === 'bestiary' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold';
+      }
+      if (xrayTab) {
+        xrayTab.textContent = `📊 Raio-X (${OFFICIAL_SECTIONS.length})`;
+        xrayTab.className = state.codexTab === 'xray' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold';
+      }
 
-      if (state.codexTab === 'bestiary') {
+      if (state.codexTab === 'guide' && guideEl) {
+        guideEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        xrayEl.classList.add('hidden');
+
+        if (!state.codexGuideTerrId || !TERR_BY_ID[state.codexGuideTerrId]) {
+          state.codexGuideTerrId = TERRITORIES[0]?.id || null;
+        }
+        const activeTerr = TERR_BY_ID[state.codexGuideTerrId] || TERRITORIES[0];
+        const activeBrief = activeTerr ? TERRITORY_BRIEFINGS[activeTerr.id] : null;
+        const lessons = activeBrief?.lessons || [];
+
+        const navBtns = TERRITORIES.map(t => {
+          const isSel = t.id === activeTerr?.id;
+          return `
+            <button data-guide-terr="${t.id}" class="${isSel ? 'rts-btn rts-btn-active' : 'rts-btn'} px-2.5 py-1.5 rounded text-xs font-bold">
+              🏝️ 0${t.num} · ${escHtml(t.short || t.name)}
+            </button>
+          `;
+        }).join('');
+
+        const lessonsHtml = lessons.map((ls, idx) => `
+          <div class="rts-scroll-box rounded-lg p-3 border border-[#6e5428] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#4c3a1d]">
+              <div class="font-extrabold text-sm text-[#fef3c7]">${escHtml(ls.tabLabel)} · ${escHtml(ls.headline)}</div>
+              ${MASTER_AUDIO_B64[ls.audioId]
+                ? `<button data-guide-voice="${ls.audioId}" data-guide-vtitle="${escHtml(ls.headline)}" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#86efac]">🎙️ Ouvir Orion</button>`
+                : `<button data-guide-tts="${idx}" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd]">🔊 Ler em PT</button>`}
+            </div>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-[#ece0c8] whitespace-pre-line">${escHtml(ls.script)}</p>
+            ${ls.realExample ? `<div class="rounded-md bg-[#0f1722]/90 border border-[#38bdf8]/45 px-3 py-2 text-xs text-[#e0f2fe] leading-relaxed whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] mb-1">💼 Na Prática (Errado vs. Certo)</div>${escHtml(ls.realExample)}</div>` : ''}
+            ${ls.decisionTable && ls.decisionTable.length ? `<div class="rounded-md bg-[#120e0a] border border-[#7c5f2d] overflow-hidden">${buildDecisionTableHtml(ls.decisionTable)}</div>` : ''}
+            ${ls.glossaryEn && ls.glossaryEn.length ? `<div class="rounded-md bg-[#14100b] border border-[#d97757]/55 p-2.5 space-y-1.5">${buildGlossaryHtml(ls.glossaryEn)}</div>` : ''}
+            ${ls.examTrap ? `<div class="rounded-md bg-[#2a1215]/90 border border-[#fb7185]/60 px-3 py-2 text-xs text-[#fecdd3] font-medium">${escHtml(ls.examTrap)}</div>` : ''}
+            <div class="rounded bg-[#130f0b] border border-[#d4a84f]/80 px-3 py-1.5 text-xs text-[#fde68a] font-bold">${escHtml(ls.rule)}</div>
+          </div>
+        `).join('');
+
+        const terrQIds = QUESTIONS.filter(q => q.terr === activeTerr?.id).map(q => q.id);
+        guideEl.innerHTML = `
+          <div class="rts-scroll-box rounded-md p-2.5 flex flex-wrap items-center justify-between gap-2 border border-[#d97757]/60">
+            <div>
+              <div class="font-extrabold gold-text text-sm">📚 Guia Explicativo 100% Português · ${escHtml(EXAM_PACK.certName)}</div>
+              <div class="text-[11px] text-[#cbb896]">${escHtml(EXAM_PACK.examLanguageLabel || 'Aulas organizadas por módulo oficial com regras de ouro e pegadinhas da prova.')}</div>
+            </div>
+            <button id="btn-guide-train-island" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold whitespace-nowrap">
+              ⚔️ Treinar ${escHtml(activeTerr?.name || 'Módulo')} (${terrQIds.length} Qs)
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${navBtns}</div>
+          <div class="space-y-3">${lessonsHtml}</div>
+        `;
+
+        guideEl.querySelectorAll('[data-guide-terr]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfxClick();
+            state.codexGuideTerrId = btn.getAttribute('data-guide-terr');
+            renderCodexBody();
+          });
+        });
+        guideEl.querySelectorAll('[data-guide-voice]').forEach(b => {
+          b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-guide-voice'), b.getAttribute('data-guide-vtitle'), 'Mestre Orion', false, { forceFloatingCard: true }));
+        });
+        guideEl.querySelectorAll('[data-guide-tts]').forEach(b => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.getAttribute('data-guide-tts'));
+            const ls = lessons[idx];
+            if (ls) speakLessonPt(`${ls.headline}. ${ls.script}. ${ls.rule}`, ls.headline);
+          });
+        });
+        document.getElementById('btn-guide-train-island')?.addEventListener('click', () => {
+          if (!terrQIds.length) return;
+          document.getElementById('codex-modal').classList.add('hidden');
+          fbRequireAccountOrDemo(() => startMode('review', pickTopAdaptive(QUESTIONS.filter(q => q.terr === activeTerr.id), Math.min(8, terrQIds.length)).map(q => q.id)));
+        });
+      } else if (state.codexTab === 'bestiary') {
+        guideEl?.classList.add('hidden');
         listEl.classList.remove('hidden');
         xrayEl.classList.add('hidden');
 
@@ -4226,10 +4725,11 @@
           const t = TERR_BY_ID[b.terr] || TERRITORIES[0];
           const arenaUrl = artDataUrl('arena_' + b.terr);
           const bossUrl = artDataUrl(b.bossKey);
+          const hasMp3 = Boolean(MASTER_AUDIO_B64[b.audioId]);
           return `
             <div class="relic-collector-card ${unlocked ? 'unlocked' : ''} rounded-md flex items-stretch gap-2.5 p-2">
               <div class="relic-thumb-stage w-[78px] shrink-0 rounded border ${unlocked ? 'border-[#e2b659]' : 'border-[#4a3a22]'} flex items-center justify-center p-1" style="background-image:url('${arenaUrl}')">
-                <img src="${bossUrl}" alt="${b.name}" class="relative z-10 max-h-[70px] max-w-[70px] object-contain ${unlocked ? 'epic-boss-sprite' : 'relic-silhouette'}" style="--boss-glow:${b.col}88" />
+                <img src="${bossUrl}" alt="${escHtml(b.name)}" class="relative z-10 max-h-[70px] max-w-[70px] object-contain ${unlocked ? 'epic-boss-sprite' : 'relic-silhouette'}" style="--boss-glow:${b.col}88" />
                 ${unlocked
                   ? `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#0c261a]/90 border border-[#34d399]/70 text-[10px] font-bold text-[#6ee7b7]">${bossWins}/${bossQs.length}</span>`
                   : `<span class="absolute bottom-1 right-1 z-20 px-1 py-0.5 rounded bg-[#14100b]/90 border border-[#7c5f2d] text-[10px]">🔒</span>`}
@@ -4238,20 +4738,22 @@
                 <div>
                   <div class="flex items-start justify-between gap-1.5">
                     <div class="min-w-0">
-                      <div class="text-[10px] font-mono uppercase tracking-wider text-[#b8a586]">Ilha 0${t.num} · ${t.name}</div>
-                      <div class="font-extrabold gold-text truncate leading-tight">${b.name}</div>
+                      <div class="text-[10px] font-mono uppercase tracking-wider text-[#b8a586]">Ilha 0${t.num} · ${escHtml(t.name)}</div>
+                      <div class="font-extrabold gold-text truncate leading-tight">${escHtml(b.name)}</div>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                      <button data-codex-voice="${b.audioId}" data-codex-title="${b.audioTitle}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>
+                      ${hasMp3
+                        ? `<button data-codex-voice="${b.audioId}" data-codex-title="${escHtml(b.audioTitle)}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#86efac]" title="Ouvir ensinamento do Mestre Orion">🎙️ Orion</button>`
+                        : `<button data-codex-open-guide="${b.terr}" class="rts-btn px-2 py-0.5 rounded text-xs text-[#93c5fd]" title="Abrir guia didático em português deste módulo">📖 Aula PT</button>`}
                       ${unlocked
                         ? `<button data-codex-chime="${b.sig}" class="rts-btn px-1.5 py-0.5 rounded text-xs text-[#fde047]" title="Ouvir assinatura sonora da Relíquia">🔔</button>`
                         : ''}
                     </div>
                   </div>
-                  <div class="text-[#dfd0b4] leading-snug mt-1">${unlocked ? `<span class="text-[#fef08a] font-semibold">✨ ${b.relic}</span>` : `Vença uma onda na ${t.name} (#${idx + 1}) para revelar a Relíquia sem spoiler.`}</div>
+                  <div class="text-[#dfd0b4] leading-snug mt-1">${unlocked ? `<span class="text-[#fef08a] font-semibold">✨ ${escHtml(b.relic)}</span>` : `Vença uma onda na ${escHtml(t.name)} (#${idx + 1}) para revelar a Relíquia sem spoiler.`}</div>
                 </div>
                 <div class="text-[11px] text-[#93c5fd]/90 truncate border-t border-[#4c3a1d]/70 pt-1">
-                  ${unlocked ? `⚡ ${b.move}` : `🛡️ ${b.role} (${bossQs.length} ondas no banco)`}
+                  ${unlocked ? `⚡ ${escHtml(b.move)}` : `🛡️ ${escHtml(b.role)} (${bossQs.length} ondas no banco)`}
                 </div>
               </div>
             </div>
@@ -4261,13 +4763,23 @@
         listEl.querySelectorAll('[data-codex-voice]').forEach(b => {
           b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-codex-voice'), b.getAttribute('data-codex-title'), 'Mestre Orion', false, { forceFloatingCard: true }));
         });
+        listEl.querySelectorAll('[data-codex-open-guide]').forEach(b => {
+          b.addEventListener('click', () => {
+            sfxClick();
+            state.codexGuideTerrId = b.getAttribute('data-codex-open-guide');
+            state.codexTab = 'guide';
+            renderCodexBody();
+          });
+        });
         listEl.querySelectorAll('[data-codex-chime]').forEach(b => {
           b.addEventListener('click', () => sfxRelicSignature(b.getAttribute('data-codex-chime')));
         });
       } else {
+        guideEl?.classList.add('hidden');
         listEl.classList.add('hidden');
         xrayEl.classList.remove('hidden');
 
+        const simCfg = getSimuladoConfig(EXAM_PACK);
         const secCards = OFFICIAL_SECTIONS.map(sec => {
           const secQs = QUESTIONS.filter(q => q.sectionNumber === sec.sectionNumber);
           const mastered = secQs.filter(q => isQuestionMastered(q.id)).length;
@@ -4279,14 +4791,14 @@
           const statusCol = accPct === null ? '#94a3b8' : accPct >= 75 ? '#34d399' : accPct >= 55 ? '#fbbf24' : '#fb7185';
           const terrButtons = sec.categoryIds.map(cid => {
             const t = TERR_BY_ID[cid];
-            return t ? `<button data-xray-brief="${cid}" class="rts-btn px-2 py-0.5 rounded text-[11px] text-[#86efac]">📖 ${t.name}</button>` : '';
+            return t ? `<button data-xray-brief="${cid}" class="rts-btn px-2 py-0.5 rounded text-[11px] text-[#86efac]">📖 ${escHtml(t.name)}</button>` : '';
           }).join('');
 
           return `
             <div class="rts-scroll-box rounded-md p-3 space-y-2 border-l-4" style="border-left-color:${sec.accentHex}">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="font-extrabold gold-text text-xs sm:text-sm">${sec.title}</div>
+                  <div class="font-extrabold gold-text text-xs sm:text-sm">${escHtml(sec.title)}</div>
                   <div class="text-[11px] text-[#bfa984]">Peso oficial: <strong>${sec.weightPercent}%</strong> · ${secQs.length} questões no pack · ${seen} vistas</div>
                 </div>
                 <div class="text-right font-mono">
@@ -4298,7 +4810,7 @@
                 <div class="h-full transition-all" style="width:${mastPct}%;background:${sec.accentHex}"></div>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                <span class="text-[11px] text-[#d6c29f] flex-1 min-w-[200px]">${sec.summary}</span>
+                <span class="text-[11px] text-[#d6c29f] flex-1 min-w-[200px]">${escHtml(sec.summary)}</span>
                 <div class="flex flex-wrap items-center gap-1 shrink-0">${terrButtons}</div>
               </div>
             </div>
@@ -4314,7 +4826,7 @@
                 <button id="btn-xray-export-flags" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">⬇️ Exportar JSON para Auditor</button>
               </div>
               <div class="space-y-1">
-                ${flaggedList.map(f => `<div class="text-[11px] text-[#e8d9bd]">• <strong>${f.id.toUpperCase()}</strong>: ${(Q_BY_ID[f.id]?.prompt || '').slice(0, 110)}...</div>`).join('')}
+                ${flaggedList.map(f => `<div class="text-[11px] text-[#e8d9bd]">• <strong>${f.id.toUpperCase()}</strong>: ${escHtml((Q_BY_ID[f.id]?.prompt || '').slice(0, 110))}...</div>`).join('')}
               </div>
             </div>
           `
@@ -4323,10 +4835,10 @@
         xrayEl.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 rts-scroll-box rounded-md p-2.5">
             <div>
-              <div class="font-bold gold-text">📦 ${EXAM_PACK.certName} · Pack v${EXAM_PACK.examVersion} (${EXAM_PACK.updatedAt})</div>
+              <div class="font-bold gold-text">📦 ${escHtml(EXAM_PACK.certName)} · Pack v${escHtml(EXAM_PACK.examVersion)} (${escHtml(EXAM_PACK.updatedAt)})</div>
               <div class="text-[11px] text-[#bfa984]">Repetição Espaçada ativa: novas campanhas priorizam questões inéditas e seus pontos fracos.</div>
             </div>
-            <button id="btn-xray-simulado" class="rts-btn-gold px-3 py-1.5 rounded text-xs font-bold">🎓 Iniciar Simulado Oficial (45)</button>
+            <button id="btn-xray-simulado" class="rts-btn-gold px-3 py-1.5 rounded text-xs font-bold">🎓 Iniciar Simulado Oficial (${simCfg.total})</button>
           </div>
           ${secCards}
           ${flagBlock}
@@ -4334,11 +4846,16 @@
 
         xrayEl.querySelectorAll('[data-xray-brief]').forEach(btn => {
           btn.addEventListener('click', () => {
-            document.getElementById('codex-modal').classList.add('hidden');
-            openTerritoryBriefing(btn.getAttribute('data-xray-brief'), { playIntro: false, autoPlay: true });
+            sfxClick();
+            state.codexGuideTerrId = btn.getAttribute('data-xray-brief');
+            state.codexTab = 'guide';
+            renderCodexBody();
           });
         });
-        document.getElementById('btn-xray-simulado')?.addEventListener('click', () => startMode('simulado', pickOfficialSimuladoIds()));
+        document.getElementById('btn-xray-simulado')?.addEventListener('click', () => {
+          document.getElementById('codex-modal').classList.add('hidden');
+          fbRequireAccountOrDemo(() => startMode('simulado', pickOfficialSimuladoIds()));
+        });
         document.getElementById('btn-xray-export-flags')?.addEventListener('click', exportFlagsJson);
       }
     }
@@ -4393,9 +4910,21 @@
     // =========================================================================
     // 8. WIRE EVENTS & START ANIMATION LOOP
     // =========================================================================
-    document.getElementById('btn-start-campaign').addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds())));
-    document.getElementById('btn-start-simulado')?.addEventListener('click', () => fbRequireAccountOrDemo(() => startMode('simulado', pickOfficialSimuladoIds())));
+    function ensureSelectedTrackActive() {
+      if (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId] && portal.selectedCertId !== activeCertId) {
+        switchActiveTrack(portal.selectedCertId, { silent: true });
+      }
+    }
+    document.getElementById('btn-start-campaign').addEventListener('click', () => fbRequireAccountOrDemo(() => {
+      ensureSelectedTrackActive();
+      startMode('campaign', pickAdaptiveCampaignIds());
+    }));
+    document.getElementById('btn-start-simulado')?.addEventListener('click', () => fbRequireAccountOrDemo(() => {
+      ensureSelectedTrackActive();
+      startMode('simulado', pickOfficialSimuladoIds());
+    }));
     document.getElementById('btn-start-weak')?.addEventListener('click', () => fbRequireAccountOrDemo(() => {
+      ensureSelectedTrackActive();
       const weak = getWeakQuestionIds();
       if (weak.length) startMode('review', weak);
     }));
@@ -4417,13 +4946,20 @@
       renderHud();
     }
 
+    document.getElementById('btn-toggle-translate')?.addEventListener('click', toggleTranslationMode);
     document.getElementById('btn-overclock').addEventListener('click', toggleOverclockAction);
     document.getElementById('btn-hint').addEventListener('click', requestMasterHelp);
     document.getElementById('btn-replay-hint').addEventListener('click', () => {
       const q = currentQ();
       if (!q) return;
+      if (voicePlaying) { stopMasterVoice(); return; }
+      const hintAudioId = TERRITORY_BRIEFINGS[q.terr]?.hintAudioId || ('hint_' + q.terr);
       const terr = TERR_BY_ID[q.terr];
-      playMasterVoice('hint_' + q.terr, `Dica: ${terr ? terr.name : 'Conselho Tático'}`, 'Mestre Orion · Ajuda', false);
+      if (activeCertId === 'gail' && MASTER_AUDIO_B64[hintAudioId]) {
+        playMasterVoice(hintAudioId, `Dica: ${terr ? terr.name : 'Conselho Tático'}`, 'Mestre Orion · Ajuda', false);
+      } else {
+        speakLessonPt(q.hint, 'Dica do Mestre');
+      }
     });
     document.getElementById('btn-fire').addEventListener('click', executeOrder);
     document.getElementById('btn-next').addEventListener('click', nextWave);
@@ -4439,10 +4975,20 @@
         stopMasterVoice();
         return;
       }
-      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : 'fundamentos');
-      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS.fundamentos;
-      const lesson = brief.lessons[state.briefingLessonIdx] || brief.lessons[0];
-      if (lesson) playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
+      const fallbackTerrId = TERRITORIES[0]?.id || 'fundamentos';
+      const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : fallbackTerrId);
+      const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS[fallbackTerrId] || Object.values(TERRITORY_BRIEFINGS)[0];
+      const lesson = brief?.lessons?.[state.briefingLessonIdx] || brief?.lessons?.[0];
+      if (!lesson) return;
+      if (MASTER_AUDIO_B64[lesson.audioId]) {
+        playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
+      } else {
+        speakLessonPt(`${lesson.headline}. ${lesson.script}. ${lesson.examTrap || ''} ${lesson.rule}`, lesson.headline);
+      }
+    });
+    document.getElementById('btn-brief-next-lesson')?.addEventListener('click', () => {
+      sfxClick();
+      selectBriefingLesson(state.briefingLessonIdx + 1, true);
     });
     document.getElementById('btn-enter-battle').addEventListener('click', closeBriefingAndEnterBattle);
 
@@ -4502,7 +5048,8 @@
       grid.innerHTML = '';
       filtered.forEach(c => {
         const isSel = c.id === hubSelectedId;
-        const isActive = c.status === 'active';
+        const cPack = getPackByCertId(c.id);
+        const isActive = c.status === 'active' && Boolean(cPack);
         const isAnth = c.provider === 'anthropic';
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -4515,13 +5062,13 @@
                 <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
                 <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'ATIVO' : 'EM BREVE'}</span>
+              <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? (c.id === activeCertId ? 'ATIVA AGORA' : 'JOGÁVEL') : 'EM BREVE'}</span>
             </div>
             <div class="font-extrabold text-[#fef3c7] leading-snug">${escHtml(c.title)}</div>
           </div>
           <div class="pt-1.5 border-t border-[#4c3a1d]/70 flex items-center justify-between text-[10px] font-mono text-[#bfa984]">
             <span>${escHtml(c.tier)} · ${(c.domains || []).length} domínios</span>
-            <span class="${isActive ? 'text-[#86efac] font-bold' : 'text-[#fdba74]'}">${isActive ? QUESTIONS.length + ' Qs · v' + escHtml(EXAM_PACK.examVersion || '2026.2') : 'Roadmap'}</span>
+            <span class="${isActive ? 'text-[#86efac] font-bold' : 'text-[#fdba74]'}">${isActive ? (cPack.questions.length + ' Qs · v' + escHtml(cPack.examVersion || '1.0')) : 'Roadmap'}</span>
           </div>
         `;
         btn.addEventListener('click', () => { sfxClick(); hubSelectedId = c.id; renderHub(); });
@@ -4531,7 +5078,8 @@
       const sel = CERT_LIST.find(c => c.id === hubSelectedId) || filtered[0];
       const detail = document.getElementById('hub-detail');
       if (!sel || !detail) return;
-      const isActive = sel.status === 'active';
+      const selPack = getPackByCertId(sel.id);
+      const isActive = sel.status === 'active' && Boolean(selPack);
       const isAnth = sel.provider === 'anthropic';
       const domainsHtml = (sel.domains || []).map(d => `
         <div class="rounded bg-[#120d08]/90 border border-[#5a4321] p-2 space-y-1">
@@ -4548,7 +5096,7 @@
 
       const islandsHtml = (sel.plannedIslands && sel.plannedIslands.length)
         ? `<div class="space-y-1.5 pt-2 border-t border-[#4c3a1d]">
-             <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fbbf24]">🗺️ Ilhas & Guardiões Planejados (${sel.plannedIslands.length})</div>
+             <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fbbf24]">🗺️ ${isActive ? 'Ilhas & Guardiões Ativos' : 'Ilhas & Guardiões Planejados'} (${sel.plannedIslands.length})</div>
              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                ${sel.plannedIslands.map(isl => `
                  <div class="rounded bg-[#120d08]/80 border border-[#4c3a1d] p-2">
@@ -4576,31 +5124,43 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             ${sel.officialUrl ? `<a href="${escHtml(sel.officialUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">🔗 Página Oficial ↗</a>` : ''}
-            ${isActive ? `<button id="btn-hub-play-active" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">⚔️ Jogar ${escHtml(sel.code)} Agora</button>` : `<span class="px-2.5 py-1.5 rounded bg-[#2a1d0f] border border-[#a17830] text-[11px] font-bold text-[#fcd34d]">🛠️ Aguardando banco de questões</span>`}
+            ${isActive ? `<button id="btn-hub-guide-active" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">📖 Guia PT</button><button id="btn-hub-play-active" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">⚔️ Jogar ${escHtml(sel.code)} Agora</button>` : `<span class="px-2.5 py-1.5 rounded bg-[#2a1d0f] border border-[#a17830] text-[11px] font-bold text-[#fcd34d]">🛠️ Aguardando banco de questões</span>`}
           </div>
         </div>
         <div class="space-y-1.5">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#93c5fd]">📊 Domínios Oficiais do Exame (${(sel.domains || []).length})</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${domainsHtml}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${domainsHtml}</div>
         </div>
         ${islandsHtml}
       `;
       const playBtn = document.getElementById('btn-hub-play-active');
       if (playBtn) {
         playBtn.addEventListener('click', () => {
+          switchActiveTrack(sel.id);
+          if (typeof portal !== 'undefined') portal.selectedCertId = sel.id;
           closeHub();
-          if (!state.started) fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds()));
+          fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds()));
+        });
+      }
+      const guideBtn = document.getElementById('btn-hub-guide-active');
+      if (guideBtn) {
+        guideBtn.addEventListener('click', () => {
+          switchActiveTrack(sel.id);
+          if (typeof portal !== 'undefined') portal.selectedCertId = sel.id;
+          closeHub();
+          openCodex('guide');
         });
       }
     }
 
-    document.getElementById('btn-codex').addEventListener('click', () => openCodex('bestiary'));
-    document.getElementById('btn-hub').addEventListener('click', () => openHub('all', 'ccao_f'));
+    document.getElementById('btn-codex').addEventListener('click', () => openCodex(EXAM_PACK.bilingual ? 'guide' : 'bestiary'));
+    document.getElementById('btn-hub').addEventListener('click', () => openHub('all', activeCertId));
     document.getElementById('btn-title-hub').addEventListener('click', () => openHub('anthropic', 'ccao_f'));
     document.getElementById('hub-filter-all').addEventListener('click', () => { sfxClick(); hubFilter = 'all'; renderHub(); });
     document.getElementById('hub-filter-google').addEventListener('click', () => { sfxClick(); hubFilter = 'google_cloud'; renderHub(); });
     document.getElementById('hub-filter-anthropic').addEventListener('click', () => { sfxClick(); hubFilter = 'anthropic'; renderHub(); });
     document.getElementById('btn-close-hub').addEventListener('click', closeHub);
+    document.getElementById('tab-codex-guide')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'guide'; renderCodexBody(); });
     document.getElementById('tab-codex-bestiary')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'bestiary'; renderCodexBody(); });
     document.getElementById('tab-codex-xray')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'xray'; renderCodexBody(); });
     document.getElementById('btn-export-flags')?.addEventListener('click', exportFlagsJson);
@@ -5017,7 +5577,10 @@
           const mode = document.getElementById('mp-create-mode').value === 'coop' ? 'coop' : 'pvp';
           const waveCount = Math.max(3, Math.min(45, Number(document.getElementById('mp-create-waves').value || 10)));
           const timeLimitSec = Math.max(15, Math.min(90, Number(document.getElementById('mp-create-timer').value || 45)));
-          const certId = document.getElementById('mp-create-cert').value || 'gail';
+          const certId = document.getElementById('mp-create-cert').value || activeCertId || 'gail';
+          if (certId !== activeCertId && getPackByCertId(certId)) {
+            switchActiveTrack(certId);
+          }
           const code = fbGenRoomCode(EXAM_PACK.certCode || 'GAIL');
           const waveIds = pickBalancedMpWaveIds(waveCount);
           const now = Date.now();
@@ -5173,6 +5736,9 @@
           mp.roomCode = code;
           mp.playerId = uid;
           mp.playerToken = uid;
+          if (updatedRaw.certId && getPackByCertId(updatedRaw.certId) && updatedRaw.certId !== activeCertId) {
+            switchActiveTrack(updatedRaw.certId);
+          }
           mp.room = fbNormalizeRoomDoc(updatedRaw);
           mp.lastOnlineWaveIdx = -1;
           mp.recordedPodiumKey = null;
@@ -5468,17 +6034,28 @@
     }
 
     function pickBalancedMpWaveIds(count) {
-      const targets = {
-        1: Math.max(1, Math.round(count * 0.30)),
-        2: Math.max(1, Math.round(count * 0.35)),
-        3: Math.max(1, Math.round(count * 0.20)),
-      };
-      targets[4] = Math.max(1, count - targets[1] - targets[2] - targets[3]);
+      const sections = OFFICIAL_SECTIONS.length ? OFFICIAL_SECTIONS : [
+        { sectionNumber: 1, weightPercent: 30 },
+        { sectionNumber: 2, weightPercent: 35 },
+        { sectionNumber: 3, weightPercent: 20 },
+        { sectionNumber: 4, weightPercent: 15 },
+      ];
       const chosen = [];
       const used = new Set();
-      [1, 2, 3, 4].forEach(sec => {
-        const pool = shuffleArray(QUESTIONS.filter(q => q.sectionNumber === sec));
-        pool.slice(0, targets[sec]).forEach(q => { chosen.push(q.id); used.add(q.id); });
+      let assigned = 0;
+      sections.forEach((secObj, idx) => {
+        const isLast = idx === sections.length - 1;
+        const n = isLast
+          ? Math.max(1, count - assigned)
+          : Math.max(1, Math.round(count * ((secObj.weightPercent || 20) / 100)));
+        assigned += n;
+        const pool = shuffleArray(QUESTIONS.filter(q => q.sectionNumber === secObj.sectionNumber));
+        pool.slice(0, n).forEach(q => {
+          if (chosen.length < count && !used.has(q.id)) {
+            chosen.push(q.id);
+            used.add(q.id);
+          }
+        });
       });
       if (chosen.length < count) {
         shuffleArray(QUESTIONS).forEach(q => {
@@ -6165,6 +6742,7 @@ service cloud.firestore {
       user: null,
       profile: null,
       campaign: null,
+      campaignsByCert: {},
       demoMode: false,
       pendingAction: null,
       authTab: 'account',
@@ -6323,15 +6901,16 @@ service cloud.firestore {
       openAuthModal('account', 'Faça login com Conta Google ou E-mail/Senha para salvar sua campanha individual 100% na nuvem!');
     }
 
-    function fbCertDocId() {
-      return (EXAM_PACK.packId || 'gail').toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    function fbCertDocId(packObj = EXAM_PACK) {
+      return getPackDocId(packObj);
     }
 
-    function fbDefaultCampaignObj() {
+    function fbDefaultCampaignObj(packObj = EXAM_PACK) {
+      const p = packObj || EXAM_PACK;
       return {
-        certId: fbCertDocId(),
-        certCode: EXAM_PACK.certCode || 'GAIL',
-        examVersion: EXAM_PACK.examVersion || '2026.2',
+        certId: fbCertDocId(p),
+        certCode: p.certCode || 'GAIL',
+        examVersion: p.examVersion || '2026.2',
         mastery: {},
         flags: {},
         bestScore1000: 0,
@@ -6339,10 +6918,33 @@ service cloud.firestore {
         totalRuns: 0,
         totalXp: 0,
         masteredCount: 0,
-        totalQuestions: QUESTIONS.length,
+        totalQuestions: (p.questions || []).length,
         conqueredTerrs: [],
         recentRuns: [],
         updatedAt: Date.now(),
+      };
+    }
+
+    function fbAggregateMultiTrackStats() {
+      const allEntries = Object.entries(EXAM_PACKS);
+      let totalMastered = 0;
+      let totalQuestions = 0;
+      let bestScore = 0;
+      let bestAge = Math.max(1, Number(state?.age || 1));
+      allEntries.forEach(([cid, pack]) => {
+        totalMastered += getTrackMasteryCount(cid);
+        totalQuestions += (pack.questions || []).length;
+        const c = (fb.campaignsByCert && fb.campaignsByCert[cid]) || (cid === activeCertId ? fb.campaign : null);
+        if (c) {
+          bestScore = Math.max(bestScore, Number(c.bestScore1000 || 0));
+          bestAge = Math.max(bestAge, Number(c.bestAge || 1));
+        }
+      });
+      return {
+        totalMastered,
+        totalQuestions: Math.max(1, totalQuestions),
+        bestScore: Math.max(0, Math.min(1000, bestScore)),
+        bestAge: Math.max(1, Math.min(4, bestAge)),
       };
     }
 
@@ -6354,8 +6956,11 @@ service cloud.firestore {
         const { doc, getDoc, setDoc } = fb.fs;
         const uid = user.uid;
         const userRef = doc(fb.db, 'users', uid);
-        const campRef = doc(fb.db, 'users', uid, 'campaigns', fbCertDocId());
-        const [uSnap, cSnap] = await Promise.all([getDoc(userRef), getDoc(campRef)]);
+        const packEntries = Object.entries(EXAM_PACKS);
+        const [uSnap, ...campSnaps] = await Promise.all([
+          getDoc(userRef),
+          ...packEntries.map(([, pack]) => getDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId(pack)))),
+        ]);
 
         const providerId = (user.providerData && user.providerData[0]?.providerId) || 'password';
         const fallbackName = (user.displayName || (user.email ? user.email.split('@')[0] : 'Comandante')).trim().slice(0, 32);
@@ -6430,19 +7035,28 @@ service cloud.firestore {
           await setDoc(userRef, profile);
         }
 
-        let campaign = fbDefaultCampaignObj();
-        if (cSnap.exists()) {
-          campaign = { ...campaign, ...cSnap.data() };
-        } else {
-          await setDoc(campRef, campaign);
-        }
-
-        // Hydrate 100% from Cloud Firestore (zero local bleed between accounts!)
+        // Hydrate ALL active certification campaigns 100% from Cloud Firestore (zero cross-account bleed!)
         resetCloudStoresInMemory();
-        masteryStore = { ...(campaign.mastery || {}) };
-        flagStore = { ...(campaign.flags || {}) };
+        const campaignsByCert = {};
+        const initWrites = [];
+        packEntries.forEach(([cid, pack], idx) => {
+          const snap = campSnaps[idx];
+          let cObj = fbDefaultCampaignObj(pack);
+          if (snap && snap.exists()) {
+            cObj = { ...cObj, ...snap.data(), totalQuestions: (pack.questions || []).length };
+          } else if (cid === activeCertId) {
+            initWrites.push(setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId(pack)), cObj));
+          }
+          campaignsByCert[cid] = cObj;
+        });
+        if (initWrites.length) await Promise.all(initWrites);
+
+        const activeCampaign = campaignsByCert[activeCertId] || fbDefaultCampaignObj(EXAM_PACK);
+        masteryStore = { ...(activeCampaign.mastery || {}) };
+        flagStore = { ...(activeCampaign.flags || {}) };
         fb.profile = profile;
-        fb.campaign = campaign;
+        fb.campaignsByCert = campaignsByCert;
+        fb.campaign = activeCampaign;
         fb.profAvatar = profile.avatar || 'av:arquiteta';
         fb.demoMode = false;
 
@@ -6458,11 +7072,12 @@ service cloud.firestore {
         fb.lastSyncAt = Date.now();
         fbRenderAuthUi();
         updateTopControls();
+        if (typeof renderTrailsHall === 'function') renderTrailsHall();
         renderHud();
         mpPingServer(false);
         const certNote = (profile.earnedCertifications || []).length ? ` · 🏅 ${profile.earnedCertifications.length} cert. oficial(is)` : '';
         const masterNote = isMasterUser() ? ' 👑' : '';
-        showToast(`⚔️ Bem-vindo(a), ${profile.displayName}${masterNote}! Campanha carregada (${getMasteredCount()}/${QUESTIONS.length} dominadas${certNote}).`);
+        showToast(`⚔️ Bem-vindo(a), ${profile.displayName}${masterNote}! Campanhas carregadas (${getTotalMasteredAcrossTracks()} questões dominadas${certNote}).`);
 
         if (typeof fb.pendingAction === 'function') {
           const nextFn = fb.pendingAction;
@@ -6484,12 +7099,10 @@ service cloud.firestore {
       if (!fb.db || !fb.user || !fb.profile) return;
       const { doc, setDoc } = fb.fs;
       const uid = fb.user.uid;
-      const camp = fb.campaign || fbDefaultCampaignObj();
+      const camp = fb.campaign || fbDefaultCampaignObj(EXAM_PACK);
+      const agg = fbAggregateMultiTrackStats();
       const certs = Array.isArray(fb.profile.earnedCertifications) ? fb.profile.earnedCertifications : [];
-      const mastered = getMasteredCount();
-      const bestScore = Math.max(0, Math.min(1000, Number(camp.bestScore1000 || 0)));
-      const bestAge = Math.max(1, Math.min(4, Number(camp.bestAge || 1)));
-      const rankInfo = getCommanderRank(mastered, bestScore, Number(fb.profile.mpWins || 0), certs.length, bestAge);
+      const rankInfo = getCommanderRank(agg.totalMastered, agg.bestScore, Number(fb.profile.mpWins || 0), certs.length, agg.bestAge);
       const compactCerts = certs.slice(0, 12).map(c => ({
         id: String(c.id || '').slice(0, 32),
         code: String(c.code || 'CERT').slice(0, 14),
@@ -6509,10 +7122,10 @@ service cloud.firestore {
         evolutionStage: rankInfo.tier,
         earnedCerts: compactCerts,
         certCode: EXAM_PACK.certCode || 'GAIL',
-        masteredCount: mastered,
-        totalQuestions: QUESTIONS.length,
-        bestScore1000: bestScore,
-        bestAge,
+        masteredCount: agg.totalMastered,
+        totalQuestions: agg.totalQuestions,
+        bestScore1000: agg.bestScore,
+        bestAge: agg.bestAge,
         totalXp: Math.max(0, Number(fb.profile.totalXp || camp.totalXp || 0)),
         mpWins: Math.max(0, Number(fb.profile.mpWins || 0)),
         mpMatches: Math.max(0, Number(fb.profile.mpMatches || 0)),
@@ -6635,7 +7248,9 @@ service cloud.firestore {
         const { doc, setDoc } = fb.fs;
         const uid = fb.user.uid;
         const now = Date.now();
-        const camp = fb.campaign || fbDefaultCampaignObj();
+        const camp = fb.campaign || fbDefaultCampaignObj(EXAM_PACK);
+        camp.certId = fbCertDocId(EXAM_PACK);
+        camp.certCode = EXAM_PACK.certCode || 'GAIL';
         camp.mastery = masteryStore;
         camp.flags = flagStore;
         camp.masteredCount = getMasteredCount();
@@ -6643,8 +7258,10 @@ service cloud.firestore {
         camp.examVersion = EXAM_PACK.examVersion || '2026.2';
         camp.updatedAt = now;
         fb.campaign = camp;
+        if (!fb.campaignsByCert) fb.campaignsByCert = {};
+        fb.campaignsByCert[activeCertId] = camp;
 
-        await setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId()), camp, { merge: true });
+        await setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId(EXAM_PACK)), camp, { merge: true });
         await fbWriteLeaderboardDoc();
         fb.syncState = 'saved';
         fb.lastSyncAt = now;
@@ -6662,10 +7279,12 @@ service cloud.firestore {
         const { doc, setDoc } = fb.fs;
         const uid = fb.user.uid;
         const now = Date.now();
-        const camp = fb.campaign || fbDefaultCampaignObj();
+        const camp = fb.campaign || fbDefaultCampaignObj(EXAM_PACK);
         const prevConq = new Set(camp.conqueredTerrs || []);
         (run.conqueredTerrs || []).forEach(t => prevConq.add(t));
 
+        camp.certId = fbCertDocId(EXAM_PACK);
+        camp.certCode = EXAM_PACK.certCode || 'GAIL';
         camp.mastery = masteryStore;
         camp.flags = flagStore;
         camp.masteredCount = getMasteredCount();
@@ -6677,6 +7296,8 @@ service cloud.firestore {
         camp.conqueredTerrs = Array.from(prevConq);
         camp.recentRuns = [
           {
+            certId: activeCertId,
+            certCode: EXAM_PACK.certCode || 'GAIL',
             mode: run.mode || 'campaign',
             score1000: Number(run.score1000 || 0),
             ok: Number(run.ok || 0),
@@ -6689,6 +7310,8 @@ service cloud.firestore {
         ].slice(0, 20);
         camp.updatedAt = now;
         fb.campaign = camp;
+        if (!fb.campaignsByCert) fb.campaignsByCert = {};
+        fb.campaignsByCert[activeCertId] = camp;
 
         if (fb.profile) {
           fb.profile.totalXp = Number(fb.profile.totalXp || 0) + Math.max(0, Number(run.xp || 0));
@@ -6696,7 +7319,7 @@ service cloud.firestore {
         }
 
         await Promise.all([
-          setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId()), camp, { merge: true }),
+          setDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId(EXAM_PACK)), camp, { merge: true }),
           fb.profile ? setDoc(doc(fb.db, 'users', uid), { totalXp: fb.profile.totalXp, updatedAt: now }, { merge: true }) : Promise.resolve(),
           fbWriteLeaderboardDoc(),
         ]);
@@ -6960,10 +7583,9 @@ service cloud.firestore {
         const avIcon = avatarTextIcon(av);
         const masterCrown = master ? ' 👑' : '';
         const mastered = getMasteredCount();
-        const bestScore = Number(fb.campaign?.bestScore1000 || 0);
-        const bestAge = Math.max(Number(fb.campaign?.bestAge || 1), Number(state?.age || 1));
+        const agg = fbAggregateMultiTrackStats();
         const earnedCerts = getActiveEarnedCerts();
-        const rankInfo = getCommanderRank(mastered, bestScore, Number(fb.profile.mpWins || 0), earnedCerts.length, bestAge);
+        const rankInfo = getCommanderRank(agg.totalMastered, agg.bestScore, Number(fb.profile.mpWins || 0), earnedCerts.length, agg.bestAge);
         const avOpts = {
           customAvatarDataUrl: fb.profile.customAvatarDataUrl || '',
           useGooglePhoto: !!fb.profile.useGooglePhoto,
@@ -6988,7 +7610,7 @@ service cloud.firestore {
         if (portalEarnedEl) portalEarnedEl.innerHTML = badgesHtml;
         if (tAv) tAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '', avOpts);
         if (tMain) tMain.textContent = fb.profile.displayName || 'Comandante';
-        if (tSub) tSub.textContent = `${fb.profile.email} · ${mastered}/${QUESTIONS.length} dom. · ${fb.profile.totalXp || 0} XP`;
+        if (tSub) tSub.textContent = `${fb.profile.email} · ${agg.totalMastered}/${agg.totalQuestions} dom. · ${fb.profile.totalXp || 0} XP`;
         if (tBtn) {
           tBtn.textContent = `${avIcon} ${shortName}${earnedCerts.length ? ' 🏅' + earnedCerts.length : ''}${masterCrown}`;
           tBtn.style.color = '#86efac';
@@ -6998,7 +7620,7 @@ service cloud.firestore {
         if (trName) trName.textContent = `${fb.profile.displayName} · Salão dos Reinos`;
         if (trRank) { trRank.textContent = rankInfo.label; trRank.style.color = rankInfo.color; }
         if (trEarned) trEarned.innerHTML = badgesHtml;
-        if (trStats) trStats.textContent = `⚔️ Campanha ativa · ${mastered}/${QUESTIONS.length} questões GAIL dominadas · Melhor nota ${bestScore}/1000 · ${fb.profile.totalXp || 0} XP`;
+        if (trStats) trStats.textContent = `⚔️ ${EXAM_PACK.certCode || 'GAIL'} selecionada (${mastered}/${QUESTIONS.length}) · Total: ${agg.totalMastered}/${agg.totalQuestions} dom. · Melhor nota ${agg.bestScore}/1000 · ${fb.profile.totalXp || 0} XP`;
 
         if (guestView) guestView.classList.add('hidden');
         if (userView) userView.classList.remove('hidden');
@@ -7031,39 +7653,73 @@ service cloud.firestore {
 
         const campBox = document.getElementById('auth-campaigns-list');
         if (campBox) {
-          const pct = Math.round((mastered / Math.max(1, QUESTIONS.length)) * 100);
-          const camp = fb.campaign || fbDefaultCampaignObj();
-          campBox.innerHTML = `
-            <div class="rts-scroll-box rounded-md p-3 border border-[#7c5f2d] space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="font-extrabold text-sm gold-text">⚔️ Google Cloud GAIL · v${escHtml(EXAM_PACK.examVersion || '2026.2')}</div>
-                  <div class="text-[11px] text-[#bfa984]">${mastered}/${QUESTIONS.length} questões dominadas (${pct}%) · Melhor Nota: <strong class="text-[#86efac]">${camp.bestScore1000 || 0}/1000</strong> · Era ${camp.bestAge || 1}</div>
+          const cardsHtml = Object.entries(EXAM_PACKS).map(([cid, pack]) => {
+            const cMeta = CERT_LIST.find(x => x.id === cid);
+            const cCamp = (fb.campaignsByCert && fb.campaignsByCert[cid]) || fbDefaultCampaignObj(pack);
+            const cTotal = (pack.questions || []).length || 1;
+            const cMastered = getTrackMasteryCount(cid);
+            const cPct = Math.round((cMastered / cTotal) * 100);
+            const isCur = cid === activeCertId;
+            const isAnth = cMeta?.provider === 'anthropic' || pack.provider === 'anthropic';
+            const accent = cMeta?.accentHex || (isAnth ? '#D97757' : '#38bdf8');
+            return `
+              <div class="rts-scroll-box rounded-md p-3 border ${isCur ? 'border-[#f5c762]' : 'border-[#7c5f2d]'} space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(accent)}">${escHtml(pack.certCode || cid.toUpperCase())}</span>
+                      <span class="font-extrabold text-sm gold-text">${escHtml(cMeta?.providerLabel || (isAnth ? 'Anthropic Claude' : 'Google Cloud'))} · v${escHtml(pack.examVersion || '1.0')}</span>
+                      ${isCur ? '<span class="px-1.5 py-0.5 rounded bg-[#064e3b] border border-[#34d399]/60 text-[9px] font-bold text-[#6ee7b7]">ATIVA</span>' : ''}
+                    </div>
+                    <div class="text-[11px] text-[#bfa984] mt-0.5">${cMastered}/${cTotal} questões dominadas (${cPct}%) · Melhor Nota: <strong class="text-[#86efac]">${cCamp.bestScore1000 || 0}/1000</strong> · Era ${cCamp.bestAge || 1} · ${cCamp.totalRuns || 0} camp.</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-profile-play-cert="${escHtml(cid)}" class="rts-btn-gold px-2.5 py-1 rounded text-[11px] font-extrabold cursor-pointer">⚔️ Jogar</button>
+                  </div>
                 </div>
-                <div class="text-right font-mono text-[11px]">
-                  <div class="font-black text-[#fbbf24]">${fb.profile.totalXp || 0} XP</div>
-                  <div class="text-[#93c5fd]">${camp.totalRuns || 0} camp. · ${fb.profile.mpWins || 0}/${fb.profile.mpMatches || 0} MP</div>
+                <div class="h-2 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+                  <div class="h-full" style="width:${cPct}%;background:linear-gradient(90deg,${escHtml(accent)},#fbbf24)"></div>
                 </div>
               </div>
-              <div class="h-2 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b]" style="width:${pct}%"></div>
-              </div>
-            </div>
-          `;
+            `;
+          }).join('');
+          campBox.innerHTML = `<div class="space-y-2">${cardsHtml}</div>`;
+          campBox.querySelectorAll('[data-profile-play-cert]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const targetCid = btn.getAttribute('data-profile-play-cert');
+              if (!targetCid || !EXAM_PACKS[targetCid]) return;
+              sfxClick();
+              switchActiveTrack(targetCid, { silent: true });
+              if (typeof portal !== 'undefined') portal.selectedCertId = targetCid;
+              closeAuthModal();
+              if (state.started) {
+                startMode('campaign', pickAdaptiveCampaignIds());
+              } else if (typeof portalShowStage === 'function') {
+                portalShowStage('trails');
+                if (typeof renderTrailsHall === 'function') renderTrailsHall();
+              }
+            });
+          });
         }
 
         const runsBox = document.getElementById('auth-recent-runs');
         if (runsBox) {
-          const runs = (fb.campaign && fb.campaign.recentRuns) || [];
-          if (!runs.length) {
+          const allRuns = [];
+          Object.entries(EXAM_PACKS).forEach(([cid, pack]) => {
+            const c = fb.campaignsByCert && fb.campaignsByCert[cid];
+            const list = (c && Array.isArray(c.recentRuns)) ? c.recentRuns : [];
+            list.forEach(r => allRuns.push({ ...r, certCode: r.certCode || pack.certCode || cid.toUpperCase() }));
+          });
+          allRuns.sort((a, b) => Number(b.at || 0) - Number(a.at || 0));
+          if (!allRuns.length) {
             runsBox.textContent = 'Conclua sua primeira Campanha ou Simulado Oficial para registrar seu histórico aqui.';
           } else {
-            runsBox.innerHTML = runs.slice(0, 6).map(r => {
+            runsBox.innerHTML = allRuns.slice(0, 8).map(r => {
               const dt = r.at ? new Date(r.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
               const label = r.mode === 'simulado' ? '🎓 Simulado' : r.mode === 'siege' ? '⚡ Cerco 5x' : r.mode === 'review' ? '🛡️ Revisão' : '⚔️ Campanha';
               return `
                 <div class="flex items-center justify-between gap-2 rounded bg-[#140e09] border border-[#4c3a1d] px-2.5 py-1.5">
-                  <span class="font-bold text-[#fef3c7]">${label} · ${r.ok}/${r.total} acertos</span>
+                  <span class="font-bold text-[#fef3c7]"><span class="font-mono text-[10px] text-[#fdba74] mr-1">[${escHtml(r.certCode)}]</span>${label} · ${r.ok}/${r.total} acertos</span>
                   <span class="font-mono text-[#86efac]">${r.score1000}/1000 · +${r.xp} XP · <span class="text-[#a89574]">${dt}</span></span>
                 </div>
               `;
@@ -7214,11 +7870,13 @@ service cloud.firestore {
         try { localStorage.removeItem('jdc_logged_in'); } catch {}
         fb.profile = null;
         fb.campaign = null;
+        fb.campaignsByCert = {};
         fb.demoMode = false;
         state.started = false;
         document.getElementById('title-overlay')?.classList.remove('hidden');
         fbRenderAuthUi();
         updateTopControls();
+        if (typeof renderTrailsHall === 'function') renderTrailsHall();
         renderHud();
         mpPingServer(false);
         showToast('🚪 Você saiu da conta com segurança.');
@@ -7234,6 +7892,7 @@ service cloud.firestore {
         projectId: fb.config?.projectId || 'jogodacertificacao',
         profile: fb.profile,
         campaign: fb.campaign,
+        campaigns: fb.campaignsByCert,
         mastery: masteryStore,
         flags: flagStore,
       };
@@ -7301,8 +7960,10 @@ service cloud.firestore {
             resetCloudStoresInMemory();
             fb.profile = null;
             fb.campaign = null;
+            fb.campaignsByCert = {};
             fbRenderAuthUi();
             updateTopControls();
+            if (typeof renderTrailsHall === 'function') renderTrailsHall();
             renderHud();
             mpPingServer(false);
           }
@@ -7348,12 +8009,10 @@ service cloud.firestore {
     };
 
     function forgeGetActualStage() {
-      const mastered = getMasteredCount();
-      const bestScore = Number(fb.campaign?.bestScore1000 || 0);
-      const bestAge = Math.max(Number(fb.campaign?.bestAge || 1), Number(state?.age || 1));
+      const agg = fbAggregateMultiTrackStats();
       const mpWins = Number(fb.profile?.mpWins || 0);
       const certs = getActiveEarnedCerts();
-      return getCommanderRank(mastered, bestScore, mpWins, certs.length, bestAge);
+      return getCommanderRank(agg.totalMastered, agg.bestScore, mpWins, certs.length, agg.bestAge);
     }
 
     function forgeDrawLaurelBranch(ctx, cx, cy, radius, side, goldColor) {
@@ -9966,31 +10625,38 @@ service cloud.firestore {
         String(e.code || '').toUpperCase() === String(cert.code || '').toUpperCase()
       );
 
-      const mastered = getMasteredCount();
-      const masteredPct = Math.round((mastered / Math.max(1, QUESTIONS.length)) * 100);
       grid.innerHTML = '';
       filtered.forEach(c => {
         const isSel = c.id === portal.selectedCertId;
-        const isActive = c.status === 'active';
+        const isActive = c.status === 'active' && Boolean(EXAM_PACKS[c.id]);
         const isAnth = c.provider === 'anthropic';
+        const cPack = isActive ? getPackByCertId(c.id) : null;
+        const cTotal = isActive ? Math.max(1, (cPack?.questions || []).length) : 1;
+        const cMastered = isActive ? getTrackMasteryCount(c.id) : 0;
+        const cPct = isActive ? Math.round((cMastered / cTotal) * 100) : 0;
         const earnedRec = findEarned(c);
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.setAttribute('data-trail-card', c.id);
         btn.className = 'text-left rounded-lg p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
           (isSel
-            ? 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg'
+            ? (isAnth ? 'bg-[#2a1711] border-[#d97757] ring-1 ring-[#d97757]/80 shadow-lg' : 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg')
             : (earnedRec
               ? 'bg-[#1d180c]/95 border-[#eab308]/80 hover:border-[#fde047] shadow'
               : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]'));
         const statusChip = earnedRec
           ? `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-black bg-[#422006] text-[#fde047] border border-[#facc15]">🏅 CONQUISTADA</span>`
           : `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'JOGÁVEL' : 'EM BREVE'}</span>`;
+        const bilingualTag = (isActive && cPack?.bilingual)
+          ? `<span class="px-1 py-0.2 rounded font-mono text-[9px] font-bold bg-[#0e2033] text-[#93c5fd] border border-[#38bdf8]/50">EN/PT</span>`
+          : '';
         btn.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-1">
+              <div class="flex items-center gap-1 flex-wrap">
                 <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
                 <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
+                ${bilingualTag}
               </div>
               ${statusChip}
             </div>
@@ -9999,11 +10665,11 @@ service cloud.firestore {
           <div class="space-y-1 pt-1.5 border-t border-[#4c3a1d]/70">
             ${isActive ? `
               <div class="flex items-center justify-between text-[10px] font-mono">
-                <span class="text-[#86efac] font-bold">${mastered}/${QUESTIONS.length} dominadas (${masteredPct}%)</span>
-                <span class="text-[#fbbf24]">v${escHtml(EXAM_PACK.examVersion || '2026.2')}</span>
+                <span class="text-[#86efac] font-bold">${cMastered}/${cTotal} dominadas (${cPct}%)</span>
+                <span class="text-[#fbbf24]">v${escHtml(cPack?.examVersion || '1.0')}</span>
               </div>
               <div class="h-1.5 rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-[#34d399] to-[#fbbf24]" style="width:${masteredPct}%"></div>
+                <div class="h-full" style="width:${cPct}%;background:linear-gradient(90deg,${escHtml(c.accentHex || '#34d399')},#fbbf24)"></div>
               </div>
             ` : `
               <div class="flex items-center justify-between gap-1 text-[10px] font-mono text-[#bfa984]">
@@ -10016,26 +10682,98 @@ service cloud.firestore {
         btn.addEventListener('click', () => {
           sfxClick();
           portal.selectedCertId = c.id;
+          if (isActive && c.id !== activeCertId) {
+            switchActiveTrack(c.id, { silent: true });
+          }
           renderTrailsHall();
         });
         grid.appendChild(btn);
       });
 
       const sel = CERT_LIST.find(c => c.id === portal.selectedCertId) || CERT_LIST[0];
+      const launchPanel = document.getElementById('trails-launch-panel');
       const activeGailEl = document.getElementById('trails-active-gail');
       const roadmapEl = document.getElementById('trails-roadmap-detail');
-      if (!sel || sel.status === 'active') {
+      const selIsPlayable = Boolean(sel && sel.status === 'active' && EXAM_PACKS[sel.id]);
+      if (!sel || selIsPlayable) {
+        const activeSel = (sel && selIsPlayable) ? sel : (CERT_LIST.find(c => c.id === activeCertId) || CERT_LIST[0]);
+        if (activeSel && activeSel.id !== activeCertId && EXAM_PACKS[activeSel.id]) {
+          switchActiveTrack(activeSel.id, { silent: true });
+        }
+        const selPack = getPackByCertId(activeSel?.id || activeCertId);
+        const isAnth = activeSel?.provider === 'anthropic' || selPack?.provider === 'anthropic';
+        const simCfg = getSimuladoConfig(selPack);
+        const selMastered = getTrackMasteryCount(activeSel?.id || activeCertId);
+        const selTotal = (selPack?.questions || []).length || 1;
+        const lessonCount = Object.values(selPack?.briefings || {}).reduce((acc, b) => acc + ((b?.lessons || []).length), 0);
+
         activeGailEl?.classList.remove('hidden');
         roadmapEl?.classList.add('hidden');
-        const gailCert = CERT_LIST.find(c => c.id === 'gail') || sel;
-        const gailEarned = gailCert ? findEarned(gailCert) : null;
+        if (launchPanel) {
+          launchPanel.style.borderColor = isAnth ? '#d97757' : '#d9ae56';
+        }
+
+        const provPill = document.getElementById('active-trail-provider-pill');
+        if (provPill) {
+          if (isAnth) {
+            provPill.textContent = '🟧 ANTHROPIC CLAUDE · TRILHA ATIVA';
+            provPill.className = 'px-2 py-0.5 rounded bg-[#2a140d] border border-[#d97757]/80 text-[10px] font-extrabold text-[#fdba74]';
+          } else {
+            provPill.textContent = '🟦 GOOGLE CLOUD · TRILHA ATIVA';
+            provPill.className = 'px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]';
+          }
+        }
+        const packBadge = document.getElementById('title-pack-badge');
+        if (packBadge) {
+          packBadge.textContent = `📚 ${selTotal} questões · v${selPack?.examVersion || '1.0'} · ${selMastered}/${selTotal} dominadas`;
+        }
+        const biPill = document.getElementById('active-trail-bilingual-pill');
+        if (biPill) {
+          biPill.classList.toggle('hidden', !selPack?.bilingual);
+        }
+        const titleEl = document.getElementById('active-trail-title');
+        if (titleEl) {
+          if (activeSel?.id === 'ccao_f') {
+            titleEl.textContent = 'REINO CLAUDE · CCAO-F (Associate Foundations)';
+          } else if (activeSel?.id === 'gail') {
+            titleEl.textContent = 'IMPÉRIO GAIL · Líder em IA Generativa';
+          } else {
+            titleEl.textContent = `${activeSel?.code || 'CERT'} · ${activeSel?.title || ''}`;
+          }
+        }
+        const descEl = document.getElementById('active-trail-desc');
+        if (descEl) {
+          if (activeSel?.id === 'ccao_f') {
+            descEl.innerHTML = `Domine os <strong>6 domínios oficiais</strong> (v1.1 · dez/2026) com <strong>${lessonCount} aulas didáticas em português</strong> (tabelas de decisão, glossário EN→PT e pegadinhas), <strong>${selTotal} questões em inglês</strong> com tradução em 1 clique e Simulado Oficial de ${simCfg.total} questões.`;
+          } else if (activeSel?.id === 'gail') {
+            descEl.innerHTML = `Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.`;
+          } else {
+            descEl.textContent = activeSel?.description || '';
+          }
+        }
+        const btnCamp = document.getElementById('btn-start-campaign');
+        if (btnCamp) {
+          const waves = (selPack?.territories || []).length * 2;
+          btnCamp.textContent = `⚔️ INICIAR CAMPANHA ${activeSel?.code || 'GAIL'} (${waves} ONDAS)`;
+        }
+        const btnSim = document.getElementById('btn-start-simulado');
+        if (btnSim) {
+          btnSim.textContent = `🎓 Simulado Oficial (${simCfg.total})`;
+          btnSim.title = `${simCfg.total} questões proporcionais aos pesos oficiais da prova ${activeSel?.code || ''}`;
+        }
+        const btnGuide = document.getElementById('btn-trails-guide');
+        if (btnGuide) {
+          btnGuide.textContent = lessonCount ? `📖 Guia de Estudo (PT · ${lessonCount} aulas)` : '📖 Guia de Estudo (PT)';
+        }
+
+        const selEarned = activeSel ? findEarned(activeSel) : null;
         const slot = document.getElementById('gail-official-cert-slot');
         const markBtn = document.getElementById('btn-gail-mark-cert');
         if (slot) {
-          if (gailEarned) {
-            const safeUrl = /^https?:\/\//i.test(String(gailEarned.credentialUrl || '').trim()) ? String(gailEarned.credentialUrl).trim() : '';
+          if (selEarned) {
+            const safeUrl = /^https?:\/\//i.test(String(selEarned.credentialUrl || '').trim()) ? String(selEarned.credentialUrl).trim() : '';
             slot.className = 'inline-flex items-center gap-1';
-            slot.innerHTML = `<span class="px-2 py-0.5 rounded bg-[#422006] border border-[#facc15] text-[10px] font-black text-[#fde047]">🏅 CERTIFICAÇÃO OFICIAL CONQUISTADA${gailEarned.earnedDate ? ' · ' + escHtml(gailEarned.earnedDate) : ''}</span>` +
+            slot.innerHTML = `<span class="px-2 py-0.5 rounded bg-[#422006] border border-[#facc15] text-[10px] font-black text-[#fde047]">🏅 CERTIFICAÇÃO OFICIAL CONQUISTADA${selEarned.earnedDate ? ' · ' + escHtml(selEarned.earnedDate) : ''}</span>` +
               (safeUrl ? `<a href="${escHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd] hover:brightness-125">🔗 Credencial ↗</a>` : '');
           } else {
             slot.className = 'hidden';
@@ -10043,10 +10781,12 @@ service cloud.firestore {
           }
         }
         if (markBtn) {
-          markBtn.textContent = gailEarned ? '✅ GAIL Conquistada (Editar)' : '🏅 Já tenho GAIL';
+          const codeTxt = activeSel?.code || 'GAIL';
+          markBtn.textContent = selEarned ? `✅ ${codeTxt} Conquistada (Editar)` : `🏅 Já tenho ${codeTxt}`;
         }
       } else {
         activeGailEl?.classList.add('hidden');
+        if (launchPanel) launchPanel.style.borderColor = '#d9ae56';
         if (roadmapEl) {
           roadmapEl.classList.remove('hidden');
           const selEarned = findEarned(sel);
@@ -10072,6 +10812,8 @@ service cloud.firestore {
               `).join('')}
             </div>
           ` : '';
+          const backLabel = sel.provider === 'anthropic' ? '⚔️ Jogar CCAO-F Agora' : '⚔️ Jogar GAIL Agora';
+          const backTarget = sel.provider === 'anthropic' && EXAM_PACKS.ccao_f ? 'ccao_f' : 'gail';
           roadmapEl.innerHTML = `
             <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-[#4c3a1d]">
               <div class="space-y-1 max-w-2xl">
@@ -10096,7 +10838,7 @@ service cloud.firestore {
                   ${selEarned ? `✏️ Editar Selo ${escHtml(sel.code)}` : `🏅 Já tenho ${escHtml(sel.code)}!`}
                 </button>
                 ${sel.officialUrl ? `<a href="${escHtml(sel.officialUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">🔗 Guia Oficial ↗</a>` : ''}
-                <button id="btn-roadmap-back-gail" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">⚔️ Jogar GAIL Agora</button>
+                <button id="btn-roadmap-back-gail" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">${backLabel}</button>
               </div>
             </div>
             <div class="space-y-1.5">
@@ -10107,8 +10849,8 @@ service cloud.firestore {
           `;
           document.getElementById('btn-roadmap-back-gail')?.addEventListener('click', () => {
             sfxClick();
-            portal.trailsFilter = 'all';
-            portal.selectedCertId = 'gail';
+            portal.selectedCertId = backTarget;
+            if (EXAM_PACKS[backTarget]) switchActiveTrack(backTarget, { silent: true });
             renderTrailsHall();
           });
           document.getElementById('btn-roadmap-mark-cert')?.addEventListener('click', () => {
@@ -10167,11 +10909,15 @@ service cloud.firestore {
     document.getElementById('btn-trails-open-forge')?.addEventListener('click', () => { introStop(); openAuthModal('avatar'); });
     document.getElementById('btn-trails-open-certs')?.addEventListener('click', () => { introStop(); openAuthModal('certs'); });
     document.getElementById('btn-gail-mark-cert')?.addEventListener('click', () => {
+      ensureSelectedTrackActive();
       openAuthModal('certs');
-      const gail = CERT_LIST.find(c => c.id === 'gail');
-      const existing = getActiveEarnedCerts().find(e => e.id === 'gail' || String(e.code || '').toUpperCase() === 'GAIL');
+      const curCert = CERT_LIST.find(c => c.id === activeCertId) || CERT_LIST.find(c => c.id === 'gail');
+      const existing = curCert && getActiveEarnedCerts().find(e =>
+        String(e.id || '').toLowerCase() === String(curCert.id || '').toLowerCase() ||
+        String(e.code || '').toUpperCase() === String(curCert.code || '').toUpperCase()
+      );
       if (existing) certsOpenForm({ ...existing, _editing: true });
-      else if (gail) certsOpenForm({ id: gail.id, code: gail.code, title: gail.title, provider: gail.provider });
+      else if (curCert) certsOpenForm({ id: curCert.id, code: curCert.code, title: curCert.title, provider: curCert.provider });
     });
     document.getElementById('btn-portal-demo')?.addEventListener('click', () => {
       sfxClick();
@@ -10185,7 +10931,8 @@ service cloud.firestore {
     document.getElementById('btn-portal-signed-rank')?.addEventListener('click', () => { introStop(); openAuthModal('rank'); });
     document.getElementById('btn-portal-signed-mp')?.addEventListener('click', () => { introStop(); openMpModal(); });
     document.getElementById('btn-portal-signed-account')?.addEventListener('click', () => { introStop(); openAuthModal('account'); });
-    document.getElementById('btn-trails-codex')?.addEventListener('click', () => { sfxClick(); openCodex('bestiary'); });
+    document.getElementById('btn-trails-guide')?.addEventListener('click', () => { sfxClick(); ensureSelectedTrackActive(); openCodex('guide'); });
+    document.getElementById('btn-trails-codex')?.addEventListener('click', () => { sfxClick(); ensureSelectedTrackActive(); openCodex('bestiary'); });
 
     document.getElementById('trails-filter-all')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'all'; renderTrailsHall(); });
     document.getElementById('trails-filter-google')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'google_cloud'; renderTrailsHall(); });
@@ -10255,11 +11002,11 @@ service cloud.firestore {
         if (e.key === 'Escape') closeHub();
         return;
       }
-      if (!state.started) return;
       if (!document.getElementById('codex-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') document.getElementById('codex-modal').classList.add('hidden');
         return;
       }
+      if (!state.started) return;
       if (!document.getElementById('summary-modal').classList.contains('hidden')) return;
       if (state.briefingOpen) {
         if (e.key === 'Enter' || e.key === 'Escape') {
@@ -10273,6 +11020,11 @@ service cloud.firestore {
       if (e.key >= '1' && e.key <= '5' && !state.submitted) {
         const o = q.opts[Number(e.key) - 1];
         if (o) toggleOptionSelection(o.id);
+      } else if (e.key === 't' || e.key === 'T') {
+        if (q.promptPt) {
+          e.preventDefault();
+          toggleTranslationMode();
+        }
       } else if ((e.key === 'o' || e.key === 'O') && !state.submitted) {
         toggleOverclockAction();
       } else if ((e.key === 'h' || e.key === 'H') && !state.submitted) {

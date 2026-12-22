@@ -67,6 +67,7 @@ def build(
 
     for placeholder in (
         "__EXAM_PACK_JSON__",
+        "__EXAM_PACKS_JSON__",
         "__CERT_CATALOG_JSON__",
         "__FIREBASE_CONFIG_JSON__",
         "__CF_WORKER_CODE_JSON__",
@@ -89,6 +90,28 @@ def build(
     catalog_data = json.loads(catalog_path.read_text(encoding="utf-8"))
     cert_count = len(catalog_data.get("certifications", []))
     catalog_json = json.dumps(catalog_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    # Load ALL active exam packs listed in certifications_catalog.json into EXAM_PACKS
+    packs_map: dict[str, dict] = {"gail": pack_data}
+    total_all_qs = q_count
+    for cert in catalog_data.get("certifications", []):
+        cid = cert.get("id")
+        if not cid or cid == "gail":
+            continue
+        if cert.get("status") != "active":
+            continue
+        pf = cert.get("packFile")
+        if not pf:
+            continue
+        cpath = ROOT / pf
+        if not cpath.is_file():
+            raise FileNotFoundError(f"Active certification '{cid}' missing pack file: {cpath}")
+        cdata = json.loads(cpath.read_text(encoding="utf-8"))
+        if len(cdata.get("questions", [])) < 10:
+            raise RuntimeError(f"Active pack '{cid}' has unexpectedly few questions")
+        packs_map[cid] = cdata
+        total_all_qs += len(cdata.get("questions", []))
+    packs_json = json.dumps(packs_map, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     if firebase_config_path.is_file():
         fb_data = json.loads(firebase_config_path.read_text(encoding="utf-8"))
@@ -156,6 +179,7 @@ def build(
 
     html = (
         template.replace("__EXAM_PACK_JSON__", pack_json, 1)
+        .replace("__EXAM_PACKS_JSON__", packs_json, 1)
         .replace("__CERT_CATALOG_JSON__", catalog_json, 1)
         .replace("__FIREBASE_CONFIG_JSON__", fb_json, 1)
         .replace("__CF_WORKER_CODE_JSON__", cf_worker_json, 1)
@@ -169,6 +193,8 @@ def build(
     leftover = re.findall(r"__[A-Z0-9_]*(?:B64|JSON)__", html)
     if leftover:
         raise RuntimeError(f"Unresolved template placeholders remain: {leftover}")
+
+    print(f"Loaded {len(packs_map)} active exam packs ({', '.join(packs_map.keys())}, {total_all_qs} total questions).")
 
     for out_path in output_paths:
         out_path.parent.mkdir(parents=True, exist_ok=True)

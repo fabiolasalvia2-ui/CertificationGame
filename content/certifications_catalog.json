@@ -86,26 +86,26 @@
       "title": "Claude Certified Associate - Foundations",
       "shortTitle": "Claude Associate (F)",
       "tier": "Foundational",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre CCAO-F",
       "accentHex": "#D97757",
       "badgeBgClass": "from-orange-400 to-amber-600",
       "packFile": "content/packs/ccao_f-pack.json",
       "officialUrl": "https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification",
-      "examFormatLabel": "70 questões (60 pontuadas) · 120 min · Nota 720/1000 · US$ 99",
+      "examFormatLabel": "70 questões (60 pontuadas) · 120 min · Nota 720/1000 · US$ 99 · Prova em Inglês",
       "examGuideVersion": "Guia Oficial v1.1 (7/Dez/2026)",
-      "questionCountLabel": "Em Construção",
+      "questionCountLabel": "80 questões EN/PT · 21 aulas PT",
       "islandsCount": 6,
-      "tagline": "Trilha Sem Código para Produtividade Corporativa com Claude · 6 Domínios Oficiais",
-      "description": "Certificação oficial da Anthropic para líderes, analistas e profissionais de negócios que usam Claude no dia a dia sem programar: prompting estruturado, detecção de alucinações, Projects, Artifacts, Memory, Skills, Connectors e uso responsável.",
+      "tagline": "Trilha Sem Código para Negócios com Claude · 6 Domínios · 21 Aulas Explicativas PT + Questões EN com Botão Traduzir",
+      "description": "Certificação oficial da Anthropic para líderes, analistas e profissionais de negócios que usam Claude no dia a dia sem programar. Inclui 21 aulas didáticas 100% em português com tabelas de decisão e pegadinhas da prova + 80 questões de cenário em inglês (padrão Pearson VUE) com botão de tradução instantânea para português.",
       "domains": [
         {
           "sectionNumber": 1,
           "title": "Definição de Tarefas e Prompting",
           "weightLabel": "15% da Prova",
           "topics": [
-            "Decomposição de objetivos de negócio em prompts claros e iterativos",
-            "Uso de exemplos, critérios de formato e restrições explícitas"
+            "Construção de prompts (público, contexto interno, restrições e formato)",
+            "Decomposição em etapas com checkpoints e diagnóstico de prompts fracos"
           ]
         },
         {
@@ -113,8 +113,8 @@
           "title": "Avaliação de Saída e Controle de Qualidade",
           "weightLabel": "20% da Prova",
           "topics": [
-            "Detecção e verificação de alucinações e adequação ao propósito",
-            "Profundidade de revisão humana, escalonamento e escolha de formato"
+            "Vereditos (Pronto / Revisar / Correção Humana) e caça a alucinações",
+            "Profundidade de revisão, escalonamento e Code Execution para cálculos exatos"
           ]
         },
         {
@@ -122,8 +122,8 @@
           "title": "Seleção de Capacidade, Modelo e Contexto",
           "weightLabel": "15% da Prova",
           "topics": [
-            "Escolha entre modelos Claude (Haiku, Sonnet, Opus) e recursos",
-            "Gestão de janela de contexto, anexos, Artifacts e pesquisa"
+            "Chat, Projects, Artifacts, Web Search, Research, Code Execution, Skills e Connectors",
+            "Modelos/esforço (Haiku, Sonnet, Opus), chats longos, Memory e chat anônimo"
           ]
         },
         {
@@ -131,8 +131,8 @@
           "title": "Design e Integração de Fluxos de Trabalho",
           "weightLabel": "18% da Prova",
           "topics": [
-            "Fluxos repetíveis com Connectors (Drive, Gmail, Slack, CRM)",
-            "Combinação de etapas humanas + automação com Claude no trabalho"
+            "Entregas ponta a ponta, delegação (AI-executed / Human-reviewed / Human-retained)",
+            "Fluxos repetíveis com Parallel Run, Collapsed Gate, Halo Delegation e stakeholders"
           ]
         },
         {
@@ -140,8 +140,8 @@
           "title": "Configuração e Gestão de Conhecimento",
           "weightLabel": "15% da Prova",
           "topics": [
-            "Projects, instruções personalizadas, base de conhecimento e Memory",
-            "Reutilização de Skills e padrões compartilhados por equipe"
+            "Projects (Instructions vs. Knowledge vs. Skills vs. Scoped Memory)",
+            "Connector vivo vs. Upload fixo, instruções mensuráveis e diagnóstico de Drift"
           ]
         },
         {
@@ -149,8 +149,8 @@
           "title": "Uso Responsável, Proteção de Dados e Governança",
           "weightLabel": "17% da Prova",
           "topics": [
-            "Anonimização de dados sensíveis antes do upload e Política de Uso",
-            "Privacidade corporativa, transparência, vieses e conformidade"
+            "Classificação de casos de uso, desidentificação/generalização ANTES do upload",
+            "Limites do Incognito, Policy Gap vs. Training Gap vs. Breach e viés sistêmico"
           ]
         }
       ],
@@ -159,31 +159,37 @@
           "islandNumber": 1,
           "name": "Oficina de Prompts & Clareza",
           "bossName": "Esfinge da Instrução Ambígua",
-          "focus": "Definição de tarefas, contexto estruturado e iteração eficaz sem código"
+          "focus": "Domínio 1 (15%): anatomia do prompt, checkpoints e diagnóstico sem culpar o modelo"
         },
         {
           "islandNumber": 2,
-          "name": "Tribunal da Qualidade & Verificação",
-          "bossName": "Miragem Convincente",
-          "focus": "Caça a alucinações, checagem factual, escalonamento e controle de saída"
+          "name": "Tribunal da Verificação",
+          "bossName": "Miragem das Citações Falsas",
+          "focus": "Domínio 2 (20%): vereditos, alucinações, profundidade de revisão e cálculos por código"
         },
         {
           "islandNumber": 3,
-          "name": "Observatório de Modelos & Artifacts",
+          "name": "Observatório de Modelos",
           "bossName": "Oráculo Descalibrado",
-          "focus": "Seleção de capacidade, contexto ótimo, Artifacts e recursos do Claude"
+          "focus": "Domínio 3 (15%): recursos Claude, tiers/esforço, gestão de chats longos, Memory e Incognito"
         },
         {
           "islandNumber": 4,
-          "name": "Porto dos Conectores & Projects",
-          "bossName": "Hidra dos Fluxos Manuais",
-          "focus": "Projects, Memory, Skills e integração de workflows com Google Drive/Gmail"
+          "name": "Forja de Fluxos & Delegação",
+          "bossName": "Hidra da Delegação Cega",
+          "focus": "Domínio 4 (18%): entregas ponta a ponta, delegação por etapa, Parallel Run e stakeholders"
         },
         {
           "islandNumber": 5,
-          "name": "Cidadela da Governança Claude",
-          "bossName": "Vazador de Planilhas Sensíveis",
-          "focus": "Proteção de dados (PII), Usage Policy, ética e governança organizacional"
+          "name": "Biblioteca de Projects & Skills",
+          "bossName": "Espectro do Contexto Obsoleto",
+          "focus": "Domínio 5 (15%): camadas do Project, Upload vs. Connector, instruções fixas e Drift"
+        },
+        {
+          "islandNumber": 6,
+          "name": "Cidadela da Governança",
+          "bossName": "Vazador de Dados Sensíveis",
+          "focus": "Domínio 6 (17%): casos de uso, desidentificação pré-upload, AUP, gaps e viés sistêmico"
         }
       ]
     },
