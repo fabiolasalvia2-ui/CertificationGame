@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Certification Game · Portal das Certificações</title>
+  <title>Jogo da Certificação · Portal das Certificações</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c140e'/%3E%3Cpath d='M14 50V24h8v6h6V18h8v12h6v-6h8v26H14z' fill='%23e2b659'/%3E%3Cpath d='M28 50V38a4 4 0 0 1 8 0v12h-8z' fill='%232c2117'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -241,11 +241,11 @@
     <!-- TOP RESOURCE BAR -->
     <header class="rts-bar shrink-0 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 z-20">
       <div class="flex items-center gap-2">
-        <button id="btn-back-portal" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Voltar ao Portal Certification Game e trocar de trilha">⬅️ Portal</button>
+        <button id="btn-back-portal" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Voltar ao Portal do Jogo da Certificação e trocar de trilha">⬅️ Portal</button>
         <div class="flex items-center gap-1.5 pr-1">
           <span class="inline-flex h-7 w-7 items-center justify-center rounded border border-[#e6be6a] bg-gradient-to-b from-[#6e4b16] to-[#342108] text-sm shadow">🏰</span>
           <div class="leading-tight">
-            <div id="header-trail-name" class="font-bold text-xs tracking-wider gold-text">GAIL EMPIRES</div>
+            <div id="header-trail-name" class="font-bold text-xs tracking-wider gold-text">IMPÉRIO GAIL</div>
             <div id="era-label" class="text-[12px] text-[#c7b494] font-semibold">Era I · Dados Brutos</div>
           </div>
         </div>
@@ -261,9 +261,9 @@
         <button id="btn-bgm" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fde68a]" title="Trilha sonora da campanha">🎵 Música: ON</button>
         <button id="btn-sfx" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Efeitos sonoros de batalha">🔊 Som: ON</button>
         <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
-        <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Hub Multi-Certificação: Google Cloud & Anthropic Claude">🌍 Reinos (12)</button>
-        <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multiplayer: Salas Online ao Vivo, Duelo vs Rival IA e Desafio por Código">⚔️ Multiplayer</button>
-        <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail/Senha para salvar sua campanha na nuvem e entrar no Ranking da Equipe">🔑 Entrar</button>
+        <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Portal de Certificações: Google Cloud e Anthropic Claude">🌍 Reinos (12)</button>
+        <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multijogador: Salas ao Vivo, Duelo vs Rival IA e Desafio por Código">⚔️ Multijogador</button>
+        <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail e Senha para salvar sua campanha na nuvem e entrar na Classificação da Equipe">🔑 Entrar</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
         <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
       </div>
@@ -335,7 +335,7 @@
         Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
-      <!-- CERTIFICATION GAME · PORTAL PRINCIPAL (TELA 1: VÍDEO + LOGIN | TELA 2: SALÃO DOS REINOS / TRILHAS) -->
+      <!-- JOGO DA CERTIFICAÇÃO · PORTAL PRINCIPAL (ETAPA 1: ABERTURA ANIMADA + LOGIN | ETAPA 2: SALÃO DOS REINOS) -->
       <div id="title-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-2.5 sm:p-4 bg-cover bg-center">
         <div class="absolute inset-0 bg-gradient-to-b from-[#080c12]/80 via-[#120d08]/84 to-[#080c12]/92 backdrop-blur-[3px]"></div>
         <div class="relative rts-panel era-glow max-w-6xl w-full max-h-[94vh] flex flex-col rounded-xl border-2 border-[#d9ae56] overflow-hidden shadow-2xl">
@@ -345,17 +345,17 @@
               <span class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#f5c762] bg-gradient-to-b from-[#7a5216] to-[#342108] text-base shadow shrink-0">🏆</span>
               <div class="leading-tight min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <h1 class="text-sm sm:text-base font-black tracking-wider gold-text leading-none">CERTIFICATION GAME</h1>
+                  <h1 class="text-sm sm:text-base font-black tracking-wider gold-text leading-none">JOGO DA CERTIFICAÇÃO</h1>
                   <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#b99042]/70 bg-[#2a1d0f]/90 text-[10px] font-bold text-[#fde68a]">DE PROFISSIONAL A MESTRE CERTIFICADO</span>
                 </div>
-                <div class="text-[11px] text-[#c5b394] truncate">Jogo de Conhecimento · Google Cloud &amp; Anthropic Claude · 100% Nuvem</div>
+                <div class="text-[11px] text-[#c5b394] truncate">Jogo de Conhecimento · Google Cloud &amp; Anthropic Claude · 100% na Nuvem</div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🎬 Vídeo &amp; Início</button>
+              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">✨ Abertura &amp; Início</button>
               <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Escolher Trilha (12)</button>
-              <button id="btn-title-rank" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Ranking</button>
-              <button id="btn-portal-top-mp" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multiplayer</button>
+              <button id="btn-title-rank" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Classificação</button>
+              <button id="btn-portal-top-mp" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multijogador</button>
               <button id="btn-title-auth" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar</button>
             </div>
           </div>
@@ -363,40 +363,29 @@
           <!-- PORTAL SCROLLABLE STAGE BODY -->
           <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3 sm:p-4">
             <!-- =========================================================== -->
-            <!-- STAGE A: VÍDEO DE INTRODUÇÃO + LOGIN / PERFIL DE MESTRE     -->
+            <!-- ETAPA 1: ABERTURA ANIMADA + LOGIN / PERFIL DE MESTRE        -->
             <!-- =========================================================== -->
             <div id="portal-stage-welcome" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-              <!-- LEFT (7 cols): HD INTRO VIDEO PLAYER (NATIVE MP4 + INTERACTIVE FALLBACK) -->
+              <!-- LEFT (7 cols): ABERTURA ANIMADA (MP4 MOTION GRAPHICS / VEO 3 / APRESENTADOR + CANVAS AO VIVO 60FPS) -->
               <div class="lg:col-span-7 flex flex-col gap-2">
-                <div id="intro-player-stage" class="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-[#b98a35] bg-[#090d12] shadow-2xl group">
-                  <!-- Primary HTML5 Video (serves /video/intro.mp4 on Firebase Hosting / Express — plug-and-play for Veo 3 too!) -->
-                  <video id="intro-video" class="w-full h-full object-cover" playsinline preload="metadata"></video>
+                <div id="intro-player-stage" class="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-[#b98a35] bg-[#070b14] shadow-2xl group">
+                  <!-- Primary HTML5 Video (reproduz /video/intro.mp4 — Motion Graphics + pronto para Veo 3 e Apresentador!) -->
+                  <video id="intro-video" class="hidden w-full h-full object-cover" playsinline preload="metadata"></video>
 
-                  <!-- Seamless Interactive HD Fallback (used automatically in standalone offline .html preview!) -->
-                  <div id="intro-fallback-stage" class="hidden absolute inset-0 overflow-hidden bg-[#090d12]">
-                    <img id="intro-fb-img" alt="Trailer Certification Game" class="w-full h-full object-cover" />
-                    <div id="intro-fb-flash" class="pointer-events-none hidden absolute inset-0 bg-gradient-to-b from-[#fef3c7] via-[#fde68a] to-white"></div>
-                    <div id="intro-fb-title" class="hidden pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 text-center px-4 py-1.5 rounded-lg bg-[#0d0a07]/75 border border-[#e2b659]/70 backdrop-blur-sm">
-                      <div class="text-lg sm:text-2xl font-black tracking-wider gold-text">CERTIFICATION GAME</div>
-                      <div class="text-[10px] sm:text-xs font-bold text-[#fef3c7]">DE PROFISSIONAL A MESTRE CERTIFICADO</div>
-                    </div>
-                    <div id="intro-fb-caption-wrap" class="hidden pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/68 to-transparent pt-8 pb-3 px-4 text-center space-y-1">
-                      <span id="intro-fb-tag" class="inline-block px-2.5 py-0.5 rounded-full border border-[#e2b659]/80 bg-[#1c1309]/90 text-[10px] font-extrabold tracking-widest text-[#fde68a]">O DESAFIO DO ESTUDO</span>
-                      <p id="intro-fb-sub" class="text-xs sm:text-sm font-bold text-[#f8f0de] leading-snug drop-shadow"></p>
-                    </div>
-                  </div>
+                  <!-- Live 60fps Motion Graphics Canvas (SEMPRE vivo no fundo inicial e usado no preview offline — ZERO imagens paradas!) -->
+                  <canvas id="intro-mg-canvas" width="1280" height="720" class="w-full h-full block"></canvas>
 
-                  <!-- Click-to-Play Cinematic Poster Overlay (shown before Play or when ended) -->
-                  <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#090d12]/88 via-[#090d12]/35 to-[#090d12]/65 p-4 text-center transition-opacity">
-                    <div class="mb-2 px-3 py-0.5 rounded-full border border-[#f5c762]/80 bg-[#1d140a]/90 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text">
-                      🎬 TRAILER OFICIAL · 52s · COM NARRAÇÃO E TRILHA
+                  <!-- Click-to-Play Overlay (exibido antes de assistir ou ao terminar) -->
+                  <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#070b14]/82 via-[#070b14]/25 to-[#070b14]/55 p-4 text-center transition-opacity">
+                    <div class="mb-2 px-3 py-0.5 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/90 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text">
+                      ✨ ABERTURA OFICIAL · 24s · ANIMAÇÃO &amp; TRILHA ÉPICA
                     </div>
                     <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-6 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
                       <span>▶</span>
-                      <span>ASSISTIR INTRODUÇÃO</span>
+                      <span>ASSISTIR ABERTURA</span>
                     </button>
                     <p class="mt-2.5 text-[11px] sm:text-xs text-[#e5d5b7] max-w-md drop-shadow">
-                      Veja como profissionais comuns se transformam em <strong>Mestres Certificados</strong> dominando Google Cloud &amp; Anthropic Claude.
+                      Conheça o <strong>Jogo da Certificação</strong> em movimento — estude jogando, domine a prova e conquiste Google Cloud e Anthropic Claude.
                     </p>
                   </div>
                 </div>
@@ -409,12 +398,12 @@
                   <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
                     <div class="flex items-center gap-1.5">
                       <button id="btn-intro-play" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#fde68a]">▶ Assistir</button>
-                      <button id="btn-intro-mute" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#86efac]">🔊 Som: ON</button>
+                      <button id="btn-intro-mute" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#86efac]">🔊 Som: Ligado</button>
                       <button id="btn-intro-replay" type="button" class="rts-btn px-2 py-1 rounded font-bold">🔁 Recomeçar</button>
-                      <button id="btn-intro-fs" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#93c5fd]" title="Apresentar o vídeo em tela cheia para a equipe">⛶ Apresentar</button>
+                      <button id="btn-intro-fs" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#93c5fd]" title="Apresentar a abertura em tela cheia para a equipe">⛶ Tela Cheia</button>
                     </div>
                     <div class="flex items-center gap-2">
-                      <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:52</span>
+                      <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:24</span>
                       <button id="btn-intro-skip" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">Ir para Trilhas →</button>
                     </div>
                   </div>
@@ -427,13 +416,13 @@
                 <div id="portal-guest-card" class="rts-scroll-box rounded-lg p-3.5 border border-[#38bdf8]/60 flex-1 flex flex-col justify-between gap-3">
                   <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">☁️ 100% NUVEM · FIREBASE</span>
+                      <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">☁️ 100% NA NUVEM</span>
                       <span id="portal-fb-badge" class="text-[10px] font-mono text-[#86efac]">🟢 jogodacertificacao</span>
                     </div>
                     <div>
-                      <h2 class="text-lg sm:text-xl font-black gold-text leading-tight">Entre e Forje sua Jornada de Mestre</h2>
+                      <h2 class="text-lg sm:text-xl font-black gold-text leading-tight">Entre e Comece sua Jornada de Mestre</h2>
                       <p class="text-xs text-[#d6c29f] mt-1 leading-relaxed">
-                        Faça login para salvar sua campanha individual na nuvem, escolher sua <strong>Classe de Mestre</strong>, subir no Ranking da Equipe e escolher qual certificação vai conquistar primeiro.
+                        Entre na sua conta para salvar sua campanha individual na nuvem, escolher sua <strong>Classe de Mestre</strong>, subir na Classificação da Equipe e escolher qual certificação vai conquistar primeiro.
                       </p>
                     </div>
 
@@ -462,7 +451,7 @@
 
                   <div class="pt-2 border-t border-[#4c3a1d] flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <span class="text-[#bfa984]">12 trilhas · Google Cloud &amp; Anthropic</span>
-                    <button id="btn-portal-demo" type="button" class="text-[#93c5fd] hover:text-[#fde68a] hover:underline font-semibold cursor-pointer">Explorar trilhas (modo demo) →</button>
+                    <button id="btn-portal-demo" type="button" class="text-[#93c5fd] hover:text-[#fde68a] hover:underline font-semibold cursor-pointer">Explorar trilhas sem conta →</button>
                   </div>
                 </div>
 
@@ -477,7 +466,7 @@
                           <span class="px-1.5 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-mono text-[#86efac]">☁️ Nuvem</span>
                         </div>
                         <div id="title-auth-main" class="font-extrabold text-sm text-[#fef3c7] truncate">Comandante</div>
-                        <div id="title-auth-sub" class="text-[11px] text-[#bfa984] truncate">Campanha sincronizada no Cloud Firestore</div>
+                        <div id="title-auth-sub" class="text-[11px] text-[#bfa984] truncate">Campanha sincronizada na nuvem</div>
                       </div>
                     </div>
 
@@ -492,8 +481,8 @@
                   </div>
 
                   <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[#4c3a1d]">
-                    <button id="btn-portal-signed-rank" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#fde68a]">🏆 Ranking</button>
-                    <button id="btn-portal-signed-mp" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multiplayer</button>
+                    <button id="btn-portal-signed-rank" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#fde68a]">🏆 Classificação</button>
+                    <button id="btn-portal-signed-mp" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multijogador</button>
                     <button id="btn-portal-signed-account" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#93c5fd]">👤 Perfil</button>
                   </div>
                 </div>
@@ -501,7 +490,7 @@
             </div>
 
             <!-- =========================================================== -->
-            <!-- STAGE B: SALÃO DOS REINOS — ESCOLHA DA TRILHA DE CERTIFICAÇÃO -->
+            <!-- ETAPA 2: SALÃO DOS REINOS — ESCOLHA DA TRILHA DE CERTIFICAÇÃO -->
             <!-- =========================================================== -->
             <div id="portal-stage-trails" class="hidden space-y-3">
               <!-- Commander + Provider Filter Strip -->
@@ -528,7 +517,7 @@
 
               <!-- Selected Trail Launch / Blueprint Panel -->
               <div id="trails-launch-panel" class="rts-scroll-box rounded-lg p-3.5 border-2 border-[#d9ae56] space-y-3 text-xs">
-                <!-- Active GAIL Empires Launch Card (shown when GAIL is selected) -->
+                <!-- Active GAIL Launch Card (shown when GAIL is selected) -->
                 <div id="trails-active-gail" class="space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -540,7 +529,7 @@
                           <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">🟦 GOOGLE CLOUD · TRILHA ATIVA</span>
                           <span id="title-pack-badge" class="px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">📚 96 questões · v2026.2</span>
                         </div>
-                        <h2 class="text-lg sm:text-xl font-black gold-text leading-none">GAIL EMPIRES · Generative AI Leader</h2>
+                        <h2 class="text-lg sm:text-xl font-black gold-text leading-none">IMPÉRIO GAIL · Líder em IA Generativa</h2>
                         <p class="text-[#d6c29f]">Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.</p>
                       </div>
                     </div>
@@ -553,7 +542,7 @@
                       🎓 Simulado Oficial (45)
                     </button>
                     <button id="btn-title-mp" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]">
-                      ⚔️ Multiplayer
+                      ⚔️ Multijogador
                     </button>
                     <button id="btn-trails-codex" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]">
                       📜 Bestiário &amp; Raio-X
@@ -565,7 +554,7 @@
                   </div>
                 </div>
 
-                <!-- Roadmap / Upcoming Certification Blueprint Card (shown when any Anthropic or upcoming Google track is selected) -->
+                <!-- Blueprint Card for Upcoming Google Cloud or Anthropic Tracks -->
                 <div id="trails-roadmap-detail" class="hidden space-y-2.5"></div>
               </div>
             </div>
@@ -922,7 +911,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="auth-tab-account" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">👤 Minha Conta</button>
-              <button id="auth-tab-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏆 Ranking da Equipe</button>
+              <button id="auth-tab-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏆 Classificação da Equipe</button>
               <button id="auth-tab-setup" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🔥 Nuvem</button>
               <button id="btn-close-auth" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
             </div>
@@ -940,8 +929,8 @@
                 <div id="auth-gate-note" class="rts-scroll-box rounded-md p-3 border border-[#38bdf8]/50 text-[#e0f2fe] flex items-start gap-2.5">
                   <span class="text-lg shrink-0">☁️</span>
                   <div class="space-y-0.5 leading-relaxed">
-                    <div class="font-extrabold text-[#93c5fd]">100% Nuvem · Cada jogador tem sua própria campanha</div>
-                    <div class="text-[#d6c29f]">Entre com sua <strong>Conta Google</strong> ou crie uma conta com <strong>E-mail e Senha</strong>. Todo o seu progresso (ilhas, questões dominadas, simulados, ranking e salas multiplayer) fica salvo no <strong>Cloud Firestore</strong> — nada se perde ao trocar de computador ou celular!</div>
+                    <div class="font-extrabold text-[#93c5fd]">100% na Nuvem · Cada jogador tem sua própria campanha</div>
+                    <div class="text-[#d6c29f]">Entre com sua <strong>Conta Google</strong> ou crie uma conta com <strong>E-mail e Senha</strong>. Todo o seu progresso (ilhas, questões dominadas, simulados, classificação e salas multijogador) fica salvo na nuvem — nada se perde ao trocar de computador ou celular!</div>
                   </div>
                 </div>
 
@@ -967,7 +956,7 @@
                       <div class="font-bold text-[#86efac]">✅ O que fica salvo na sua conta:</div>
                       <div>• Campanha individual &amp; revisão adaptativa (GAIL + futuras trilhas)</div>
                       <div>• Histórico de simulados oficiais &amp; notas por seção</div>
-                      <div>• Posição no Ranking da Equipe &amp; salas Multiplayer ao vivo</div>
+                      <div>• Posição na Classificação da Equipe &amp; salas Multijogador ao vivo</div>
                     </div>
                   </div>
 
@@ -1019,7 +1008,7 @@
 
                     <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#4c3a1d] text-[11px]">
                       <button id="btn-auth-reset" type="button" class="text-[#93c5fd] hover:underline cursor-pointer">Esqueci minha senha</button>
-                      <button id="btn-auth-demo" type="button" class="text-[#a89574] hover:text-[#fde68a] cursor-pointer" title="Jogar sem salvar progresso na nuvem">Modo demonstração (sem salvar)</button>
+                      <button id="btn-auth-demo" type="button" class="text-[#a89574] hover:text-[#fde68a] cursor-pointer" title="Jogar sem salvar progresso na nuvem">Testar sem conta</button>
                     </div>
                   </div>
                 </div>
@@ -1040,7 +1029,7 @@
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <button id="btn-auth-sync-now" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🔄 Sincronizar</button>
-                    <button id="btn-auth-export-backup" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📥 Backup JSON</button>
+                    <button id="btn-auth-export-backup" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📥 Cópia JSON</button>
                     <button id="btn-auth-logout" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]">🚪 Sair da Conta</button>
                   </div>
                 </div>
@@ -1048,7 +1037,7 @@
                 <!-- Editable Commander Name & Avatar -->
                 <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <label for="auth-profile-name" class="font-bold text-[#fde68a]">Nome no Ranking &amp; Salas:</label>
+                    <label for="auth-profile-name" class="font-bold text-[#fde68a]">Nome na Classificação &amp; Salas:</label>
                     <input id="auth-profile-name" type="text" maxlength="32" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762] w-44" />
                   </div>
                   <div class="flex flex-wrap items-center gap-1">
@@ -1079,10 +1068,10 @@
             <div id="auth-panel-rank" class="hidden space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="font-extrabold text-sm gold-text">🏆 Ranking Geral da Equipe (Cloud Firestore)</div>
+                  <div class="font-extrabold text-sm gold-text">🏆 Classificação Geral da Equipe (Nuvem)</div>
                   <div id="auth-rank-note" class="text-[11px] text-[#bfa984]">Classificação em tempo real por melhor nota oficial, domínio do banco e XP acumulado.</div>
                 </div>
-                <button id="btn-rank-refresh" type="button" class="rts-btn px-3 py-1 rounded text-xs font-bold text-[#86efac]">↻ Atualizar Ranking</button>
+                <button id="btn-rank-refresh" type="button" class="rts-btn px-3 py-1 rounded text-xs font-bold text-[#86efac]">↻ Atualizar Classificação</button>
               </div>
               <div id="auth-rank-list" class="space-y-1.5"></div>
             </div>
@@ -6521,13 +6510,21 @@ service cloud.firestore {
       playing: false,
       muted: false,
       curSec: 0,
-      lastSceneIdx: -1,
       rafId: null,
+      ambientRafId: null,
       fbStartWall: 0,
       fbOffsetSec: 0,
-      fbVoiceAudio: null,
       fbBgmAudio: null,
+      mgSprites: {},
     };
+
+    function tierLabelPt(tier) {
+      const k = String(tier || '').trim().toLowerCase();
+      if (k === 'foundational') return 'Fundamentos';
+      if (k === 'associate') return 'Associado';
+      if (k === 'professional') return 'Profissional';
+      return tier || 'Certificação';
+    }
 
     function fmtMmSs(sec) {
       const s = Math.max(0, Math.floor(Number(sec || 0)));
@@ -6539,15 +6536,463 @@ service cloud.firestore {
     function introTotalSec() {
       const v = document.getElementById('intro-video');
       if (intro.mode === 'mp4' && v && Number.isFinite(v.duration) && v.duration > 1) return v.duration;
-      return Number(INTRO_TIMELINE?.totalDurationSec || 52.4);
+      return Number(INTRO_TIMELINE?.totalDurationSec || 24.0);
     }
 
-    function introSceneAt(sec) {
-      const scenes = INTRO_TIMELINE?.scenes || [];
-      for (let i = scenes.length - 1; i >= 0; i--) {
-        if (sec >= Number(scenes[i].startSec || 0)) return { idx: i, scene: scenes[i] };
+    function introActAt(sec) {
+      const acts = INTRO_TIMELINE?.acts || [];
+      for (let i = acts.length - 1; i >= 0; i--) {
+        if (sec >= Number(acts[i].startSec || 0)) return { idx: i, act: acts[i] };
       }
-      return { idx: 0, scene: scenes[0] || null };
+      return { idx: 0, act: acts[0] || null };
+    }
+
+    function introPreloadMgSprites() {
+      const keys = [
+        'avatar_arquiteta', 'avatar_mago', 'avatar_guardia', 'avatar_engenheiro', 'avatar_estrategista',
+        'castle_era1', 'castle_era2', 'castle_era3', 'castle_era4', 'boss_q5',
+      ];
+      keys.forEach(k => {
+        if (intro.mgSprites[k]) return;
+        const url = artDataUrl(k);
+        if (!url) return;
+        const im = new Image();
+        im.src = url;
+        intro.mgSprites[k] = im;
+      });
+    }
+
+    // Deterministic particles & constellation nodes for silky 60fps Canvas Motion Graphics
+    const MG_NODES = Array.from({ length: 20 }, (_, i) => ({
+      x: ((i * 197 + 83) % 1160) + 60,
+      y: ((i * 131 + 59) % 600) + 60,
+      vx: ((i % 2 === 0 ? 1 : -1) * (8 + (i % 5) * 2.6)),
+      vy: ((i % 3 === 0 ? 1 : -1) * (6 + (i % 4) * 2.2)),
+    }));
+    const MG_EMBERS = Array.from({ length: 64 }, (_, i) => ({
+      x: (i * 173 + 41) % 1280,
+      y: (i * 97 + 19) % 720,
+      spd: 20 + (i % 7) * 8,
+      r: 1.6 + (i % 4) * 0.75,
+      ph: i * 0.73,
+      col: i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#7dd3fc' : '#fdba74',
+    }));
+    const MG_DOCS = ['PDF · 420 pág.', 'SLIDES · 180', 'APOSTILA IA', 'GUIA EXAME', 'QUESTÕES', 'RESUMO 2026', 'NOTAS', 'SIMULADO'].map((label, i) => ({
+      x: 130 + ((i * 157) % 1020),
+      y: 120 + ((i * 113) % 480),
+      ph: i * 0.9,
+      label,
+    }));
+
+    function mgClamp(v, lo = 0, hi = 1) { return v < lo ? lo : (v > hi ? hi : v); }
+    function mgEaseOutCubic(t) { t = mgClamp(t); return 1 - Math.pow(1 - t, 3); }
+    function mgEaseOutBack(t) { t = mgClamp(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+
+    function mgDrawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function mgDrawPill(ctx, text, cx, cy, bg, border, fg, fontSize = 18, padX = 20, padY = 9) {
+      ctx.save();
+      ctx.font = `800 ${fontSize}px system-ui, -apple-system, Segoe UI, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const w = tw + padX * 2;
+      const h = fontSize + padY * 2;
+      mgDrawRoundRect(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = border;
+      ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, cy + 1);
+      ctx.restore();
+    }
+
+    function mgDrawPortal(ctx, cx, cy, r, t, c1, c2, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = mgClamp(alpha);
+      // Outer arcs
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = c1;
+      for (let k = 0; k < 6; k++) {
+        const a0 = (t * 0.75 + k * (Math.PI / 3));
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, a0, a0 + 0.62);
+        ctx.stroke();
+      }
+      // Counter-rotating inner arcs
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = c2;
+      for (let k = 0; k < 10; k++) {
+        const a0 = (-t * 1.15 + k * (Math.PI / 5));
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.8, a0, a0 + 0.34);
+        ctx.stroke();
+      }
+      // Orbiting bright sparks
+      ctx.fillStyle = '#fffbe8';
+      for (let k = 0; k < 8; k++) {
+        const a = t * 1.0 + k * (Math.PI / 4);
+        const px = cx + Math.cos(a) * r * 0.92;
+        const py = cy + Math.sin(a) * r * 0.92;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.8 + 1.4 * Math.sin(t * 4 + k), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = c1;
+      ctx.globalAlpha = mgClamp(alpha * 0.45);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function mgDrawMedallion(ctx, spriteKey, cx, cy, diameter, borderCol, alpha = 1) {
+      const r = diameter / 2;
+      ctx.save();
+      ctx.globalAlpha = mgClamp(alpha);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.save();
+      ctx.clip();
+      const im = intro.mgSprites[spriteKey];
+      if (im && im.complete && im.naturalWidth > 0) {
+        ctx.drawImage(im, cx - r, cy - r, diameter, diameter);
+      } else {
+        ctx.fillStyle = '#1e160d';
+        ctx.fillRect(cx - r, cy - r, diameter, diameter);
+      }
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 1.5, 0, Math.PI * 2);
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function introDrawMotionGraphics(t, ambientOnly = false) {
+      const canvas = document.getElementById('intro-mg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const W = 1280, H = 720;
+
+      // Rich deep sapphire-gold-obsidian backdrop
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, W, H);
+      const drawGlow = (gx, gy, gr, rgba0) => {
+        const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        g.addColorStop(0, rgba0);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      };
+      drawGlow(W * 0.25, H * 0.5, 420, 'rgba(24,92,168,0.34)');
+      drawGlow(W * 0.5, H * 0.48, 360, 'rgba(217,154,38,0.28)');
+      drawGlow(W * 0.76, H * 0.54, 360, 'rgba(214,96,48,0.22)');
+
+      // Drifting constellation mesh
+      const pts = MG_NODES.map(n => ({
+        x: ((n.x + n.vx * t) % W + W) % W,
+        y: ((n.y + n.vy * t) % H + H) % H,
+      }));
+      ctx.lineWidth = 1;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 210) {
+            ctx.strokeStyle = `rgba(125,211,252,${(0.16 * (1 - d / 210)).toFixed(3)})`;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(253,224,71,0.38)';
+        ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, 2.3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Rising bokeh embers
+      MG_EMBERS.forEach(e => {
+        const x = ((e.x + Math.sin(t * 1.1 + e.ph) * 28) % W + W) % W;
+        const y = ((e.y - e.spd * t) % H + H) % H;
+        ctx.globalAlpha = 0.4 + 0.4 * Math.sin(t * 3.2 + e.ph);
+        ctx.fillStyle = e.col;
+        ctx.beginPath(); ctx.arc(x, y, e.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Subtle gold accent hairlines
+      ctx.strokeStyle = 'rgba(217,174,86,0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(48, 36); ctx.lineTo(W - 48, 36); ctx.moveTo(48, H - 36); ctx.lineTo(W - 48, H - 36); ctx.stroke();
+
+      // Ambient living background behind the idle cover (zero static picture!)
+      if (ambientOnly) {
+        drawGlow(W / 2, H / 2, 260, 'rgba(245,180,52,0.34)');
+        mgDrawPortal(ctx, W / 2, H / 2, 225, t * 0.55, '#fbbf24', '#38bdf8', 0.65);
+        mgDrawPortal(ctx, W / 2, H / 2, 290, -t * 0.35, '#d9ae56', '#fdba74', 0.32);
+        return;
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // ACT 1 (0.0 – 4.5s): ESTUDE JOGANDO · DOMINE A PROVA
+      if (t < 4.5) {
+        const actA = mgClamp(mgEaseOutCubic(t / 0.65) * (1 - mgEaseOutCubic((t - 3.95) / 0.55)));
+        const pull = mgEaseOutCubic(mgClamp((t - 0.8) / 3.2));
+        drawGlow(W / 2, H / 2, 280, `rgba(245,180,52,${(0.42 * actA).toFixed(3)})`);
+        mgDrawPortal(ctx, W / 2, H / 2, 130 + 95 * pull, t, '#fbbf24', '#38bdf8', 0.62 * actA);
+
+        MG_DOCS.forEach(d => {
+          const ang = d.ph + pull * 2.4;
+          const ox = d.x + (W / 2 - d.x) * (pull * 0.78) + Math.cos(ang) * (40 * (1 - pull));
+          const oy = d.y + (H / 2 - d.y) * (pull * 0.78) + Math.sin(ang) * (24 * (1 - pull));
+          const sc = Math.max(0.25, 1 - pull * 0.72);
+          const ca = (1 - pull * 0.85) * actA * 0.7;
+          if (ca > 0.04) {
+            ctx.save(); ctx.globalAlpha = ca;
+            mgDrawRoundRect(ctx, ox - 66 * sc, oy - 20 * sc, 132 * sc, 40 * sc, 8);
+            ctx.fillStyle = '#121c2e'; ctx.fill();
+            ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2; ctx.stroke();
+            if (sc > 0.55) {
+              ctx.fillStyle = '#bae6fd'; ctx.font = '700 15px system-ui, sans-serif';
+              ctx.fillText(d.label, ox, oy + 1);
+            }
+            ctx.restore();
+          }
+        });
+
+        ctx.save(); ctx.globalAlpha = actA;
+        const yOff = (1 - mgEaseOutBack(mgClamp(t / 0.75))) * 44;
+        mgDrawPill(ctx, '✦ NOVA FORMA DE CONQUISTAR CERTIFICAÇÕES ✦', W / 2, 205 + yOff, 'rgba(28,19,10,0.9)', '#f5c762', '#fde68a', 17);
+        ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 12;
+        ctx.fillStyle = '#fef3c7'; ctx.font = '900 62px system-ui, sans-serif';
+        ctx.fillText('ESTUDE JOGANDO.', W / 2, 286 + yOff);
+        const t2 = mgEaseOutCubic(mgClamp((t - 0.55) / 0.6));
+        ctx.globalAlpha = actA * t2;
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('DOMINE A PROVA.', W / 2, 366 + (1 - t2) * 30);
+        const t3 = mgEaseOutCubic(mgClamp((t - 1.2) / 0.6));
+        ctx.globalAlpha = actA * t3;
+        ctx.fillStyle = '#e2d4b9'; ctx.font = '600 23px system-ui, sans-serif';
+        ctx.fillText('Transforme teoria densa em estratégia, ação e domínio real.', W / 2, 444);
+        ctx.restore();
+      }
+      // ACT 2 (4.5 – 10.0s): PORTAL DA TRANSFORMAÇÃO (5 CLASSES)
+      else if (t < 10.0) {
+        const dt = t - 4.5;
+        const actA = mgClamp(mgEaseOutCubic(dt / 0.5) * (1 - mgEaseOutCubic((dt - 4.95) / 0.55)));
+        const cx = W / 2, cy = H / 2 + 24;
+        drawGlow(cx, cy, 280, `rgba(245,180,52,${(0.45 * actA).toFixed(3)})`);
+        mgDrawPortal(ctx, cx, cy, 175, t, '#fbbf24', '#7dd3fc', 0.88 * actA);
+        mgDrawPortal(ctx, cx, cy, 240, -t * 0.6, '#d9ae56', '#c084fc', 0.45 * actA);
+
+        if (dt < 1.1) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(254,243,199,${(0.75 * (1 - dt / 1.1)).toFixed(3)})`;
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.arc(cx, cy, 40 + mgEaseOutCubic(dt / 1.1) * 440, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save(); ctx.globalAlpha = actA;
+        mgDrawPill(ctx, '✦ PORTAL DA TRANSFORMAÇÃO ✦', W / 2, 74, 'rgba(28,19,10,0.9)', '#f5c762', '#fde68a', 17);
+        ctx.fillStyle = '#fef3c7'; ctx.font = '900 44px system-ui, sans-serif';
+        ctx.fillText('DE PROFISSIONAL A MESTRE', W / 2, 130);
+
+        const specs = [
+          ['Arquiteta Quântica', 'avatar_arquiteta', '#38bdf8'],
+          ['Mago de Prompts', 'avatar_mago', '#c084fc'],
+          ['Guardiã da Ética', 'avatar_guardia', '#34d399'],
+          ['Eng. de Agentes', 'avatar_engenheiro', '#fbbf24'],
+          ['Estrategista', 'avatar_estrategista', '#f97316'],
+        ];
+        const focusIdx = Math.floor((dt / 5.0) * 5) % 5;
+        specs.forEach(([label, key, col], i) => {
+          const enter = mgEaseOutBack(mgClamp((dt - i * 0.22) / 0.65));
+          const ang = (-90 + i * 72 + dt * 16) * (Math.PI / 180);
+          const mx = cx + Math.cos(ang) * 370 * enter;
+          const my = cy + 16 + Math.sin(ang) * 158 * enter;
+          const isF = i === focusIdx;
+          ctx.strokeStyle = col; ctx.globalAlpha = (isF ? 0.65 : 0.24) * actA; ctx.lineWidth = isF ? 3 : 1.5;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(mx, my); ctx.stroke();
+          ctx.globalAlpha = actA;
+          if (isF) drawGlow(mx, my, 115, 'rgba(251,191,36,0.42)');
+          mgDrawMedallion(ctx, key, mx, my, 110, col, actA);
+          mgDrawPill(ctx, label, mx, my + 74, 'rgba(18,14,10,0.94)', col, '#fef3c7', 16, 12, 5);
+        });
+        ctx.fillStyle = '#fde68a'; ctx.font = '900 26px system-ui, sans-serif';
+        ctx.fillText('5 CLASSES', cx, cy - 10);
+        ctx.fillStyle = '#bae6fd'; ctx.font = '700 16px system-ui, sans-serif';
+        ctx.fillText('ESCOLHA SEU AVATAR', cx, cy + 20);
+        ctx.restore();
+      }
+      // ACT 3 (10.0 – 15.5s): BATALHA PELO CONHECIMENTO
+      else if (t < 15.5) {
+        const dt = t - 10.0;
+        const actA = mgClamp(mgEaseOutCubic(dt / 0.5) * (1 - mgEaseOutCubic((dt - 4.95) / 0.55)));
+        ctx.save(); ctx.globalAlpha = actA;
+        drawGlow(295, 392, 230, 'rgba(56,189,248,0.34)');
+        drawGlow(985, 392, 230, 'rgba(244,114,182,0.30)');
+        mgDrawPill(ctx, '◆ BATALHA PELO CONHECIMENTO ◆', W / 2, 74, 'rgba(28,19,10,0.9)', '#f5c762', '#fde68a', 17);
+        ctx.fillStyle = '#fef3c7'; ctx.font = '900 40px system-ui, sans-serif';
+        ctx.fillText('EVOLUA SUA CIDADELA A CADA VITÓRIA', W / 2, 130);
+
+        const eraProg = mgClamp(dt / 4.4);
+        const eraNum = Math.min(4, 1 + Math.floor(eraProg * 3.99));
+        const eraNames = ['ERA I · ALDEIA', 'ERA II · FORTALEZA', 'ERA III · CIDADELA', 'ERA IV · IMPÉRIO'];
+        // Left panel
+        mgDrawRoundRect(ctx, 76, 192, 439, 380, 16);
+        ctx.fillStyle = 'rgba(14,20,34,0.9)'; ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#bae6fd'; ctx.font = '900 24px system-ui, sans-serif'; ctx.fillText('SUA CIDADELA', 295, 224);
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 18px system-ui, sans-serif'; ctx.fillText(eraNames[eraNum - 1], 295, 256);
+        mgDrawPortal(ctx, 295, 392, 114, t * 1.1, '#fbbf24', '#38bdf8', 0.85 * actA);
+        mgDrawMedallion(ctx, `castle_era${eraNum}`, 295, 392, 182, eraNum >= 3 ? '#fbbf24' : '#38bdf8', actA);
+        mgDrawRoundRect(ctx, 106, 528, 379, 20, 10); ctx.fillStyle = '#080c14'; ctx.fill();
+        mgDrawRoundRect(ctx, 106, 528, Math.max(16, 379 * eraProg), 20, 10); ctx.fillStyle = '#fbbf24'; ctx.fill();
+
+        // Right panel
+        const bossHp = mgClamp(1 - mgEaseOutCubic(mgClamp((dt - 0.4) / 4.1)));
+        const sx = (dt > 0.5 && dt < 4.5 && (dt % 0.95) < 0.25) ? Math.sin(dt * 48) * 6 : 0;
+        mgDrawRoundRect(ctx, 765 + sx, 192, 439, 380, 16);
+        ctx.fillStyle = 'rgba(26,13,24,0.9)'; ctx.fill();
+        ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fda4af'; ctx.font = '900 24px system-ui, sans-serif'; ctx.fillText('CHEFE DE PROVA', 985 + sx, 224);
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 18px system-ui, sans-serif'; ctx.fillText(bossHp > 0.05 ? 'QUIMERA DA ALUCINAÇÃO' : '★ CHEFE DERROTADO! ★', 985 + sx, 256);
+        mgDrawPortal(ctx, 985 + sx, 392, 114, -t * 1.4, '#f472b6', '#c084fc', Math.max(0.28, bossHp) * actA);
+        mgDrawMedallion(ctx, 'boss_q5', 985 + sx, 392, 182, '#f472b6', actA);
+        mgDrawPill(ctx, `ESCUDO: ${Math.round(bossHp * 100)}%`, 985 + sx, 486, 'rgba(24,10,18,0.94)', '#f472b6', '#fef3c7', 16, 14, 5);
+        mgDrawRoundRect(ctx, 795 + sx, 528, 379, 20, 10); ctx.fillStyle = '#0e080e'; ctx.fill();
+        if (bossHp > 0.02) { mgDrawRoundRect(ctx, 795 + sx, 528, Math.max(14, 379 * bossHp), 20, 10); ctx.fillStyle = '#f43f5e'; ctx.fill(); }
+
+        // Center golden lightning bolt + callouts
+        const bp = (dt % 0.95) / 0.95;
+        const bx = 527 + mgEaseOutCubic(bp) * 226;
+        const by = 390 + Math.sin(bp * Math.PI * 2) * 22;
+        const midX = (527 + bx) / 2, midY = 390 + Math.sin(dt * 32) * 18;
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(525, 390); ctx.lineTo(midX, midY); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(525, 390); ctx.lineTo(midX, midY); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2); ctx.fill();
+
+        const callouts = ['★ ACERTO CRÍTICO!', '✦ SEQUÊNCIA ×5!', '◆ ATAQUE IMPERIAL!', '▲ +250 PONTOS!'];
+        const cIdx = Math.floor(dt / 1.1) % callouts.length;
+        mgDrawPill(ctx, callouts[cIdx], W / 2, 298 - (dt % 1.1) * 30, 'rgba(42,26,8,0.95)', '#fbbf24', '#fef3c7', 17, 16, 7);
+        ctx.fillStyle = '#e2d4b9'; ctx.font = '600 22px system-ui, sans-serif';
+        ctx.fillText('Cenários reais de exame · Revisão inteligente · Simulados oficiais', W / 2, 628);
+        ctx.restore();
+      }
+      // ACT 4 (15.5 – 20.0s): GOOGLE CLOUD & ANTHROPIC + EQUIPE AO VIVO
+      else if (t < 20.0) {
+        const dt = t - 15.5;
+        const actA = mgClamp(mgEaseOutCubic(dt / 0.5) * (1 - mgEaseOutCubic((dt - 3.95) / 0.55)));
+        const lx = 345, ly = 346, rx = 935, ry = 346;
+        ctx.save(); ctx.globalAlpha = actA;
+        drawGlow(lx, ly, 230, 'rgba(56,189,248,0.38)');
+        drawGlow(rx, ry, 230, 'rgba(234,118,72,0.36)');
+        mgDrawPortal(ctx, lx, ly, 146, t * 1.1, '#38bdf8', '#bae6fd', 0.9 * actA);
+        mgDrawPortal(ctx, rx, ry, 146, -t * 1.1, '#ea7648', '#fdd398', 0.9 * actA);
+        mgDrawPill(ctx, '✦ MÚLTIPLOS REINOS & DESAFIO EM EQUIPE ✦', W / 2, 74, 'rgba(28,19,10,0.9)', '#f5c762', '#fde68a', 17);
+        ctx.fillStyle = '#fef3c7'; ctx.font = '900 42px system-ui, sans-serif';
+        ctx.fillText('12 TRILHAS · 100% NA NUVEM', W / 2, 130);
+
+        ctx.fillStyle = '#bae6fd'; ctx.font = '900 22px system-ui, sans-serif'; ctx.fillText('GOOGLE CLOUD', lx, ly - 12);
+        ctx.fillStyle = '#fde68a'; ctx.font = '700 16px system-ui, sans-serif'; ctx.fillText('7 CERTIFICAÇÕES', lx, ly + 16);
+        ctx.fillStyle = '#fdba74'; ctx.font = '900 22px system-ui, sans-serif'; ctx.fillText('ANTHROPIC CLAUDE', rx, ry - 12);
+        ctx.fillStyle = '#fde68a'; ctx.font = '700 16px system-ui, sans-serif'; ctx.fillText('5 CERTIFICAÇÕES', rx, ry + 16);
+
+        ['GAIL', 'CDL', 'ACE', 'PCA', 'PMLE', 'PDE', 'PCSE'].forEach((code, i) => {
+          const ang = (i * (360 / 7) + dt * 36) * (Math.PI / 180);
+          const isG = code === 'GAIL';
+          mgDrawPill(ctx, code, lx + Math.cos(ang) * 198, ly + Math.sin(ang) * 140, isG ? 'rgba(6,78,59,0.95)' : 'rgba(14,30,46,0.9)', isG ? '#34d399' : '#38bdf8', '#fef3c7', 15, 11, 4);
+        });
+        ['CCAO-F', 'CCAR-F', 'CCAR-P', 'CCDV-F', 'CCDV-P'].forEach((code, i) => {
+          const ang = (i * (360 / 5) - dt * 36) * (Math.PI / 180);
+          mgDrawPill(ctx, code, rx + Math.cos(ang) * 202, ry + Math.sin(ang) * 140, 'rgba(44,20,12,0.92)', '#ea7648', '#fef3c7', 15, 11, 4);
+        });
+
+        const lb = mgEaseOutCubic(mgClamp(dt / 2.2));
+        mgDrawRoundRect(ctx, 220, 540, 840, 124, 14);
+        ctx.fillStyle = 'rgba(16,13,10,0.93)'; ctx.fill();
+        ctx.strokeStyle = '#d9ae56'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 16px system-ui, sans-serif';
+        ctx.fillText('★ CLASSIFICAÇÃO DA EQUIPE & SALAS MULTIJOGADOR AO VIVO ★', W / 2, 564);
+        const podium = [['1º · Arquiteta Quântica', 0.92, '#fbbf24'], ['2º · Mago de Prompts', 0.78, '#7dd3fc'], ['3º · Guardiã da Ética', 0.65, '#34d399']];
+        ctx.textAlign = 'left';
+        podium.forEach(([plab, pct, pcol], idx) => {
+          const py = 594 + idx * 24;
+          ctx.fillStyle = pcol; ctx.beginPath(); ctx.arc(248, py, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f5ebd7'; ctx.font = '700 16px system-ui, sans-serif'; ctx.fillText(plab, 264, py + 1);
+          mgDrawRoundRect(ctx, 495, py - 7, 495, 14, 6); ctx.fillStyle = '#1a140e'; ctx.fill();
+          mgDrawRoundRect(ctx, 495, py - 7, Math.max(10, 495 * pct * lb), 14, 6); ctx.fillStyle = pcol; ctx.fill();
+        });
+        ctx.restore();
+      }
+      // ACT 5 (20.0 – 24.0s): GRAN FINALE — JOGO DA CERTIFICAÇÃO
+      else {
+        const dt = t - 20.0;
+        const actA = mgEaseOutCubic(dt / 0.65);
+        const cx = W / 2, cy = H / 2 - 12;
+        drawGlow(cx, cy, 290, `rgba(245,180,52,${(0.48 * actA).toFixed(3)})`);
+        mgDrawPortal(ctx, cx, cy, 245, t * 0.7, '#fbbf24', '#fef3c7', 0.72 * actA);
+        if (dt < 0.85) {
+          ctx.fillStyle = `rgba(254,243,199,${(0.62 * (1 - dt / 0.85)).toFixed(3)})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.save(); ctx.globalAlpha = actA;
+        const ys = (1 - mgEaseOutBack(mgClamp(dt / 0.85))) * 34;
+        mgDrawPill(ctx, '✦ PORTAL DAS CERTIFICAÇÕES EM IA & NUVEM ✦', W / 2, 186 + ys, 'rgba(28,19,10,0.92)', '#f5c762', '#fde68a', 17);
+        ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 16;
+        ctx.fillStyle = '#fef3c7'; ctx.font = '900 60px Georgia, serif';
+        ctx.fillText('JOGO DA', W / 2, 262 + ys);
+        ctx.fillStyle = '#fbbf24'; ctx.font = '900 72px Georgia, serif';
+        ctx.fillText('CERTIFICAÇÃO', W / 2, 340 + ys);
+        const lh = 285 * mgEaseOutCubic(mgClamp((dt - 0.35) / 0.7));
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(W / 2 - lh, 404); ctx.lineTo(W / 2 + lh, 404); ctx.stroke();
+        const subA = mgEaseOutCubic(mgClamp((dt - 0.55) / 0.65));
+        ctx.globalAlpha = actA * subA;
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 25px system-ui, sans-serif';
+        ctx.fillText('DE PROFISSIONAL A MESTRE CERTIFICADO', W / 2, 438);
+        const ctaA = mgEaseOutCubic(mgClamp((dt - 1.1) / 0.65));
+        ctx.globalAlpha = actA * ctaA;
+        mgDrawPill(ctx, '✦ ESCOLHA SUA TRILHA · CONQUISTE SUA CERTIFICAÇÃO ✦', W / 2, 506, 'rgba(122,82,22,0.95)', '#fef3c7', '#fffbeb', 18, 26, 12);
+        ctx.restore();
+      }
+    }
+
+    function introStartAmbientLoop() {
+      if (intro.ambientRafId) return;
+      const tick = now => {
+        if (portal.stage !== 'welcome' || state.started || intro.playing) {
+          intro.ambientRafId = null;
+          return;
+        }
+        const total = introTotalSec();
+        const showCover = !intro.playing && (intro.curSec < 0.2 || intro.curSec >= total - 0.4);
+        if (showCover) {
+          introDrawMotionGraphics(now / 1000, true);
+        }
+        intro.ambientRafId = requestAnimationFrame(tick);
+      };
+      intro.ambientRafId = requestAnimationFrame(tick);
     }
 
     function introSyncControlsUi() {
@@ -6556,86 +7001,53 @@ service cloud.firestore {
       const bar = document.getElementById('intro-progress-bar');
       const pill = document.getElementById('intro-scene-pill');
       const cover = document.getElementById('intro-play-cover');
-      const capWrap = document.getElementById('intro-fb-caption-wrap');
-      const titleBox = document.getElementById('intro-fb-title');
+      const v = document.getElementById('intro-video');
+      const canvas = document.getElementById('intro-mg-canvas');
       const total = introTotalSec();
       const pct = Math.max(0, Math.min(100, (intro.curSec / Math.max(1, total)) * 100));
 
       if (playBtn) playBtn.textContent = intro.playing ? '⏸️ Pausar' : (intro.curSec > 0.5 && intro.curSec < total - 0.5 ? '▶ Continuar' : '▶ Assistir');
       if (muteBtn) {
-        muteBtn.textContent = intro.muted ? '🔇 Som: OFF' : '🔊 Som: ON';
+        muteBtn.textContent = intro.muted ? '🔇 Som: Mudo' : '🔊 Som: Ligado';
         muteBtn.style.color = intro.muted ? '#fda4af' : '#86efac';
       }
       if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-      const { idx } = introSceneAt(intro.curSec);
+      const { idx } = introActAt(intro.curSec);
       if (pill) {
-        const scCount = (INTRO_TIMELINE?.scenes || []).length || 5;
-        const scLabel = intro.playing || intro.curSec > 0.2 ? `Cena ${idx + 1}/${scCount}` : 'Pronto';
+        const actCount = (INTRO_TIMELINE?.acts || []).length || 5;
+        const scLabel = intro.playing || intro.curSec > 0.2 ? `Ato ${idx + 1}/${actCount}` : 'Pronto';
         pill.textContent = `${scLabel} · ${fmtMmSs(intro.curSec)} / ${fmtMmSs(total)}`;
       }
       const showCover = !intro.playing && (intro.curSec < 0.2 || intro.curSec >= total - 0.4);
       if (cover) cover.classList.toggle('hidden', !showCover);
-      if (capWrap) capWrap.classList.toggle('hidden', showCover);
-      if (titleBox && showCover) titleBox.classList.add('hidden');
+      const showVideoEl = intro.mode === 'mp4' && !showCover;
+      if (v) v.classList.toggle('hidden', !showVideoEl);
+      if (canvas) canvas.classList.toggle('hidden', showVideoEl);
+      if (showCover) introStartAmbientLoop();
     }
 
     function introActivateFallback() {
-      intro.mode = 'fallback';
+      intro.mode = 'canvas';
       const v = document.getElementById('intro-video');
-      const fbStage = document.getElementById('intro-fallback-stage');
+      const canvas = document.getElementById('intro-mg-canvas');
       if (v) v.classList.add('hidden');
-      if (fbStage) fbStage.classList.remove('hidden');
-      introRenderFallbackScene(0, false);
-    }
-
-    function introRenderFallbackScene(idx, triggerFlash = true) {
-      const scenes = INTRO_TIMELINE?.scenes || [];
-      const sc = scenes[idx] || scenes[0];
-      if (!sc) return;
-      const img = document.getElementById('intro-fb-img');
-      const tag = document.getElementById('intro-fb-tag');
-      const sub = document.getElementById('intro-fb-sub');
-      const titleBox = document.getElementById('intro-fb-title');
-      const flash = document.getElementById('intro-fb-flash');
-      const src = artDataUrl(sc.artKey);
-      if (img && src) {
-        img.src = src;
-        img.className = 'w-full h-full object-cover ' + (
-          sc.motion === 'pan_lr' ? 'ken-pan-lr' :
-          sc.motion === 'zoom_in' ? 'ken-zoom-in' : 'ken-zoom-out'
-        );
-      }
-      if (tag) tag.textContent = sc.tag || '';
-      if (sub) sub.textContent = sc.subtitle || '';
-      if (titleBox) titleBox.classList.toggle('hidden', sc.id !== 's5' || (!intro.playing && intro.curSec < 0.2));
-      if (flash && triggerFlash && sc.flashEntry) {
-        flash.classList.remove('hidden', 'gold-flash-anim');
-        void flash.offsetWidth;
-        flash.classList.add('gold-flash-anim');
-        setTimeout(() => flash.classList.add('hidden'), 980);
-      }
+      if (canvas) canvas.classList.remove('hidden');
+      introSyncControlsUi();
     }
 
     function introStopFallbackAudio() {
-      if (intro.fbVoiceAudio) { try { intro.fbVoiceAudio.pause(); } catch {} intro.fbVoiceAudio = null; }
       if (intro.fbBgmAudio) { try { intro.fbBgmAudio.pause(); } catch {} intro.fbBgmAudio = null; }
       if (intro.rafId) { cancelAnimationFrame(intro.rafId); intro.rafId = null; }
     }
 
-    function introTickFallback() {
-      if (!intro.playing || intro.mode !== 'fallback') return;
+    function introTickCanvas() {
+      if (!intro.playing || intro.mode !== 'canvas') return;
       const total = introTotalSec();
       const wallElapsed = intro.fbOffsetSec + (performance.now() - intro.fbStartWall) / 1000;
-      const audioAdvancing = intro.fbVoiceAudio && !intro.fbVoiceAudio.paused && Number.isFinite(intro.fbVoiceAudio.currentTime) && intro.fbVoiceAudio.currentTime > Math.max(0.08, intro.fbOffsetSec + 0.05);
-      const elapsed = audioAdvancing ? Math.max(wallElapsed - 0.35, intro.fbVoiceAudio.currentTime) : wallElapsed;
-      intro.curSec = Math.min(total, elapsed);
-      const { idx } = introSceneAt(intro.curSec);
-      if (idx !== intro.lastSceneIdx) {
-        intro.lastSceneIdx = idx;
-        introRenderFallbackScene(idx, true);
-      }
+      intro.curSec = Math.min(total, wallElapsed);
+      introDrawMotionGraphics(intro.curSec, false);
       introSyncControlsUi();
-      if (intro.curSec >= total - 0.08) {
+      if (intro.curSec >= total - 0.05) {
         intro.playing = false;
         introStopFallbackAudio();
         const bigBtn = document.getElementById('btn-intro-big-play');
@@ -6643,17 +7055,17 @@ service cloud.firestore {
         introSyncControlsUi();
         return;
       }
-      intro.rafId = requestAnimationFrame(introTickFallback);
+      intro.rafId = requestAnimationFrame(introTickCanvas);
     }
 
     function introPlay(fromStart = false) {
       stopMasterVoice();
       if (typeof stopBgm === 'function') stopBgm(0.25);
+      if (intro.ambientRafId) { cancelAnimationFrame(intro.ambientRafId); intro.ambientRafId = null; }
       const total = introTotalSec();
       if (fromStart || intro.curSec >= total - 0.4) {
         intro.curSec = 0;
         intro.fbOffsetSec = 0;
-        intro.lastSceneIdx = -1;
       }
 
       if (intro.mode === 'mp4') {
@@ -6671,7 +7083,6 @@ service cloud.firestore {
         const p = v.play();
         if (p && p.catch) {
           p.catch(() => {
-            // If native MP4 cannot play or wasn't reachable, fall back seamlessly!
             introActivateFallback();
             introPlay(fromStart);
           });
@@ -6679,34 +7090,24 @@ service cloud.firestore {
         return;
       }
 
-      // Interactive HD Fallback playback (offline / standalone HTML)
+      // Live 60fps Motion Graphics Canvas playback (zero static photos, epic soundtrack!)
       introStopFallbackAudio();
+      introPreloadMgSprites();
       intro.playing = true;
       intro.fbStartWall = performance.now();
       intro.fbOffsetSec = intro.curSec;
-      const { idx } = introSceneAt(intro.curSec);
-      intro.lastSceneIdx = idx;
-      introRenderFallbackScene(idx, idx > 0);
-
-      const voiceKey = INTRO_TIMELINE?.voiceAudioKey || 'intro_trailer';
-      if (MASTER_AUDIO_B64[voiceKey]) {
-        const va = new Audio('data:audio/mpeg;base64,' + MASTER_AUDIO_B64[voiceKey]);
-        va.muted = intro.muted;
-        va.volume = 0.96;
-        try { va.currentTime = intro.curSec; } catch {}
-        va.play().catch(() => {});
-        intro.fbVoiceAudio = va;
-      }
       if (BGM_AUDIO_B64['campanha']) {
         const ba = new Audio('data:audio/mpeg;base64,' + BGM_AUDIO_B64['campanha']);
         ba.loop = true;
         ba.muted = intro.muted;
-        ba.volume = 0.16;
+        ba.volume = 0.55;
+        try { ba.currentTime = intro.curSec; } catch {}
         ba.play().catch(() => {});
         intro.fbBgmAudio = ba;
       }
+      introDrawMotionGraphics(intro.curSec, false);
       introSyncControlsUi();
-      intro.rafId = requestAnimationFrame(introTickFallback);
+      intro.rafId = requestAnimationFrame(introTickCanvas);
     }
 
     function introPause() {
@@ -6725,7 +7126,6 @@ service cloud.firestore {
       introPause();
       intro.curSec = 0;
       intro.fbOffsetSec = 0;
-      intro.lastSceneIdx = -1;
       const v = document.getElementById('intro-video');
       if (v && intro.mode === 'mp4') { try { v.currentTime = 0; } catch {} }
       introSyncControlsUi();
@@ -6740,7 +7140,6 @@ service cloud.firestore {
       intro.muted = !intro.muted;
       const v = document.getElementById('intro-video');
       if (v) v.muted = intro.muted;
-      if (intro.fbVoiceAudio) intro.fbVoiceAudio.muted = intro.muted;
       if (intro.fbBgmAudio) intro.fbBgmAudio.muted = intro.muted;
       introSyncControlsUi();
     }
@@ -6757,10 +7156,8 @@ service cloud.firestore {
     }
 
     function introInit() {
+      introPreloadMgSprites();
       const v = document.getElementById('intro-video');
-      const posterUrl = artDataUrl('intro_scene5') || artDataUrl('intro_scene2');
-      if (v && posterUrl) v.poster = posterUrl;
-
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
       if (v && isHttp && INTRO_TIMELINE?.videoPath) {
         intro.mode = 'mp4';
@@ -6769,7 +7166,6 @@ service cloud.firestore {
           const wasPlaying = intro.playing;
           introActivateFallback();
           if (wasPlaying) introPlay(false);
-          else introSyncControlsUi();
         });
         v.addEventListener('timeupdate', () => {
           if (intro.mode !== 'mp4') return;
@@ -6788,6 +7184,7 @@ service cloud.firestore {
         introActivateFallback();
       }
       introSyncControlsUi();
+      introStartAmbientLoop();
     }
 
     function portalShowStage(stage) {
@@ -6799,6 +7196,7 @@ service cloud.firestore {
       document.getElementById('btn-portal-nav-welcome')?.classList.toggle('rts-btn-active', !isTrails);
       document.getElementById('btn-portal-nav-trails')?.classList.toggle('rts-btn-active', isTrails);
       if (isTrails) renderTrailsHall();
+      else introStartAmbientLoop();
     }
 
     function renderPortalMasterClasses() {
@@ -6883,7 +7281,7 @@ service cloud.firestore {
               </div>
             ` : `
               <div class="flex items-center justify-between gap-1 text-[10px] font-mono text-[#bfa984]">
-                <span class="truncate">${escHtml(c.tier)} · ${(c.domains || []).length} domínios</span>
+                <span class="truncate">${escHtml(tierLabelPt(c.tier))} · ${(c.domains || []).length} domínios</span>
                 <span class="text-[#fdba74] shrink-0">${escHtml(c.examGuideVersion || 'Em breve')}</span>
               </div>
             `}
@@ -6933,7 +7331,7 @@ service cloud.firestore {
               <div class="space-y-1 max-w-2xl">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(sel.accentHex)}">${escHtml(sel.code)}</span>
-                  <span class="text-[11px] font-bold text-[#fdba74]">${escHtml(sel.providerLabel)} · ${escHtml(sel.tier)}</span>
+                  <span class="text-[11px] font-bold text-[#fdba74]">${escHtml(sel.providerLabel)} · ${escHtml(tierLabelPt(sel.tier))}</span>
                   <span class="px-2 py-0.5 rounded bg-[#2b1e0f] border border-[#a17830] text-[10px] font-bold text-[#fcd34d]">🛠️ Trilha em preparação</span>
                 </div>
                 <h3 class="text-base sm:text-lg font-black gold-text leading-tight">${escHtml(sel.title)}</h3>
@@ -6999,7 +7397,7 @@ service cloud.firestore {
       fb.demoMode = true;
       fbRenderAuthUi();
       portalShowStage('trails');
-      showToast('⚠️ Modo demonstração ativo — entre com Google ou E-mail para salvar na nuvem!');
+      showToast('⚠️ Explorando sem conta — entre com Google ou E-mail para salvar sua campanha na nuvem!');
     });
     document.getElementById('btn-portal-go-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
     document.getElementById('btn-portal-signed-rank')?.addEventListener('click', () => { introStop(); openAuthModal('rank'); });
@@ -7032,10 +7430,8 @@ service cloud.firestore {
       } else {
         intro.fbOffsetSec = targetSec;
         intro.fbStartWall = performance.now();
-        if (intro.fbVoiceAudio) { try { intro.fbVoiceAudio.currentTime = targetSec; } catch {} }
-        const { idx } = introSceneAt(targetSec);
-        intro.lastSceneIdx = idx;
-        introRenderFallbackScene(idx, false);
+        if (intro.fbBgmAudio) { try { intro.fbBgmAudio.currentTime = targetSec; } catch {} }
+        introDrawMotionGraphics(targetSec, false);
       }
       introSyncControlsUi();
     });

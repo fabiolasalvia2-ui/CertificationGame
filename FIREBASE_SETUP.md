@@ -1,12 +1,12 @@
-# Firebase (100% Nuvem) — Guia de Publicação do Certification Game
+# Firebase (100% na Nuvem) — Guia de Publicação do Jogo da Certificação
 
-O **Certification Game** (com o Portal de Introdução + vídeo HD `/video/intro.mp4` + Salão dos Reinos Google Cloud & Anthropic Claude + **GAIL Empires**) já está conectado ao seu projeto Firebase **`jogodacertificacao`** em modo **100% Cloud-First** (sem dados locais de campanha):
+O **Jogo da Certificação** (com a abertura animada em Motion Graphics `/video/intro.mp4` + Salão dos Reinos Google Cloud & Anthropic Claude + **Império GAIL**) já está conectado ao seu projeto Firebase **`jogodacertificacao`** em modo **100% na nuvem** (sem dados locais de campanha):
 
 - **Firebase Authentication:** Login com **Conta Google** (pessoal ou Workspace corporativo) + **E-mail e Senha** + **"Esqueci minha senha"** automático.
 - **Cloud Firestore (`users/{uid}/campaigns/{certId}`):** Cada usuário tem a **sua própria campanha individual** salva na nuvem (ilhas, questões dominadas, revisão adaptativa, flags, simulados e histórico) — funciona em qualquer computador ou celular sem perder nada.
-- **Ranking da Equipe (`leaderboard/{uid}`):** Placar compartilhado com **Classes de Mestre** ilustradas e **Patentes Globais**.
-- **Multiplayer ao Vivo (`mp_rooms/{roomCode}`):** Salas PvP e Co-op em tempo real direto no **Cloud Firestore** (`onSnapshot` + `runTransaction`), **sem precisar pagar nem manter servidor Node ligado**!
-- **Vídeo Introdutório HD (`/video/intro.mp4`):** Publicado automaticamente junto com o app no Firebase Hosting (e pronto para troca plug-and-play por vídeo 3D do Veo 3 — veja `VEO3_INTRO_PROMPTS.md`).
+- **Classificação da Equipe (`leaderboard/{uid}`):** Placar compartilhado com **Classes de Mestre** ilustradas e **Patentes Globais**.
+- **Multijogador ao Vivo (`mp_rooms/{roomCode}`):** Salas PvP e Co-op em tempo real direto no **Cloud Firestore** (`onSnapshot` + `runTransaction`), **sem precisar pagar nem manter servidor Node ligado**!
+- **Abertura Animada HD (`/video/intro.mp4`):** Publicada automaticamente junto com o app no Firebase Hosting — pronta para receber clipes do **Veo 3** e **Apresentador em PT-BR** via `python3 scripts/compose_intro_video.py` (veja `ROTEIRO_VIDEO_3_4_5.md`).
 
 ---
 
@@ -32,10 +32,10 @@ npx firebase-tools login --no-localhost
 npx firebase-tools deploy --only hosting,firestore:rules
 ```
 
-Pronto! Em ~20 segundos o **Certification Game** estará no ar em:
+Pronto! Em ~20 segundos o **Jogo da Certificação** estará no ar em:
 - **`https://jogodacertificacao.web.app`** (e `https://jogodacertificacao.firebaseapp.com`)
 
-> **Para futuras atualizações** (ex.: novas certificações Anthropic ou vídeo Veo 3), basta abrir o Cloud Shell e rodar:
+> **Para futuras atualizações** (ex.: novas certificações Anthropic ou clipes do Veo 3 / Apresentador), basta abrir o Cloud Shell e rodar:
 > ```bash
 > cd ~/CertificationGame && git pull origin main && npx firebase-tools deploy --only hosting,firestore:rules
 > ```
@@ -54,16 +54,16 @@ cd CertificationGame
 # 2. Faça login no Firebase CLI (abre o navegador uma única vez)
 npx firebase-tools login
 
-# 3. Publique o portal, o vídeo introdutório e as regras de segurança
+# 3. Publique o portal, a abertura animada e as regras de segurança
 npx firebase-tools deploy --only hosting,firestore:rules
 ```
 
 ---
 
 ## Como seus colegas entram e jogam
-1. Envie o link **`https://jogodacertificacao.web.app`** (ou o link direto de uma sala Multiplayer: `https://jogodacertificacao.web.app/?room=GAIL-XXXX`).
-2. Na tela inicial do **Certification Game**, cada pessoa pode assistir ao **vídeo introdutório (52s)**, clicar em **Entrar com Google** ou **Criar Conta com E-mail e Senha** e escolher seu **Avatar de Mestre** (*Arquiteta Quântica*, *Mago de Prompts*, *Guardiã da Ética*, *Engenheiro de Agentes* ou *Estrategista Imperial*).
-3. Depois do login, acessa o **Salão dos Reinos**, escolhe a trilha (hoje **GAIL Empires** jogável + 11 trilhas Google Cloud & Anthropic no catálogo) e joga a **sua própria campanha individual** salva na nuvem, além de competir no **Ranking** e nas **Salas Multiplayer ao Vivo**!
+1. Envie o link **`https://jogodacertificacao.web.app`** (ou o link direto de uma sala Multijogador: `https://jogodacertificacao.web.app/?room=GAIL-XXXX`).
+2. Na tela inicial do **Jogo da Certificação**, cada pessoa assiste à **abertura animada (24s)**, entra com **Conta Google** ou **E-mail e Senha** e escolhe seu **Avatar de Mestre** (*Arquiteta Quântica*, *Mago de Prompts*, *Guardiã da Ética*, *Engenheiro de Agentes* ou *Estrategista Imperial*).
+3. Depois de entrar, acessa o **Salão dos Reinos**, escolhe a trilha (hoje **Império GAIL** jogável + 11 trilhas Google Cloud & Anthropic no catálogo) e joga a **sua própria campanha individual** salva na nuvem, além de competir na **Classificação** e nas **Salas Multijogador ao Vivo**!
 
 ---
 

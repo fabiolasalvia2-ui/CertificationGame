@@ -100,7 +100,7 @@ def build(
         timeline_data = {"totalDurationSec": 52, "videoPath": "/video/intro.mp4", "scenes": []}
     timeline_json = json.dumps(timeline_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-    art_files = sorted(ART_DIR.glob("*.webp"))
+    art_files = sorted(p for p in ART_DIR.glob("*.webp") if not p.stem.startswith("intro_scene"))
     if len(art_files) < 25:
         raise RuntimeError(f"Expected >= 25 WebP art files in {ART_DIR}, found {len(art_files)}")
     art_map: dict[str, str] = {}
@@ -119,7 +119,7 @@ def build(
     master_raw_bytes = 0
 
     schedar_files = sorted(SCHEDAR_DIR.glob("*.mp3"))
-    orion_files = sorted(ORION_DIR.glob("*.mp3"))
+    orion_files = sorted(p for p in ORION_DIR.glob("*.mp3") if p.stem != "intro_trailer")
     if len(schedar_files) != 14:
         raise RuntimeError(f"Expected 14 schedar MP3 files in {SCHEDAR_DIR}, found {len(schedar_files)}")
     if len(orion_files) < 12:
@@ -159,7 +159,7 @@ def build(
     print(
         f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
         f"({q_count} questions) + Multi-Cert Catalog ({cert_count} tracks) + "
-        f"Firebase ({fb_label}) + Intro Trailer ({len(timeline_data.get('scenes', []))} scenes) + "
+        f"Firebase ({fb_label}) + Intro Motion Graphics ({len(timeline_data.get('acts', []))} acts) + "
         f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "

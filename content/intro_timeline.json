@@ -1,58 +1,64 @@
 {
-  "version": "1.0",
-  "totalDurationSec": 52.4,
+  "version": "2.0-motion-graphics",
+  "title": "JOGO DA CERTIFICAÇÃO",
+  "subtitle": "DE PROFISSIONAL A MESTRE CERTIFICADO",
+  "totalDurationSec": 24.0,
   "videoPath": "/video/intro.mp4",
-  "voiceAudioKey": "intro_trailer",
-  "scenes": [
+  "audioMode": "music_only",
+  "acts": [
     {
-      "id": "s1",
-      "artKey": "intro_scene1",
-      "tag": "O DESAFIO DO ESTUDO",
-      "subtitle": "Se preparar para uma certificação em IA não precisa ser uma maratona solitária de PDFs intermináveis.",
+      "id": "a1",
+      "tag": "NOVA FORMA DE ESTUDAR",
+      "headline": "ESTUDE JOGANDO.",
+      "subheadline": "DOMINE A PROVA.",
+      "caption": "Transforme horas de teoria em estratégia, ação e memória de longo prazo.",
       "startSec": 0.0,
-      "endSec": 9.6,
-      "motion": "zoom_in",
-      "flashEntry": false
+      "endSec": 4.5,
+      "slotType": "motion_graphics"
     },
     {
-      "id": "s2",
-      "artKey": "intro_scene2",
-      "tag": "A TRANSFORMAÇÃO EM MESTRES",
-      "subtitle": "Bem-vindo ao Certification Game — onde cada conceito dominado forja sua armadura e transforma profissionais em Mestres Certificados.",
-      "startSec": 9.6,
-      "endSec": 21.27,
-      "motion": "zoom_out",
-      "flashEntry": true
+      "id": "a2",
+      "tag": "PORTAL DA TRANSFORMAÇÃO",
+      "headline": "DE PROFISSIONAL A MESTRE",
+      "subheadline": "5 CLASSES · EVOLUÇÃO REAL",
+      "caption": "Escolha sua Classe de Mestre e forje sua jornada rumo à certificação.",
+      "startSec": 4.5,
+      "endSec": 10.0,
+      "slotType": "veo_or_motion",
+      "veoSlotFile": "media_inputs/veo_transform.mp4"
     },
     {
-      "id": "s3",
-      "artKey": "intro_scene3",
+      "id": "a3",
       "tag": "BATALHA PELO CONHECIMENTO",
-      "subtitle": "Ouça o Conselho dos Mestres, derrote chefes baseados em cenários reais de prova e veja sua cidadela evoluir a cada vitória.",
-      "startSec": 21.27,
-      "endSec": 32.22,
-      "motion": "pan_lr",
-      "flashEntry": false
+      "headline": "CHEFES REAIS DE PROVA",
+      "subheadline": "EVOLUA SUA CIDADELA EM 4 ERAS",
+      "caption": "Cenários reais de exame, revisão inteligente e simulados com pesos oficiais.",
+      "startSec": 10.0,
+      "endSec": 15.5,
+      "slotType": "veo_or_motion",
+      "veoSlotFile": "media_inputs/veo_battle.mp4"
     },
     {
-      "id": "s4",
-      "artKey": "intro_scene4",
-      "tag": "EQUIPE & MÚLTIPLOS REINOS",
-      "subtitle": "Treine com repetição inteligente, desafie colegas ao vivo e conquiste múltiplos reinos — de Google Cloud a Anthropic Claude.",
-      "startSec": 32.22,
-      "endSec": 43.29,
-      "motion": "zoom_in",
-      "flashEntry": false
+      "id": "a4",
+      "tag": "REINOS & DESAFIO EM EQUIPE",
+      "headline": "GOOGLE CLOUD & ANTHROPIC",
+      "subheadline": "12 TRILHAS · MULTIJOGADOR AO VIVO",
+      "caption": "Sua campanha salva 100% na nuvem com classificação e salas ao vivo com sua equipe.",
+      "startSec": 15.5,
+      "endSec": 20.0,
+      "slotType": "presenter_or_motion",
+      "veoSlotFile": "media_inputs/veo_realms.mp4",
+      "presenterSlotFile": "media_inputs/apresentador.mp4"
     },
     {
-      "id": "s5",
-      "artKey": "intro_scene5",
+      "id": "a5",
       "tag": "PORTAL DAS CERTIFICAÇÕES",
-      "subtitle": "Escolha sua trilha. Erga seu império. Conquiste sua certificação.",
-      "startSec": 43.29,
-      "endSec": 52.4,
-      "motion": "zoom_out_finale",
-      "flashEntry": true
+      "headline": "JOGO DA CERTIFICAÇÃO",
+      "subheadline": "ESCOLHA SUA TRILHA · CONQUISTE SUA CERTIFICAÇÃO",
+      "caption": "Entre com Google ou E-mail e comece sua campanha agora.",
+      "startSec": 20.0,
+      "endSec": 24.0,
+      "slotType": "finale"
     }
   ]
 }
