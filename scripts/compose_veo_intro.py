@@ -336,23 +336,17 @@ def main() -> None:
             # Crossfade seamlessly into radiant End-Card at 39.4s
             "[1:v]scale=1280:720,fps=24,setsar=1[vend];"
             "[vmain][vend]xfade=transition=fade:duration=0.6:offset=39.4,format=yuv420p[vout];"
-            # Prepare 3 ElevenLabs narration tracks with warm cinema vocal EQ + delays
-            "[7:a]aresample=48000,aformat=channel_layouts=stereo,atempo=1.06,"
-            "highpass=f=75,equalizer=f=150:t=q:w=1.2:g=2.2,equalizer=f=3000:t=q:w=1.4:g=1.8,"
-            "volume=1.35,adelay=400|400[n1];"
-            "[8:a]aresample=48000,aformat=channel_layouts=stereo,atempo=1.02,"
-            "highpass=f=75,equalizer=f=150:t=q:w=1.2:g=2.2,equalizer=f=3000:t=q:w=1.4:g=1.8,"
-            "volume=1.35,adelay=11400|11400[n2];"
-            "[9:a]aresample=48000,aformat=channel_layouts=stereo,"
-            "highpass=f=75,equalizer=f=150:t=q:w=1.2:g=2.2,equalizer=f=3000:t=q:w=1.4:g=1.8,"
-            "volume=1.35,adelay=21200|21200[n3];"
-            "[n1][n2][n3]amix=inputs=3:duration=longest:normalize=0,apad=whole_dur=43.2,asplit=2[nsc_raw][nmix];"
-            "[nsc_raw]atrim=0:29.5,asetpts=PTS-STARTPTS[nsc];"
-            # Split Veo audio: 0-29.5s ducked softly during narration, 29.5-40.0s 100% pure untouched Presenter speech!
-            "[0:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:29.5,asetpts=PTS-STARTPTS,volume=0.82[va_early];"
-            "[va_early][nsc]sidechaincompress=threshold=0.03:ratio=5.5:attack=35:release=380[va_early_duck];"
-            "[0:a]aresample=48000,aformat=channel_layouts=stereo,atrim=29.5:40.0,asetpts=PTS-STARTPTS,volume=1.08,afade=t=out:st=9.8:d=0.7[va_pres];"
-            "[va_early_duck][va_pres]concat=n=2:v=0:a=1,apad=whole_dur=43.2[va_full];"
+            # Mastered Hollywood Action-Trailer Narration (already mastered in media_inputs/narration/seg*.mp3)
+            # Placed cleanly over Scenes 1, 2, 3 (0.35s-10.41s, 11.30s-18.00s, 20.80s-25.60s) -> digital silence after 25.7s!
+            "[7:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,adelay=350|350[n1];"
+            "[8:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,adelay=11300|11300[n2];"
+            "[9:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,adelay=20800|20800[n3];"
+            "[n1][n2][n3]amix=inputs=3:duration=longest:normalize=0,apad=whole_dur=43.2[nmix];"
+            # ZERO-LATENCY UNBROKEN ORIGINAL VEO AUDIO (never split/concat/sidechained -> 0.000ms lip-sync lock on Presenter 30s-40s!)
+            # Ducks smoothly during narration windows (0.3-10.5s, 11.2-18.1s, 20.7-25.7s), 100% pure original at 27.5s-39.4s!
+            "[0:a]aresample=48000,aformat=channel_layouts=stereo,"
+            "volume='if(lt(t,27.5), if(between(t,0.25,10.50)+between(t,11.20,18.15)+between(t,20.70,25.75), 0.30, 0.78), 1.08)':eval=frame,"
+            "afade=t=out:st=39.3:d=0.7,apad=whole_dur=43.2[va_full];"
             # Subtle orchestral end-card resolve tail (39.3s -> 43.2s)
             "[10:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:4.0,asetpts=PTS-STARTPTS,"
             "volume=0.38,afade=t=in:st=0:d=0.6,afade=t=out:st=2.6:d=1.3,adelay=39200|39200,apad=whole_dur=43.2[tail];"

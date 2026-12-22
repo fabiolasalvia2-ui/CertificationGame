@@ -335,7 +335,73 @@
         Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
-      <!-- JOGO DA CERTIFICAÇÃO · PORTAL PRINCIPAL (ETAPA 1: ABERTURA ANIMADA + LOGIN | ETAPA 2: SALÃO DOS REINOS) -->
+      <!-- TELA CHEIA · ABERTURA CINEMATOGRÁFICA DO JOGO DA CERTIFICAÇÃO (COM BOTÃO PULAR NO CANTO) -->
+      <div id="intro-cinema-overlay" class="fixed inset-0 z-40 flex flex-col bg-[#05080f] select-none">
+        <!-- Top-Left Discreet Brand Pill -->
+        <div class="pointer-events-none fixed top-3.5 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0f18]/80 border border-[#b98a35]/70 backdrop-blur-sm shadow-xl">
+          <span class="text-sm">🏆</span>
+          <span class="text-xs font-black tracking-wider gold-text">JOGO DA CERTIFICAÇÃO</span>
+        </div>
+
+        <!-- Top-Right Corner Always-Visible Skip Button -->
+        <button id="btn-intro-skip" type="button" class="fixed top-3.5 right-4 z-50 rts-btn-gold px-4 py-2 rounded-full text-xs sm:text-sm font-black tracking-wide shadow-2xl flex items-center gap-1.5 hover:scale-105 transition-transform cursor-pointer">
+          <span>Pular Introdução</span>
+          <span>⏭️</span>
+        </button>
+
+        <!-- Full-Viewport Widescreen Stage -->
+        <div id="intro-player-stage" class="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#05080f]">
+          <!-- Primary HTML5 3D Video (/video/intro.mp4 — 43s Veo 3D + Narração Ação + Apresentador + Encerramento) -->
+          <video id="intro-video" class="hidden w-full h-full object-contain bg-black" playsinline preload="metadata"></video>
+
+          <!-- Live 60fps Motion Graphics Canvas (ambient animated portal behind cover + offline standalone fallback) -->
+          <canvas id="intro-mg-canvas" width="1280" height="720" class="w-full h-full object-contain block"></canvas>
+
+          <!-- Centered Click-to-Play Cinema Cover -->
+          <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05080f]/86 via-[#05080f]/35 to-[#05080f]/70 p-6 text-center transition-opacity">
+            <div class="mb-3 px-3.5 py-1 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/92 text-[11px] sm:text-xs font-extrabold tracking-widest gold-text shadow-xl">
+              🎬 ABERTURA OFICIAL · 43s · ANIMAÇÃO 3D &amp; NARRAÇÃO ÉPICA
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-wider gold-text drop-shadow-2xl leading-tight">JOGO DA CERTIFICAÇÃO</h1>
+            <p class="mt-1.5 text-xs sm:text-base font-bold text-[#fde68a] tracking-wide drop-shadow">
+              DE PROFISSIONAL A MESTRE CERTIFICADO
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-8 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
+                <span>▶</span>
+                <span>ASSISTIR ABERTURA</span>
+              </button>
+            </div>
+            <p class="mt-4 text-xs sm:text-sm text-[#d6c29f] max-w-lg drop-shadow">
+              Estude jogando, enfrente chefes reais de prova, evolua sua cidadela e conquiste suas trilhas de certificações.
+            </p>
+            <button id="btn-intro-skip-inline" type="button" class="mt-4 text-xs font-bold text-[#93c5fd] hover:text-[#fde68a] hover:underline cursor-pointer">
+              Entrar direto para o Portal e Trilhas →
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Cinema Controls Bar -->
+        <div class="shrink-0 bg-[#090d14]/95 border-t border-[#5a4321]/85 px-4 py-2.5 space-y-2 backdrop-blur-sm">
+          <div class="h-1.5 w-full rounded-full bg-[#0c0907] border border-[#5a4321] overflow-hidden cursor-pointer" id="intro-progress-track">
+            <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-[#38bdf8] via-[#fbbf24] to-[#f59e0b] transition-all duration-150" style="width:0%"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-intro-play" type="button" class="rts-btn px-3 py-1 rounded font-bold text-[#fde68a]">▶ Assistir</button>
+              <button id="btn-intro-mute" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">🔊 Som: Ligado</button>
+              <button id="btn-intro-replay" type="button" class="rts-btn px-2.5 py-1 rounded font-bold">🔁 Recomeçar</button>
+              <button id="btn-intro-fs" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#93c5fd]" title="Expandir para tela inteira do monitor">⛶ Tela Cheia</button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:43</span>
+              <span class="hidden sm:inline text-[11px] text-[#94a3b8]">Esc para pular</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOGO DA CERTIFICAÇÃO · PORTAL PRINCIPAL (ETAPA 1: INÍCIO + LOGIN | ETAPA 2: SALÃO DOS REINOS) -->
       <div id="title-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-2.5 sm:p-4 bg-cover bg-center">
         <div class="absolute inset-0 bg-gradient-to-b from-[#080c12]/80 via-[#120d08]/84 to-[#080c12]/92 backdrop-blur-[3px]"></div>
         <div class="relative rts-panel era-glow max-w-6xl w-full max-h-[94vh] flex flex-col rounded-xl border-2 border-[#d9ae56] overflow-hidden shadow-2xl">
@@ -348,11 +414,12 @@
                   <h1 class="text-sm sm:text-base font-black tracking-wider gold-text leading-none">JOGO DA CERTIFICAÇÃO</h1>
                   <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#b99042]/70 bg-[#2a1d0f]/90 text-[10px] font-bold text-[#fde68a]">DE PROFISSIONAL A MESTRE CERTIFICADO</span>
                 </div>
-                <div class="text-[11px] text-[#c5b394] truncate">Jogo de Conhecimento · Google Cloud &amp; Anthropic Claude · 100% na Nuvem</div>
+                <div class="text-[11px] text-[#c5b394] truncate">Jogo de Conhecimento · Trilhas de Certificações · 100% na Nuvem</div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">✨ Abertura &amp; Início</button>
+              <button id="btn-portal-rewatch-intro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]" title="Assistir novamente à abertura 3D em tela cheia">🎬 Rever Abertura</button>
+              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏠 Início</button>
               <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Escolher Trilha (12)</button>
               <button id="btn-title-rank" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Classificação</button>
               <button id="btn-portal-top-mp" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multijogador</button>
@@ -363,50 +430,47 @@
           <!-- PORTAL SCROLLABLE STAGE BODY -->
           <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3 sm:p-4">
             <!-- =========================================================== -->
-            <!-- ETAPA 1: ABERTURA ANIMADA + LOGIN / PERFIL DE MESTRE        -->
+            <!-- ETAPA 1: PORTAL DE BOAS-VINDAS + LOGIN / PERFIL DE MESTRE   -->
             <!-- =========================================================== -->
             <div id="portal-stage-welcome" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-              <!-- LEFT (7 cols): ABERTURA ANIMADA (MP4 MOTION GRAPHICS / VEO 3 / APRESENTADOR + CANVAS AO VIVO 60FPS) -->
-              <div class="lg:col-span-7 flex flex-col gap-2">
-                <div id="intro-player-stage" class="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-[#b98a35] bg-[#070b14] shadow-2xl group">
-                  <!-- Primary HTML5 Video (reproduz /video/intro.mp4 — Motion Graphics + pronto para Veo 3 e Apresentador!) -->
-                  <video id="intro-video" class="hidden w-full h-full object-cover" playsinline preload="metadata"></video>
-
-                  <!-- Live 60fps Motion Graphics Canvas (SEMPRE vivo no fundo inicial e usado no preview offline — ZERO imagens paradas!) -->
-                  <canvas id="intro-mg-canvas" width="1280" height="720" class="w-full h-full block"></canvas>
-
-                  <!-- Click-to-Play Overlay (exibido antes de assistir ou ao terminar) -->
-                  <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#070b14]/82 via-[#070b14]/25 to-[#070b14]/55 p-4 text-center transition-opacity">
-                    <div class="mb-2 px-3 py-0.5 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/90 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text">
-                      🎬 ABERTURA OFICIAL · 43s · ANIMAÇÃO 3D &amp; NARRAÇÃO
-                    </div>
-                    <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-6 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
-                      <span>▶</span>
-                      <span>ASSISTIR ABERTURA</span>
-                    </button>
-                    <p class="mt-2.5 text-[11px] sm:text-xs text-[#e5d5b7] max-w-md drop-shadow">
-                      Conheça o <strong>Jogo da Certificação</strong> em 3D — estude jogando, domine a prova e conquiste suas trilhas de certificações.
+              <!-- LEFT (7 cols): HERO SHOWCASE + PILARES + REVER ABERTURA EM TELA CHEIA -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-3 rts-scroll-box rounded-lg p-4 border border-[#b98a35]/80 bg-gradient-to-br from-[#17120c]/95 via-[#101624]/92 to-[#17100a]/95">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#2a1d0f] border border-[#f5c762]/80 text-[10px] font-extrabold tracking-widest gold-text">✦ PORTAL DAS CERTIFICAÇÕES ✦</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd]">12 Trilhas · Expansível</span>
+                  </div>
+                  <div>
+                    <h2 class="text-xl sm:text-2xl font-black gold-text leading-tight">Estude Jogando. Evolua sua Cidadela. Conquiste sua Certificação.</h2>
+                    <p class="text-xs sm:text-sm text-[#d6c29f] mt-1.5 leading-relaxed">
+                      Cada conceito dominado fortalece sua armadura e transforma profissionais em <strong>Mestres Certificados</strong> — enfrentando chefes reais de prova com sua campanha salva 100% na nuvem.
                     </p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                    <div class="rounded-md bg-[#120e09]/90 border border-[#5a4321] p-2.5 space-y-1">
+                      <div class="font-extrabold text-[#fde68a]">⚔️ Chefes de Prova</div>
+                      <p class="text-[11px] text-[#bfa984] leading-snug">Batalhas baseadas nos pesos oficiais, aulas sem spoiler e revisão inteligente.</p>
+                    </div>
+                    <div class="rounded-md bg-[#120e09]/90 border border-[#5a4321] p-2.5 space-y-1">
+                      <div class="font-extrabold text-[#93c5fd]">☁️ Campanha na Nuvem</div>
+                      <p class="text-[11px] text-[#bfa984] leading-snug">Cada jogador tem seu próprio progresso individual salvo em qualquer dispositivo.</p>
+                    </div>
+                    <div class="rounded-md bg-[#120e09]/90 border border-[#5a4321] p-2.5 space-y-1">
+                      <div class="font-extrabold text-[#c4b5fd]">🏆 Equipe ao Vivo</div>
+                      <p class="text-[11px] text-[#bfa984] leading-snug">Classificação compartilhada e salas multijogador em tempo real com colegas.</p>
+                    </div>
                   </div>
                 </div>
 
-                <!-- Video Controls & Progress Strip -->
-                <div class="rts-scroll-box rounded-md px-2.5 py-2 border border-[#5a4321] space-y-1.5">
-                  <div class="h-1.5 w-full rounded-full bg-[#0c0907] border border-[#5a4321] overflow-hidden cursor-pointer" id="intro-progress-track">
-                    <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-[#38bdf8] via-[#fbbf24] to-[#f59e0b] transition-all duration-150" style="width:0%"></div>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-                    <div class="flex items-center gap-1.5">
-                      <button id="btn-intro-play" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#fde68a]">▶ Assistir</button>
-                      <button id="btn-intro-mute" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#86efac]">🔊 Som: Ligado</button>
-                      <button id="btn-intro-replay" type="button" class="rts-btn px-2 py-1 rounded font-bold">🔁 Recomeçar</button>
-                      <button id="btn-intro-fs" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#93c5fd]" title="Apresentar a abertura em tela cheia para a equipe">⛶ Tela Cheia</button>
-                    </div>
-                    <div class="flex items-center gap-2">
-                      <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:43</span>
-                      <button id="btn-intro-skip" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">Ir para Trilhas →</button>
-                    </div>
-                  </div>
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#4c3a1d]">
+                  <button id="btn-portal-watch-hero" type="button" class="rts-btn-gold px-4 py-2 rounded-md text-xs sm:text-sm font-extrabold tracking-wide shadow-lg flex items-center gap-2 cursor-pointer">
+                    <span>🎬</span>
+                    <span>Assistir Abertura em Tela Cheia (43s)</span>
+                  </button>
+                  <button id="btn-portal-browse-trails" type="button" class="rts-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold text-[#86efac] cursor-pointer">
+                    🗺️ Ver Trilhas de Certificações →
+                  </button>
                 </div>
               </div>
 
@@ -6982,7 +7046,7 @@ service cloud.firestore {
     function introStartAmbientLoop() {
       if (intro.ambientRafId) return;
       const tick = now => {
-        if (portal.stage !== 'welcome' || state.started || intro.playing) {
+        if (!intro.cinemaOpen || state.started || intro.playing) {
           intro.ambientRafId = null;
           return;
         }
@@ -6994,6 +7058,28 @@ service cloud.firestore {
         intro.ambientRafId = requestAnimationFrame(tick);
       };
       intro.ambientRafId = requestAnimationFrame(tick);
+    }
+
+    function introExitCinema(targetStage = 'welcome') {
+      intro.cinemaOpen = false;
+      introStop();
+      if (intro.ambientRafId) { cancelAnimationFrame(intro.ambientRafId); intro.ambientRafId = null; }
+      const overlay = document.getElementById('intro-cinema-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+      portalShowStage(targetStage);
+    }
+
+    function introOpenCinema(autoPlay = true) {
+      intro.cinemaOpen = true;
+      const overlay = document.getElementById('intro-cinema-overlay');
+      if (overlay) overlay.classList.remove('hidden');
+      if (autoPlay) {
+        introPlay(true);
+      } else {
+        introSyncControlsUi();
+        introStartAmbientLoop();
+      }
     }
 
     function introSyncControlsUi() {
@@ -7024,7 +7110,7 @@ service cloud.firestore {
       const showVideoEl = intro.mode === 'mp4' && !showCover;
       if (v) v.classList.toggle('hidden', !showVideoEl);
       if (canvas) canvas.classList.toggle('hidden', showVideoEl);
-      if (showCover) introStartAmbientLoop();
+      if (showCover && intro.cinemaOpen) introStartAmbientLoop();
     }
 
     function introActivateFallback() {
@@ -7054,6 +7140,7 @@ service cloud.firestore {
         const bigBtn = document.getElementById('btn-intro-big-play');
         if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
         introSyncControlsUi();
+        setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
         return;
       }
       intro.rafId = requestAnimationFrame(introTickCanvas);
@@ -7091,7 +7178,7 @@ service cloud.firestore {
         return;
       }
 
-      // Live 60fps Motion Graphics Canvas playback (zero static photos, epic soundtrack!)
+      // Live 60fps Motion Graphics Canvas playback (offline fallback, zero static photos!)
       introStopFallbackAudio();
       introPreloadMgSprites();
       intro.playing = true;
@@ -7146,7 +7233,7 @@ service cloud.firestore {
     }
 
     function introEnterPresentation() {
-      const stage = document.getElementById('intro-player-stage');
+      const stage = document.getElementById('intro-cinema-overlay') || document.getElementById('intro-player-stage');
       if (!stage) return;
       if (!intro.playing) introPlay(false);
       try {
@@ -7157,6 +7244,7 @@ service cloud.firestore {
     }
 
     function introInit() {
+      intro.cinemaOpen = true;
       introPreloadMgSprites();
       const v = document.getElementById('intro-video');
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
@@ -7179,6 +7267,7 @@ service cloud.firestore {
           const bigBtn = document.getElementById('btn-intro-big-play');
           if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
           introSyncControlsUi();
+          setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
         });
         v.addEventListener('loadedmetadata', () => introSyncControlsUi());
       } else {
@@ -7191,13 +7280,11 @@ service cloud.firestore {
     function portalShowStage(stage) {
       portal.stage = stage === 'trails' ? 'trails' : 'welcome';
       const isTrails = portal.stage === 'trails';
-      if (isTrails) introStop();
       document.getElementById('portal-stage-welcome')?.classList.toggle('hidden', isTrails);
       document.getElementById('portal-stage-trails')?.classList.toggle('hidden', !isTrails);
       document.getElementById('btn-portal-nav-welcome')?.classList.toggle('rts-btn-active', !isTrails);
       document.getElementById('btn-portal-nav-trails')?.classList.toggle('rts-btn-active', isTrails);
       if (isTrails) renderTrailsHall();
-      else introStartAmbientLoop();
     }
 
     function renderPortalMasterClasses() {
@@ -7383,10 +7470,17 @@ service cloud.firestore {
       introInit();
       portalShowStage('welcome');
       renderTrailsHall();
+      try {
+        const roomParam = new URLSearchParams(window.location.search).get('room');
+        if (roomParam) introExitCinema('welcome');
+      } catch {}
     }
 
-    // Wire Portal & Intro Video Controls
+    // Wire Portal & Full-Screen Cinema Intro Controls
     document.getElementById('btn-back-portal')?.addEventListener('click', portalReturnFromGame);
+    document.getElementById('btn-portal-rewatch-intro')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true); });
+    document.getElementById('btn-portal-watch-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true); });
+    document.getElementById('btn-portal-browse-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
     document.getElementById('btn-portal-nav-welcome')?.addEventListener('click', () => { sfxClick(); portalShowStage('welcome'); });
     document.getElementById('btn-portal-nav-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
     document.getElementById('btn-portal-top-mp')?.addEventListener('click', () => { introStop(); openMpModal(); });
@@ -7417,8 +7511,11 @@ service cloud.firestore {
     document.getElementById('btn-intro-fs')?.addEventListener('click', introEnterPresentation);
     document.getElementById('btn-intro-skip')?.addEventListener('click', () => {
       sfxClick();
-      introStop();
-      portalShowStage('trails');
+      introExitCinema('welcome');
+    });
+    document.getElementById('btn-intro-skip-inline')?.addEventListener('click', () => {
+      sfxClick();
+      introExitCinema('welcome');
     });
     document.getElementById('intro-progress-track')?.addEventListener('click', e => {
       const rect = e.currentTarget.getBoundingClientRect();
@@ -7439,6 +7536,11 @@ service cloud.firestore {
 
     window.addEventListener('keydown', e => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (intro.cinemaOpen && e.key === 'Escape') {
+        e.preventDefault();
+        introExitCinema('welcome');
+        return;
+      }
       if (!document.getElementById('auth-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') closeAuthModal();
         return;
