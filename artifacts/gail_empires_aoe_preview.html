@@ -430,87 +430,51 @@
         Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
-      <!-- TELA CHEIA · ABERTURA CINEMATOGRÁFICA DO JOGO DA CERTIFICAÇÃO (COM LOGO OFICIAL, 2 ABERTURAS & TRAILER) -->
-      <div id="intro-cinema-overlay" class="fixed inset-0 z-40 flex flex-col bg-[#05080f] select-none">
-        <!-- Top-Left Discreet Brand Pill with Official Owl Crest -->
-        <div class="pointer-events-none fixed top-3.5 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0f18]/85 border border-[#b98a35]/80 backdrop-blur-sm shadow-xl">
-          <img id="intro-brand-crest" class="w-5 h-5 rounded-full object-cover border border-[#f5c762]/90 shadow" alt="Brasão Coruja da Sabedoria" />
-          <span class="text-xs font-black tracking-wider gold-text">JOGO DA CERTIFICAÇÃO</span>
-        </div>
+      <!-- TELA CHEIA LIMPA · ABERTURA CINEMATOGRÁFICA DO JOGO DA CERTIFICAÇÃO -->
+      <div id="intro-cinema-overlay" class="fixed inset-0 z-40 bg-[#05080f] select-none overflow-hidden">
+        <div id="intro-player-stage" class="relative w-full h-full flex items-center justify-center bg-[#05080f]">
+          <!-- Primary Fullscreen HTML5 Video (Long 30s, Short 6.5s, or Official Trailer 43s) -->
+          <video id="intro-video" class="w-full h-full object-contain bg-black" playsinline preload="auto"></video>
 
-        <!-- Top-Right Corner Always-Visible Skip Button -->
-        <button id="btn-intro-skip" type="button" class="fixed top-3.5 right-4 z-50 rts-btn-gold px-4 py-2 rounded-full text-xs sm:text-sm font-black tracking-wide shadow-2xl flex items-center gap-1.5 hover:scale-105 transition-transform cursor-pointer">
-          <span>Pular Introdução</span>
-          <span>⏭️</span>
-        </button>
+          <!-- Offline Fallback Motion Graphics Canvas (only if video cannot load) -->
+          <canvas id="intro-mg-canvas" width="1280" height="720" class="hidden w-full h-full object-contain block"></canvas>
 
-        <!-- Full-Viewport Widescreen Stage -->
-        <div id="intro-player-stage" class="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#05080f]">
-          <!-- Primary HTML5 Video (supports Long 24s, Short 6s, and Official Trailer 43s) -->
-          <video id="intro-video" class="hidden w-full h-full object-contain bg-black" playsinline preload="metadata"></video>
-
-          <!-- Live 60fps Motion Graphics Canvas (ambient animated forge portal behind cover + offline fallback) -->
-          <canvas id="intro-mg-canvas" width="1280" height="720" class="w-full h-full object-contain block"></canvas>
-
-          <!-- Centered Click-to-Play Cinema Cover with Official Owl Logo + 3-Reel Selector -->
-          <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05080f]/92 via-[#05080f]/45 to-[#05080f]/78 p-4 sm:p-6 text-center transition-opacity overflow-y-auto">
-            <img id="intro-cover-logo" class="w-64 sm:w-80 md:w-96 max-h-[34vh] object-contain rounded-xl border border-[#f5c762]/65 bg-[#05080f]/80 shadow-2xl mb-3" alt="Jogo da Certificação — Coruja da Sabedoria" />
-            <div id="intro-cover-badge" class="mb-2 px-3.5 py-1 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/92 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text shadow-xl">
-              🔥 ABERTURA OFICIAL · 30s · UMA PRODUÇÃO DE FABIO LASALVIA
-            </div>
-            <p id="intro-cover-desc" class="text-xs sm:text-sm text-[#e8d9bc] max-w-xl drop-shadow leading-relaxed">
-              Pré-introdução de estúdio, Logo Oficial da Coruja, Forja em ferro real, cenas do jogo e trilha orquestral vibrante.
-            </p>
-
-            <!-- 3-Reel Cinema Selector Pills -->
-            <div class="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
-              <button type="button" data-intro-reel="long" class="intro-reel-pill rts-btn rts-btn-active px-3 py-1.5 rounded-full text-xs font-extrabold text-[#fde68a] cursor-pointer">
-                🔥 Abertura Completa (30s)
-              </button>
-              <button type="button" data-intro-reel="short" class="intro-reel-pill rts-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#93c5fd] cursor-pointer">
-                ⚡ Abertura Curta (6,5s)
-              </button>
-              <button type="button" data-intro-reel="trailer" class="intro-reel-pill rts-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#c4b5fd] cursor-pointer">
-                📣 Trailer Oficial (43s)
-              </button>
-            </div>
-            <div id="intro-visit-note" class="hidden mt-1.5 text-[11px] font-semibold text-[#86efac]">
-              ⚡ Modo rápido ativado na sua volta — troque para Completa ou Trailer quando quiser!
-            </div>
-
-            <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-              <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-12 sm:h-14 px-7 sm:px-8 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
-                <span>▶</span>
-                <span>ASSISTIR ABERTURA (30s)</span>
-              </button>
-            </div>
-            <button id="btn-intro-skip-inline" type="button" class="mt-3 text-xs font-bold text-[#93c5fd] hover:text-[#fde68a] hover:underline cursor-pointer">
-              Entrar direto para o Portal e Trilhas →
+          <!-- Minimal Play Fallback (ONLY shown if browser blocks even muted autoplay) -->
+          <div id="intro-play-cover" class="hidden absolute inset-0 flex items-center justify-center bg-[#05080f]/65">
+            <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-8 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
+              <span>▶</span>
+              <span>INICIAR</span>
             </button>
           </div>
-        </div>
 
-        <!-- Bottom Cinema Controls Bar -->
-        <div class="shrink-0 bg-[#090d14]/95 border-t border-[#5a4321]/85 px-4 py-2.5 space-y-2 backdrop-blur-sm">
-          <div class="h-1.5 w-full rounded-full bg-[#0c0907] border border-[#5a4321] overflow-hidden cursor-pointer" id="intro-progress-track">
-            <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-[#38bdf8] via-[#fbbf24] to-[#f59e0b] transition-all duration-150" style="width:0%"></div>
+          <!-- Discreet Bottom-Left Sound Pill (ONLY shown when browser auto-muted autoplay) -->
+          <button id="btn-intro-unmute" type="button" class="hidden fixed bottom-5 left-5 z-50 px-4 py-2 rounded-full bg-[#0a0f18]/85 hover:bg-[#1a1409] border border-[#f5c762]/85 text-xs sm:text-sm font-extrabold text-[#fde68a] shadow-2xl backdrop-blur-sm flex items-center gap-1.5 transition hover:scale-105 cursor-pointer">
+            <span>🔊</span>
+            <span>Ativar Som</span>
+          </button>
+
+          <!-- Clean Bottom-Right Action Controls -->
+          <div class="fixed bottom-5 right-5 z-50 flex flex-wrap items-center justify-end gap-2">
+            <!-- Shown ONLY during Short Intro (logged-in returning player) -->
+            <button id="btn-intro-watch-full" type="button" class="hidden px-4 py-2 rounded-full bg-[#0a0f18]/85 hover:bg-[#1f160a] border border-[#b98a35]/85 text-xs sm:text-sm font-extrabold text-[#fde68a] shadow-2xl backdrop-blur-sm flex items-center gap-1.5 transition hover:scale-105 cursor-pointer">
+              <span>🔥</span>
+              <span>Introdução Completa</span>
+            </button>
+            <!-- Shown ONLY when Official Trailer (43s) is opened from the Portal -->
+            <button id="btn-intro-download" type="button" class="hidden px-4 py-2 rounded-full bg-[#0a0f18]/85 hover:bg-[#0d2219] border border-[#34d399]/80 text-xs sm:text-sm font-extrabold text-[#86efac] shadow-2xl backdrop-blur-sm flex items-center gap-1.5 transition hover:scale-105 cursor-pointer">
+              <span>⬇️</span>
+              <span>Baixar Trailer</span>
+            </button>
+            <!-- Always-visible Clean Skip Button in Bottom-Right Corner -->
+            <button id="btn-intro-skip" type="button" class="rts-btn-gold px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-black tracking-wide shadow-2xl flex items-center gap-1.5 hover:scale-105 transition-transform cursor-pointer">
+              <span id="btn-intro-skip-label">Pular Introdução</span>
+              <span>⏭️</span>
+            </button>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btn-intro-play" type="button" class="rts-btn px-3 py-1 rounded font-bold text-[#fde68a]">▶ Assistir</button>
-              <button id="btn-intro-mute" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">🔊 Som: Ligado</button>
-              <button id="btn-intro-replay" type="button" class="rts-btn px-2.5 py-1 rounded font-bold">🔁 Recomeçar</button>
-              <button id="btn-intro-fs" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#93c5fd]" title="Expandir para tela inteira do monitor">⛶ Tela Cheia</button>
-              <span class="hidden md:inline-block h-4 w-px bg-[#5a4321] mx-0.5"></span>
-              <button type="button" data-intro-reel="long" class="intro-reel-bar rts-btn rts-btn-active px-2 py-1 rounded text-[11px] font-bold text-[#fde68a] cursor-pointer" title="Abertura Completa da Forja (30s)">🔥 30s</button>
-              <button type="button" data-intro-reel="short" class="intro-reel-bar rts-btn px-2 py-1 rounded text-[11px] font-bold text-[#93c5fd] cursor-pointer" title="Abertura Curta Diária (6,5s)">⚡ 6,5s</button>
-              <button type="button" data-intro-reel="trailer" class="intro-reel-bar rts-btn px-2 py-1 rounded text-[11px] font-bold text-[#c4b5fd] cursor-pointer" title="Trailer Oficial de Divulgação com Narração (43s)">📣 Trailer</button>
-              <button id="btn-intro-download" type="button" class="hidden rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#86efac] cursor-pointer" title="Baixar o Trailer Oficial (.mp4) para divulgação">⬇️ Baixar Trailer</button>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:30</span>
-              <span class="hidden sm:inline text-[11px] text-[#94a3b8]">Esc para pular</span>
-            </div>
+
+          <!-- Ultra-thin 3px Golden Progress Hairline at Very Bottom Edge -->
+          <div id="intro-progress-track" class="fixed bottom-0 left-0 right-0 z-50 h-1 bg-white/10 cursor-pointer">
+            <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-[#d9ae56] via-[#fde047] to-[#f59e0b] transition-all duration-150" style="width:0%"></div>
           </div>
         </div>
       </div>
@@ -7042,6 +7006,7 @@ service cloud.firestore {
         mpResetRuntime(true);
         resetCloudStoresInMemory();
         fb.user = null;
+        try { localStorage.removeItem('jdc_logged_in'); } catch {}
         fb.profile = null;
         fb.campaign = null;
         fb.demoMode = false;
@@ -7106,8 +7071,10 @@ service cloud.firestore {
         authMod.onAuthStateChanged(fb.auth, async user => {
           fb.user = user || null;
           if (user) {
+            try { localStorage.setItem('jdc_logged_in', '1'); } catch {}
             await fbLoadUserCloudData(user);
           } else {
+            try { localStorage.removeItem('jdc_logged_in'); } catch {}
             resetCloudStoresInMemory();
             fb.profile = null;
             fb.campaign = null;
@@ -8553,28 +8520,39 @@ service cloud.firestore {
       portalShowStage(targetStage);
     }
 
+    function introDetectLoggedIn() {
+      if (fb.user) return true;
+      try {
+        if (localStorage.getItem('jdc_logged_in') === '1') return true;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || '';
+          if (k.startsWith('firebase:authUser:')) {
+            const raw = localStorage.getItem(k);
+            if (raw && raw.includes('"uid"')) return true;
+          }
+        }
+      } catch {}
+      return false;
+    }
+
     function introSyncReelCoverUi() {
-      const reel = introGetReel(intro.reelId);
-      const badge = document.getElementById('intro-cover-badge');
-      const desc = document.getElementById('intro-cover-desc');
-      const bigBtn = document.getElementById('btn-intro-big-play');
-      const visitNote = document.getElementById('intro-visit-note');
+      const watchFullBtn = document.getElementById('btn-intro-watch-full');
       const dlBtn = document.getElementById('btn-intro-download');
-      if (badge) badge.textContent = reel.badge || '🔥 ABERTURA OFICIAL';
-      if (desc) desc.textContent = reel.subtitle || '';
-      if (bigBtn && !intro.playing) {
-        bigBtn.innerHTML = `<span>▶</span><span>${escHtml(reel.buttonLabel || 'ASSISTIR ABERTURA')}</span>`;
-      }
-      if (visitNote) {
-        visitNote.classList.toggle('hidden', !(intro.isReturnVisit && intro.reelId === 'short'));
+      const skipLabel = document.getElementById('btn-intro-skip-label');
+      const unmuteBtn = document.getElementById('btn-intro-unmute');
+
+      if (watchFullBtn) {
+        watchFullBtn.classList.toggle('hidden', intro.reelId !== 'short');
       }
       if (dlBtn) {
         dlBtn.classList.toggle('hidden', intro.reelId !== 'trailer');
       }
-      document.querySelectorAll('[data-intro-reel]').forEach(btn => {
-        const active = btn.getAttribute('data-intro-reel') === intro.reelId;
-        btn.classList.toggle('rts-btn-active', active);
-      });
+      if (skipLabel) {
+        skipLabel.textContent = intro.reelId === 'trailer' ? 'Fechar Trailer' : 'Pular Introdução';
+      }
+      if (unmuteBtn) {
+        unmuteBtn.classList.toggle('hidden', !(intro.cinemaOpen && intro.playing && intro.muted));
+      }
     }
 
     function introLoadEmbeddedBlob(v, reelId = intro.reelId) {
@@ -8601,10 +8579,13 @@ service cloud.firestore {
     function introSelectReel(reelId, opts = {}) {
       const targetId = (INTRO_TIMELINE?.reels && INTRO_TIMELINE.reels[reelId]) ? reelId : 'long';
       const autoPlay = Boolean(opts.autoPlay);
+      const userGesture = Boolean(opts.userGesture);
       introPause();
       intro.reelId = targetId;
       intro.curSec = 0;
       intro.fbOffsetSec = 0;
+      intro.autoplayBlocked = false;
+      if (userGesture) intro.muted = false;
       const v = document.getElementById('intro-video');
       const reel = introGetReel(targetId);
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
@@ -8622,11 +8603,10 @@ service cloud.firestore {
 
       introSyncReelCoverUi();
       introSyncControlsUi();
-      if (autoPlay) introPlay(true);
+      if (autoPlay) introPlay(true, { autoStart: !userGesture, userGesture });
     }
 
     function introDownloadTrailer() {
-      const v = document.getElementById('intro-video');
       const reel = introGetReel('trailer');
       let href = intro.blobUrls.trailer || '';
       if (!href && INTRO_VIDEOS_B64?.trailer && INTRO_VIDEOS_B64.trailer.length > 100) {
@@ -8656,51 +8636,28 @@ service cloud.firestore {
 
     function introOpenCinema(autoPlay = true, reelId = null) {
       intro.cinemaOpen = true;
+      intro.muted = false;
       const overlay = document.getElementById('intro-cinema-overlay');
       if (overlay) overlay.classList.remove('hidden');
-      if (reelId && reelId !== intro.reelId) {
-        introSelectReel(reelId, { autoPlay });
-        return;
-      }
-      introSyncReelCoverUi();
-      if (autoPlay) {
-        introPlay(true);
-      } else {
-        introSyncControlsUi();
-        introStartAmbientLoop();
-      }
+      const targetReel = reelId || intro.reelId || 'long';
+      introSelectReel(targetReel, { autoPlay, userGesture: true });
     }
 
     function introSyncControlsUi() {
-      const playBtn = document.getElementById('btn-intro-play');
-      const muteBtn = document.getElementById('btn-intro-mute');
       const bar = document.getElementById('intro-progress-bar');
-      const pill = document.getElementById('intro-scene-pill');
       const cover = document.getElementById('intro-play-cover');
       const v = document.getElementById('intro-video');
       const canvas = document.getElementById('intro-mg-canvas');
-      const reel = introGetReel(intro.reelId);
       const total = introTotalSec();
       const pct = Math.max(0, Math.min(100, (intro.curSec / Math.max(1, total)) * 100));
 
-      if (playBtn) playBtn.textContent = intro.playing ? '⏸️ Pausar' : (intro.curSec > 0.5 && intro.curSec < total - 0.5 ? '▶ Continuar' : '▶ Assistir');
-      if (muteBtn) {
-        muteBtn.textContent = intro.muted ? '🔇 Som: Mudo' : '🔊 Som: Ligado';
-        muteBtn.style.color = intro.muted ? '#fda4af' : '#86efac';
-      }
       if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-      const { idx } = introActAt(intro.curSec);
-      if (pill) {
-        const actCount = (reel?.acts || []).length || 1;
-        const scLabel = intro.playing || intro.curSec > 0.2 ? `Ato ${idx + 1}/${actCount}` : (reel?.shortLabel || 'Pronto');
-        pill.textContent = `${scLabel} · ${fmtMmSs(intro.curSec)} / ${fmtMmSs(total)}`;
-      }
-      const showCover = !intro.playing && (intro.curSec < 0.2 || intro.curSec >= total - 0.4);
+      const showCover = Boolean(intro.autoplayBlocked && !intro.playing);
       if (cover) cover.classList.toggle('hidden', !showCover);
-      const showVideoEl = intro.mode === 'mp4' && !showCover;
+      const showVideoEl = intro.mode === 'mp4';
       if (v) v.classList.toggle('hidden', !showVideoEl);
       if (canvas) canvas.classList.toggle('hidden', showVideoEl);
-      if (showCover && intro.cinemaOpen) introStartAmbientLoop();
+      introSyncReelCoverUi();
     }
 
     function introActivateFallback() {
@@ -8728,20 +8685,21 @@ service cloud.firestore {
         intro.playing = false;
         if (intro.reelId === 'long') introMarkLongSeen();
         introStopFallbackAudio();
-        const bigBtn = document.getElementById('btn-intro-big-play');
-        if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
         introSyncControlsUi();
-        setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
+        setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 350);
         return;
       }
       intro.rafId = requestAnimationFrame(introTickCanvas);
     }
 
-    function introPlay(fromStart = false) {
+    function introPlay(fromStart = false, opts = {}) {
       stopMasterVoice();
       if (typeof stopBgm === 'function') stopBgm(0.25);
       if (intro.ambientRafId) { cancelAnimationFrame(intro.ambientRafId); intro.ambientRafId = null; }
       if (intro.reelId === 'long') introMarkLongSeen();
+      if (opts.userGesture) intro.muted = false;
+      intro.autoplayBlocked = false;
+
       const total = introTotalSec();
       if (fromStart || intro.curSec >= total - 0.4) {
         intro.curSec = 0;
@@ -8753,18 +8711,36 @@ service cloud.firestore {
         if (!v) return;
         if (v.error) {
           introActivateFallback();
-          introPlay(fromStart);
+          introPlay(fromStart, opts);
           return;
         }
         v.muted = intro.muted;
-        if (fromStart || v.currentTime >= total - 0.4) v.currentTime = 0;
+        if (fromStart || (Number.isFinite(v.duration) && v.currentTime >= total - 0.4)) {
+          try { v.currentTime = 0; } catch {}
+        }
         intro.playing = true;
         introSyncControlsUi();
         const p = v.play();
         if (p && p.catch) {
           p.catch(() => {
-            introActivateFallback();
-            introPlay(fromStart);
+            // Browser policy blocked unmuted autoplay -> start muted seamlessly with discreet "Ativar Som" pill!
+            if (!intro.muted) {
+              intro.muted = true;
+              v.muted = true;
+              introSyncControlsUi();
+              const p2 = v.play();
+              if (p2 && p2.catch) {
+                p2.catch(() => {
+                  intro.playing = false;
+                  intro.autoplayBlocked = true;
+                  introSyncControlsUi();
+                });
+              }
+            } else {
+              intro.playing = false;
+              intro.autoplayBlocked = true;
+              introSyncControlsUi();
+            }
           });
         }
         return;
@@ -8813,7 +8789,7 @@ service cloud.firestore {
 
     function introTogglePlay() {
       if (intro.playing) introPause();
-      else introPlay(false);
+      else introPlay(false, { userGesture: true });
     }
 
     function introToggleMute() {
@@ -8827,7 +8803,7 @@ service cloud.firestore {
     function introEnterPresentation() {
       const stage = document.getElementById('intro-cinema-overlay') || document.getElementById('intro-player-stage');
       if (!stage) return;
-      if (!intro.playing) introPlay(false);
+      if (!intro.playing) introPlay(false, { userGesture: true });
       try {
         if (document.fullscreenElement) document.exitFullscreen();
         else if (stage.requestFullscreen) stage.requestFullscreen();
@@ -8839,13 +8815,15 @@ service cloud.firestore {
       intro.cinemaOpen = true;
       intro.blobUrls = {};
       intro.triedBlobs = {};
+      intro.autoplayBlocked = false;
       introPreloadMgSprites();
+
       let seenLong = false;
       try { seenLong = localStorage.getItem('jdc_intro_long_seen') === '1'; } catch {}
-      intro.isReturnVisit = seenLong;
-      const initialReel = seenLong
-        ? (INTRO_TIMELINE?.defaultReturnVisit || 'short')
-        : (INTRO_TIMELINE?.defaultFirstVisit || 'long');
+      const isLoggedIn = introDetectLoggedIn();
+      intro.isReturnVisit = Boolean(isLoggedIn && seenLong);
+      // 1st visit OR guest -> direct Full Intro (30s); logged-in returning player -> direct Short Intro (6.5s)
+      const initialReel = (isLoggedIn && seenLong) ? 'short' : 'long';
 
       const v = document.getElementById('intro-video');
       if (v) {
@@ -8869,18 +8847,14 @@ service cloud.firestore {
           intro.playing = false;
           if (intro.reelId === 'long') introMarkLongSeen();
           intro.curSec = introTotalSec();
-          const bigBtn = document.getElementById('btn-intro-big-play');
-          if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
           introSyncControlsUi();
-          if (intro.reelId !== 'trailer') {
-            setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
-          }
+          setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 350);
         });
         v.addEventListener('loadedmetadata', () => introSyncControlsUi());
       }
 
-      introSelectReel(initialReel, { autoPlay: false });
-      introStartAmbientLoop();
+      // Clean direct entry: plays immediately without any intro chooser cover screen!
+      introSelectReel(initialReel, { autoPlay: true, userGesture: false });
     }
 
     function portalShowStage(stage) {
@@ -9173,28 +9147,28 @@ service cloud.firestore {
     document.getElementById('trails-filter-google')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'google_cloud'; renderTrailsHall(); });
     document.getElementById('trails-filter-anthropic')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'anthropic'; renderTrailsHall(); });
 
-    document.querySelectorAll('[data-intro-reel]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        sfxClick();
-        const targetReel = btn.getAttribute('data-intro-reel') || 'long';
-        const fromBar = btn.classList.contains('intro-reel-bar');
-        introSelectReel(targetReel, { autoPlay: fromBar || intro.playing });
-      });
+    document.getElementById('btn-intro-watch-full')?.addEventListener('click', () => {
+      sfxClick();
+      introSelectReel('long', { autoPlay: true, userGesture: true });
+    });
+    document.getElementById('btn-intro-unmute')?.addEventListener('click', () => {
+      intro.muted = false;
+      const v = document.getElementById('intro-video');
+      if (v) {
+        v.muted = false;
+        if (v.paused) v.play().catch(() => {});
+      }
+      if (intro.fbBgmAudio) intro.fbBgmAudio.muted = false;
+      introSyncControlsUi();
     });
     document.getElementById('btn-intro-download')?.addEventListener('click', () => {
       sfxClick();
       introDownloadTrailer();
     });
-    document.getElementById('btn-intro-big-play')?.addEventListener('click', () => introPlay(false));
-    document.getElementById('btn-intro-play')?.addEventListener('click', introTogglePlay);
-    document.getElementById('btn-intro-mute')?.addEventListener('click', introToggleMute);
-    document.getElementById('btn-intro-replay')?.addEventListener('click', () => introPlay(true));
-    document.getElementById('btn-intro-fs')?.addEventListener('click', introEnterPresentation);
-    document.getElementById('btn-intro-skip')?.addEventListener('click', () => {
-      sfxClick();
-      introExitCinema('welcome');
+    document.getElementById('btn-intro-big-play')?.addEventListener('click', () => {
+      introPlay(false, { userGesture: true });
     });
-    document.getElementById('btn-intro-skip-inline')?.addEventListener('click', () => {
+    document.getElementById('btn-intro-skip')?.addEventListener('click', () => {
       sfxClick();
       introExitCinema('welcome');
     });
