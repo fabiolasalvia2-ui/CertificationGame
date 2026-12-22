@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GAIL Empires</title>
+  <title>Certification Game · Portal das Certificações</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c140e'/%3E%3Cpath d='M14 50V24h8v6h6V18h8v12h6v-6h8v26H14z' fill='%23e2b659'/%3E%3Cpath d='M28 50V38a4 4 0 0 1 8 0v12h-8z' fill='%232c2117'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -225,6 +225,15 @@
       50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
     }
     .speaking-ring { animation: speakGlow 1.5s ease-in-out infinite; }
+
+    @keyframes kenZoomIn { from { transform: scale(1.0); } to { transform: scale(1.11); } }
+    @keyframes kenZoomOut { from { transform: scale(1.12); } to { transform: scale(1.01); } }
+    @keyframes kenPanLr { from { transform: scale(1.10) translateX(-3%); } to { transform: scale(1.10) translateX(3%); } }
+    @keyframes goldFlash { 0% { opacity: 0.92; } 100% { opacity: 0; } }
+    .ken-zoom-in { animation: kenZoomIn 11s ease-out forwards; }
+    .ken-zoom-out { animation: kenZoomOut 11s ease-out forwards; }
+    .ken-pan-lr { animation: kenPanLr 11s linear forwards; }
+    .gold-flash-anim { animation: goldFlash 0.95s ease-out forwards; }
   </style>
 </head>
 <body>
@@ -232,10 +241,11 @@
     <!-- TOP RESOURCE BAR -->
     <header class="rts-bar shrink-0 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 z-20">
       <div class="flex items-center gap-2">
+        <button id="btn-back-portal" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Voltar ao Portal Certification Game e trocar de trilha">⬅️ Portal</button>
         <div class="flex items-center gap-1.5 pr-1">
           <span class="inline-flex h-7 w-7 items-center justify-center rounded border border-[#e6be6a] bg-gradient-to-b from-[#6e4b16] to-[#342108] text-sm shadow">🏰</span>
           <div class="leading-tight">
-            <div class="font-bold text-xs tracking-wider gold-text">GAIL EMPIRES</div>
+            <div id="header-trail-name" class="font-bold text-xs tracking-wider gold-text">GAIL EMPIRES</div>
             <div id="era-label" class="text-[12px] text-[#c7b494] font-semibold">Era I · Dados Brutos</div>
           </div>
         </div>
@@ -325,80 +335,240 @@
         Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
-      <!-- TITLE / CAMPAIGN START OVERLAY -->
-      <div id="title-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-cover bg-center">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#090d12]/72 via-[#120d08]/78 to-[#090d12]/88 backdrop-blur-[2px]"></div>
-        <div class="relative rts-panel era-glow max-w-2xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg p-4 sm:p-5 text-center space-y-3 border-2 border-[#d9ae56]">
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
-            <div class="h-16 w-16 shrink-0 rounded-lg overflow-hidden border-2 border-[#f2c96b] shadow-xl bg-[#1a1410]">
-              <img id="title-orion-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#b99042] bg-[#2a1d0f]/90 text-[11px] font-bold tracking-widest gold-text">
-                  ⚔️ ARQUIPÉLAGO GAIL · EDIÇÃO DEFINITIVA
-                </span>
-                <span id="title-pack-badge" class="inline-flex items-center px-2 py-0.5 rounded-full border border-[#34d399]/60 bg-[#0d241b]/90 text-[11px] font-bold text-[#86efac]">
-                  📚 96 questões · v2026.2
-                </span>
-              </div>
-              <h1 class="text-2xl sm:text-3xl font-black tracking-wide gold-text leading-none">GAIL EMPIRES</h1>
-              <p class="text-xs sm:text-sm text-[#e5d5b7]">
-                Ouça os ensinamentos do <strong>Mestre Orion</strong> antes de cada ilha, enfrente ondas inéditas adaptadas ao seu domínio e conquiste a certificação.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-left">
-            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#f472b6]">
-              <div class="font-bold text-[#f472b6]">🧙‍♂️ Ouça o Mestre</div>
-              <div class="text-[#c5b394] mt-0.5 leading-snug">Antes de cada ilha, o Mestre explica os conceitos da batalha.</div>
-            </div>
-            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#34d399]">
-              <div class="font-bold text-[#34d399]">🧠 Adaptativo</div>
-              <div class="text-[#c5b394] mt-0.5 leading-snug">Prioriza questões inéditas e reforça automaticamente seus erros.</div>
-            </div>
-            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#fbbf24]">
-              <div class="font-bold text-[#fbbf24]">💡 Peça Ajuda</div>
-              <div class="text-[#c5b394] mt-0.5 leading-snug">Em dúvida no combate? Chame o Mestre para uma dica sem spoiler.</div>
-            </div>
-            <div class="rts-scroll-box rounded p-2 border-t-2 border-t-[#38bdf8]">
-              <div class="font-bold text-[#38bdf8]">📊 Raio-X Real</div>
-              <div class="text-[#c5b394] mt-0.5 leading-snug">Acompanhe sua nota por seção oficial (30 / 35 / 20 / 15%).</div>
-            </div>
-          </div>
-
-          <!-- Cloud Account & Campaign Sync Strip -->
-          <div id="title-auth-strip" class="rts-scroll-box rounded-md px-3 py-2 border border-[#38bdf8]/45 flex flex-wrap items-center justify-between gap-2 text-xs text-left">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="title-auth-avatar" class="text-base shrink-0">☁️</span>
-              <div class="min-w-0">
-                <div id="title-auth-main" class="font-bold text-[#e0f2fe] truncate">Modo Visitante · Salve sua campanha na nuvem com Google ou E-mail</div>
-                <div id="title-auth-sub" class="text-[11px] text-[#bfa984] truncate">Cada jogador tem sua própria campanha individual sincronizada entre dispositivos.</div>
+      <!-- CERTIFICATION GAME · PORTAL PRINCIPAL (TELA 1: VÍDEO + LOGIN | TELA 2: SALÃO DOS REINOS / TRILHAS) -->
+      <div id="title-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-2.5 sm:p-4 bg-cover bg-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#080c12]/80 via-[#120d08]/84 to-[#080c12]/92 backdrop-blur-[3px]"></div>
+        <div class="relative rts-panel era-glow max-w-6xl w-full max-h-[94vh] flex flex-col rounded-xl border-2 border-[#d9ae56] overflow-hidden shadow-2xl">
+          <!-- PORTAL TOP HEADER BAR -->
+          <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#f5c762] bg-gradient-to-b from-[#7a5216] to-[#342108] text-base shadow shrink-0">🏆</span>
+              <div class="leading-tight min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h1 class="text-sm sm:text-base font-black tracking-wider gold-text leading-none">CERTIFICATION GAME</h1>
+                  <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#b99042]/70 bg-[#2a1d0f]/90 text-[10px] font-bold text-[#fde68a]">DE PROFISSIONAL A MESTRE CERTIFICADO</span>
+                </div>
+                <div class="text-[11px] text-[#c5b394] truncate">Jogo de Conhecimento · Google Cloud &amp; Anthropic Claude · 100% Nuvem</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button id="btn-title-auth" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar / Conta</button>
-              <button id="btn-title-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏆 Ranking</button>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🎬 Vídeo &amp; Início</button>
+              <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Escolher Trilha (12)</button>
+              <button id="btn-title-rank" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Ranking</button>
+              <button id="btn-portal-top-mp" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multiplayer</button>
+              <button id="btn-title-auth" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
-            <button id="btn-start-campaign" class="rts-btn-gold px-5 py-2 rounded text-sm tracking-wide shadow-xl">
-              ⚔️ INICIAR CAMPANHA (14 ONDAS)
-            </button>
-            <button id="btn-start-simulado" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova (sem pausas de briefing)">
-              🎓 Simulado Oficial (45)
-            </button>
-            <button id="btn-title-mp" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]" title="Salas Online ao Vivo (PvP/Co-op), Duelo vs Rival IA e Desafio por Código">
-              ⚔️ Multiplayer
-            </button>
-            <button id="btn-title-hub" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fdba74]" title="Explorar as 12 certificações (7 Google Cloud + 5 Anthropic Claude)">
-              🌍 Reinos (12)
-            </button>
-            <button id="btn-start-weak" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]" title="Treinar suas questões erradas recentemente">
-              🛡️ Revisar Erros
-            </button>
+          <!-- PORTAL SCROLLABLE STAGE BODY -->
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3 sm:p-4">
+            <!-- =========================================================== -->
+            <!-- STAGE A: VÍDEO DE INTRODUÇÃO + LOGIN / PERFIL DE MESTRE     -->
+            <!-- =========================================================== -->
+            <div id="portal-stage-welcome" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+              <!-- LEFT (7 cols): HD INTRO VIDEO PLAYER (NATIVE MP4 + INTERACTIVE FALLBACK) -->
+              <div class="lg:col-span-7 flex flex-col gap-2">
+                <div id="intro-player-stage" class="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-[#b98a35] bg-[#090d12] shadow-2xl group">
+                  <!-- Primary HTML5 Video (serves /video/intro.mp4 on Firebase Hosting / Express — plug-and-play for Veo 3 too!) -->
+                  <video id="intro-video" class="w-full h-full object-cover" playsinline preload="metadata"></video>
+
+                  <!-- Seamless Interactive HD Fallback (used automatically in standalone offline .html preview!) -->
+                  <div id="intro-fallback-stage" class="hidden absolute inset-0 overflow-hidden bg-[#090d12]">
+                    <img id="intro-fb-img" alt="Trailer Certification Game" class="w-full h-full object-cover" />
+                    <div id="intro-fb-flash" class="pointer-events-none hidden absolute inset-0 bg-gradient-to-b from-[#fef3c7] via-[#fde68a] to-white"></div>
+                    <div id="intro-fb-title" class="hidden pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 text-center px-4 py-1.5 rounded-lg bg-[#0d0a07]/75 border border-[#e2b659]/70 backdrop-blur-sm">
+                      <div class="text-lg sm:text-2xl font-black tracking-wider gold-text">CERTIFICATION GAME</div>
+                      <div class="text-[10px] sm:text-xs font-bold text-[#fef3c7]">DE PROFISSIONAL A MESTRE CERTIFICADO</div>
+                    </div>
+                    <div id="intro-fb-caption-wrap" class="hidden pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/68 to-transparent pt-8 pb-3 px-4 text-center space-y-1">
+                      <span id="intro-fb-tag" class="inline-block px-2.5 py-0.5 rounded-full border border-[#e2b659]/80 bg-[#1c1309]/90 text-[10px] font-extrabold tracking-widest text-[#fde68a]">O DESAFIO DO ESTUDO</span>
+                      <p id="intro-fb-sub" class="text-xs sm:text-sm font-bold text-[#f8f0de] leading-snug drop-shadow"></p>
+                    </div>
+                  </div>
+
+                  <!-- Click-to-Play Cinematic Poster Overlay (shown before Play or when ended) -->
+                  <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#090d12]/88 via-[#090d12]/35 to-[#090d12]/65 p-4 text-center transition-opacity">
+                    <div class="mb-2 px-3 py-0.5 rounded-full border border-[#f5c762]/80 bg-[#1d140a]/90 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text">
+                      🎬 TRAILER OFICIAL · 52s · COM NARRAÇÃO E TRILHA
+                    </div>
+                    <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-6 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
+                      <span>▶</span>
+                      <span>ASSISTIR INTRODUÇÃO</span>
+                    </button>
+                    <p class="mt-2.5 text-[11px] sm:text-xs text-[#e5d5b7] max-w-md drop-shadow">
+                      Veja como profissionais comuns se transformam em <strong>Mestres Certificados</strong> dominando Google Cloud &amp; Anthropic Claude.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Video Controls & Progress Strip -->
+                <div class="rts-scroll-box rounded-md px-2.5 py-2 border border-[#5a4321] space-y-1.5">
+                  <div class="h-1.5 w-full rounded-full bg-[#0c0907] border border-[#5a4321] overflow-hidden cursor-pointer" id="intro-progress-track">
+                    <div id="intro-progress-bar" class="h-full bg-gradient-to-r from-[#38bdf8] via-[#fbbf24] to-[#f59e0b] transition-all duration-150" style="width:0%"></div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                    <div class="flex items-center gap-1.5">
+                      <button id="btn-intro-play" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#fde68a]">▶ Assistir</button>
+                      <button id="btn-intro-mute" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#86efac]">🔊 Som: ON</button>
+                      <button id="btn-intro-replay" type="button" class="rts-btn px-2 py-1 rounded font-bold">🔁 Recomeçar</button>
+                      <button id="btn-intro-fs" type="button" class="rts-btn px-2 py-1 rounded font-bold text-[#93c5fd]" title="Apresentar o vídeo em tela cheia para a equipe">⛶ Apresentar</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:52</span>
+                      <button id="btn-intro-skip" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">Ir para Trilhas →</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT (5 cols): LOGIN / MASTER CLASS PREVIEW OR SIGNED-IN COMMANDER CARD -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-2.5">
+                <!-- LOGGED-OUT PORTAL ACCESS CARD -->
+                <div id="portal-guest-card" class="rts-scroll-box rounded-lg p-3.5 border border-[#38bdf8]/60 flex-1 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">☁️ 100% NUVEM · FIREBASE</span>
+                      <span id="portal-fb-badge" class="text-[10px] font-mono text-[#86efac]">🟢 jogodacertificacao</span>
+                    </div>
+                    <div>
+                      <h2 class="text-lg sm:text-xl font-black gold-text leading-tight">Entre e Forje sua Jornada de Mestre</h2>
+                      <p class="text-xs text-[#d6c29f] mt-1 leading-relaxed">
+                        Faça login para salvar sua campanha individual na nuvem, escolher sua <strong>Classe de Mestre</strong>, subir no Ranking da Equipe e escolher qual certificação vai conquistar primeiro.
+                      </p>
+                    </div>
+
+                    <!-- Primary 1-Click Google Login -->
+                    <button id="btn-portal-google" type="button" class="w-full flex items-center justify-center gap-2.5 rounded-md bg-white hover:bg-[#f1f5f9] text-[#0f172a] font-extrabold text-xs sm:text-sm py-2.5 px-4 shadow-lg border border-[#cbd5e1] transition cursor-pointer">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+                        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                      </svg>
+                      <span>Continuar com Conta Google</span>
+                    </button>
+
+                    <!-- Email & Password Login / Register -->
+                    <button id="btn-portal-email" type="button" class="rts-btn-gold w-full py-2.5 rounded-md text-xs sm:text-sm font-extrabold tracking-wide">
+                      📧 ENTRAR OU CRIAR CONTA COM E-MAIL
+                    </button>
+
+                    <!-- 5 Illustrated Master Classes Preview -->
+                    <div class="rounded-md bg-[#140e09]/90 border border-[#5a4321] p-2.5 space-y-1.5">
+                      <div class="text-[11px] font-bold text-[#fde68a]">✨ 5 Classes de Mestre para escolher no seu perfil:</div>
+                      <div id="portal-classes-preview" class="grid grid-cols-5 gap-1.5 text-center"></div>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 border-t border-[#4c3a1d] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span class="text-[#bfa984]">12 trilhas · Google Cloud &amp; Anthropic</span>
+                    <button id="btn-portal-demo" type="button" class="text-[#93c5fd] hover:text-[#fde68a] hover:underline font-semibold cursor-pointer">Explorar trilhas (modo demo) →</button>
+                  </div>
+                </div>
+
+                <!-- SIGNED-IN COMMANDER WELCOME CARD -->
+                <div id="portal-signed-card" class="hidden rts-scroll-box rounded-lg p-3.5 border border-[#34d399]/70 flex-1 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center gap-3">
+                      <div id="title-auth-avatar" class="h-14 w-14 rounded-lg border-2 border-[#f5c762] bg-[#140e09] overflow-hidden flex items-center justify-center text-2xl shrink-0 shadow-lg">🛡️</div>
+                      <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span id="portal-rank-badge" class="px-2 py-0.5 rounded-full bg-[#2a1d0f] border border-[#f5c762] text-[10px] font-extrabold gold-text">🌱 Aprendiz do Portal</span>
+                          <span class="px-1.5 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-mono text-[#86efac]">☁️ Nuvem</span>
+                        </div>
+                        <div id="title-auth-main" class="font-extrabold text-sm text-[#fef3c7] truncate">Comandante</div>
+                        <div id="title-auth-sub" class="text-[11px] text-[#bfa984] truncate">Campanha sincronizada no Cloud Firestore</div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-md bg-[#140e09]/90 border border-[#5a4321] p-2.5 space-y-1.5">
+                      <div class="text-[11px] font-bold text-[#fde68a]">🎭 Escolha seu Avatar de Mestre (salvo na nuvem):</div>
+                      <div id="portal-signed-avatars" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <button id="btn-portal-go-trails" type="button" class="rts-btn-gold w-full py-2.5 rounded-md text-sm font-extrabold tracking-wide shadow-xl">
+                      🗺️ ESCOLHER MINHA TRILHA (12 REINOS) →
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[#4c3a1d]">
+                    <button id="btn-portal-signed-rank" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#fde68a]">🏆 Ranking</button>
+                    <button id="btn-portal-signed-mp" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multiplayer</button>
+                    <button id="btn-portal-signed-account" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#93c5fd]">👤 Perfil</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- =========================================================== -->
+            <!-- STAGE B: SALÃO DOS REINOS — ESCOLHA DA TRILHA DE CERTIFICAÇÃO -->
+            <!-- =========================================================== -->
+            <div id="portal-stage-trails" class="hidden space-y-3">
+              <!-- Commander + Provider Filter Strip -->
+              <div class="rts-scroll-box rounded-lg px-3 py-2 border border-[#6e5428] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="trails-user-avatar" class="h-10 w-10 rounded-md border border-[#f5c762] bg-[#140e09] overflow-hidden flex items-center justify-center text-lg shrink-0">☁️</div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span id="trails-user-name" class="font-extrabold text-xs sm:text-sm text-[#fef3c7] truncate">Escolha seu Reino de Certificação</span>
+                      <span id="trails-user-rank" class="px-2 py-0.5 rounded-full bg-[#2a1d0f] border border-[#b98a35] text-[10px] font-bold text-[#fde68a]">🌱 Aprendiz</span>
+                    </div>
+                    <div id="trails-user-stats" class="text-[11px] text-[#bfa984] truncate">Selecione abaixo a certificação Google Cloud ou Anthropic Claude para iniciar sua campanha.</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="trails-filter-all" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (12)</button>
+                  <button id="trails-filter-google" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🟦 Google Cloud (7)</button>
+                  <button id="trails-filter-anthropic" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🟧 Anthropic Claude (5)</button>
+                </div>
+              </div>
+
+              <!-- 12 Certification Realms Grid -->
+              <div id="trails-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+
+              <!-- Selected Trail Launch / Blueprint Panel -->
+              <div id="trails-launch-panel" class="rts-scroll-box rounded-lg p-3.5 border-2 border-[#d9ae56] space-y-3 text-xs">
+                <!-- Active GAIL Empires Launch Card (shown when GAIL is selected) -->
+                <div id="trails-active-gail" class="space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="h-14 w-14 shrink-0 rounded-lg overflow-hidden border-2 border-[#f2c96b] shadow-xl bg-[#1a1410]">
+                        <img id="title-orion-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
+                      </div>
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">🟦 GOOGLE CLOUD · TRILHA ATIVA</span>
+                          <span id="title-pack-badge" class="px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">📚 96 questões · v2026.2</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black gold-text leading-none">GAIL EMPIRES · Generative AI Leader</h2>
+                        <p class="text-[#d6c29f]">Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-[#4c3a1d]">
+                    <button id="btn-start-campaign" type="button" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm font-extrabold tracking-wide shadow-xl">
+                      ⚔️ INICIAR CAMPANHA GAIL (14 ONDAS)
+                    </button>
+                    <button id="btn-start-simulado" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova">
+                      🎓 Simulado Oficial (45)
+                    </button>
+                    <button id="btn-title-mp" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]">
+                      ⚔️ Multiplayer
+                    </button>
+                    <button id="btn-trails-codex" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]">
+                      📜 Bestiário &amp; Raio-X
+                    </button>
+                    <button id="btn-title-hub" type="button" class="hidden rts-btn px-3 py-2 rounded text-xs font-bold text-[#fdba74]">🌍 Reinos</button>
+                    <button id="btn-start-weak" type="button" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]">
+                      🛡️ Revisar Erros
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Roadmap / Upcoming Certification Blueprint Card (shown when any Anthropic or upcoming Google track is selected) -->
+                <div id="trails-roadmap-detail" class="hidden space-y-2.5"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -527,14 +697,13 @@
                 <label for="mp-player-name" class="font-bold text-[#fde68a]">Comandante:</label>
                 <input id="mp-player-name" type="text" maxlength="24" placeholder="Seu nome..." class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762] w-44" />
               </div>
-              <div class="flex items-center gap-1" id="mp-avatar-row">
-                <span class="text-[#bfa984] mr-1">Brasão:</span>
-                <button type="button" data-mp-av="🛡️" class="rts-btn rts-btn-active px-2 py-0.5 rounded text-sm">🛡️</button>
-                <button type="button" data-mp-av="⚔️" class="rts-btn px-2 py-0.5 rounded text-sm">⚔️</button>
-                <button type="button" data-mp-av="🧙‍♂️" class="rts-btn px-2 py-0.5 rounded text-sm">🧙‍♂️</button>
-                <button type="button" data-mp-av="👑" class="rts-btn px-2 py-0.5 rounded text-sm">👑</button>
-                <button type="button" data-mp-av="🐉" class="rts-btn px-2 py-0.5 rounded text-sm">🐉</button>
-                <button type="button" data-mp-av="🦅" class="rts-btn px-2 py-0.5 rounded text-sm">🦅</button>
+              <div class="flex items-center gap-1.5" id="mp-avatar-row">
+                <span class="text-[#bfa984] mr-0.5">Classe:</span>
+                <button type="button" data-mp-av="av:arquiteta" title="Arquiteta Quântica" class="rts-btn rts-btn-active p-0.5 rounded-md"><img data-av-img="avatar_arquiteta" alt="Arquiteta Quântica" class="h-7 w-7 rounded object-cover" /></button>
+                <button type="button" data-mp-av="av:mago" title="Mago de Prompts" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_mago" alt="Mago de Prompts" class="h-7 w-7 rounded object-cover" /></button>
+                <button type="button" data-mp-av="av:guardia" title="Guardiã da Ética" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_guardia" alt="Guardiã da Ética" class="h-7 w-7 rounded object-cover" /></button>
+                <button type="button" data-mp-av="av:engenheiro" title="Engenheiro de Agentes" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_engenheiro" alt="Engenheiro de Agentes" class="h-7 w-7 rounded object-cover" /></button>
+                <button type="button" data-mp-av="av:estrategista" title="Estrategista Imperial" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_estrategista" alt="Estrategista Imperial" class="h-7 w-7 rounded object-cover" /></button>
               </div>
             </div>
 
@@ -819,14 +988,13 @@
                           <input id="auth-input-name" type="text" maxlength="32" placeholder="Ex.: Fabíola Silva" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
                         </div>
                         <div class="flex items-center justify-between gap-1">
-                          <span class="text-[11px] text-[#bfa984]">Brasão:</span>
+                          <span class="text-[11px] text-[#bfa984]">Classe de Mestre:</span>
                           <div class="flex items-center gap-1">
-                            <button type="button" data-auth-av="🛡️" class="rts-btn rts-btn-active px-1.5 py-0.5 rounded text-sm">🛡️</button>
-                            <button type="button" data-auth-av="⚔️" class="rts-btn px-1.5 py-0.5 rounded text-sm">⚔️</button>
-                            <button type="button" data-auth-av="🧙‍♂️" class="rts-btn px-1.5 py-0.5 rounded text-sm">🧙‍♂️</button>
-                            <button type="button" data-auth-av="👑" class="rts-btn px-1.5 py-0.5 rounded text-sm">👑</button>
-                            <button type="button" data-auth-av="🐉" class="rts-btn px-1.5 py-0.5 rounded text-sm">🐉</button>
-                            <button type="button" data-auth-av="🦅" class="rts-btn px-1.5 py-0.5 rounded text-sm">🦅</button>
+                            <button type="button" data-auth-av="av:arquiteta" title="Arquiteta Quântica" class="rts-btn rts-btn-active p-0.5 rounded-md"><img data-av-img="avatar_arquiteta" alt="Arquiteta Quântica" class="h-7 w-7 rounded object-cover" /></button>
+                            <button type="button" data-auth-av="av:mago" title="Mago de Prompts" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_mago" alt="Mago de Prompts" class="h-7 w-7 rounded object-cover" /></button>
+                            <button type="button" data-auth-av="av:guardia" title="Guardiã da Ética" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_guardia" alt="Guardiã da Ética" class="h-7 w-7 rounded object-cover" /></button>
+                            <button type="button" data-auth-av="av:engenheiro" title="Engenheiro de Agentes" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_engenheiro" alt="Engenheiro de Agentes" class="h-7 w-7 rounded object-cover" /></button>
+                            <button type="button" data-auth-av="av:estrategista" title="Estrategista Imperial" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_estrategista" alt="Estrategista Imperial" class="h-7 w-7 rounded object-cover" /></button>
                           </div>
                         </div>
                       </div>
@@ -884,12 +1052,11 @@
                     <input id="auth-profile-name" type="text" maxlength="32" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762] w-44" />
                   </div>
                   <div class="flex flex-wrap items-center gap-1">
-                    <button type="button" data-prof-av="🛡️" class="rts-btn px-1.5 py-0.5 rounded text-sm">🛡️</button>
-                    <button type="button" data-prof-av="⚔️" class="rts-btn px-1.5 py-0.5 rounded text-sm">⚔️</button>
-                    <button type="button" data-prof-av="🧙‍♂️" class="rts-btn px-1.5 py-0.5 rounded text-sm">🧙‍♂️</button>
-                    <button type="button" data-prof-av="👑" class="rts-btn px-1.5 py-0.5 rounded text-sm">👑</button>
-                    <button type="button" data-prof-av="🐉" class="rts-btn px-1.5 py-0.5 rounded text-sm">🐉</button>
-                    <button type="button" data-prof-av="🦅" class="rts-btn px-1.5 py-0.5 rounded text-sm">🦅</button>
+                    <button type="button" data-prof-av="av:arquiteta" title="Arquiteta Quântica" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_arquiteta" alt="Arquiteta Quântica" class="h-7 w-7 rounded object-cover" /></button>
+                    <button type="button" data-prof-av="av:mago" title="Mago de Prompts" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_mago" alt="Mago de Prompts" class="h-7 w-7 rounded object-cover" /></button>
+                    <button type="button" data-prof-av="av:guardia" title="Guardiã da Ética" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_guardia" alt="Guardiã da Ética" class="h-7 w-7 rounded object-cover" /></button>
+                    <button type="button" data-prof-av="av:engenheiro" title="Engenheiro de Agentes" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_engenheiro" alt="Engenheiro de Agentes" class="h-7 w-7 rounded object-cover" /></button>
+                    <button type="button" data-prof-av="av:estrategista" title="Estrategista Imperial" class="rts-btn p-0.5 rounded-md"><img data-av-img="avatar_estrategista" alt="Estrategista Imperial" class="h-7 w-7 rounded object-cover" /></button>
                     <button id="btn-auth-save-profile" type="button" class="rts-btn-gold px-3 py-1 rounded text-xs font-extrabold ml-1">💾 Salvar</button>
                   </div>
                 </div>
@@ -1650,6 +1817,42 @@
     // Preload all embedded WebP artworks immediately
     Object.keys(ART_ASSETS_B64).forEach(k => artImg(k));
 
+    const MASTER_CLASSES = [
+      { id: 'av:arquiteta',    name: 'Arquiteta Quântica',    short: 'Arquiteta',    artKey: 'avatar_arquiteta',    icon: '🏛️', accent: '#38bdf8' },
+      { id: 'av:mago',         name: 'Mago de Prompts',       short: 'Mago',         artKey: 'avatar_mago',         icon: '🧙‍♂️', accent: '#c084fc' },
+      { id: 'av:guardia',      name: 'Guardiã da Ética',      short: 'Guardiã',      artKey: 'avatar_guardia',      icon: '🛡️', accent: '#34d399' },
+      { id: 'av:engenheiro',   name: 'Engenheiro de Agentes', short: 'Engenheiro',   artKey: 'avatar_engenheiro',   icon: '⚙️', accent: '#fb923c' },
+      { id: 'av:estrategista', name: 'Estrategista Imperial', short: 'Estrategista', artKey: 'avatar_estrategista', icon: '🧭', accent: '#fbbf24' },
+    ];
+    const MASTER_CLASS_BY_ID = Object.fromEntries(MASTER_CLASSES.map(c => [c.id, c]));
+
+    function avatarTextIcon(av) {
+      if (av && MASTER_CLASS_BY_ID[av]) return MASTER_CLASS_BY_ID[av].icon;
+      return av || '🛡️';
+    }
+
+    function renderAvatarHtml(av, sizeCls = 'h-6 w-6', photoURL = '') {
+      const clsInfo = av && MASTER_CLASS_BY_ID[av];
+      if (clsInfo) {
+        const src = artDataUrl(clsInfo.artKey);
+        if (src) {
+          return `<img src="${src}" alt="${clsInfo.name}" class="${sizeCls} rounded-md object-cover border border-[#f5c762]/80 shrink-0 inline-block align-middle" />`;
+        }
+      }
+      if (photoURL && (!av || av === '🛡️')) {
+        return `<img src="${String(photoURL).replace(/"/g, '&quot;')}" alt="Avatar" referrerpolicy="no-referrer" class="${sizeCls} rounded-md object-cover border border-[#f5c762]/80 shrink-0 inline-block align-middle" />`;
+      }
+      return `<span class="inline-flex ${sizeCls} items-center justify-center rounded-md bg-[#1a130b] border border-[#7c5f2d] shrink-0 text-sm">${String(av || '🛡️').replace(/</g, '&lt;')}</span>`;
+    }
+
+    function getCommanderRank(mastered = 0, bestScore = 0, mpWins = 0) {
+      if (mastered >= 90 && bestScore >= 900) return { tier: 5, label: '✨ Grão-Mestre Multi-Cloud', color: '#fde047' };
+      if (mastered >= 70 || bestScore >= 850) return { tier: 4, label: '👑 Mestre Certificado', color: '#fbbf24' };
+      if (mastered >= 40 || bestScore >= 750 || mpWins >= 3) return { tier: 3, label: '🛡️ Guardião das Ilhas', color: '#34d399' };
+      if (mastered >= 15 || bestScore >= 600 || mpWins >= 1) return { tier: 2, label: '🧭 Estrategista de Campo', color: '#38bdf8' };
+      return { tier: 1, label: '🌱 Aprendiz do Portal', color: '#d6c29f' };
+    }
+
     function hydrateStaticArt() {
       const orionUrl = artDataUrl('mestre_orion');
       if (orionUrl) {
@@ -1658,11 +1861,16 @@
           if (el) el.src = orionUrl;
         });
       }
-      const mapUrl = artDataUrl('archipelago_map');
+      const portalBg = artDataUrl('intro_scene5') || artDataUrl('archipelago_map');
       const titleOv = document.getElementById('title-overlay');
-      if (titleOv && mapUrl) {
-        titleOv.style.backgroundImage = `url("${mapUrl}")`;
+      if (titleOv && portalBg) {
+        titleOv.style.backgroundImage = `url("${portalBg}")`;
       }
+      document.querySelectorAll('[data-av-img]').forEach(img => {
+        const key = img.getAttribute('data-av-img');
+        const src = artDataUrl(key);
+        if (src) img.src = src;
+      });
     }
 
     // =========================================================================
@@ -1671,6 +1879,7 @@
     const EXAM_PACK = __EXAM_PACK_JSON__;
     const CERT_CATALOG = __CERT_CATALOG_JSON__;
     const EMBEDDED_FIREBASE_CONFIG = __FIREBASE_CONFIG_JSON__;
+    const INTRO_TIMELINE = __INTRO_TIMELINE_JSON__;
     const CERT_LIST = CERT_CATALOG.certifications || [];
     const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
     const TERRITORIES = EXAM_PACK.territories || [];
@@ -2913,6 +3122,7 @@
       if (mode !== 'mp' && typeof mpResetRuntime === 'function') {
         mpResetRuntime(true);
       }
+      if (typeof introStop === 'function') introStop();
       stopMasterVoice();
       state.started = true;
       state.mode = mode;
@@ -3896,7 +4106,7 @@
       serverOnline: false,
       serverUrl: mpDefaultServerUrl(),
       playerName: 'Comandante',
-      playerAvatar: '🛡️',
+      playerAvatar: 'av:arquiteta',
       // Online state
       roomCode: null,
       playerId: null,
@@ -4208,7 +4418,7 @@
       document.getElementById('mp-lobby-players').innerHTML = (r.players || []).map(p => `
         <div class="flex items-center justify-between gap-2 rounded bg-[#140e09] border ${p.id === mp.playerId ? 'border-[#f5c762]' : 'border-[#5a4321]'} px-2.5 py-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span>${escHtml(p.avatar)}</span>
+            ${renderAvatarHtml(p.avatar, 'h-6 w-6')}
             <span class="font-bold text-[#fef3c7] truncate">${escHtml(p.name)}</span>
             ${p.id === mp.playerId ? '<span class="text-[10px] text-[#86efac] font-mono">(você)</span>' : ''}
           </div>
@@ -4280,7 +4490,7 @@
           const now = Date.now();
           const uid = fb.user.uid;
           const hostName = fb.profile?.displayName || mp.playerName || 'Comandante';
-          const hostAvatar = fb.profile?.avatar || mp.playerAvatar || '🛡️';
+          const hostAvatar = fb.profile?.avatar || mp.playerAvatar || 'av:arquiteta';
           const bossMaxHp = waveCount * 220;
 
           const roomDoc = {
@@ -4316,7 +4526,7 @@
                 joinedAt: now,
               },
             },
-            feed: [{ ts: now, text: `🏰 ${hostAvatar} ${hostName} abriu a sala ${code} (${mode === 'coop' ? 'Co-op' : 'PvP'} · ${waveIds.length} ondas)!` }],
+            feed: [{ ts: now, text: `🏰 ${avatarTextIcon(hostAvatar)} ${hostName} abriu a sala ${code} (${mode === 'coop' ? 'Co-op' : 'PvP'} · ${waveIds.length} ondas)!` }],
             createdAt: now,
             updatedAt: now,
             finishedAt: null,
@@ -4391,7 +4601,7 @@
           const { doc, runTransaction } = fb.fs;
           const uid = fb.user.uid;
           const pName = fb.profile?.displayName || mp.playerName || 'Comandante';
-          const pAv = fb.profile?.avatar || mp.playerAvatar || '🛡️';
+          const pAv = fb.profile?.avatar || mp.playerAvatar || 'av:arquiteta';
           const roomRef = doc(fb.db, 'mp_rooms', code);
 
           const updatedRaw = await runTransaction(fb.db, async tx => {
@@ -4418,7 +4628,7 @@
             } else {
               players[uid] = { ...players[uid], name: pName, avatar: pAv };
             }
-            const feed = [{ ts: Date.now(), text: `🎺 ${pAv} ${pName} entrou na sala!` }, ...(r.feed || [])].slice(0, 20);
+            const feed = [{ ts: Date.now(), text: `🎺 ${avatarTextIcon(pAv)} ${pName} entrou na sala!` }, ...(r.feed || [])].slice(0, 20);
             const nextData = { ...r, players, feed, updatedAt: Date.now() };
             tx.update(roomRef, { players, feed, updatedAt: nextData.updatedAt });
             return nextData;
@@ -4931,11 +5141,12 @@
               answersByWave,
             };
             const secStr = (srvElapsed / 1000).toFixed(1);
+            const meIcon = avatarTextIcon(me.avatar);
             const msg = isOk
               ? (r.mode === 'coop'
-                ? `⚔️ ${me.avatar} ${me.name} cravou em ${secStr}s (+${earned} XP · -${bossDmg} HP no Chefe)!`
-                : `⚔️ ${me.avatar} ${me.name} acertou em ${secStr}s (+${earned} XP)!`)
-              : `🛡️ ${me.avatar} ${me.name} errou a Onda ${Number(r.currentWaveIdx || 0) + 1} (${secStr}s).`;
+                ? `⚔️ ${meIcon} ${me.name} cravou em ${secStr}s (+${earned} XP · -${bossDmg} HP no Chefe)!`
+                : `⚔️ ${meIcon} ${me.name} acertou em ${secStr}s (+${earned} XP)!`)
+              : `🛡️ ${meIcon} ${me.name} errou a Onda ${Number(r.currentWaveIdx || 0) + 1} (${secStr}s).`;
             const feed = [{ ts: now, text: msg }, ...(r.feed || [])].slice(0, 20);
             tx.update(roomRef, { players, bossHp: nextBossHp, feed, updatedAt: now });
           }).catch(err => showToast(`Falha ao gravar resposta na sala: ${err.message}`));
@@ -5075,9 +5286,9 @@
 
       boardEl.innerHTML = rows.map((p, idx) => `
         <div class="flex items-center justify-between gap-1.5 rounded px-1.5 py-1 ${p.me ? 'bg-[#2a1d11] border border-[#f5c762]/70' : 'bg-[#120d08]/85 border border-[#4c3a1d]/70'}">
-          <div class="flex items-center gap-1 min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0">
             <span class="font-mono text-[10px] font-bold text-[#fbbf24]">${idx + 1}º</span>
-            <span>${escHtml(p.avatar)}</span>
+            ${renderAvatarHtml(p.avatar, 'h-5 w-5')}
             <span class="truncate font-bold ${p.me ? 'text-[#fef3c7]' : 'text-[#d6c29f]'}">${escHtml(p.name)}</span>
           </div>
           <div class="flex items-center gap-1 font-mono text-[10px] shrink-0">
@@ -5146,7 +5357,7 @@
         title.textContent = '🏁 Código de Desafio Pronto para Compartilhar!';
         sub.textContent = `Você marcou ${top ? top.xp : 0} XP (${top ? top.ok : 0}/${state.qIds.length}). Envie o código abaixo para sua equipe tentar bater sua marca!`;
       } else {
-        title.textContent = iWon ? `🏆 VITÓRIA! ${top.avatar} ${top.name} conquistou a Arena!` : `⚔️ ${top ? `${top.avatar} ${top.name}` : 'Rival'} venceu este duelo!`;
+        title.textContent = iWon ? `🏆 VITÓRIA! ${avatarTextIcon(top.avatar)} ${top.name} conquistou a Arena!` : `⚔️ ${top ? `${avatarTextIcon(top.avatar)} ${top.name}` : 'Rival'} venceu este duelo!`;
         sub.textContent = `Partida concluída (${state.qIds.length} ondas) · Compare XP, precisão e velocidade média no pódio abaixo.`;
       }
 
@@ -5155,7 +5366,7 @@
         <div class="flex items-center justify-between gap-2 rounded-md p-2.5 border ${p.me ? 'bg-[#2a1d11] border-[#f5c762]' : 'bg-[#140e09] border-[#5a4321]'}">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-base">${medals[idx] || `#${idx + 1}`}</span>
-            <span class="text-base">${escHtml(p.avatar)}</span>
+            ${renderAvatarHtml(p.avatar, 'h-8 w-8')}
             <div class="min-w-0">
               <div class="font-extrabold text-[#fef3c7] truncate">${escHtml(p.name)} ${p.me ? '<span class="text-[#86efac] text-[10px] font-mono">(você)</span>' : ''}</div>
               <div class="text-[10px] text-[#bfa984] font-mono">${p.ok}/${p.total} acertos · média ${p.avgSec}s · 🔥${p.streak}x</div>
@@ -5390,8 +5601,8 @@ service cloud.firestore {
       pendingAction: null,
       authTab: 'account',
       formMode: 'login', // 'login' | 'register'
-      regAvatar: '🛡️',
-      profAvatar: '🛡️',
+      regAvatar: 'av:arquiteta',
+      profAvatar: 'av:arquiteta',
       syncTimer: null,
       syncState: 'idle', // 'idle' | 'saving' | 'saved' | 'error'
       lastSyncAt: null,
@@ -5584,7 +5795,7 @@ service cloud.firestore {
             displayName: fallbackName,
             email: user.email || '',
             photoURL: user.photoURL || '',
-            avatar: fb.regAvatar || '🛡️',
+            avatar: fb.regAvatar || 'av:arquiteta',
             provider: providerId,
             totalXp: 0,
             mpWins: 0,
@@ -5608,12 +5819,12 @@ service cloud.firestore {
         flagStore = { ...(campaign.flags || {}) };
         fb.profile = profile;
         fb.campaign = campaign;
-        fb.profAvatar = profile.avatar || '🛡️';
+        fb.profAvatar = profile.avatar || 'av:arquiteta';
         fb.demoMode = false;
 
         // Sync multiplayer commander name & avatar with signed-in profile
         mp.playerName = profile.displayName || 'Comandante';
-        mp.playerAvatar = profile.avatar || '🛡️';
+        mp.playerAvatar = profile.avatar || 'av:arquiteta';
         mpSyncProfileInputs();
 
         // Ensure leaderboard entry exists
@@ -5632,6 +5843,9 @@ service cloud.firestore {
           fb.pendingAction = null;
           closeAuthModal();
           nextFn();
+        } else if (!state.started) {
+          closeAuthModal();
+          if (typeof portalShowStage === 'function') portalShowStage('trails');
         }
       } catch (err) {
         fb.syncState = 'error';
@@ -5648,7 +5862,7 @@ service cloud.firestore {
       const entry = {
         uid,
         displayName: String(fb.profile.displayName || 'Comandante').slice(0, 48),
-        avatar: String(fb.profile.avatar || '🛡️').slice(0, 8),
+        avatar: String(fb.profile.avatar || 'av:arquiteta').slice(0, 24),
         photoURL: fb.profile.photoURL || '',
         certCode: EXAM_PACK.certCode || 'GAIL',
         masteredCount: getMasteredCount(),
@@ -5786,7 +6000,7 @@ service cloud.firestore {
     async function fbUpdateProfileNameAvatar(name, avatar, silent = false) {
       if (!fb.db || !fb.user || !fb.profile) return;
       const cleanName = String(name || '').trim().slice(0, 32) || fb.profile.displayName || 'Comandante';
-      const cleanAv = String(avatar || fb.profile.avatar || '🛡️').slice(0, 8);
+      const cleanAv = String(avatar || fb.profile.avatar || 'av:arquiteta').slice(0, 24);
       fb.profile.displayName = cleanName;
       fb.profile.avatar = cleanAv;
       fb.profAvatar = cleanAv;
@@ -5800,7 +6014,7 @@ service cloud.firestore {
           fbWriteLeaderboardDoc(),
         ]);
         fbRenderAuthUi();
-        if (!silent) showToast(`✅ Perfil atualizado na nuvem: ${cleanAv} ${cleanName}`);
+        if (!silent) showToast(`✅ Perfil atualizado na nuvem: ${avatarTextIcon(cleanAv)} ${cleanName}`);
       } catch (err) {
         if (!silent) showToast(`Erro ao atualizar perfil: ${err.message}`);
       }
@@ -5836,13 +6050,18 @@ service cloud.firestore {
         listEl.innerHTML = rows.map((r, idx) => {
           const isMe = fb.user && r.uid === fb.user.uid;
           const pctMastery = Math.round((Number(r.masteredCount || 0) / Math.max(1, Number(r.totalQuestions || QUESTIONS.length))) * 100);
+          const rankInfo = getCommanderRank(Number(r.masteredCount || 0), Number(r.bestScore1000 || 0), Number(r.mpWins || 0));
           return `
             <div class="flex items-center justify-between gap-2 rounded-md p-2.5 border ${isMe ? 'bg-[#2a1d11] border-[#f5c762]' : 'bg-[#140e09] border-[#5a4321]'}">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="text-base font-mono font-black w-6 text-center shrink-0">${medals[idx] || `#${idx + 1}`}</span>
-                <span class="text-base shrink-0">${escHtml(r.avatar || '🛡️')}</span>
+                ${renderAvatarHtml(r.avatar || 'av:arquiteta', 'h-9 w-9', r.photoURL || '')}
                 <div class="min-w-0">
-                  <div class="font-extrabold text-[#fef3c7] truncate">${escHtml(r.displayName || 'Comandante')} ${isMe ? '<span class="text-[10px] font-mono text-[#86efac]">(você)</span>' : ''}</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-extrabold text-[#fef3c7] truncate">${escHtml(r.displayName || 'Comandante')}</span>
+                    ${isMe ? '<span class="text-[10px] font-mono text-[#86efac]">(você)</span>' : ''}
+                    <span class="px-1.5 py-0.2 rounded bg-[#23190f] border border-[#6e5428] text-[9px] font-bold" style="color:${rankInfo.color}">${rankInfo.label}</span>
+                  </div>
                   <div class="text-[10px] font-mono text-[#bfa984]">
                     📚 ${Number(r.masteredCount || 0)}/${Number(r.totalQuestions || QUESTIONS.length)} (${pctMastery}%) · 🏰 Era ${Number(r.bestAge || 1)} · ⚔️ ${Number(r.mpWins || 0)} vit. MP
                   </div>
@@ -5886,10 +6105,18 @@ service cloud.firestore {
     function fbRenderAuthUi() {
       const topBtn = document.getElementById('btn-auth');
       const pill = document.getElementById('auth-fb-pill');
+      const portalFbBadge = document.getElementById('portal-fb-badge');
+      const portalGuest = document.getElementById('portal-guest-card');
+      const portalSigned = document.getElementById('portal-signed-card');
+      const portalRankBadge = document.getElementById('portal-rank-badge');
       const tAv = document.getElementById('title-auth-avatar');
       const tMain = document.getElementById('title-auth-main');
       const tSub = document.getElementById('title-auth-sub');
       const tBtn = document.getElementById('btn-title-auth');
+      const trAv = document.getElementById('trails-user-avatar');
+      const trName = document.getElementById('trails-user-name');
+      const trRank = document.getElementById('trails-user-rank');
+      const trStats = document.getElementById('trails-user-stats');
       const guestView = document.getElementById('auth-guest-view');
       const userView = document.getElementById('auth-user-view');
 
@@ -5904,38 +6131,53 @@ service cloud.firestore {
           pill.textContent = '🔥 Conectando Firebase...';
         }
       }
+      if (portalFbBadge) {
+        portalFbBadge.textContent = fb.ready ? `🟢 ${fb.config?.projectId || 'Firebase'}` : '🔥 Conectando...';
+      }
 
       if (fb.user && fb.profile) {
         const shortName = (fb.profile.displayName || 'Comandante').split(' ')[0].slice(0, 14);
-        const av = fb.profile.avatar || '🛡️';
+        const av = fb.profile.avatar || 'av:arquiteta';
+        const avIcon = avatarTextIcon(av);
         const syncIcon = fb.syncState === 'saving' ? '🔄' : fb.syncState === 'error' ? '⚠️' : '☁️';
+        const mastered = getMasteredCount();
+        const bestScore = Number(fb.campaign?.bestScore1000 || 0);
+        const rankInfo = getCommanderRank(mastered, bestScore, Number(fb.profile.mpWins || 0));
 
         if (topBtn) {
-          topBtn.textContent = `${av} ${shortName} ${syncIcon}`;
+          topBtn.textContent = `${avIcon} ${shortName} ${syncIcon}`;
           topBtn.style.color = fb.syncState === 'error' ? '#fda4af' : '#86efac';
           topBtn.style.borderColor = fb.syncState === 'error' ? '#fb7185' : '#34d399';
-          topBtn.title = `Conectado como ${fb.profile.displayName} (${fb.profile.email}) · Campanha 100% salva na nuvem`;
+          topBtn.title = `Conectado como ${fb.profile.displayName} (${fb.profile.email}) · ${rankInfo.label}`;
         }
-        if (tAv) tAv.textContent = av;
-        if (tMain) tMain.textContent = `${fb.profile.displayName} · Campanha na Nuvem (${getMasteredCount()}/${QUESTIONS.length} dominadas)`;
-        if (tSub) tSub.textContent = `${fb.profile.email} · Melhor nota: ${fb.campaign?.bestScore1000 || 0}/1000 · ${fb.profile.totalXp || 0} XP`;
-        if (tBtn) tBtn.textContent = '👤 Minha Conta';
+        if (portalGuest) portalGuest.classList.add('hidden');
+        if (portalSigned) portalSigned.classList.remove('hidden');
+        if (portalRankBadge) {
+          portalRankBadge.textContent = rankInfo.label;
+          portalRankBadge.style.color = rankInfo.color;
+        }
+        if (tAv) tAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '');
+        if (tMain) tMain.textContent = fb.profile.displayName || 'Comandante';
+        if (tSub) tSub.textContent = `${fb.profile.email} · ${mastered}/${QUESTIONS.length} dom. · ${fb.profile.totalXp || 0} XP`;
+        if (tBtn) {
+          tBtn.textContent = `${avIcon} ${shortName} ☁️`;
+          tBtn.style.color = '#86efac';
+        }
+
+        if (trAv) trAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '');
+        if (trName) trName.textContent = `${fb.profile.displayName} · Salão dos Reinos`;
+        if (trRank) { trRank.textContent = rankInfo.label; trRank.style.color = rankInfo.color; }
+        if (trStats) trStats.textContent = `☁️ Campanha na nuvem · ${mastered}/${QUESTIONS.length} questões GAIL dominadas · Melhor nota ${bestScore}/1000 · ${fb.profile.totalXp || 0} XP`;
 
         if (guestView) guestView.classList.add('hidden');
         if (userView) userView.classList.remove('hidden');
 
         const avBox = document.getElementById('auth-user-avatar-box');
-        if (avBox) {
-          if (fb.profile.photoURL) {
-            avBox.innerHTML = `<img src="${escHtml(fb.profile.photoURL)}" alt="Avatar" class="w-full h-full object-cover" referrerpolicy="no-referrer" />`;
-          } else {
-            avBox.textContent = av;
-          }
-        }
+        if (avBox) avBox.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '');
         const emailEl = document.getElementById('auth-user-email');
         if (emailEl) emailEl.textContent = fb.profile.email || fb.user.email || '';
         const provEl = document.getElementById('auth-user-provider');
-        if (provEl) provEl.textContent = fb.profile.provider === 'google.com' ? '🔵 Conta Google' : '📧 E-mail e Senha';
+        if (provEl) provEl.textContent = fb.profile.provider === 'google.com' ? `🔵 Google · ${rankInfo.label}` : `📧 E-mail · ${rankInfo.label}`;
         const syncEl = document.getElementById('auth-sync-status');
         if (syncEl) {
           const ts = fb.lastSyncAt ? new Date(fb.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
@@ -5951,10 +6193,12 @@ service cloud.firestore {
         document.querySelectorAll('[data-prof-av]').forEach(b => {
           b.classList.toggle('rts-btn-active', b.getAttribute('data-prof-av') === fb.profAvatar);
         });
+        document.querySelectorAll('[data-portal-av]').forEach(b => {
+          b.classList.toggle('rts-btn-active', b.getAttribute('data-portal-av') === av);
+        });
 
         const campBox = document.getElementById('auth-campaigns-list');
         if (campBox) {
-          const mastered = getMasteredCount();
           const pct = Math.round((mastered / Math.max(1, QUESTIONS.length)) * 100);
           const camp = fb.campaign || fbDefaultCampaignObj();
           campBox.innerHTML = `
@@ -6001,19 +6245,20 @@ service cloud.firestore {
           topBtn.style.borderColor = fb.demoMode ? '#f59e0b' : '#38bdf8';
           topBtn.title = 'Entrar com Conta Google ou E-mail/Senha para salvar sua campanha 100% na nuvem';
         }
-        if (tAv) tAv.textContent = fb.demoMode ? '⚠️' : '☁️';
-        if (tMain) {
-          tMain.textContent = fb.demoMode
-            ? 'Modo Demonstração ativo · Progresso NÃO está sendo salvo'
-            : 'Entre com Google ou E-mail/Senha para iniciar sua campanha na nuvem';
+        if (portalGuest) portalGuest.classList.remove('hidden');
+        if (portalSigned) portalSigned.classList.add('hidden');
+        if (tBtn) {
+          tBtn.textContent = fb.demoMode ? '⚠️ Demo · Entrar' : '🔑 Entrar';
+          tBtn.style.color = fb.demoMode ? '#fcd34d' : '#93c5fd';
         }
-        if (tSub) {
-          tSub.textContent = 'Projeto jogodacertificacao · Cada usuário tem sua própria campanha individual no Cloud Firestore.';
-        }
-        if (tBtn) tBtn.textContent = '🔑 Entrar / Criar Conta';
+        if (trAv) trAv.textContent = fb.demoMode ? '⚠️' : '☁️';
+        if (trName) trName.textContent = fb.demoMode ? 'Modo Demonstração · Salão dos Reinos' : 'Visitante · Salão dos Reinos';
+        if (trRank) { trRank.textContent = fb.demoMode ? '⚠️ Sem salvar na nuvem' : '🔑 Faça login para salvar'; trRank.style.color = '#fcd34d'; }
+        if (trStats) trStats.textContent = 'Escolha abaixo qual trilha de certificação deseja explorar — entre com Google ou E-mail para salvar sua campanha na nuvem.';
         if (guestView) guestView.classList.remove('hidden');
         if (userView) userView.classList.add('hidden');
       }
+      if (typeof renderTrailsHall === 'function') renderTrailsHall();
       fbRenderSetupStatus();
     }
 
@@ -6262,6 +6507,539 @@ service cloud.firestore {
       }
     });
 
+    // =========================================================================
+    // CERTIFICATION GAME PORTAL · HYBRID HD INTRO VIDEO & SALÃO DOS REINOS
+    // =========================================================================
+    const portal = {
+      stage: 'welcome', // 'welcome' | 'trails'
+      trailsFilter: 'all',
+      selectedCertId: 'gail',
+    };
+
+    const intro = {
+      mode: 'mp4', // 'mp4' | 'fallback'
+      playing: false,
+      muted: false,
+      curSec: 0,
+      lastSceneIdx: -1,
+      rafId: null,
+      fbStartWall: 0,
+      fbOffsetSec: 0,
+      fbVoiceAudio: null,
+      fbBgmAudio: null,
+    };
+
+    function fmtMmSs(sec) {
+      const s = Math.max(0, Math.floor(Number(sec || 0)));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function introTotalSec() {
+      const v = document.getElementById('intro-video');
+      if (intro.mode === 'mp4' && v && Number.isFinite(v.duration) && v.duration > 1) return v.duration;
+      return Number(INTRO_TIMELINE?.totalDurationSec || 52.4);
+    }
+
+    function introSceneAt(sec) {
+      const scenes = INTRO_TIMELINE?.scenes || [];
+      for (let i = scenes.length - 1; i >= 0; i--) {
+        if (sec >= Number(scenes[i].startSec || 0)) return { idx: i, scene: scenes[i] };
+      }
+      return { idx: 0, scene: scenes[0] || null };
+    }
+
+    function introSyncControlsUi() {
+      const playBtn = document.getElementById('btn-intro-play');
+      const muteBtn = document.getElementById('btn-intro-mute');
+      const bar = document.getElementById('intro-progress-bar');
+      const pill = document.getElementById('intro-scene-pill');
+      const cover = document.getElementById('intro-play-cover');
+      const capWrap = document.getElementById('intro-fb-caption-wrap');
+      const titleBox = document.getElementById('intro-fb-title');
+      const total = introTotalSec();
+      const pct = Math.max(0, Math.min(100, (intro.curSec / Math.max(1, total)) * 100));
+
+      if (playBtn) playBtn.textContent = intro.playing ? '⏸️ Pausar' : (intro.curSec > 0.5 && intro.curSec < total - 0.5 ? '▶ Continuar' : '▶ Assistir');
+      if (muteBtn) {
+        muteBtn.textContent = intro.muted ? '🔇 Som: OFF' : '🔊 Som: ON';
+        muteBtn.style.color = intro.muted ? '#fda4af' : '#86efac';
+      }
+      if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+      const { idx } = introSceneAt(intro.curSec);
+      if (pill) {
+        const scCount = (INTRO_TIMELINE?.scenes || []).length || 5;
+        const scLabel = intro.playing || intro.curSec > 0.2 ? `Cena ${idx + 1}/${scCount}` : 'Pronto';
+        pill.textContent = `${scLabel} · ${fmtMmSs(intro.curSec)} / ${fmtMmSs(total)}`;
+      }
+      const showCover = !intro.playing && (intro.curSec < 0.2 || intro.curSec >= total - 0.4);
+      if (cover) cover.classList.toggle('hidden', !showCover);
+      if (capWrap) capWrap.classList.toggle('hidden', showCover);
+      if (titleBox && showCover) titleBox.classList.add('hidden');
+    }
+
+    function introActivateFallback() {
+      intro.mode = 'fallback';
+      const v = document.getElementById('intro-video');
+      const fbStage = document.getElementById('intro-fallback-stage');
+      if (v) v.classList.add('hidden');
+      if (fbStage) fbStage.classList.remove('hidden');
+      introRenderFallbackScene(0, false);
+    }
+
+    function introRenderFallbackScene(idx, triggerFlash = true) {
+      const scenes = INTRO_TIMELINE?.scenes || [];
+      const sc = scenes[idx] || scenes[0];
+      if (!sc) return;
+      const img = document.getElementById('intro-fb-img');
+      const tag = document.getElementById('intro-fb-tag');
+      const sub = document.getElementById('intro-fb-sub');
+      const titleBox = document.getElementById('intro-fb-title');
+      const flash = document.getElementById('intro-fb-flash');
+      const src = artDataUrl(sc.artKey);
+      if (img && src) {
+        img.src = src;
+        img.className = 'w-full h-full object-cover ' + (
+          sc.motion === 'pan_lr' ? 'ken-pan-lr' :
+          sc.motion === 'zoom_in' ? 'ken-zoom-in' : 'ken-zoom-out'
+        );
+      }
+      if (tag) tag.textContent = sc.tag || '';
+      if (sub) sub.textContent = sc.subtitle || '';
+      if (titleBox) titleBox.classList.toggle('hidden', sc.id !== 's5' || (!intro.playing && intro.curSec < 0.2));
+      if (flash && triggerFlash && sc.flashEntry) {
+        flash.classList.remove('hidden', 'gold-flash-anim');
+        void flash.offsetWidth;
+        flash.classList.add('gold-flash-anim');
+        setTimeout(() => flash.classList.add('hidden'), 980);
+      }
+    }
+
+    function introStopFallbackAudio() {
+      if (intro.fbVoiceAudio) { try { intro.fbVoiceAudio.pause(); } catch {} intro.fbVoiceAudio = null; }
+      if (intro.fbBgmAudio) { try { intro.fbBgmAudio.pause(); } catch {} intro.fbBgmAudio = null; }
+      if (intro.rafId) { cancelAnimationFrame(intro.rafId); intro.rafId = null; }
+    }
+
+    function introTickFallback() {
+      if (!intro.playing || intro.mode !== 'fallback') return;
+      const total = introTotalSec();
+      const wallElapsed = intro.fbOffsetSec + (performance.now() - intro.fbStartWall) / 1000;
+      const audioAdvancing = intro.fbVoiceAudio && !intro.fbVoiceAudio.paused && Number.isFinite(intro.fbVoiceAudio.currentTime) && intro.fbVoiceAudio.currentTime > Math.max(0.08, intro.fbOffsetSec + 0.05);
+      const elapsed = audioAdvancing ? Math.max(wallElapsed - 0.35, intro.fbVoiceAudio.currentTime) : wallElapsed;
+      intro.curSec = Math.min(total, elapsed);
+      const { idx } = introSceneAt(intro.curSec);
+      if (idx !== intro.lastSceneIdx) {
+        intro.lastSceneIdx = idx;
+        introRenderFallbackScene(idx, true);
+      }
+      introSyncControlsUi();
+      if (intro.curSec >= total - 0.08) {
+        intro.playing = false;
+        introStopFallbackAudio();
+        const bigBtn = document.getElementById('btn-intro-big-play');
+        if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
+        introSyncControlsUi();
+        return;
+      }
+      intro.rafId = requestAnimationFrame(introTickFallback);
+    }
+
+    function introPlay(fromStart = false) {
+      stopMasterVoice();
+      if (typeof stopBgm === 'function') stopBgm(0.25);
+      const total = introTotalSec();
+      if (fromStart || intro.curSec >= total - 0.4) {
+        intro.curSec = 0;
+        intro.fbOffsetSec = 0;
+        intro.lastSceneIdx = -1;
+      }
+
+      if (intro.mode === 'mp4') {
+        const v = document.getElementById('intro-video');
+        if (!v) return;
+        if (v.error) {
+          introActivateFallback();
+          introPlay(fromStart);
+          return;
+        }
+        v.muted = intro.muted;
+        if (fromStart || v.currentTime >= total - 0.4) v.currentTime = 0;
+        intro.playing = true;
+        introSyncControlsUi();
+        const p = v.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            // If native MP4 cannot play or wasn't reachable, fall back seamlessly!
+            introActivateFallback();
+            introPlay(fromStart);
+          });
+        }
+        return;
+      }
+
+      // Interactive HD Fallback playback (offline / standalone HTML)
+      introStopFallbackAudio();
+      intro.playing = true;
+      intro.fbStartWall = performance.now();
+      intro.fbOffsetSec = intro.curSec;
+      const { idx } = introSceneAt(intro.curSec);
+      intro.lastSceneIdx = idx;
+      introRenderFallbackScene(idx, idx > 0);
+
+      const voiceKey = INTRO_TIMELINE?.voiceAudioKey || 'intro_trailer';
+      if (MASTER_AUDIO_B64[voiceKey]) {
+        const va = new Audio('data:audio/mpeg;base64,' + MASTER_AUDIO_B64[voiceKey]);
+        va.muted = intro.muted;
+        va.volume = 0.96;
+        try { va.currentTime = intro.curSec; } catch {}
+        va.play().catch(() => {});
+        intro.fbVoiceAudio = va;
+      }
+      if (BGM_AUDIO_B64['campanha']) {
+        const ba = new Audio('data:audio/mpeg;base64,' + BGM_AUDIO_B64['campanha']);
+        ba.loop = true;
+        ba.muted = intro.muted;
+        ba.volume = 0.16;
+        ba.play().catch(() => {});
+        intro.fbBgmAudio = ba;
+      }
+      introSyncControlsUi();
+      intro.rafId = requestAnimationFrame(introTickFallback);
+    }
+
+    function introPause() {
+      intro.playing = false;
+      if (intro.mode === 'mp4') {
+        const v = document.getElementById('intro-video');
+        if (v) { try { v.pause(); } catch {} }
+      } else {
+        intro.fbOffsetSec = intro.curSec;
+        introStopFallbackAudio();
+      }
+      introSyncControlsUi();
+    }
+
+    function introStop() {
+      introPause();
+      intro.curSec = 0;
+      intro.fbOffsetSec = 0;
+      intro.lastSceneIdx = -1;
+      const v = document.getElementById('intro-video');
+      if (v && intro.mode === 'mp4') { try { v.currentTime = 0; } catch {} }
+      introSyncControlsUi();
+    }
+
+    function introTogglePlay() {
+      if (intro.playing) introPause();
+      else introPlay(false);
+    }
+
+    function introToggleMute() {
+      intro.muted = !intro.muted;
+      const v = document.getElementById('intro-video');
+      if (v) v.muted = intro.muted;
+      if (intro.fbVoiceAudio) intro.fbVoiceAudio.muted = intro.muted;
+      if (intro.fbBgmAudio) intro.fbBgmAudio.muted = intro.muted;
+      introSyncControlsUi();
+    }
+
+    function introEnterPresentation() {
+      const stage = document.getElementById('intro-player-stage');
+      if (!stage) return;
+      if (!intro.playing) introPlay(false);
+      try {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (stage.requestFullscreen) stage.requestFullscreen();
+        else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+      } catch {}
+    }
+
+    function introInit() {
+      const v = document.getElementById('intro-video');
+      const posterUrl = artDataUrl('intro_scene5') || artDataUrl('intro_scene2');
+      if (v && posterUrl) v.poster = posterUrl;
+
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      if (v && isHttp && INTRO_TIMELINE?.videoPath) {
+        intro.mode = 'mp4';
+        v.src = INTRO_TIMELINE.videoPath;
+        v.addEventListener('error', () => {
+          const wasPlaying = intro.playing;
+          introActivateFallback();
+          if (wasPlaying) introPlay(false);
+          else introSyncControlsUi();
+        });
+        v.addEventListener('timeupdate', () => {
+          if (intro.mode !== 'mp4') return;
+          intro.curSec = v.currentTime || 0;
+          introSyncControlsUi();
+        });
+        v.addEventListener('ended', () => {
+          intro.playing = false;
+          intro.curSec = introTotalSec();
+          const bigBtn = document.getElementById('btn-intro-big-play');
+          if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
+          introSyncControlsUi();
+        });
+        v.addEventListener('loadedmetadata', () => introSyncControlsUi());
+      } else {
+        introActivateFallback();
+      }
+      introSyncControlsUi();
+    }
+
+    function portalShowStage(stage) {
+      portal.stage = stage === 'trails' ? 'trails' : 'welcome';
+      const isTrails = portal.stage === 'trails';
+      if (isTrails) introStop();
+      document.getElementById('portal-stage-welcome')?.classList.toggle('hidden', isTrails);
+      document.getElementById('portal-stage-trails')?.classList.toggle('hidden', !isTrails);
+      document.getElementById('btn-portal-nav-welcome')?.classList.toggle('rts-btn-active', !isTrails);
+      document.getElementById('btn-portal-nav-trails')?.classList.toggle('rts-btn-active', isTrails);
+      if (isTrails) renderTrailsHall();
+    }
+
+    function renderPortalMasterClasses() {
+      const guestRow = document.getElementById('portal-classes-preview');
+      if (guestRow) {
+        guestRow.innerHTML = MASTER_CLASSES.map(c => `
+          <div class="flex flex-col items-center gap-1" title="${escHtml(c.name)}">
+            <img src="${artDataUrl(c.artKey)}" alt="${escHtml(c.name)}" class="h-10 w-10 rounded-md object-cover border border-[#b98a35] shadow" />
+            <span class="text-[9px] font-bold text-[#d6c29f] truncate w-full">${escHtml(c.short)}</span>
+          </div>
+        `).join('');
+      }
+      const signedRow = document.getElementById('portal-signed-avatars');
+      if (signedRow) {
+        signedRow.innerHTML = MASTER_CLASSES.map(c => `
+          <button type="button" data-portal-av="${escHtml(c.id)}" title="Escolher ${escHtml(c.name)}" class="rts-btn p-1 rounded-md flex flex-col items-center gap-0.5 cursor-pointer">
+            <img src="${artDataUrl(c.artKey)}" alt="${escHtml(c.name)}" class="h-9 w-9 rounded object-cover" />
+            <span class="text-[9px] font-bold text-[#fef3c7] truncate w-full">${escHtml(c.short)}</span>
+          </button>
+        `).join('');
+        signedRow.querySelectorAll('[data-portal-av]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfxClick();
+            const avId = btn.getAttribute('data-portal-av') || 'av:arquiteta';
+            fb.profAvatar = avId;
+            if (fb.user && fb.profile) {
+              fbUpdateProfileNameAvatar(fb.profile.displayName, avId, false);
+            }
+          });
+        });
+      }
+    }
+
+    function renderTrailsHall() {
+      const grid = document.getElementById('trails-grid');
+      if (!grid) return;
+      const gCount = CERT_LIST.filter(c => c.provider === 'google_cloud').length;
+      const aCount = CERT_LIST.filter(c => c.provider === 'anthropic').length;
+
+      const fAll = document.getElementById('trails-filter-all');
+      const fG = document.getElementById('trails-filter-google');
+      const fA = document.getElementById('trails-filter-anthropic');
+      if (fAll) { fAll.textContent = `Todas (${CERT_LIST.length})`; fAll.classList.toggle('rts-btn-active', portal.trailsFilter === 'all'); }
+      if (fG) { fG.textContent = `🟦 Google Cloud (${gCount})`; fG.classList.toggle('rts-btn-active', portal.trailsFilter === 'google_cloud'); }
+      if (fA) { fA.textContent = `🟧 Anthropic Claude (${aCount})`; fA.classList.toggle('rts-btn-active', portal.trailsFilter === 'anthropic'); }
+
+      const filtered = CERT_LIST.filter(c => portal.trailsFilter === 'all' || c.provider === portal.trailsFilter);
+      if (!filtered.some(c => c.id === portal.selectedCertId) && filtered.length) {
+        portal.selectedCertId = filtered[0].id;
+      }
+
+      const mastered = getMasteredCount();
+      const masteredPct = Math.round((mastered / Math.max(1, QUESTIONS.length)) * 100);
+      grid.innerHTML = '';
+      filtered.forEach(c => {
+        const isSel = c.id === portal.selectedCertId;
+        const isActive = c.status === 'active';
+        const isAnth = c.provider === 'anthropic';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-left rounded-lg p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
+          (isSel ? 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg' : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]');
+        btn.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'JOGÁVEL' : 'EM BREVE'}</span>
+            </div>
+            <div class="font-extrabold text-[#fef3c7] leading-snug">${escHtml(c.title)}</div>
+          </div>
+          <div class="space-y-1 pt-1.5 border-t border-[#4c3a1d]/70">
+            ${isActive ? `
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="text-[#86efac] font-bold">${mastered}/${QUESTIONS.length} dominadas (${masteredPct}%)</span>
+                <span class="text-[#fbbf24]">v${escHtml(EXAM_PACK.examVersion || '2026.2')}</span>
+              </div>
+              <div class="h-1.5 rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#34d399] to-[#fbbf24]" style="width:${masteredPct}%"></div>
+              </div>
+            ` : `
+              <div class="flex items-center justify-between gap-1 text-[10px] font-mono text-[#bfa984]">
+                <span class="truncate">${escHtml(c.tier)} · ${(c.domains || []).length} domínios</span>
+                <span class="text-[#fdba74] shrink-0">${escHtml(c.examGuideVersion || 'Em breve')}</span>
+              </div>
+            `}
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          sfxClick();
+          portal.selectedCertId = c.id;
+          renderTrailsHall();
+        });
+        grid.appendChild(btn);
+      });
+
+      const sel = CERT_LIST.find(c => c.id === portal.selectedCertId) || CERT_LIST[0];
+      const activeGailEl = document.getElementById('trails-active-gail');
+      const roadmapEl = document.getElementById('trails-roadmap-detail');
+      if (!sel || sel.status === 'active') {
+        activeGailEl?.classList.remove('hidden');
+        roadmapEl?.classList.add('hidden');
+      } else {
+        activeGailEl?.classList.add('hidden');
+        if (roadmapEl) {
+          roadmapEl.classList.remove('hidden');
+          const domainsHtml = (sel.domains || []).map(d => `
+            <div class="rounded bg-[#140e09] border border-[#5a4321] p-2 space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(sel.accentHex)}">D${String(d.sectionNumber).padStart(2, '0')}</span>
+                <span class="font-mono text-[10px] font-bold text-[#fbbf24] shrink-0">${escHtml(d.weightLabel || '')}</span>
+              </div>
+              <div class="text-[#fef3c7] font-bold leading-snug">${escHtml(d.title || '')}</div>
+              ${(d.topics || []).length ? `<ul class="space-y-0.5 text-[10px] text-[#cbb896]">${d.topics.slice(0, 3).map(t => `<li>• ${escHtml(t)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('');
+          const islandsHtml = (sel.plannedIslands || []).length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+              ${sel.plannedIslands.map(isl => `
+                <div class="rounded bg-[#21150c] border border-[#7c5f2d] p-2">
+                  <div class="font-bold text-[#fde68a]">🏝️ Ilha 0${isl.islandNumber} · ${escHtml(isl.name)}</div>
+                  <div class="text-[10px] text-[#f472b6] font-semibold">⚔️ ${escHtml(isl.bossName)}</div>
+                  <div class="text-[10px] text-[#bfa984] mt-0.5">${escHtml(isl.focus)}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : '';
+          roadmapEl.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-[#4c3a1d]">
+              <div class="space-y-1 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(sel.accentHex)}">${escHtml(sel.code)}</span>
+                  <span class="text-[11px] font-bold text-[#fdba74]">${escHtml(sel.providerLabel)} · ${escHtml(sel.tier)}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#2b1e0f] border border-[#a17830] text-[10px] font-bold text-[#fcd34d]">🛠️ Trilha em preparação</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black gold-text leading-tight">${escHtml(sel.title)}</h3>
+                <p class="text-[#d6c29f]">${escHtml(sel.description || '')}</p>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#bfa984]">
+                  ${sel.examFormatLabel ? `<span>📋 ${escHtml(sel.examFormatLabel)}</span>` : ''}
+                  ${sel.examGuideVersion ? `<span class="text-[#93c5fd]">📘 ${escHtml(sel.examGuideVersion)}</span>` : ''}
+                  ${sel.masterTitle ? `<span class="text-[#86efac]">👑 Título: ${escHtml(sel.masterTitle)}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                ${sel.officialUrl ? `<a href="${escHtml(sel.officialUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">🔗 Guia Oficial ↗</a>` : ''}
+                <button id="btn-roadmap-back-gail" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">⚔️ Jogar GAIL Agora</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#93c5fd]">📊 Domínios Oficiais do Exame (${(sel.domains || []).length})</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">${domainsHtml}</div>
+            </div>
+            ${islandsHtml ? `<div class="space-y-1.5"><div class="text-[11px] font-extrabold uppercase tracking-wider text-[#fde68a]">🗺️ Ilhas & Guardiões Planejados (${sel.plannedIslands.length})</div>${islandsHtml}</div>` : ''}
+          `;
+          document.getElementById('btn-roadmap-back-gail')?.addEventListener('click', () => {
+            sfxClick();
+            portal.trailsFilter = 'all';
+            portal.selectedCertId = 'gail';
+            renderTrailsHall();
+          });
+        }
+      }
+    }
+
+    function portalReturnFromGame() {
+      sfxClick();
+      stopMasterVoice();
+      if (typeof stopBgm === 'function') stopBgm(0.25);
+      mpResetRuntime(true);
+      state.started = false;
+      state.briefingOpen = false;
+      syncBriefingDom();
+      document.getElementById('summary-modal')?.classList.add('hidden');
+      document.getElementById('codex-modal')?.classList.add('hidden');
+      document.getElementById('title-overlay')?.classList.remove('hidden');
+      portalShowStage('trails');
+    }
+
+    function portalInit() {
+      renderPortalMasterClasses();
+      introInit();
+      portalShowStage('welcome');
+      renderTrailsHall();
+    }
+
+    // Wire Portal & Intro Video Controls
+    document.getElementById('btn-back-portal')?.addEventListener('click', portalReturnFromGame);
+    document.getElementById('btn-portal-nav-welcome')?.addEventListener('click', () => { sfxClick(); portalShowStage('welcome'); });
+    document.getElementById('btn-portal-nav-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
+    document.getElementById('btn-portal-top-mp')?.addEventListener('click', () => { introStop(); openMpModal(); });
+    document.getElementById('btn-portal-google')?.addEventListener('click', () => { introStop(); fbSignInGoogle(); });
+    document.getElementById('btn-portal-email')?.addEventListener('click', () => { introStop(); openAuthModal('account'); });
+    document.getElementById('btn-portal-demo')?.addEventListener('click', () => {
+      sfxClick();
+      introStop();
+      fb.demoMode = true;
+      fbRenderAuthUi();
+      portalShowStage('trails');
+      showToast('⚠️ Modo demonstração ativo — entre com Google ou E-mail para salvar na nuvem!');
+    });
+    document.getElementById('btn-portal-go-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
+    document.getElementById('btn-portal-signed-rank')?.addEventListener('click', () => { introStop(); openAuthModal('rank'); });
+    document.getElementById('btn-portal-signed-mp')?.addEventListener('click', () => { introStop(); openMpModal(); });
+    document.getElementById('btn-portal-signed-account')?.addEventListener('click', () => { introStop(); openAuthModal('account'); });
+    document.getElementById('btn-trails-codex')?.addEventListener('click', () => { sfxClick(); openCodex('bestiary'); });
+
+    document.getElementById('trails-filter-all')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'all'; renderTrailsHall(); });
+    document.getElementById('trails-filter-google')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'google_cloud'; renderTrailsHall(); });
+    document.getElementById('trails-filter-anthropic')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'anthropic'; renderTrailsHall(); });
+
+    document.getElementById('btn-intro-big-play')?.addEventListener('click', () => introPlay(false));
+    document.getElementById('btn-intro-play')?.addEventListener('click', introTogglePlay);
+    document.getElementById('btn-intro-mute')?.addEventListener('click', introToggleMute);
+    document.getElementById('btn-intro-replay')?.addEventListener('click', () => introPlay(true));
+    document.getElementById('btn-intro-fs')?.addEventListener('click', introEnterPresentation);
+    document.getElementById('btn-intro-skip')?.addEventListener('click', () => {
+      sfxClick();
+      introStop();
+      portalShowStage('trails');
+    });
+    document.getElementById('intro-progress-track')?.addEventListener('click', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      const targetSec = ratio * introTotalSec();
+      intro.curSec = targetSec;
+      if (intro.mode === 'mp4') {
+        const v = document.getElementById('intro-video');
+        if (v) v.currentTime = targetSec;
+      } else {
+        intro.fbOffsetSec = targetSec;
+        intro.fbStartWall = performance.now();
+        if (intro.fbVoiceAudio) { try { intro.fbVoiceAudio.currentTime = targetSec; } catch {} }
+        const { idx } = introSceneAt(targetSec);
+        intro.lastSceneIdx = idx;
+        introRenderFallbackScene(idx, false);
+      }
+      introSyncControlsUi();
+    });
+
     window.addEventListener('keydown', e => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       if (!document.getElementById('auth-modal').classList.contains('hidden')) {
@@ -6308,6 +7086,7 @@ service cloud.firestore {
     });
 
     hydrateStaticArt();
+    portalInit();
     mpInitFromUrl();
     fbInit();
     resizeCanvases();

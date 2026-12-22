@@ -1,38 +1,69 @@
-# Firebase (100% Nuvem) — Guia de Publicação do GAIL Empires
+# Firebase (100% Nuvem) — Guia de Publicação do Certification Game
 
-O projeto já está conectado ao seu Firebase **`jogodacertificacao`** em modo **100% Cloud-First** (sem dados locais de campanha):
+O **Certification Game** (com o Portal de Introdução + vídeo HD `/video/intro.mp4` + Salão dos Reinos Google Cloud & Anthropic Claude + **GAIL Empires**) já está conectado ao seu projeto Firebase **`jogodacertificacao`** em modo **100% Cloud-First** (sem dados locais de campanha):
 
 - **Firebase Authentication:** Login com **Conta Google** (pessoal ou Workspace corporativo) + **E-mail e Senha** + **"Esqueci minha senha"** automático.
 - **Cloud Firestore (`users/{uid}/campaigns/{certId}`):** Cada usuário tem a **sua própria campanha individual** salva na nuvem (ilhas, questões dominadas, revisão adaptativa, flags, simulados e histórico) — funciona em qualquer computador ou celular sem perder nada.
-- **Ranking da Equipe (`leaderboard/{uid}`):** Placar compartilhado entre todos os usuários autenticados.
+- **Ranking da Equipe (`leaderboard/{uid}`):** Placar compartilhado com **Classes de Mestre** ilustradas e **Patentes Globais**.
 - **Multiplayer ao Vivo (`mp_rooms/{roomCode}`):** Salas PvP e Co-op em tempo real direto no **Cloud Firestore** (`onSnapshot` + `runTransaction`), **sem precisar pagar nem manter servidor Node ligado**!
+- **Vídeo Introdutório HD (`/video/intro.mp4`):** Publicado automaticamente junto com o app no Firebase Hosting (e pronto para troca plug-and-play por vídeo 3D do Veo 3 — veja `VEO3_INTRO_PROMPTS.md`).
 
 ---
 
-## Como publicar na URL pública `https://jogodacertificacao.web.app` (2 minutos)
+## Opção 1 (Mais Fácil — Direto no Navegador via Google Cloud Shell)
 
-No seu computador (com Node.js instalado), dentro da pasta do repositório clonado (`CertificationGame`):
+Você **não precisa instalar Git nem Node.js** no seu computador!
+
+1. Abra o Google Cloud Shell já apontando para o seu projeto:
+   **https://shell.cloud.google.com/?project=jogodacertificacao**
+2. No terminal preto que abrir na parte de baixo da tela, copie e cole este bloco:
 
 ```bash
-# 1. Baixe a última versão do GitHub
-git pull origin main
+rm -rf ~/CertificationGame
+git clone https://github.com/fabiolasalvia2-ui/CertificationGame.git ~/CertificationGame
+cd ~/CertificationGame
+npx firebase-tools login --no-localhost
+```
+
+3. Ele mostrará um link para autorizar sua conta Google do Firebase — abra o link, aceite e cole o código de volta no terminal.
+4. Por fim, publique o jogo + vídeo HD + regras do Firestore com **1 comando**:
+
+```bash
+npx firebase-tools deploy --only hosting,firestore:rules
+```
+
+Pronto! Em ~20 segundos o **Certification Game** estará no ar em:
+- **`https://jogodacertificacao.web.app`** (e `https://jogodacertificacao.firebaseapp.com`)
+
+> **Para futuras atualizações** (ex.: novas certificações Anthropic ou vídeo Veo 3), basta abrir o Cloud Shell e rodar:
+> ```bash
+> cd ~/CertificationGame && git pull origin main && npx firebase-tools deploy --only hosting,firestore:rules
+> ```
+
+---
+
+## Opção 2 (No seu Computador com Git + Node.js)
+
+Se preferir rodar no terminal da sua máquina:
+
+```bash
+# 1. Na primeira vez, clone o repositório (nas próximas vezes use apenas: git pull origin main)
+git clone https://github.com/fabiolasalvia2-ui/CertificationGame.git
+cd CertificationGame
 
 # 2. Faça login no Firebase CLI (abre o navegador uma única vez)
 npx firebase-tools login
 
-# 3. Publique o jogo + regras de segurança no Firebase Hosting
-npx firebase-tools deploy
+# 3. Publique o portal, o vídeo introdutório e as regras de segurança
+npx firebase-tools deploy --only hosting,firestore:rules
 ```
-
-Pronto! O jogo ficará publicado em:
-- **`https://jogodacertificacao.web.app`** (e `https://jogodacertificacao.firebaseapp.com`)
 
 ---
 
 ## Como seus colegas entram e jogam
-1. Mande o link **`https://jogodacertificacao.web.app`** (ou o link direto de uma sala Multiplayer: `https://jogodacertificacao.web.app/?room=GAIL-XXXX`).
-2. Cada colega clica em **🔑 Entrar / Criar Conta** e escolhe **Continuar com Conta Google** ou **Criar Conta (E-mail + Senha)**.
-3. Cada um joga a **sua própria campanha individual** (100% isolada e salva na nuvem) e compete no **Ranking da Equipe** e nas **Salas Multiplayer ao Vivo**!
+1. Envie o link **`https://jogodacertificacao.web.app`** (ou o link direto de uma sala Multiplayer: `https://jogodacertificacao.web.app/?room=GAIL-XXXX`).
+2. Na tela inicial do **Certification Game**, cada pessoa pode assistir ao **vídeo introdutório (52s)**, clicar em **Entrar com Google** ou **Criar Conta com E-mail e Senha** e escolher seu **Avatar de Mestre** (*Arquiteta Quântica*, *Mago de Prompts*, *Guardiã da Ética*, *Engenheiro de Agentes* ou *Estrategista Imperial*).
+3. Depois do login, acessa o **Salão dos Reinos**, escolhe a trilha (hoje **GAIL Empires** jogável + 11 trilhas Google Cloud & Anthropic no catálogo) e joga a **sua própria campanha individual** salva na nuvem, além de competir no **Ranking** e nas **Salas Multiplayer ao Vivo**!
 
 ---
 

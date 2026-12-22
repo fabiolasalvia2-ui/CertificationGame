@@ -68,6 +68,7 @@ def build(
         "__EXAM_PACK_JSON__",
         "__CERT_CATALOG_JSON__",
         "__FIREBASE_CONFIG_JSON__",
+        "__INTRO_TIMELINE_JSON__",
         "__ART_ASSETS_B64__",
         "__BGM_AUDIO_B64__",
         "__MASTER_AUDIO_B64__",
@@ -92,9 +93,16 @@ def build(
         fb_data = {}
     fb_json = json.dumps(fb_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
+    timeline_path = ROOT / "content" / "intro_timeline.json"
+    if timeline_path.is_file():
+        timeline_data = json.loads(timeline_path.read_text(encoding="utf-8"))
+    else:
+        timeline_data = {"totalDurationSec": 52, "videoPath": "/video/intro.mp4", "scenes": []}
+    timeline_json = json.dumps(timeline_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
     art_files = sorted(ART_DIR.glob("*.webp"))
     if len(art_files) < 25:
-        raise RuntimeError(f"Expected 25 WebP art files in {ART_DIR}, found {len(art_files)}")
+        raise RuntimeError(f"Expected >= 25 WebP art files in {ART_DIR}, found {len(art_files)}")
     art_map: dict[str, str] = {}
     art_raw_bytes = 0
     for path in art_files:
@@ -114,8 +122,8 @@ def build(
     orion_files = sorted(ORION_DIR.glob("*.mp3"))
     if len(schedar_files) != 14:
         raise RuntimeError(f"Expected 14 schedar MP3 files in {SCHEDAR_DIR}, found {len(schedar_files)}")
-    if len(orion_files) != 12:
-        raise RuntimeError(f"Expected 12 orion MP3 files in {ORION_DIR}, found {len(orion_files)}")
+    if len(orion_files) < 12:
+        raise RuntimeError(f"Expected >= 12 orion MP3 files in {ORION_DIR}, found {len(orion_files)}")
 
     for path in (*schedar_files, *orion_files):
         key = path.stem
@@ -132,6 +140,7 @@ def build(
         template.replace("__EXAM_PACK_JSON__", pack_json, 1)
         .replace("__CERT_CATALOG_JSON__", catalog_json, 1)
         .replace("__FIREBASE_CONFIG_JSON__", fb_json, 1)
+        .replace("__INTRO_TIMELINE_JSON__", timeline_json, 1)
         .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
@@ -150,7 +159,7 @@ def build(
     print(
         f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
         f"({q_count} questions) + Multi-Cert Catalog ({cert_count} tracks) + "
-        f"Firebase ({fb_label}) + "
+        f"Firebase ({fb_label}) + Intro Trailer ({len(timeline_data.get('scenes', []))} scenes) + "
         f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
@@ -159,7 +168,7 @@ def build(
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Build standalone GAIL Empires HTML with exam pack, catalog, Firebase, art & audio.")
+    parser = argparse.ArgumentParser(description="Build standalone Certification Game HTML with exam pack, catalog, Firebase, trailer, art & audio.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="Path to HTML template.")
     parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Path to versioned exam pack JSON.")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG, help="Path to multi-vendor certifications catalog JSON.")

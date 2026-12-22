@@ -865,8 +865,9 @@ async function startServer() {
     res.json({ totalAnswers, hardestQuestions, categoryErrorRates });
   });
 
-  // Real-time Multiplayer Rooms (PvP & Co-op via REST + SSE) & GAIL Empires route
+  // Real-time Multiplayer Rooms (PvP & Co-op via REST + SSE), Intro Video & Certification Game portal
   mountMultiplayerRoutes(app);
+  app.use('/video', express.static(path.join(__dirname, 'artifacts', 'video')));
   app.get(['/empires', '/empires/'], (_req, res) => {
     const empiresFile = path.join(__dirname, 'artifacts', 'gail_empires_aoe_preview.html');
     if (fs.existsSync(empiresFile)) {
