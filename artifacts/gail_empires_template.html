@@ -234,6 +234,101 @@
     .ken-zoom-out { animation: kenZoomOut 11s ease-out forwards; }
     .ken-pan-lr { animation: kenPanLr 11s linear forwards; }
     .gold-flash-anim { animation: goldFlash 0.95s ease-out forwards; }
+
+    /* 5-Stage Visual Evolution Commander Portrait Frames */
+    @keyframes evoPulseGold {
+      0%, 100% { box-shadow: 0 0 8px rgba(251, 191, 36, 0.45), inset 0 0 6px rgba(251, 191, 36, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(253, 224, 71, 0.85), inset 0 0 10px rgba(253, 224, 71, 0.35); }
+    }
+    @keyframes evoLegendHalo {
+      0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.72), 0 0 22px rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 20px rgba(254, 240, 138, 0.95), 0 0 32px rgba(52, 211, 153, 0.52); }
+    }
+    .evo-av-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+      vertical-align: middle;
+      background: #140e09;
+    }
+    .evo-av-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .evo-stage-1 {
+      border: 2px solid #a16f3b;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .evo-stage-2 {
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45), inset 0 0 6px rgba(56, 189, 248, 0.25);
+    }
+    .evo-stage-3 {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.48), 0 0 6px rgba(245, 158, 11, 0.65);
+    }
+    .evo-stage-4 {
+      border: 2px solid #fde047;
+      animation: evoPulseGold 2.4s ease-in-out infinite;
+    }
+    .evo-stage-5 {
+      border: 2px solid #fef08a;
+      animation: evoLegendHalo 2.2s ease-in-out infinite;
+    }
+    .evo-av-crown {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.95));
+      pointer-events: none;
+      z-index: 3;
+    }
+    .evo-av-cert-pill {
+      position: absolute;
+      bottom: -6px;
+      left: -6px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+      color: #1a1106;
+      border: 1px solid #fffbeb;
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 13px;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .evo-av-class-pip {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #1a120a;
+      border: 1px solid #f5c762;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      line-height: 1;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 3;
+    }
   </style>
 </head>
 <body>
@@ -506,10 +601,16 @@
                       📧 ENTRAR OU CRIAR CONTA COM E-MAIL
                     </button>
 
-                    <!-- 5 Illustrated Master Classes Preview -->
-                    <div class="rounded-md bg-[#140e09]/90 border border-[#5a4321] p-2.5 space-y-1.5">
-                      <div class="text-[11px] font-bold text-[#fde68a]">✨ 5 Classes de Mestre para escolher no seu perfil:</div>
+                    <!-- 5 Illustrated Master Classes Preview + Photo Avatar Forge CTA -->
+                    <div class="rounded-md bg-[#140e09]/90 border border-[#5a4321] p-2.5 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-[#fde68a]">✨ Crie seu Avatar Evolutivo (Foto própria ou Classe):</span>
+                      </div>
                       <div id="portal-classes-preview" class="grid grid-cols-5 gap-1.5 text-center"></div>
+                      <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#4c3a1d]/70">
+                        <button id="btn-portal-guest-forge" type="button" class="rts-btn py-1.5 px-2 rounded text-[11px] font-bold text-[#fde68a] cursor-pointer">📸 Subir Foto &amp; Avatar</button>
+                        <button id="btn-portal-guest-certs" type="button" class="rts-btn py-1.5 px-2 rounded text-[11px] font-bold text-[#86efac] cursor-pointer">🏅 Minhas Certificações</button>
+                      </div>
                     </div>
                   </div>
 
@@ -523,7 +624,7 @@
                 <div id="portal-signed-card" class="hidden rts-scroll-box rounded-lg p-3.5 border border-[#34d399]/70 flex-1 flex flex-col justify-between gap-3">
                   <div class="space-y-2.5">
                     <div class="flex items-center gap-3">
-                      <div id="title-auth-avatar" class="h-14 w-14 rounded-lg border-2 border-[#f5c762] bg-[#140e09] overflow-hidden flex items-center justify-center text-2xl shrink-0 shadow-lg">🛡️</div>
+                      <div id="title-auth-avatar" class="h-14 w-14 flex items-center justify-center shrink-0 cursor-pointer" title="Clique para abrir a Forja de Avatar com Foto">🛡️</div>
                       <div class="min-w-0 flex-1 space-y-0.5">
                         <div class="flex flex-wrap items-center gap-1.5">
                           <span id="portal-rank-badge" class="px-2 py-0.5 rounded-full bg-[#2a1d0f] border border-[#f5c762] text-[10px] font-extrabold gold-text">🌱 Aprendiz do Portal</span>
@@ -531,11 +632,15 @@
                         </div>
                         <div id="title-auth-main" class="font-extrabold text-sm text-[#fef3c7] truncate">Comandante</div>
                         <div id="title-auth-sub" class="text-[11px] text-[#bfa984] truncate">Campanha sincronizada na nuvem</div>
+                        <div id="portal-earned-badges" class="flex flex-wrap items-center gap-1 pt-0.5"></div>
                       </div>
                     </div>
 
-                    <div class="rounded-md bg-[#140e09]/90 border border-[#5a4321] p-2.5 space-y-1.5">
-                      <div class="text-[11px] font-bold text-[#fde68a]">🎭 Escolha seu Avatar de Mestre (salvo na nuvem):</div>
+                    <div class="rounded-md bg-[#140e09]/90 border border-[#5a4321] p-2.5 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-[#fde68a]">🎭 Avatar &amp; Classe (evolui com suas conquistas):</span>
+                        <button id="btn-portal-open-forge" type="button" class="rts-btn px-2 py-0.5 rounded text-[10px] font-extrabold text-[#fde68a] cursor-pointer">📸 Subir Foto</button>
+                      </div>
                       <div id="portal-signed-avatars" class="grid grid-cols-5 gap-1.5"></div>
                     </div>
 
@@ -544,10 +649,11 @@
                     </button>
                   </div>
 
-                  <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[#4c3a1d]">
-                    <button id="btn-portal-signed-rank" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#fde68a]">🏆 Classificação</button>
-                    <button id="btn-portal-signed-mp" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multijogador</button>
-                    <button id="btn-portal-signed-account" type="button" class="rts-btn flex-1 py-1.5 rounded text-xs font-bold text-[#93c5fd]">👤 Perfil</button>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-2 border-t border-[#4c3a1d]">
+                    <button id="btn-portal-signed-certs" type="button" class="rts-btn py-1.5 rounded text-[11px] font-bold text-[#86efac]">🏅 Certificações</button>
+                    <button id="btn-portal-signed-rank" type="button" class="rts-btn py-1.5 rounded text-[11px] font-bold text-[#fde68a]">🏆 Classificação</button>
+                    <button id="btn-portal-signed-mp" type="button" class="rts-btn py-1.5 rounded text-[11px] font-bold text-[#c4b5fd]">⚔️ Multijogador</button>
+                    <button id="btn-portal-signed-account" type="button" class="rts-btn py-1.5 rounded text-[11px] font-bold text-[#93c5fd]">👤 Perfil</button>
                   </div>
                 </div>
               </div>
@@ -560,16 +666,19 @@
               <!-- Commander + Provider Filter Strip -->
               <div class="rts-scroll-box rounded-lg px-3 py-2 border border-[#6e5428] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div id="trails-user-avatar" class="h-10 w-10 rounded-md border border-[#f5c762] bg-[#140e09] overflow-hidden flex items-center justify-center text-lg shrink-0">☁️</div>
+                  <div id="trails-user-avatar" class="h-11 w-11 flex items-center justify-center shrink-0 cursor-pointer" title="Clique para editar seu Avatar com Foto">☁️</div>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span id="trails-user-name" class="font-extrabold text-xs sm:text-sm text-[#fef3c7] truncate">Escolha seu Reino de Certificação</span>
                       <span id="trails-user-rank" class="px-2 py-0.5 rounded-full bg-[#2a1d0f] border border-[#b98a35] text-[10px] font-bold text-[#fde68a]">🌱 Aprendiz</span>
+                      <span id="trails-earned-badges" class="inline-flex flex-wrap items-center gap-1"></span>
                     </div>
                     <div id="trails-user-stats" class="text-[11px] text-[#bfa984] truncate">Selecione abaixo a certificação Google Cloud ou Anthropic Claude para iniciar sua campanha.</div>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="btn-trails-open-forge" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Subir foto própria e visualizar a evolução do avatar">📸 Meu Avatar</button>
+                  <button id="btn-trails-open-certs" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]" title="Registrar certificações oficiais conquistadas (CDL, GAIL, etc.)">🏅 Certificações</button>
                   <button id="trails-filter-all" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (12)</button>
                   <button id="trails-filter-google" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🟦 Google Cloud (7)</button>
                   <button id="trails-filter-anthropic" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🟧 Anthropic Claude (5)</button>
@@ -592,6 +701,7 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                           <span class="px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]">🟦 GOOGLE CLOUD · TRILHA ATIVA</span>
                           <span id="title-pack-badge" class="px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">📚 96 questões · v2026.2</span>
+                          <span id="gail-official-cert-slot" class="hidden"></span>
                         </div>
                         <h2 class="text-lg sm:text-xl font-black gold-text leading-none">IMPÉRIO GAIL · Líder em IA Generativa</h2>
                         <p class="text-[#d6c29f]">Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.</p>
@@ -610,6 +720,9 @@
                     </button>
                     <button id="btn-trails-codex" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]">
                       📜 Bestiário &amp; Raio-X
+                    </button>
+                    <button id="btn-gail-mark-cert" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]" title="Registrar ou visualizar sua certificação oficial Generative AI Leader">
+                      🏅 Já tenho GAIL
                     </button>
                     <button id="btn-title-hub" type="button" class="hidden rts-btn px-3 py-2 rounded text-xs font-bold text-[#fdba74]">🌍 Reinos</button>
                     <button id="btn-start-weak" type="button" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]">
@@ -965,17 +1078,19 @@
         </div>
       </div>
 
-      <!-- FIREBASE ACCOUNT, CLOUD CAMPAIGN & TEAM LEADERBOARD MODAL -->
+      <!-- FIREBASE ACCOUNT, AVATAR FORGE, OFFICIAL CERTIFICATIONS & TEAM LEADERBOARD MODAL -->
       <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[2px] p-4">
-        <div class="rts-panel max-w-3xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#38bdf8] overflow-hidden">
+        <div class="rts-panel max-w-4xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#38bdf8] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">🔑 CONTA DO COMANDANTE · NUVEM FIREBASE</span>
+              <span class="font-extrabold text-sm gold-text tracking-wide">🔑 COMANDANTE · PERFIL, AVATAR &amp; CERTIFICAÇÕES</span>
               <span id="auth-fb-pill" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#93c5fd]">🔥 Conectando Firebase...</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="auth-tab-account" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">👤 Minha Conta</button>
-              <button id="auth-tab-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏆 Classificação da Equipe</button>
+              <button id="auth-tab-account" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">👤 Conta</button>
+              <button id="auth-tab-avatar" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📸 Avatar</button>
+              <button id="auth-tab-certs" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🏅 Certificações</button>
+              <button id="auth-tab-rank" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Classificação</button>
               <button id="auth-tab-setup" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🔥 Nuvem</button>
               <button id="btn-close-auth" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
             </div>
@@ -994,7 +1109,7 @@
                   <span class="text-lg shrink-0">☁️</span>
                   <div class="space-y-0.5 leading-relaxed">
                     <div class="font-extrabold text-[#93c5fd]">100% na Nuvem · Cada jogador tem sua própria campanha</div>
-                    <div class="text-[#d6c29f]">Entre com sua <strong>Conta Google</strong> ou crie uma conta com <strong>E-mail e Senha</strong>. Todo o seu progresso (ilhas, questões dominadas, simulados, classificação e salas multijogador) fica salvo na nuvem — nada se perde ao trocar de computador ou celular!</div>
+                    <div class="text-[#d6c29f]">Entre com sua <strong>Conta Google</strong> ou crie uma conta com <strong>E-mail e Senha</strong>. Todo o seu progresso (avatar com foto, certificações oficiais, ilhas, simulados, classificação e salas multijogador) fica salvo na nuvem — nada se perde ao trocar de computador ou celular!</div>
                   </div>
                 </div>
 
@@ -1018,8 +1133,8 @@
                     </div>
                     <div class="rounded bg-[#140e09] border border-[#4c3a1d] p-2.5 text-[11px] text-[#bfa984] space-y-1">
                       <div class="font-bold text-[#86efac]">✅ O que fica salvo na sua conta:</div>
-                      <div>• Campanha individual &amp; revisão adaptativa (GAIL + futuras trilhas)</div>
-                      <div>• Histórico de simulados oficiais &amp; notas por seção</div>
+                      <div>• Avatar evolutivo com sua foto + certificações oficiais conquistadas</div>
+                      <div>• Campanha individual &amp; simulados oficiais por trilha</div>
                       <div>• Posição na Classificação da Equipe &amp; salas Multijogador ao vivo</div>
                     </div>
                   </div>
@@ -1082,19 +1197,22 @@
               <div id="auth-user-view" class="hidden space-y-3">
                 <div class="rts-scroll-box rounded-md p-3.5 border border-[#34d399]/60 flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div id="auth-user-avatar-box" class="h-12 w-12 rounded-lg border-2 border-[#f5c762] bg-[#1a130b] flex items-center justify-center text-2xl overflow-hidden shrink-0">🛡️</div>
+                    <div id="auth-user-avatar-box" class="h-14 w-14 flex items-center justify-center shrink-0 cursor-pointer" title="Clique para personalizar na Forja de Avatar">🛡️</div>
                     <div class="min-w-0 space-y-0.5">
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span id="auth-user-provider" class="px-1.5 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">🔵 Google</span>
                         <span id="auth-sync-status" class="text-[11px] font-mono text-[#93c5fd]">☁️ Sincronizado na nuvem</span>
                       </div>
                       <div id="auth-user-email" class="text-xs font-mono text-[#d6c29f] truncate"></div>
+                      <div id="auth-user-certs-strip" class="flex flex-wrap items-center gap-1 pt-0.5"></div>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button id="btn-auth-sync-now" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🔄 Sincronizar</button>
-                    <button id="btn-auth-export-backup" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📥 Cópia JSON</button>
-                    <button id="btn-auth-logout" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]">🚪 Sair da Conta</button>
+                    <button id="btn-auth-open-forge" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📸 Avatar com Foto</button>
+                    <button id="btn-auth-open-certs" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🏅 Certificações</button>
+                    <button id="btn-auth-sync-now" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔄 Sincronizar</button>
+                    <button id="btn-auth-export-backup" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">📥 JSON</button>
+                    <button id="btn-auth-logout" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]">🚪 Sair</button>
                   </div>
                 </div>
 
@@ -1128,19 +1246,198 @@
               </div>
             </div>
 
-            <!-- TAB 2: LIVE TEAM LEADERBOARD FROM CLOUD FIRESTORE -->
+            <!-- TAB 2: FORJA DE AVATAR EVOLUTIVO COM FOTO PRÓPRIA -->
+            <div id="auth-panel-avatar" class="hidden space-y-3">
+              <div class="rts-scroll-box rounded-md p-3 border border-[#f5c762]/60 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-sm gold-text">📸 Forja do Comandante · Avatar com Foto &amp; Evolução Visual</div>
+                  <div class="text-[11px] text-[#d6c29f]">Suba sua foto (ou use a foto do Google), escolha sua Classe e estilo cinematográfico. Sua moldura, aura, lauréis e coroa <strong>evoluem automaticamente</strong> conforme você conquista ilhas e certificações oficiais!</div>
+                </div>
+                <span id="forge-cloud-badge" class="px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-mono text-[#86efac]">☁️ Salvo na nuvem</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
+                <!-- LEFT: LIVE EVOLVING COMMANDER PORTRAIT CANVAS -->
+                <div class="md:col-span-5 rts-scroll-box rounded-lg p-3 border border-[#7c5f2d] flex flex-col items-center gap-2.5">
+                  <div class="relative w-[248px] h-[248px] sm:w-[272px] sm:h-[272px] rounded-xl overflow-hidden border border-[#b98a35]/60 bg-[#0d0906] shadow-2xl">
+                    <canvas id="forge-canvas" width="360" height="360" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                  </div>
+                  <div id="forge-stage-caption" class="text-center space-y-0.5 w-full">
+                    <div id="forge-stage-title" class="font-extrabold text-xs gold-text">🌱 Estágio 1 · Aprendiz do Portal</div>
+                    <div id="forge-stage-desc" class="text-[11px] text-[#bfa984]">Arraste a foto no quadro para enquadrar o rosto.</div>
+                  </div>
+
+                  <!-- 5-Stage Evolution Simulator -->
+                  <div class="w-full rounded-md bg-[#120d09] border border-[#5a4321] p-2 space-y-1.5">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="font-bold text-[#fde68a]">👁️ Prévia da Evolução (5 Estágios):</span>
+                      <button id="btn-forge-stage-auto" type="button" class="text-[#86efac] hover:underline font-mono cursor-pointer">Meu nível atual</button>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                      <button type="button" data-forge-stage="1" class="rts-btn py-1 rounded text-[10px] font-bold" title="Estágio 1: Aprendiz do Portal">1 🌱</button>
+                      <button type="button" data-forge-stage="2" class="rts-btn py-1 rounded text-[10px] font-bold" title="Estágio 2: Estrategista de Campo">2 🧭</button>
+                      <button type="button" data-forge-stage="3" class="rts-btn py-1 rounded text-[10px] font-bold" title="Estágio 3: Guardião das Ilhas">3 🛡️</button>
+                      <button type="button" data-forge-stage="4" class="rts-btn py-1 rounded text-[10px] font-bold" title="Estágio 4: Grão-Mestre da Cidadela">4 👑</button>
+                      <button type="button" data-forge-stage="5" class="rts-btn py-1 rounded text-[10px] font-bold text-[#fde047]" title="Estágio 5: Lenda Certificada (1+ Certificação Oficial)">5 ✨</button>
+                    </div>
+                  </div>
+
+                  <button id="btn-forge-download-card" type="button" class="rts-btn w-full py-1.5 rounded text-xs font-bold text-[#93c5fd]">
+                    ⬇️ Baixar Card do Comandante (PNG)
+                  </button>
+                </div>
+
+                <!-- RIGHT: PHOTO UPLOAD, FRAMING, CINEMA STYLE & CLASS CONTROLS -->
+                <div class="md:col-span-7 space-y-2.5">
+                  <!-- Photo Upload Source -->
+                  <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2">
+                    <div class="font-bold text-[#fde68a]">1. Sua Foto de Comandante</div>
+                    <input id="forge-file-input" type="file" accept="image/*" class="hidden" />
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <button id="btn-forge-upload" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">
+                        📸 Subir Minha Foto
+                      </button>
+                      <button id="btn-forge-use-google" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">
+                        🔵 Usar Foto do Google
+                      </button>
+                      <button id="btn-forge-clear-photo" type="button" class="rts-btn px-2.5 py-1.5 rounded text-xs font-bold text-[#fda4af]">
+                        ↩️ Usar Ilustração de Classe
+                      </button>
+                    </div>
+                    <div id="forge-crop-controls" class="hidden pt-1.5 border-t border-[#4c3a1d] space-y-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-[#bfa984] w-14 shrink-0">Zoom:</span>
+                        <input id="forge-zoom" type="range" min="1.0" max="2.5" step="0.02" value="1.15" class="flex-1 accent-[#f5c762] cursor-pointer" />
+                        <span id="forge-zoom-val" class="font-mono text-[11px] text-[#fde68a] w-10 text-right">1.15x</span>
+                        <button id="btn-forge-center" type="button" class="rts-btn px-2 py-0.5 rounded text-[10px] font-bold">Centralizar</button>
+                      </div>
+                      <div class="text-[10px] text-[#a89574]">💡 Dica: clique e arraste diretamente sobre a imagem à esquerda para centralizar seu rosto.</div>
+                    </div>
+                  </div>
+
+                  <!-- Cinema Filter Style -->
+                  <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2">
+                    <div class="font-bold text-[#fde68a]">2. Estilo Visual do Retrato</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                      <button type="button" data-forge-style="cinema" class="rts-btn rts-btn-active py-1.5 px-2 rounded text-[11px] font-bold">✨ Épico Dourado</button>
+                      <button type="button" data-forge-style="oil" class="rts-btn py-1.5 px-2 rounded text-[11px] font-bold">🎨 Pintura Real</button>
+                      <button type="button" data-forge-style="cyber" class="rts-btn py-1.5 px-2 rounded text-[11px] font-bold">⚡ Quântico IA</button>
+                      <button type="button" data-forge-style="natural" class="rts-btn py-1.5 px-2 rounded text-[11px] font-bold">📷 Natural HD</button>
+                    </div>
+                  </div>
+
+                  <!-- Master Class Selection -->
+                  <div class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-bold text-[#fde68a]">3. Classe de Mestre (Aura &amp; Brasão)</span>
+                      <span id="forge-class-label" class="text-[11px] font-mono text-[#93c5fd]">🏛️ Arquiteta Quântica</span>
+                    </div>
+                    <div id="forge-class-grid" class="grid grid-cols-5 gap-1.5"></div>
+                  </div>
+
+                  <!-- Optional AI Stylization Prompt Helper -->
+                  <div class="rounded-md bg-[#140e09] border border-[#5a4321] p-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <div class="font-bold text-[11px] text-[#c4b5fd]">✨ Quer transformar sua foto em ilustração 3D no Gemini / Nano Banana?</div>
+                      <div class="text-[10px] text-[#bfa984]">Copie o prompt pronto da sua classe e estágio, gere a arte com sua selfie no Gemini e depois clique em <strong>Subir Minha Foto</strong> acima!</div>
+                    </div>
+                    <button id="btn-forge-copy-ai-prompt" type="button" class="rts-btn px-2.5 py-1.5 rounded text-[11px] font-bold text-[#c4b5fd] shrink-0">📋 Copiar Prompt IA</button>
+                  </div>
+
+                  <!-- Save Avatar CTA -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div id="forge-save-hint" class="text-[11px] text-[#86efac]">Pronto para salvar seu retrato evolutivo!</div>
+                    <button id="btn-forge-save" type="button" class="rts-btn-gold px-5 py-2 rounded-md text-xs sm:text-sm font-extrabold tracking-wide shadow-xl">
+                      💾 SALVAR AVATAR DO COMANDANTE
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: HALL DE CERTIFICAÇÕES OFICIAIS CONQUISTADAS (CDL, GAIL & MULTI-CLOUD) -->
+            <div id="auth-panel-certs" class="hidden space-y-3">
+              <div class="rts-scroll-box rounded-md p-3 border border-[#f5c762]/70 flex flex-wrap items-center justify-between gap-2">
+                <div class="space-y-0.5">
+                  <div class="font-extrabold text-sm gold-text">🏅 Hall de Certificações Oficiais Conquistadas</div>
+                  <div class="text-[11px] text-[#d6c29f]">Registre as certificações que você já conquistou na vida real (como <strong>CDL</strong> e <strong>Generative AI Leader</strong>). Cada certificação oficial libera o selo dourado na trilha, aparece na Classificação da Equipe e evolui seu Avatar para <strong>✨ Lenda Certificada</strong>!</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span id="certs-count-pill" class="px-2.5 py-1 rounded-full bg-[#2a1d0f] border border-[#fde047] font-mono text-xs font-black text-[#fde047]">🏅 0 Oficiais</span>
+                  <button id="btn-certs-open-custom" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">+ Outra Certificação</button>
+                </div>
+              </div>
+
+              <!-- Earned Official Certifications Wall -->
+              <div class="space-y-1.5">
+                <div class="font-extrabold text-xs uppercase tracking-wider text-[#fde047]">✨ Suas Insígnias Oficiais Registradas</div>
+                <div id="certs-earned-wall" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+
+              <!-- Inline Add / Edit Official Certification Form -->
+              <div id="certs-form-box" class="hidden rts-scroll-box rounded-lg p-3.5 border-2 border-[#34d399]/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="certs-form-title" class="font-extrabold text-sm text-[#86efac]">🏅 Registrar Certificação Oficial</span>
+                  <button id="btn-certs-form-cancel" type="button" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold">Cancelar</button>
+                </div>
+                <form id="certs-add-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input id="cert-f-id" type="hidden" />
+                  <div>
+                    <label for="cert-f-code" class="block text-[11px] text-[#bfa984] mb-0.5">Sigla (ex.: CDL, GAIL, ACE, SAA)</label>
+                    <input id="cert-f-code" type="text" required maxlength="14" placeholder="CDL" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-mono font-bold text-[#fef3c7] uppercase focus:outline-none focus:border-[#f5c762]" />
+                  </div>
+                  <div>
+                    <label for="cert-f-provider" class="block text-[11px] text-[#bfa984] mb-0.5">Provedor / Emissor</label>
+                    <select id="cert-f-provider" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]">
+                      <option value="google_cloud">Google Cloud</option>
+                      <option value="anthropic">Anthropic Claude</option>
+                      <option value="aws">Amazon Web Services (AWS)</option>
+                      <option value="azure">Microsoft Azure</option>
+                      <option value="other">Outro Emissor</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="cert-f-title" class="block text-[11px] text-[#bfa984] mb-0.5">Nome Oficial da Certificação</label>
+                    <input id="cert-f-title" type="text" required maxlength="80" placeholder="Ex.: Cloud Digital Leader" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                  </div>
+                  <div>
+                    <label for="cert-f-date" class="block text-[11px] text-[#bfa984] mb-0.5">Mês / Ano da Conquista (opcional)</label>
+                    <input id="cert-f-date" type="month" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                  </div>
+                  <div>
+                    <label for="cert-f-cred-id" class="block text-[11px] text-[#bfa984] mb-0.5">ID da Credencial (opcional)</label>
+                    <input id="cert-f-cred-id" type="text" maxlength="64" placeholder="Ex.: GCP-123456" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-mono text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="cert-f-url" class="block text-[11px] text-[#bfa984] mb-0.5">Link Oficial da Credencial — Credly / Accredible / Google Cloud (opcional)</label>
+                    <input id="cert-f-url" type="url" maxlength="300" placeholder="https://www.credly.com/badges/..." class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                  </div>
+                  <div class="sm:col-span-2 flex items-center justify-end gap-2 pt-1">
+                    <button id="btn-certs-form-save" type="submit" class="rts-btn-gold px-5 py-1.5 rounded text-xs font-extrabold">🏅 SALVAR CERTIFICAÇÃO OFICIAL</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Quick 1-Click Catalog Checklist (CDL & GAIL highlighted first!) -->
+              <div class="space-y-1.5">
+                <div class="font-extrabold text-xs uppercase tracking-wider text-[#93c5fd]">📚 Marcar Rápido do Catálogo (Google Cloud &amp; Anthropic Claude)</div>
+                <div id="certs-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+              </div>
+            </div>
+
+            <!-- TAB 4: LIVE TEAM LEADERBOARD FROM CLOUD FIRESTORE -->
             <div id="auth-panel-rank" class="hidden space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="font-extrabold text-sm gold-text">🏆 Classificação Geral da Equipe (Nuvem)</div>
-                  <div id="auth-rank-note" class="text-[11px] text-[#bfa984]">Classificação em tempo real por melhor nota oficial, domínio do banco e XP acumulado.</div>
+                  <div id="auth-rank-note" class="text-[11px] text-[#bfa984]">Classificação em tempo real com foto evolutiva, certificações oficiais conquistadas, nota e XP.</div>
                 </div>
                 <button id="btn-rank-refresh" type="button" class="rts-btn px-3 py-1 rounded text-xs font-bold text-[#86efac]">↻ Atualizar Classificação</button>
               </div>
               <div id="auth-rank-list" class="space-y-1.5"></div>
             </div>
 
-            <!-- TAB 3: FIREBASE CLOUD STATUS & SECURITY RULES -->
+            <!-- TAB 5: FIREBASE CLOUD STATUS & SECURITY RULES -->
             <div id="auth-panel-setup" class="hidden space-y-3">
               <div id="fb-setup-status" class="rts-scroll-box rounded-md p-3 border border-[#6e5428] space-y-1.5"></div>
               <div class="rts-scroll-box rounded-md p-3 border border-[#5a4321] space-y-2">
@@ -1879,31 +2176,130 @@
     ];
     const MASTER_CLASS_BY_ID = Object.fromEntries(MASTER_CLASSES.map(c => [c.id, c]));
 
+    const EVO_STAGES = [
+      { tier: 1, icon: '🌱', title: 'Aprendiz do Portal',       short: 'Aprendiz',      color: '#d6c29f', desc: 'Moldura de bronze forjado · Início da jornada' },
+      { tier: 2, icon: '🧭', title: 'Estrategista de Campo',    short: 'Estrategista',  color: '#38bdf8', desc: 'Borda de safira e aço · 10+ questões ou Era 2' },
+      { tier: 3, icon: '🛡️', title: 'Guardião das Ilhas',       short: 'Guardião',      color: '#34d399', desc: 'Lauréis dourados e aura da classe · 35+ questões ou Era 3' },
+      { tier: 4, icon: '👑', title: 'Grão-Mestre da Cidadela',  short: 'Grão-Mestre',   color: '#fbbf24', desc: 'Coroa Imperial e anel rúnico · 65+ questões ou 850+ pts' },
+      { tier: 5, icon: '✨', title: 'Lenda Certificada',        short: 'Lenda Cert.',   color: '#fde047', desc: 'Coroa Suprema, aura mítica e selos de Certificação Oficial!' },
+    ];
+
+    // In-memory session draft so users can forge their photo avatar & register CDL/GAIL even before signing in;
+    // automatically carries over into Cloud Firestore when the user signs in with Google or Email!
+    const sessionCommanderDraft = {
+      avatar: 'av:arquiteta',
+      customAvatarDataUrl: '',
+      avatarStyle: 'cinema',
+      useGooglePhoto: false,
+      earnedCertifications: [],
+    };
+
+    function getActiveEarnedCerts() {
+      if (typeof fb !== 'undefined' && fb.user && fb.profile) {
+        return Array.isArray(fb.profile.earnedCertifications) ? fb.profile.earnedCertifications : [];
+      }
+      return Array.isArray(sessionCommanderDraft.earnedCertifications) ? sessionCommanderDraft.earnedCertifications : [];
+    }
+
+    function getActiveCustomAvatar() {
+      if (typeof fb !== 'undefined' && fb.user && fb.profile) {
+        return fb.profile.customAvatarDataUrl || '';
+      }
+      return sessionCommanderDraft.customAvatarDataUrl || '';
+    }
+
+    function getActiveAvatarClass() {
+      if (typeof fb !== 'undefined' && fb.user && fb.profile) {
+        return fb.profile.avatar || 'av:arquiteta';
+      }
+      return sessionCommanderDraft.avatar || 'av:arquiteta';
+    }
+
+    function getActiveAvatarStyle() {
+      if (typeof fb !== 'undefined' && fb.user && fb.profile) {
+        return fb.profile.avatarStyle || 'cinema';
+      }
+      return sessionCommanderDraft.avatarStyle || 'cinema';
+    }
+
+    function getActiveUseGooglePhoto() {
+      if (typeof fb !== 'undefined' && fb.user && fb.profile) {
+        return !!fb.profile.useGooglePhoto;
+      }
+      return !!sessionCommanderDraft.useGooglePhoto;
+    }
+
     function avatarTextIcon(av) {
       if (av && MASTER_CLASS_BY_ID[av]) return MASTER_CLASS_BY_ID[av].icon;
       return av || '🛡️';
     }
 
-    function renderAvatarHtml(av, sizeCls = 'h-6 w-6', photoURL = '') {
-      const clsInfo = av && MASTER_CLASS_BY_ID[av];
-      if (clsInfo) {
-        const src = artDataUrl(clsInfo.artKey);
-        if (src) {
-          return `<img src="${src}" alt="${clsInfo.name}" class="${sizeCls} rounded-md object-cover border border-[#f5c762]/80 shrink-0 inline-block align-middle" />`;
-        }
+    function getCommanderRank(mastered = 0, bestScore = 0, mpWins = 0, earnedCertsCount = 0, bestAge = 1) {
+      const certN = Math.max(0, Number(earnedCertsCount || 0));
+      const ageN = Math.max(1, Number(bestAge || 1));
+      if (certN >= 1 || (mastered >= 85 && bestScore >= 900)) {
+        const lbl = certN >= 2 ? `✨ Lenda Multi-Certificada (${certN})` : (certN === 1 ? '✨ Lenda Certificada' : '✨ Grão-Mestre Supremo');
+        return { tier: 5, label: lbl, shortLabel: '✨ Lenda', color: '#fde047', certCount: certN, desc: EVO_STAGES[4].desc };
       }
-      if (photoURL && (!av || av === '🛡️')) {
-        return `<img src="${String(photoURL).replace(/"/g, '&quot;')}" alt="Avatar" referrerpolicy="no-referrer" class="${sizeCls} rounded-md object-cover border border-[#f5c762]/80 shrink-0 inline-block align-middle" />`;
+      if (mastered >= 65 || bestScore >= 850 || ageN >= 4) {
+        return { tier: 4, label: '👑 Grão-Mestre da Cidadela', shortLabel: '👑 Grão-Mestre', color: '#fbbf24', certCount: certN, desc: EVO_STAGES[3].desc };
       }
-      return `<span class="inline-flex ${sizeCls} items-center justify-center rounded-md bg-[#1a130b] border border-[#7c5f2d] shrink-0 text-sm">${String(av || '🛡️').replace(/</g, '&lt;')}</span>`;
+      if (mastered >= 35 || bestScore >= 750 || ageN >= 3 || mpWins >= 3) {
+        return { tier: 3, label: '🛡️ Guardião das Ilhas', shortLabel: '🛡️ Guardião', color: '#34d399', certCount: certN, desc: EVO_STAGES[2].desc };
+      }
+      if (mastered >= 10 || bestScore >= 600 || ageN >= 2 || mpWins >= 1) {
+        return { tier: 2, label: '🧭 Estrategista de Campo', shortLabel: '🧭 Estrategista', color: '#38bdf8', certCount: certN, desc: EVO_STAGES[1].desc };
+      }
+      return { tier: 1, label: '🌱 Aprendiz do Portal', shortLabel: '🌱 Aprendiz', color: '#d6c29f', certCount: certN, desc: EVO_STAGES[0].desc };
     }
 
-    function getCommanderRank(mastered = 0, bestScore = 0, mpWins = 0) {
-      if (mastered >= 90 && bestScore >= 900) return { tier: 5, label: '✨ Grão-Mestre Multi-Cloud', color: '#fde047' };
-      if (mastered >= 70 || bestScore >= 850) return { tier: 4, label: '👑 Mestre Certificado', color: '#fbbf24' };
-      if (mastered >= 40 || bestScore >= 750 || mpWins >= 3) return { tier: 3, label: '🛡️ Guardião das Ilhas', color: '#34d399' };
-      if (mastered >= 15 || bestScore >= 600 || mpWins >= 1) return { tier: 2, label: '🧭 Estrategista de Campo', color: '#38bdf8' };
-      return { tier: 1, label: '🌱 Aprendiz do Portal', color: '#d6c29f' };
+    function renderAvatarHtml(av, sizeCls = 'h-6 w-6', photoURL = '', opts = null) {
+      const o = opts || {};
+      const clsInfo = av && MASTER_CLASS_BY_ID[av] ? MASTER_CLASS_BY_ID[av] : MASTER_CLASS_BY_ID['av:arquiteta'];
+      const stage = Math.max(1, Math.min(5, Number(o.stage || (o.certCount > 0 ? 5 : 1))));
+      const certCount = Math.max(0, Number(o.certCount || 0));
+      const customSrc = o.customAvatarDataUrl || '';
+      const useGPhoto = !!o.useGooglePhoto && !!photoURL;
+      const isLarge = /h-(10|11|12|14|16|full)/.test(sizeCls);
+      const showCrown = o.showCrown !== undefined ? !!o.showCrown : (isLarge && stage >= 4);
+      const showCertBadge = o.showCertBadge !== undefined ? !!o.showCertBadge : (isLarge && certCount > 0);
+      const showClassPip = o.showClassPip !== undefined ? !!o.showClassPip : (isLarge && (!!customSrc || useGPhoto));
+
+      let imgHtml = '';
+      if (customSrc) {
+        imgHtml = `<img src="${String(customSrc).replace(/"/g, '&quot;')}" alt="Avatar do Comandante" class="w-full h-full object-cover block" />`;
+      } else if (useGPhoto) {
+        imgHtml = `<img src="${String(photoURL).replace(/"/g, '&quot;')}" alt="Foto Google" referrerpolicy="no-referrer" class="w-full h-full object-cover block" />`;
+      } else if (av && MASTER_CLASS_BY_ID[av]) {
+        const src = artDataUrl(MASTER_CLASS_BY_ID[av].artKey);
+        imgHtml = src
+          ? `<img src="${src}" alt="${MASTER_CLASS_BY_ID[av].name}" class="w-full h-full object-cover block" />`
+          : `<span class="text-sm">${MASTER_CLASS_BY_ID[av].icon}</span>`;
+      } else if (photoURL && (!av || av === '🛡️')) {
+        imgHtml = `<img src="${String(photoURL).replace(/"/g, '&quot;')}" alt="Avatar" referrerpolicy="no-referrer" class="w-full h-full object-cover block" />`;
+      } else {
+        imgHtml = `<span class="text-sm">${String(av || '🛡️').replace(/</g, '&lt;')}</span>`;
+      }
+
+      const crownHtml = showCrown ? `<span class="evo-av-crown" title="Estágio ${stage}">${stage >= 5 ? '👑' : '👑'}</span>` : '';
+      const certHtml = showCertBadge ? `<span class="evo-av-cert-pill" title="${certCount} Certificação(ões) Oficial(is)">🏅 ${certCount}</span>` : '';
+      const pipHtml = showClassPip && clsInfo ? `<span class="evo-av-class-pip" title="${clsInfo.name}">${clsInfo.icon}</span>` : '';
+      return `<span class="evo-av-wrap evo-stage-${stage} ${sizeCls}"><span class="evo-av-inner">${imgHtml}</span>${crownHtml}${certHtml}${pipHtml}</span>`;
+    }
+
+    function renderCertBadgesHtml(certs = [], maxShow = 4) {
+      if (!Array.isArray(certs) || !certs.length) return '';
+      const safeUrl = (u) => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+      const items = certs.slice(0, maxShow).map(c => {
+        const code = String(c.code || 'CERT').slice(0, 12);
+        const title = String(c.title || code);
+        const url = safeUrl(c.credentialUrl);
+        const bg = /^#[0-9a-f]{3,8}$/i.test(String(c.accentHex || '')) ? c.accentHex : '#fbbf24';
+        const inner = `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-black tracking-wide shadow-sm" style="background:linear-gradient(180deg,#2a1d0f,#181007);border:1px solid ${bg};color:#fef08a;" title="Certificação Oficial Conquistada: ${escHtml(title)}${c.earnedDate ? ' (' + escHtml(c.earnedDate) + ')' : ''}">🏅 ${escHtml(code)}</span>`;
+        return url ? `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" class="hover:brightness-125 transition" onclick="event.stopPropagation()">${inner}</a>` : inner;
+      }).join('');
+      const extra = certs.length > maxShow ? `<span class="px-1.5 py-0.5 rounded-full bg-[#2a1d0f] border border-[#b98a35] text-[9px] font-mono font-bold text-[#fde68a]">+${certs.length - maxShow}</span>` : '';
+      return items + extra;
     }
 
     function hydrateStaticArt() {
@@ -5758,10 +6154,12 @@ service cloud.firestore {
 
     function fbSwitchAuthTab(tab) {
       fb.authTab = tab;
-      ['account', 'rank', 'setup'].forEach(t => {
+      ['account', 'avatar', 'certs', 'rank', 'setup'].forEach(t => {
         document.getElementById('auth-tab-' + t)?.classList.toggle('rts-btn-active', t === tab);
         document.getElementById('auth-panel-' + t)?.classList.toggle('hidden', t !== tab);
       });
+      if (tab === 'avatar' && typeof forgeOpenSync === 'function') forgeOpenSync();
+      if (tab === 'certs' && typeof certsRenderPanel === 'function') certsRenderPanel();
       if (tab === 'rank') fbLoadLeaderboard();
       if (tab === 'setup') fbRenderSetupStatus();
     }
@@ -5829,27 +6227,59 @@ service cloud.firestore {
         const fallbackName = (user.displayName || (user.email ? user.email.split('@')[0] : 'Comandante')).trim().slice(0, 32);
 
         let profile;
+        let needsProfileWrite = false;
         if (uSnap.exists()) {
           profile = {
             uid,
             displayName: fallbackName,
             email: user.email || '',
             photoURL: user.photoURL || '',
-            avatar: '🛡️',
+            avatar: 'av:arquiteta',
+            customAvatarDataUrl: '',
+            avatarStyle: 'cinema',
+            useGooglePhoto: false,
+            earnedCertifications: [],
             provider: providerId,
             totalXp: 0,
             mpWins: 0,
             mpMatches: 0,
             ...uSnap.data(),
           };
-          if (user.photoURL && !profile.photoURL) profile.photoURL = user.photoURL;
+          if (user.photoURL && !profile.photoURL) { profile.photoURL = user.photoURL; needsProfileWrite = true; }
+          if (!Array.isArray(profile.earnedCertifications)) profile.earnedCertifications = [];
+          // Carry over session-forged photo or certs if user created them before signing in
+          if (!profile.customAvatarDataUrl && sessionCommanderDraft.customAvatarDataUrl) {
+            profile.customAvatarDataUrl = sessionCommanderDraft.customAvatarDataUrl;
+            profile.avatarStyle = sessionCommanderDraft.avatarStyle || 'cinema';
+            profile.avatar = sessionCommanderDraft.avatar || profile.avatar;
+            needsProfileWrite = true;
+          }
+          if (sessionCommanderDraft.earnedCertifications.length) {
+            const seen = new Set(profile.earnedCertifications.map(c => (c.id || c.code || '').toLowerCase()));
+            sessionCommanderDraft.earnedCertifications.forEach(dc => {
+              const key = (dc.id || dc.code || '').toLowerCase();
+              if (key && !seen.has(key)) {
+                profile.earnedCertifications.push(dc);
+                seen.add(key);
+                needsProfileWrite = true;
+              }
+            });
+          }
+          if (needsProfileWrite) {
+            profile.updatedAt = Date.now();
+            await setDoc(userRef, profile, { merge: true });
+          }
         } else {
           profile = {
             uid,
             displayName: fallbackName,
             email: user.email || '',
             photoURL: user.photoURL || '',
-            avatar: fb.regAvatar || 'av:arquiteta',
+            avatar: sessionCommanderDraft.avatar || fb.regAvatar || 'av:arquiteta',
+            customAvatarDataUrl: sessionCommanderDraft.customAvatarDataUrl || '',
+            avatarStyle: sessionCommanderDraft.avatarStyle || 'cinema',
+            useGooglePhoto: !!sessionCommanderDraft.useGooglePhoto,
+            earnedCertifications: [...sessionCommanderDraft.earnedCertifications],
             provider: providerId,
             totalXp: 0,
             mpWins: 0,
@@ -5890,7 +6320,8 @@ service cloud.firestore {
         updateTopControls();
         renderHud();
         mpPingServer(false);
-        showToast(`☁️ Bem-vindo(a), ${profile.displayName}! Campanha carregada (${getMasteredCount()}/${QUESTIONS.length} dominadas).`);
+        const certNote = (profile.earnedCertifications || []).length ? ` · 🏅 ${profile.earnedCertifications.length} cert. oficial(is)` : '';
+        showToast(`☁️ Bem-vindo(a), ${profile.displayName}! Campanha carregada (${getMasteredCount()}/${QUESTIONS.length} dominadas${certNote}).`);
 
         if (typeof fb.pendingAction === 'function') {
           const nextFn = fb.pendingAction;
@@ -5913,22 +6344,134 @@ service cloud.firestore {
       const { doc, setDoc } = fb.fs;
       const uid = fb.user.uid;
       const camp = fb.campaign || fbDefaultCampaignObj();
+      const certs = Array.isArray(fb.profile.earnedCertifications) ? fb.profile.earnedCertifications : [];
+      const mastered = getMasteredCount();
+      const bestScore = Math.max(0, Math.min(1000, Number(camp.bestScore1000 || 0)));
+      const bestAge = Math.max(1, Math.min(4, Number(camp.bestAge || 1)));
+      const rankInfo = getCommanderRank(mastered, bestScore, Number(fb.profile.mpWins || 0), certs.length, bestAge);
+      const compactCerts = certs.slice(0, 12).map(c => ({
+        id: String(c.id || '').slice(0, 32),
+        code: String(c.code || 'CERT').slice(0, 14),
+        title: String(c.title || '').slice(0, 80),
+        accentHex: String(c.accentHex || '#fbbf24').slice(0, 12),
+        earnedDate: String(c.earnedDate || '').slice(0, 16),
+        credentialUrl: String(c.credentialUrl || '').slice(0, 300),
+      }));
+      const customAv = String(fb.profile.customAvatarDataUrl || '');
       const entry = {
         uid,
         displayName: String(fb.profile.displayName || 'Comandante').slice(0, 48),
         avatar: String(fb.profile.avatar || 'av:arquiteta').slice(0, 24),
         photoURL: fb.profile.photoURL || '',
+        customAvatarDataUrl: customAv.length <= 65000 ? customAv : '',
+        useGooglePhoto: !!fb.profile.useGooglePhoto,
+        evolutionStage: rankInfo.tier,
+        earnedCerts: compactCerts,
         certCode: EXAM_PACK.certCode || 'GAIL',
-        masteredCount: getMasteredCount(),
+        masteredCount: mastered,
         totalQuestions: QUESTIONS.length,
-        bestScore1000: Math.max(0, Math.min(1000, Number(camp.bestScore1000 || 0))),
-        bestAge: Math.max(1, Math.min(4, Number(camp.bestAge || 1))),
+        bestScore1000: bestScore,
+        bestAge,
         totalXp: Math.max(0, Number(fb.profile.totalXp || camp.totalXp || 0)),
         mpWins: Math.max(0, Number(fb.profile.mpWins || 0)),
         mpMatches: Math.max(0, Number(fb.profile.mpMatches || 0)),
         updatedAt: Date.now(),
       };
       await setDoc(doc(fb.db, 'leaderboard', uid), entry, { merge: true });
+    }
+
+    async function fbSaveForgedAvatar(payload) {
+      const cleanAv = String(payload.avatar || 'av:arquiteta').slice(0, 24);
+      const cleanStyle = String(payload.avatarStyle || 'cinema').slice(0, 16);
+      const cleanDataUrl = String(payload.customAvatarDataUrl || '');
+      const useGoogle = !!payload.useGooglePhoto;
+      sessionCommanderDraft.avatar = cleanAv;
+      sessionCommanderDraft.avatarStyle = cleanStyle;
+      sessionCommanderDraft.customAvatarDataUrl = cleanDataUrl;
+      sessionCommanderDraft.useGooglePhoto = useGoogle;
+
+      if (fb.db && fb.user && fb.profile) {
+        fb.profile.avatar = cleanAv;
+        fb.profile.avatarStyle = cleanStyle;
+        fb.profile.customAvatarDataUrl = cleanDataUrl;
+        fb.profile.useGooglePhoto = useGoogle;
+        fb.profAvatar = cleanAv;
+        mp.playerAvatar = cleanAv;
+        mpSyncProfileInputs();
+        fb.syncState = 'saving';
+        fbRenderAuthUi();
+        try {
+          const { doc, setDoc } = fb.fs;
+          await Promise.all([
+            setDoc(doc(fb.db, 'users', fb.user.uid), {
+              avatar: cleanAv,
+              avatarStyle: cleanStyle,
+              customAvatarDataUrl: cleanDataUrl,
+              useGooglePhoto: useGoogle,
+              updatedAt: Date.now(),
+            }, { merge: true }),
+            fbWriteLeaderboardDoc(),
+          ]);
+          fb.syncState = 'saved';
+          fb.lastSyncAt = Date.now();
+          fbRenderAuthUi();
+          showToast('✨ Avatar evolutivo salvo na nuvem! Visível no seu perfil e na Classificação.');
+        } catch (err) {
+          fb.syncState = 'error';
+          fbRenderAuthUi();
+          showToast(`⚠️ Erro ao salvar avatar na nuvem: ${err.message}`);
+        }
+      } else {
+        fbRenderAuthUi();
+        showToast('✨ Avatar aplicado nesta sessão! Ao entrar com Google ou E-mail ele será salvo automaticamente na nuvem.');
+      }
+    }
+
+    async function fbSaveEarnedCertifications(certsList, toastMsg = '') {
+      const clean = (Array.isArray(certsList) ? certsList : []).slice(0, 25).map(c => ({
+        id: String(c.id || ('custom_' + Date.now())).slice(0, 40),
+        code: String(c.code || 'CERT').trim().toUpperCase().slice(0, 14),
+        title: String(c.title || 'Certificação Oficial').trim().slice(0, 80),
+        provider: String(c.provider || 'other').slice(0, 24),
+        providerLabel: String(c.providerLabel || 'Oficial').slice(0, 32),
+        accentHex: /^#[0-9a-f]{3,8}$/i.test(String(c.accentHex || '')) ? c.accentHex : '#fbbf24',
+        earnedDate: String(c.earnedDate || '').trim().slice(0, 16),
+        credentialId: String(c.credentialId || '').trim().slice(0, 64),
+        credentialUrl: String(c.credentialUrl || '').trim().slice(0, 300),
+        addedAt: Number(c.addedAt || Date.now()),
+      }));
+      sessionCommanderDraft.earnedCertifications = clean;
+
+      if (fb.db && fb.user && fb.profile) {
+        fb.profile.earnedCertifications = clean;
+        fb.syncState = 'saving';
+        fbRenderAuthUi();
+        try {
+          const { doc, setDoc } = fb.fs;
+          await Promise.all([
+            setDoc(doc(fb.db, 'users', fb.user.uid), {
+              earnedCertifications: clean,
+              updatedAt: Date.now(),
+            }, { merge: true }),
+            fbWriteLeaderboardDoc(),
+          ]);
+          fb.syncState = 'saved';
+          fb.lastSyncAt = Date.now();
+          fbRenderAuthUi();
+          if (typeof certsRenderPanel === 'function') certsRenderPanel();
+          if (typeof forgeRenderCanvas === 'function') forgeRenderCanvas();
+          showToast(toastMsg || `🏅 Certificações oficiais salvas na nuvem (${clean.length})!`);
+        } catch (err) {
+          fb.syncState = 'error';
+          fbRenderAuthUi();
+          showToast(`⚠️ Erro ao salvar certificações: ${err.message}`);
+        }
+      } else {
+        fbRenderAuthUi();
+        if (typeof certsRenderPanel === 'function') certsRenderPanel();
+        if (typeof forgeRenderCanvas === 'function') forgeRenderCanvas();
+        showToast(toastMsg || `🏅 Certificação registrada! Ao entrar com Google ou E-mail ela será salva na nuvem.`);
+      }
     }
 
     function fbScheduleCampaignSync(reason = 'update') {
@@ -6104,18 +6647,30 @@ service cloud.firestore {
         listEl.innerHTML = rows.map((r, idx) => {
           const isMe = fb.user && r.uid === fb.user.uid;
           const pctMastery = Math.round((Number(r.masteredCount || 0) / Math.max(1, Number(r.totalQuestions || QUESTIONS.length))) * 100);
-          const rankInfo = getCommanderRank(Number(r.masteredCount || 0), Number(r.bestScore1000 || 0), Number(r.mpWins || 0));
+          const certs = Array.isArray(r.earnedCerts) ? r.earnedCerts : [];
+          const rankInfo = getCommanderRank(Number(r.masteredCount || 0), Number(r.bestScore1000 || 0), Number(r.mpWins || 0), certs.length, Number(r.bestAge || 1));
+          const avHtml = renderAvatarHtml(r.avatar || 'av:arquiteta', 'h-10 w-10', r.photoURL || '', {
+            customAvatarDataUrl: r.customAvatarDataUrl || '',
+            useGooglePhoto: !!r.useGooglePhoto,
+            stage: Number(r.evolutionStage || rankInfo.tier),
+            certCount: certs.length,
+            showCrown: Number(r.evolutionStage || rankInfo.tier) >= 4,
+            showCertBadge: certs.length > 0,
+            showClassPip: !!(r.customAvatarDataUrl || r.useGooglePhoto),
+          });
+          const certsHtml = certs.length ? `<div class="flex flex-wrap items-center gap-1 pt-0.5">${renderCertBadgesHtml(certs, 5)}</div>` : '';
           return `
             <div class="flex items-center justify-between gap-2 rounded-md p-2.5 border ${isMe ? 'bg-[#2a1d11] border-[#f5c762]' : 'bg-[#140e09] border-[#5a4321]'}">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="text-base font-mono font-black w-6 text-center shrink-0">${medals[idx] || `#${idx + 1}`}</span>
-                ${renderAvatarHtml(r.avatar || 'av:arquiteta', 'h-9 w-9', r.photoURL || '')}
+                ${avHtml}
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="font-extrabold text-[#fef3c7] truncate">${escHtml(r.displayName || 'Comandante')}</span>
                     ${isMe ? '<span class="text-[10px] font-mono text-[#86efac]">(você)</span>' : ''}
                     <span class="px-1.5 py-0.2 rounded bg-[#23190f] border border-[#6e5428] text-[9px] font-bold" style="color:${rankInfo.color}">${rankInfo.label}</span>
                   </div>
+                  ${certsHtml}
                   <div class="text-[10px] font-mono text-[#bfa984]">
                     📚 ${Number(r.masteredCount || 0)}/${Number(r.totalQuestions || QUESTIONS.length)} (${pctMastery}%) · 🏰 Era ${Number(r.bestAge || 1)} · ⚔️ ${Number(r.mpWins || 0)} vit. MP
                   </div>
@@ -6163,6 +6718,7 @@ service cloud.firestore {
       const portalGuest = document.getElementById('portal-guest-card');
       const portalSigned = document.getElementById('portal-signed-card');
       const portalRankBadge = document.getElementById('portal-rank-badge');
+      const portalEarnedEl = document.getElementById('portal-earned-badges');
       const tAv = document.getElementById('title-auth-avatar');
       const tMain = document.getElementById('title-auth-main');
       const tSub = document.getElementById('title-auth-sub');
@@ -6170,6 +6726,7 @@ service cloud.firestore {
       const trAv = document.getElementById('trails-user-avatar');
       const trName = document.getElementById('trails-user-name');
       const trRank = document.getElementById('trails-user-rank');
+      const trEarned = document.getElementById('trails-earned-badges');
       const trStats = document.getElementById('trails-user-stats');
       const guestView = document.getElementById('auth-guest-view');
       const userView = document.getElementById('auth-user-view');
@@ -6196,10 +6753,20 @@ service cloud.firestore {
         const syncIcon = fb.syncState === 'saving' ? '🔄' : fb.syncState === 'error' ? '⚠️' : '☁️';
         const mastered = getMasteredCount();
         const bestScore = Number(fb.campaign?.bestScore1000 || 0);
-        const rankInfo = getCommanderRank(mastered, bestScore, Number(fb.profile.mpWins || 0));
+        const bestAge = Math.max(Number(fb.campaign?.bestAge || 1), Number(state?.age || 1));
+        const earnedCerts = getActiveEarnedCerts();
+        const rankInfo = getCommanderRank(mastered, bestScore, Number(fb.profile.mpWins || 0), earnedCerts.length, bestAge);
+        const avOpts = {
+          customAvatarDataUrl: fb.profile.customAvatarDataUrl || '',
+          useGooglePhoto: !!fb.profile.useGooglePhoto,
+          stage: rankInfo.tier,
+          certCount: earnedCerts.length,
+        };
+        const badgesHtml = renderCertBadgesHtml(earnedCerts, 5);
 
         if (topBtn) {
-          topBtn.textContent = `${avIcon} ${shortName} ${syncIcon}`;
+          const miniAv = renderAvatarHtml(av, 'h-4 w-4', fb.profile.photoURL || '', { ...avOpts, showCrown: false, showCertBadge: false, showClassPip: false });
+          topBtn.innerHTML = `<span class="inline-flex items-center gap-1.5">${miniAv}<span>${escHtml(shortName)}${earnedCerts.length ? ' 🏅' + earnedCerts.length : ''} ${syncIcon}</span></span>`;
           topBtn.style.color = fb.syncState === 'error' ? '#fda4af' : '#86efac';
           topBtn.style.borderColor = fb.syncState === 'error' ? '#fb7185' : '#34d399';
           topBtn.title = `Conectado como ${fb.profile.displayName} (${fb.profile.email}) · ${rankInfo.label}`;
@@ -6210,24 +6777,28 @@ service cloud.firestore {
           portalRankBadge.textContent = rankInfo.label;
           portalRankBadge.style.color = rankInfo.color;
         }
-        if (tAv) tAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '');
+        if (portalEarnedEl) portalEarnedEl.innerHTML = badgesHtml;
+        if (tAv) tAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '', avOpts);
         if (tMain) tMain.textContent = fb.profile.displayName || 'Comandante';
         if (tSub) tSub.textContent = `${fb.profile.email} · ${mastered}/${QUESTIONS.length} dom. · ${fb.profile.totalXp || 0} XP`;
         if (tBtn) {
-          tBtn.textContent = `${avIcon} ${shortName} ☁️`;
+          tBtn.textContent = `${avIcon} ${shortName}${earnedCerts.length ? ' 🏅' + earnedCerts.length : ''} ☁️`;
           tBtn.style.color = '#86efac';
         }
 
-        if (trAv) trAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '');
+        if (trAv) trAv.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '', avOpts);
         if (trName) trName.textContent = `${fb.profile.displayName} · Salão dos Reinos`;
         if (trRank) { trRank.textContent = rankInfo.label; trRank.style.color = rankInfo.color; }
+        if (trEarned) trEarned.innerHTML = badgesHtml;
         if (trStats) trStats.textContent = `☁️ Campanha na nuvem · ${mastered}/${QUESTIONS.length} questões GAIL dominadas · Melhor nota ${bestScore}/1000 · ${fb.profile.totalXp || 0} XP`;
 
         if (guestView) guestView.classList.add('hidden');
         if (userView) userView.classList.remove('hidden');
 
         const avBox = document.getElementById('auth-user-avatar-box');
-        if (avBox) avBox.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '');
+        if (avBox) avBox.innerHTML = renderAvatarHtml(av, 'h-full w-full', fb.profile.photoURL || '', avOpts);
+        const certsStrip = document.getElementById('auth-user-certs-strip');
+        if (certsStrip) certsStrip.innerHTML = badgesHtml;
         const emailEl = document.getElementById('auth-user-email');
         if (emailEl) emailEl.textContent = fb.profile.email || fb.user.email || '';
         const provEl = document.getElementById('auth-user-provider');
@@ -6293,8 +6864,24 @@ service cloud.firestore {
           }
         }
       } else {
+        const draftCerts = getActiveEarnedCerts();
+        const draftCustom = getActiveCustomAvatar();
+        const draftAv = getActiveAvatarClass();
+        const mastered = getMasteredCount();
+        const rankInfo = getCommanderRank(mastered, 0, 0, draftCerts.length, Number(state?.age || 1));
+        const hasDraftCustomization = !!draftCustom || draftCerts.length > 0;
+        const draftAvOpts = {
+          customAvatarDataUrl: draftCustom,
+          stage: rankInfo.tier,
+          certCount: draftCerts.length,
+        };
         if (topBtn) {
-          topBtn.textContent = fb.demoMode ? '⚠️ Demo (sem salvar)' : '🔑 Entrar';
+          if (hasDraftCustomization) {
+            const miniAv = renderAvatarHtml(draftAv, 'h-4 w-4', '', { ...draftAvOpts, showCrown: false, showCertBadge: false, showClassPip: false });
+            topBtn.innerHTML = `<span class="inline-flex items-center gap-1.5">${miniAv}<span>${fb.demoMode ? 'Demo' : 'Entrar'}${draftCerts.length ? ' 🏅' + draftCerts.length : ''}</span></span>`;
+          } else {
+            topBtn.textContent = fb.demoMode ? '⚠️ Demo (sem salvar)' : '🔑 Entrar';
+          }
           topBtn.style.color = fb.demoMode ? '#fcd34d' : '#93c5fd';
           topBtn.style.borderColor = fb.demoMode ? '#f59e0b' : '#38bdf8';
           topBtn.title = 'Entrar com Conta Google ou E-mail/Senha para salvar sua campanha 100% na nuvem';
@@ -6305,10 +6892,22 @@ service cloud.firestore {
           tBtn.textContent = fb.demoMode ? '⚠️ Demo · Entrar' : '🔑 Entrar';
           tBtn.style.color = fb.demoMode ? '#fcd34d' : '#93c5fd';
         }
-        if (trAv) trAv.textContent = fb.demoMode ? '⚠️' : '☁️';
+        if (trAv) {
+          trAv.innerHTML = hasDraftCustomization
+            ? renderAvatarHtml(draftAv, 'h-full w-full', '', draftAvOpts)
+            : `<span class="h-full w-full rounded-md border border-[#f5c762] bg-[#140e09] flex items-center justify-center text-lg">${fb.demoMode ? '⚠️' : '☁️'}</span>`;
+        }
         if (trName) trName.textContent = fb.demoMode ? 'Modo Demonstração · Salão dos Reinos' : 'Visitante · Salão dos Reinos';
-        if (trRank) { trRank.textContent = fb.demoMode ? '⚠️ Sem salvar na nuvem' : '🔑 Faça login para salvar'; trRank.style.color = '#fcd34d'; }
-        if (trStats) trStats.textContent = 'Escolha abaixo qual trilha de certificação deseja explorar — entre com Google ou E-mail para salvar sua campanha na nuvem.';
+        if (trRank) {
+          trRank.textContent = hasDraftCustomization ? rankInfo.label : (fb.demoMode ? '⚠️ Sem salvar na nuvem' : '🔑 Faça login para salvar');
+          trRank.style.color = hasDraftCustomization ? rankInfo.color : '#fcd34d';
+        }
+        if (trEarned) trEarned.innerHTML = renderCertBadgesHtml(draftCerts, 5);
+        if (trStats) {
+          trStats.textContent = hasDraftCustomization
+            ? '✨ Avatar & certificações ativos nesta sessão — entre com Google ou E-mail para salvar tudo na nuvem!'
+            : 'Escolha abaixo qual trilha de certificação deseja explorar — entre com Google ou E-mail para salvar sua campanha na nuvem.';
+        }
         if (guestView) guestView.classList.remove('hidden');
         if (userView) userView.classList.add('hidden');
       }
@@ -6487,14 +7086,836 @@ service cloud.firestore {
       }
     }
 
-    // Wire Firebase Auth & Team Leaderboard Modal controls
+    // =========================================================================
+    // PHOTO AVATAR FORGE STUDIO (5-STAGE VISUAL EVOLUTION) & OFFICIAL CERTS HALL
+    // =========================================================================
+    const PROVIDER_META = {
+      google_cloud: { label: 'Google Cloud', accent: '#38bdf8' },
+      anthropic:    { label: 'Anthropic Claude', accent: '#D97757' },
+      aws:          { label: 'AWS', accent: '#f59e0b' },
+      azure:        { label: 'Microsoft Azure', accent: '#60a5fa' },
+      other:        { label: 'Oficial', accent: '#fbbf24' },
+    };
+
+    const forge = {
+      sourceType: 'class', // 'upload' | 'google' | 'class'
+      sourceImg: null,
+      sourceDataUrl: '',
+      avatarClass: 'av:arquiteta',
+      style: 'cinema', // 'cinema' | 'oil' | 'cyber' | 'natural'
+      zoom: 1.15,
+      panX: 0,
+      panY: 0,
+      previewStage: 0, // 0 = auto (user's real stage), 1..5 = manual preview
+      dragging: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      dragBasePanX: 0,
+      dragBasePanY: 0,
+    };
+
+    function forgeGetActualStage() {
+      const mastered = getMasteredCount();
+      const bestScore = Number(fb.campaign?.bestScore1000 || 0);
+      const bestAge = Math.max(Number(fb.campaign?.bestAge || 1), Number(state?.age || 1));
+      const mpWins = Number(fb.profile?.mpWins || 0);
+      const certs = getActiveEarnedCerts();
+      return getCommanderRank(mastered, bestScore, mpWins, certs.length, bestAge);
+    }
+
+    function forgeDrawLaurelBranch(ctx, cx, cy, radius, side, goldColor) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(side, 1);
+      ctx.strokeStyle = goldColor;
+      ctx.fillStyle = goldColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0.32 * Math.PI, 0.88 * Math.PI);
+      ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const ang = (0.36 + i * 0.095) * Math.PI;
+        const lx = Math.cos(ang) * radius;
+        const ly = Math.sin(ang) * radius;
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(ang + 0.45);
+        ctx.beginPath();
+        ctx.ellipse(6, 0, 8, 3.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function forgeDrawCrown(ctx, cx, topY, isSupreme) {
+      ctx.save();
+      ctx.translate(cx, topY);
+      const w = isSupreme ? 68 : 54;
+      const h = isSupreme ? 30 : 24;
+      const grad = ctx.createLinearGradient(-w / 2, 0, w / 2, h);
+      grad.addColorStop(0, '#fef08a');
+      grad.addColorStop(0.5, '#f59e0b');
+      grad.addColorStop(1, '#b45309');
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#fffbeb';
+      ctx.lineWidth = 1.6;
+      ctx.shadowColor = isSupreme ? 'rgba(253, 224, 71, 0.9)' : 'rgba(245, 158, 11, 0.75)';
+      ctx.shadowBlur = isSupreme ? 14 : 9;
+
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.44, h);
+      ctx.lineTo(-w * 0.50, h * 0.25);
+      ctx.lineTo(-w * 0.24, h * 0.62);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(w * 0.24, h * 0.62);
+      ctx.lineTo(w * 0.50, h * 0.25);
+      ctx.lineTo(w * 0.44, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Base band
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(-w * 0.43, h - 5, w * 0.86, 5);
+      ctx.strokeRect(-w * 0.43, h - 5, w * 0.86, 5);
+
+      // Gems
+      const gems = isSupreme
+        ? [{ x: 0, y: h * 0.46, r: 4.5, c: '#38bdf8' }, { x: -w * 0.25, y: h * 0.72, r: 3.2, c: '#34d399' }, { x: w * 0.25, y: h * 0.72, r: 3.2, c: '#fb7185' }]
+        : [{ x: 0, y: h * 0.52, r: 3.6, c: '#fde047' }];
+      gems.forEach(g => {
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+        ctx.fillStyle = g.c;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function forgeDrawPortraitBase(ctx, size) {
+      const cls = MASTER_CLASS_BY_ID[forge.avatarClass] || MASTER_CLASSES[0];
+      const bg = ctx.createRadialGradient(size / 2, size * 0.35, size * 0.08, size / 2, size / 2, size * 0.72);
+      bg.addColorStop(0, cls.accent + '44');
+      bg.addColorStop(0.65, '#1b140d');
+      bg.addColorStop(1, '#090705');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, size, size);
+
+      let drawImg = null;
+      if ((forge.sourceType === 'upload' || forge.sourceType === 'google') && forge.sourceImg && forge.sourceImg.complete && forge.sourceImg.naturalWidth > 0) {
+        drawImg = forge.sourceImg;
+      } else {
+        const clsImg = artImg(cls.artKey);
+        if (clsImg && clsImg.complete && clsImg.naturalWidth > 0) drawImg = clsImg;
+      }
+
+      if (drawImg) {
+        ctx.save();
+        if (forge.style === 'cinema') ctx.filter = 'contrast(1.12) saturate(1.16) brightness(1.03)';
+        else if (forge.style === 'oil') ctx.filter = 'contrast(1.20) saturate(1.32) sepia(0.16)';
+        else if (forge.style === 'cyber') ctx.filter = 'contrast(1.16) saturate(1.18) brightness(1.02)';
+        else ctx.filter = 'none';
+
+        const iw = drawImg.naturalWidth;
+        const ih = drawImg.naturalHeight;
+        const coverScale = Math.max(size / iw, size / ih);
+        const z = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? forge.zoom : 1.02;
+        const dw = iw * coverScale * z;
+        const dh = ih * coverScale * z;
+        const px = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? (forge.panX * (size / 360)) : 0;
+        const py = (forge.sourceType === 'upload' || forge.sourceType === 'google') ? (forge.panY * (size / 360)) : 0;
+        ctx.drawImage(drawImg, (size - dw) / 2 + px, (size - dh) / 2 + py, dw, dh);
+        ctx.restore();
+      }
+
+      // Style lighting overlays (100% pure canvas — never muddy, zero glitch)
+      if (forge.style === 'cinema') {
+        const rim = ctx.createRadialGradient(size * 0.22, size * 0.16, size * 0.05, size * 0.5, size * 0.5, size * 0.72);
+        rim.addColorStop(0, 'rgba(253, 224, 71, 0.22)');
+        rim.addColorStop(0.55, 'rgba(0, 0, 0, 0)');
+        rim.addColorStop(1, 'rgba(10, 7, 4, 0.58)');
+        ctx.fillStyle = rim;
+        ctx.fillRect(0, 0, size, size);
+      } else if (forge.style === 'oil') {
+        const glaze = ctx.createLinearGradient(0, 0, size, size);
+        glaze.addColorStop(0, 'rgba(245, 158, 11, 0.20)');
+        glaze.addColorStop(0.5, 'rgba(0, 0, 0, 0)');
+        glaze.addColorStop(1, 'rgba(30, 58, 138, 0.28)');
+        ctx.fillStyle = glaze;
+        ctx.fillRect(0, 0, size, size);
+      } else if (forge.style === 'cyber') {
+        const neon = ctx.createLinearGradient(0, 0, size, size);
+        neon.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+        neon.addColorStop(0.5, 'rgba(0, 0, 0, 0)');
+        neon.addColorStop(1, 'rgba(192, 132, 252, 0.26)');
+        ctx.fillStyle = neon;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.05)';
+        for (let y = 0; y < size; y += 6) ctx.fillRect(0, y, size, 1.5);
+      } else {
+        const vig = ctx.createRadialGradient(size / 2, size / 2, size * 0.34, size / 2, size / 2, size * 0.7);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(8,6,4,0.34)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, size, size);
+      }
+    }
+
+    function forgeRenderCanvas() {
+      const canvas = document.getElementById('forge-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const cls = MASTER_CLASS_BY_ID[forge.avatarClass] || MASTER_CLASSES[0];
+      const realRank = forgeGetActualStage();
+      const stage = forge.previewStage > 0 ? forge.previewStage : realRank.tier;
+      const certs = getActiveEarnedCerts();
+      const stageInfo = EVO_STAGES[Math.max(0, Math.min(4, stage - 1))];
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Outer imperial backdrop + Stage 4/5 mythical light rays
+      const bg = ctx.createRadialGradient(W / 2, H * 0.45, 20, W / 2, H / 2, W * 0.65);
+      bg.addColorStop(0, stage >= 5 ? '#4a3210' : stage >= 4 ? '#3a2710' : stage >= 3 ? '#1e2e26' : stage >= 2 ? '#10263a' : '#241a10');
+      bg.addColorStop(1, '#080604');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (stage >= 4) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        const rayCount = stage >= 5 ? 16 : 10;
+        for (let i = 0; i < rayCount; i++) {
+          ctx.rotate((Math.PI * 2) / rayCount);
+          const rg = ctx.createLinearGradient(0, 0, 0, -W * 0.55);
+          rg.addColorStop(0, stage >= 5 ? 'rgba(254, 240, 138, 0.24)' : 'rgba(251, 191, 36, 0.14)');
+          rg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(-10, 0);
+          ctx.lineTo(10, 0);
+          ctx.lineTo(28, -W * 0.55);
+          ctx.lineTo(-28, -W * 0.55);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Portrait clipping inset (gives generous room for evolution frame, laurels, crown & cert banner!)
+      const pad = 34;
+      const pSize = W - pad * 2;
+      const rad = stage >= 3 ? 28 : 18;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, pSize, pSize, rad);
+      ctx.clip();
+      ctx.translate(pad, pad);
+      forgeDrawPortraitBase(ctx, pSize);
+      ctx.restore();
+
+      // Dynamic Evolution Armor Frame by Stage (1..5)
+      ctx.save();
+      if (stage === 1) {
+        ctx.strokeStyle = '#a16f3b';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, pSize, pSize, rad);
+        ctx.stroke();
+        // Corner bronze rivets
+        [[pad + 10, pad + 10], [W - pad - 10, pad + 10], [pad + 10, H - pad - 10], [W - pad - 10, H - pad - 10]].forEach(([rx, ry]) => {
+          ctx.beginPath(); ctx.arc(rx, ry, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#d99b52'; ctx.fill();
+        });
+      } else if (stage === 2) {
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, pSize, pSize, rad);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(pad - 4, pad - 4, pSize + 8, pSize + 8, rad + 3);
+        ctx.stroke();
+      } else if (stage === 3) {
+        ctx.shadowColor = cls.accent;
+        ctx.shadowBlur = 18;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, pSize, pSize, rad);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        forgeDrawLaurelBranch(ctx, W / 2, H * 0.54, pSize * 0.54, 1, '#fbbf24');
+        forgeDrawLaurelBranch(ctx, W / 2, H * 0.54, pSize * 0.54, -1, '#fbbf24');
+        // 4 emerald/class corner gems
+        [[pad + 4, pad + 4], [W - pad - 4, pad + 4], [pad + 4, H - pad - 4], [W - pad - 4, H - pad - 4]].forEach(([gx, gy]) => {
+          ctx.fillStyle = cls.accent;
+          ctx.strokeStyle = '#fef3c7';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - 7); ctx.lineTo(gx + 7, gy); ctx.lineTo(gx, gy + 7); ctx.lineTo(gx - 7, gy);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        });
+      } else if (stage === 4) {
+        ctx.shadowColor = 'rgba(253, 224, 71, 0.8)';
+        ctx.shadowBlur = 22;
+        const g4 = ctx.createLinearGradient(0, 0, W, H);
+        g4.addColorStop(0, '#fef08a'); g4.addColorStop(0.5, '#f59e0b'); g4.addColorStop(1, '#fde047');
+        ctx.strokeStyle = g4;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, pSize, pSize, rad);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        // Arcane dashed outer ring
+        ctx.setLineDash([7, 7]);
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(pad - 9, pad - 9, pSize + 18, pSize + 18, rad + 6);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        forgeDrawLaurelBranch(ctx, W / 2, H * 0.54, pSize * 0.55, 1, '#fde047');
+        forgeDrawLaurelBranch(ctx, W / 2, H * 0.54, pSize * 0.55, -1, '#fde047');
+        forgeDrawCrown(ctx, W / 2, 7, false);
+      } else {
+        // Stage 5: Lenda Certificada — Supreme Crown + Celestial Shimmer + Golden Laurels + Star Gems
+        ctx.shadowColor = 'rgba(254, 240, 138, 0.95)';
+        ctx.shadowBlur = 26;
+        const g5 = ctx.createLinearGradient(0, 0, W, H);
+        g5.addColorStop(0, '#fef9c3');
+        g5.addColorStop(0.35, '#fbbf24');
+        g5.addColorStop(0.7, '#38bdf8');
+        g5.addColorStop(1, '#fde047');
+        ctx.strokeStyle = g5;
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, pSize, pSize, rad);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.strokeStyle = 'rgba(255, 251, 235, 0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(pad - 8, pad - 8, pSize + 16, pSize + 16, rad + 6);
+        ctx.stroke();
+
+        forgeDrawLaurelBranch(ctx, W / 2, H * 0.54, pSize * 0.55, 1, '#fef08a');
+        forgeDrawLaurelBranch(ctx, W / 2, H * 0.54, pSize * 0.55, -1, '#fef08a');
+        forgeDrawCrown(ctx, W / 2, 4, true);
+      }
+      ctx.restore();
+
+      // Bottom Metallic Ribbon showing Class / Official Certifications!
+      const ribbonW = stage >= 4 ? 266 : 220;
+      const ribbonH = 26;
+      const rx = (W - ribbonW) / 2;
+      const ry = H - pad - 10;
+      ctx.save();
+      const rg = ctx.createLinearGradient(rx, ry, rx, ry + ribbonH);
+      rg.addColorStop(0, stage >= 5 ? '#f59e0b' : '#3a2915');
+      rg.addColorStop(1, stage >= 5 ? '#92400e' : '#181109');
+      ctx.fillStyle = rg;
+      ctx.strokeStyle = stage >= 5 ? '#fef08a' : '#d9ae56';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, ribbonW, ribbonH, 13);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = stage >= 5 ? '#fffbeb' : '#fde68a';
+      ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let ribbonText = `${cls.icon} ${cls.name.toUpperCase()}`;
+      if (stage >= 5) {
+        const certCodes = certs.length ? certs.slice(0, 3).map(c => c.code).join(' · ') : 'CERTIFICADO OFICIAL';
+        ribbonText = `🏅 LENDA · ${certCodes}`;
+      }
+      ctx.fillText(ribbonText.slice(0, 34), W / 2, ry + ribbonH / 2 + 0.5);
+      ctx.restore();
+
+      // Update caption & active buttons
+      const titleEl = document.getElementById('forge-stage-title');
+      const descEl = document.getElementById('forge-stage-desc');
+      if (titleEl) {
+        const previewTag = forge.previewStage > 0 && forge.previewStage !== realRank.tier ? ' (Prévia)' : ' (Seu nível atual)';
+        titleEl.textContent = `${stageInfo.icon} Estágio ${stage} · ${stageInfo.title}${previewTag}`;
+        titleEl.style.color = stageInfo.color;
+      }
+      if (descEl) descEl.textContent = stageInfo.desc;
+
+      document.querySelectorAll('[data-forge-stage]').forEach(b => {
+        b.classList.toggle('rts-btn-active', Number(b.getAttribute('data-forge-stage')) === stage);
+      });
+      document.querySelectorAll('[data-forge-style]').forEach(b => {
+        b.classList.toggle('rts-btn-active', b.getAttribute('data-forge-style') === forge.style);
+      });
+      document.querySelectorAll('[data-forge-class]').forEach(b => {
+        b.classList.toggle('rts-btn-active', b.getAttribute('data-forge-class') === forge.avatarClass);
+      });
+      const clsLbl = document.getElementById('forge-class-label');
+      if (clsLbl) clsLbl.textContent = `${cls.icon} ${cls.name}`;
+      const cropBox = document.getElementById('forge-crop-controls');
+      if (cropBox) cropBox.classList.toggle('hidden', forge.sourceType === 'class');
+      const zVal = document.getElementById('forge-zoom-val');
+      if (zVal) zVal.textContent = `${forge.zoom.toFixed(2)}x`;
+    }
+
+    function forgeExportCroppedDataUrl() {
+      if (forge.sourceType === 'class') return '';
+      if (forge.sourceType === 'google' && !forge.sourceImg) return '';
+      try {
+        const off = document.createElement('canvas');
+        off.width = 240;
+        off.height = 240;
+        const octx = off.getContext('2d');
+        forgeDrawPortraitBase(octx, 240);
+        // Export compact JPEG (~15-24 KB) so it syncs instantaneously in Firestore & Leaderboard!
+        let out = off.toDataURL('image/jpeg', 0.84);
+        if (out.length > 52000) out = off.toDataURL('image/jpeg', 0.68);
+        return out;
+      } catch {
+        // Cross-origin Google photo cannot be exported via toDataURL; caller falls back to useGooglePhoto=true
+        return '';
+      }
+    }
+
+    function forgeOpenSync() {
+      const activeCustom = getActiveCustomAvatar();
+      const activeCls = getActiveAvatarClass();
+      const activeStyle = getActiveAvatarStyle();
+      const activeUseGoogle = getActiveUseGooglePhoto();
+      forge.avatarClass = MASTER_CLASS_BY_ID[activeCls] ? activeCls : 'av:arquiteta';
+      forge.style = activeStyle || 'cinema';
+      forge.previewStage = 0;
+
+      // Render class buttons inside Forge
+      const clsGrid = document.getElementById('forge-class-grid');
+      if (clsGrid && !clsGrid.dataset.ready) {
+        clsGrid.dataset.ready = '1';
+        clsGrid.innerHTML = MASTER_CLASSES.map(c => `
+          <button type="button" data-forge-class="${escHtml(c.id)}" title="${escHtml(c.name)}" class="rts-btn p-1 rounded-md flex flex-col items-center gap-0.5 cursor-pointer">
+            <img src="${artDataUrl(c.artKey)}" alt="${escHtml(c.name)}" class="h-9 w-9 rounded object-cover" />
+            <span class="text-[9px] font-bold text-[#fef3c7] truncate w-full">${escHtml(c.short)}</span>
+          </button>
+        `).join('');
+        clsGrid.querySelectorAll('[data-forge-class]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfxClick();
+            forge.avatarClass = btn.getAttribute('data-forge-class') || 'av:arquiteta';
+            forgeRenderCanvas();
+          });
+        });
+      }
+
+      const gBtn = document.getElementById('btn-forge-use-google');
+      const hasGPhoto = !!(fb.profile?.photoURL || fb.user?.photoURL);
+      if (gBtn) {
+        gBtn.disabled = !hasGPhoto;
+        gBtn.title = hasGPhoto ? 'Usar sua foto da Conta Google no retrato evolutivo' : 'Disponível após entrar com sua Conta Google';
+      }
+      const cloudBadge = document.getElementById('forge-cloud-badge');
+      if (cloudBadge) {
+        cloudBadge.textContent = fb.user ? '☁️ Sincroniza no Firestore' : '✨ Prévia · salva ao logar';
+      }
+
+      if (activeCustom && activeCustom !== forge.sourceDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          forge.sourceImg = img;
+          forge.sourceDataUrl = activeCustom;
+          forge.sourceType = 'upload';
+          forge.zoom = 1.0;
+          forge.panX = 0;
+          forge.panY = 0;
+          const zEl = document.getElementById('forge-zoom');
+          if (zEl) zEl.value = '1.00';
+          forgeRenderCanvas();
+        };
+        img.src = activeCustom;
+      } else if (!activeCustom && activeUseGoogle && hasGPhoto) {
+        forge.sourceType = 'google';
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => { forge.sourceImg = img; forgeRenderCanvas(); };
+        img.onerror = () => { forge.sourceImg = null; forgeRenderCanvas(); };
+        img.src = fb.profile?.photoURL || fb.user?.photoURL || '';
+      } else if (!activeCustom) {
+        forge.sourceType = 'class';
+        forge.sourceImg = null;
+        forge.sourceDataUrl = '';
+      }
+      forgeRenderCanvas();
+    }
+
+    // =========================================================================
+    // OFFICIAL CERTIFICATIONS HALL (CDL, GAIL, GOOGLE CLOUD, ANTHROPIC & CUSTOM)
+    // =========================================================================
+    function certsOpenForm(preset = null) {
+      const box = document.getElementById('certs-form-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      const isEdit = !!(preset && preset._editing);
+      const titleEl = document.getElementById('certs-form-title');
+      if (titleEl) titleEl.textContent = isEdit ? `✏️ Editar Certificação · ${preset.code}` : (preset ? `🏅 Registrar Certificação · ${preset.code}` : '🏅 Adicionar Outra Certificação Oficial');
+      document.getElementById('cert-f-id').value = preset?.id || '';
+      document.getElementById('cert-f-code').value = preset?.code || '';
+      document.getElementById('cert-f-provider').value = preset?.provider || 'google_cloud';
+      document.getElementById('cert-f-title').value = preset?.title || '';
+      document.getElementById('cert-f-date').value = preset?.earnedDate || '';
+      document.getElementById('cert-f-cred-id').value = preset?.credentialId || '';
+      document.getElementById('cert-f-url').value = preset?.credentialUrl || '';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function certsCloseForm() {
+      document.getElementById('certs-form-box')?.classList.add('hidden');
+    }
+
+    function certsRenderPanel() {
+      const earned = getActiveEarnedCerts();
+      const countPill = document.getElementById('certs-count-pill');
+      if (countPill) countPill.textContent = `🏅 ${earned.length} ${earned.length === 1 ? 'Oficial' : 'Oficiais'}`;
+
+      const wall = document.getElementById('certs-earned-wall');
+      if (wall) {
+        if (!earned.length) {
+          wall.innerHTML = `
+            <div class="sm:col-span-2 rounded-md p-3 bg-[#140e09] border border-dashed border-[#7c5f2d] text-[#bfa984] flex flex-wrap items-center justify-between gap-2">
+              <span>Nenhuma certificação oficial registrada ainda. Marque <strong>CDL</strong>, <strong>GAIL</strong> ou qualquer certificação abaixo para desbloquear a coroa <strong>✨ Lenda Certificada</strong>!</span>
+            </div>
+          `;
+        } else {
+          wall.innerHTML = earned.map(c => {
+            const safeUrl = /^https?:\/\//i.test(String(c.credentialUrl || '').trim()) ? String(c.credentialUrl).trim() : '';
+            const accent = /^#[0-9a-f]{3,8}$/i.test(String(c.accentHex || '')) ? c.accentHex : '#fbbf24';
+            return `
+              <div class="rounded-lg p-3 bg-gradient-to-br from-[#2a1d0f] to-[#140e09] border-2 shadow-lg flex flex-col justify-between gap-2" style="border-color:${accent}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${accent}">🏅 ${escHtml(c.code)}</span>
+                      <span class="text-[10px] font-bold text-[#fde68a]">${escHtml(c.providerLabel || 'Oficial')}</span>
+                      ${c.earnedDate ? `<span class="text-[10px] font-mono text-[#86efac]">📅 ${escHtml(c.earnedDate)}</span>` : ''}
+                    </div>
+                    <div class="font-extrabold text-sm text-[#fef3c7] leading-snug">${escHtml(c.title)}</div>
+                    ${c.credentialId ? `<div class="text-[10px] font-mono text-[#bfa984]">ID: ${escHtml(c.credentialId)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-[#5a4321]/70">
+                  <div>
+                    ${safeUrl ? `<a href="${escHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-2 py-0.5 rounded text-[10px] font-bold text-[#93c5fd] inline-block">🔗 Verificar Credencial ↗</a>` : `<span class="text-[10px] text-[#a89574]">✅ Selo ativo no Perfil &amp; Ranking</span>`}
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-cert-edit="${escHtml(c.id)}" class="rts-btn px-2 py-0.5 rounded text-[10px] font-bold text-[#fde68a]">✏️</button>
+                    <button type="button" data-cert-del="${escHtml(c.id)}" class="rts-btn px-2 py-0.5 rounded text-[10px] font-bold text-[#fda4af]">🗑️</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          wall.querySelectorAll('[data-cert-edit]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              sfxClick();
+              const cid = btn.getAttribute('data-cert-edit');
+              const found = earned.find(x => x.id === cid);
+              if (found) certsOpenForm({ ...found, _editing: true });
+            });
+          });
+          wall.querySelectorAll('[data-cert-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              sfxClick();
+              const cid = btn.getAttribute('data-cert-del');
+              const next = earned.filter(x => x.id !== cid);
+              fbSaveEarnedCertifications(next, 'Certificação removida da sua lista.');
+            });
+          });
+        }
+      }
+
+      // Render 1-Click Catalog Checklist with CDL & GAIL right at the very top!
+      const catGrid = document.getElementById('certs-catalog-grid');
+      if (catGrid) {
+        const priority = { cdl: 0, gail: 1, ace: 2, pca: 3 };
+        const sortedCat = [...CERT_LIST].sort((a, b) => (priority[a.id] ?? 99) - (priority[b.id] ?? 99));
+        const earnedMap = new Map(earned.map(e => [String(e.id || '').toLowerCase(), e]));
+        const earnedByCode = new Map(earned.map(e => [String(e.code || '').toUpperCase(), e]));
+
+        catGrid.innerHTML = sortedCat.map(c => {
+          const hasIt = earnedMap.has(c.id.toLowerCase()) || earnedByCode.has(String(c.code || '').toUpperCase());
+          return `
+            <div class="rounded-md p-2.5 border flex flex-col justify-between gap-2 ${hasIt ? 'bg-[#1a291e] border-[#34d399]' : 'bg-[#140e09] border-[#5a4321]'}">
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
+                  <span class="text-[9px] font-bold ${hasIt ? 'text-[#86efac]' : 'text-[#bfa984]'}">${hasIt ? '✅ CONQUISTADA' : escHtml(c.providerLabel)}</span>
+                </div>
+                <div class="font-bold text-[#fef3c7] leading-snug">${escHtml(c.title)}</div>
+              </div>
+              <div class="flex items-center gap-1 pt-1 border-t border-[#4c3a1d]/70">
+                ${hasIt ? `
+                  <button type="button" data-cat-edit-cert="${escHtml(c.id)}" class="rts-btn flex-1 py-1 rounded text-[10px] font-bold text-[#fde68a]">✏️ Editar / Link</button>
+                ` : `
+                  <button type="button" data-cat-quick-add="${escHtml(c.id)}" class="rts-btn-gold flex-1 py-1 rounded text-[10px] font-extrabold">🏅 Já tenho!</button>
+                  <button type="button" data-cat-form-add="${escHtml(c.id)}" class="rts-btn px-2 py-1 rounded text-[10px] font-bold text-[#93c5fd]" title="Registrar com data e link Credly">+ Link</button>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        catGrid.querySelectorAll('[data-cat-quick-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (typeof sfxEra === 'function') sfxEra(); else sfxClick();
+            const cid = btn.getAttribute('data-cat-quick-add');
+            const c = CERT_LIST.find(x => x.id === cid);
+            if (!c) return;
+            const list = [...getActiveEarnedCerts()];
+            if (!list.some(x => x.id === c.id || x.code === c.code)) {
+              list.push({
+                id: c.id,
+                code: c.code,
+                title: c.title,
+                provider: c.provider,
+                providerLabel: c.providerLabel,
+                accentHex: c.accentHex || '#fbbf24',
+                earnedDate: '',
+                credentialId: '',
+                credentialUrl: '',
+                addedAt: Date.now(),
+              });
+              fbSaveEarnedCertifications(list, `🎉 Parabéns! Certificação Oficial ${c.code} registrada — Avatar evoluído para ✨ Lenda Certificada!`);
+            }
+          });
+        });
+
+        catGrid.querySelectorAll('[data-cat-form-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfxClick();
+            const cid = btn.getAttribute('data-cat-form-add');
+            const c = CERT_LIST.find(x => x.id === cid);
+            if (c) certsOpenForm({ id: c.id, code: c.code, title: c.title, provider: c.provider });
+          });
+        });
+
+        catGrid.querySelectorAll('[data-cat-edit-cert]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfxClick();
+            const cid = btn.getAttribute('data-cat-edit-cert');
+            const found = getActiveEarnedCerts().find(x => x.id === cid || x.code === (CERT_LIST.find(y => y.id === cid)?.code));
+            if (found) certsOpenForm({ ...found, _editing: true });
+          });
+        });
+      }
+    }
+
+    // Wire Avatar Forge & Certifications Hall interactive controls
+    document.getElementById('btn-forge-upload')?.addEventListener('click', () => {
+      sfxClick();
+      document.getElementById('forge-file-input')?.click();
+    });
+    document.getElementById('forge-file-input')?.addEventListener('change', (e) => {
+      const file = e.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          forge.sourceImg = img;
+          forge.sourceDataUrl = String(reader.result || '');
+          forge.sourceType = 'upload';
+          forge.zoom = 1.15;
+          forge.panX = 0;
+          forge.panY = 0;
+          const zEl = document.getElementById('forge-zoom');
+          if (zEl) zEl.value = '1.15';
+          forgeRenderCanvas();
+          showToast('📸 Foto carregada! Arraste no quadro para centralizar e clique em Salvar Avatar.');
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+    document.getElementById('btn-forge-use-google')?.addEventListener('click', () => {
+      sfxClick();
+      const gUrl = fb.profile?.photoURL || fb.user?.photoURL || '';
+      if (!gUrl) {
+        showToast('Entre com sua Conta Google primeiro para importar sua foto automaticamente.');
+        return;
+      }
+      forge.sourceType = 'google';
+      forge.zoom = 1.05;
+      forge.panX = 0;
+      forge.panY = 0;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => { forge.sourceImg = img; forgeRenderCanvas(); showToast('🔵 Foto do Google aplicada na Forja!'); };
+      img.onerror = () => { forge.sourceImg = null; forgeRenderCanvas(); showToast('🔵 Foto do Google vinculada! Salve para exibi-la na moldura evolutiva.'); };
+      img.src = gUrl;
+    });
+    document.getElementById('btn-forge-clear-photo')?.addEventListener('click', () => {
+      sfxClick();
+      forge.sourceType = 'class';
+      forge.sourceImg = null;
+      forge.sourceDataUrl = '';
+      forgeRenderCanvas();
+    });
+    document.getElementById('forge-zoom')?.addEventListener('input', (e) => {
+      forge.zoom = parseFloat(e.target.value) || 1.15;
+      forgeRenderCanvas();
+    });
+    document.getElementById('btn-forge-center')?.addEventListener('click', () => {
+      sfxClick();
+      forge.zoom = 1.15;
+      forge.panX = 0;
+      forge.panY = 0;
+      const zEl = document.getElementById('forge-zoom');
+      if (zEl) zEl.value = '1.15';
+      forgeRenderCanvas();
+    });
+    document.querySelectorAll('[data-forge-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        forge.style = btn.getAttribute('data-forge-style') || 'cinema';
+        forgeRenderCanvas();
+      });
+    });
+    document.querySelectorAll('[data-forge-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        forge.previewStage = Number(btn.getAttribute('data-forge-stage')) || 1;
+        forgeRenderCanvas();
+      });
+    });
+    document.getElementById('btn-forge-stage-auto')?.addEventListener('click', () => {
+      sfxClick();
+      forge.previewStage = 0;
+      forgeRenderCanvas();
+    });
+    // Interactive drag-to-pan directly on the Forge Canvas
+    (() => {
+      const cv = document.getElementById('forge-canvas');
+      if (!cv) return;
+      const onDown = (clientX, clientY) => {
+        if (forge.sourceType === 'class') return;
+        forge.dragging = true;
+        forge.dragStartX = clientX;
+        forge.dragStartY = clientY;
+        forge.dragBasePanX = forge.panX;
+        forge.dragBasePanY = forge.panY;
+      };
+      const onMove = (clientX, clientY) => {
+        if (!forge.dragging) return;
+        const rect = cv.getBoundingClientRect();
+        const scale = 360 / Math.max(120, rect.width);
+        forge.panX = Math.max(-180, Math.min(180, forge.dragBasePanX + (clientX - forge.dragStartX) * scale));
+        forge.panY = Math.max(-180, Math.min(180, forge.dragBasePanY + (clientY - forge.dragStartY) * scale));
+        forgeRenderCanvas();
+      };
+      const onUp = () => { forge.dragging = false; };
+      cv.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+      cv.addEventListener('touchstart', e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      cv.addEventListener('touchmove', e => { if (forge.dragging && e.touches[0]) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+      cv.addEventListener('touchend', onUp);
+    })();
+    document.getElementById('btn-forge-save')?.addEventListener('click', async () => {
+      if (typeof sfxEra === 'function') sfxEra(); else sfxClick();
+      const exported = forgeExportCroppedDataUrl();
+      await fbSaveForgedAvatar({
+        avatar: forge.avatarClass,
+        avatarStyle: forge.style,
+        customAvatarDataUrl: forge.sourceType === 'class' ? '' : exported,
+        useGooglePhoto: forge.sourceType === 'google' && !exported,
+      });
+    });
+    document.getElementById('btn-forge-download-card')?.addEventListener('click', () => {
+      sfxClick();
+      const cv = document.getElementById('forge-canvas');
+      if (!cv) return;
+      try {
+        const a = document.createElement('a');
+        a.href = cv.toDataURL('image/png');
+        const safeName = (fb.profile?.displayName || 'comandante').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        a.download = `avatar-comandante-${safeName}.png`;
+        a.click();
+        showToast('⬇️ Card do Comandante baixado em PNG!');
+      } catch {
+        showToast('Para baixar o PNG, use uma foto enviada do computador ou uma ilustração de classe.');
+      }
+    });
+    document.getElementById('btn-forge-copy-ai-prompt')?.addEventListener('click', () => {
+      sfxClick();
+      const cls = MASTER_CLASS_BY_ID[forge.avatarClass] || MASTER_CLASSES[0];
+      const rank = forgeGetActualStage();
+      const certs = getActiveEarnedCerts().map(c => c.code).join(', ');
+      const prompt = `Transforme a pessoa desta foto em um retrato épico 3D estilizado (estilo Pixar / League of Legends / Age of Empires IV) como "${cls.name}" no estágio "${rank.label}"${certs ? ` ostentando insígnias douradas das certificações ${certs}` : ''}. Mantenha exatamente os traços faciais, expressão confiante e aparência da pessoa. Traje futurista-imperial com detalhes dourados e aura luminosa em ${cls.accent}, iluminação cinematográfica dramática, fundo de cidadela tecnológica nas nuvens, enquadramento busto centralizado, alta definição 1:1.`;
+      mpCopyText(prompt, '📋 Prompt IA copiado! Cole no Gemini junto com sua selfie e depois suba a imagem aqui na Forja.');
+    });
+
+    // Certifications Form controls
+    document.getElementById('btn-certs-open-custom')?.addEventListener('click', () => { sfxClick(); certsOpenForm(null); });
+    document.getElementById('btn-certs-form-cancel')?.addEventListener('click', () => { sfxClick(); certsCloseForm(); });
+    document.getElementById('certs-add-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (typeof sfxEra === 'function') sfxEra(); else sfxClick();
+      const existingId = (document.getElementById('cert-f-id')?.value || '').trim();
+      const code = (document.getElementById('cert-f-code')?.value || '').trim().toUpperCase();
+      const provider = document.getElementById('cert-f-provider')?.value || 'other';
+      const title = (document.getElementById('cert-f-title')?.value || '').trim();
+      const earnedDate = (document.getElementById('cert-f-date')?.value || '').trim();
+      const credentialId = (document.getElementById('cert-f-cred-id')?.value || '').trim();
+      const credentialUrl = (document.getElementById('cert-f-url')?.value || '').trim();
+      if (!code || !title) return;
+
+      const catMatch = CERT_LIST.find(x => x.id === existingId || x.code.toUpperCase() === code);
+      const pMeta = PROVIDER_META[provider] || PROVIDER_META.other;
+      const item = {
+        id: existingId || catMatch?.id || ('custom_' + Date.now()),
+        code,
+        title,
+        provider,
+        providerLabel: catMatch?.providerLabel || pMeta.label,
+        accentHex: catMatch?.accentHex || pMeta.accent,
+        earnedDate,
+        credentialId,
+        credentialUrl,
+        addedAt: Date.now(),
+      };
+      const list = [...getActiveEarnedCerts()];
+      const idx = list.findIndex(x => x.id === item.id || x.code.toUpperCase() === item.code);
+      if (idx >= 0) list[idx] = { ...list[idx], ...item };
+      else list.push(item);
+      certsCloseForm();
+      fbSaveEarnedCertifications(list, `🏅 Certificação Oficial ${item.code} salva! Seu perfil e avatar foram atualizados.`);
+    });
+
+    // Wire Firebase Auth, Avatar Forge, Certifications & Team Leaderboard Modal controls
     document.getElementById('btn-auth')?.addEventListener('click', () => openAuthModal('account'));
     document.getElementById('btn-title-auth')?.addEventListener('click', () => openAuthModal('account'));
     document.getElementById('btn-title-rank')?.addEventListener('click', () => openAuthModal('rank'));
     document.getElementById('btn-close-auth')?.addEventListener('click', closeAuthModal);
     document.getElementById('auth-tab-account')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('account'); });
+    document.getElementById('auth-tab-avatar')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('avatar'); });
+    document.getElementById('auth-tab-certs')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('certs'); });
     document.getElementById('auth-tab-rank')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('rank'); });
     document.getElementById('auth-tab-setup')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('setup'); });
+    document.getElementById('btn-auth-open-forge')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('avatar'); });
+    document.getElementById('btn-auth-open-certs')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('certs'); });
+    document.getElementById('auth-user-avatar-box')?.addEventListener('click', () => { sfxClick(); fbSwitchAuthTab('avatar'); });
     document.getElementById('btn-auth-google')?.addEventListener('click', fbSignInGoogle);
     document.getElementById('btn-auth-mode-login')?.addEventListener('click', () => { sfxClick(); fbSetFormMode('login'); });
     document.getElementById('btn-auth-mode-register')?.addEventListener('click', () => { sfxClick(); fbSetFormMode('register'); });
@@ -7372,6 +8793,12 @@ service cloud.firestore {
         portal.selectedCertId = filtered[0].id;
       }
 
+      const earnedList = getActiveEarnedCerts();
+      const findEarned = (cert) => earnedList.find(e =>
+        String(e.id || '').toLowerCase() === String(cert.id || '').toLowerCase() ||
+        String(e.code || '').toUpperCase() === String(cert.code || '').toUpperCase()
+      );
+
       const mastered = getMasteredCount();
       const masteredPct = Math.round((mastered / Math.max(1, QUESTIONS.length)) * 100);
       grid.innerHTML = '';
@@ -7379,10 +8806,18 @@ service cloud.firestore {
         const isSel = c.id === portal.selectedCertId;
         const isActive = c.status === 'active';
         const isAnth = c.provider === 'anthropic';
+        const earnedRec = findEarned(c);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'text-left rounded-lg p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
-          (isSel ? 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg' : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]');
+          (isSel
+            ? 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg'
+            : (earnedRec
+              ? 'bg-[#1d180c]/95 border-[#eab308]/80 hover:border-[#fde047] shadow'
+              : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]'));
+        const statusChip = earnedRec
+          ? `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-black bg-[#422006] text-[#fde047] border border-[#facc15]">🏅 CONQUISTADA</span>`
+          : `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'JOGÁVEL' : 'EM BREVE'}</span>`;
         btn.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
@@ -7390,7 +8825,7 @@ service cloud.firestore {
                 <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
                 <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'JOGÁVEL' : 'EM BREVE'}</span>
+              ${statusChip}
             </div>
             <div class="font-extrabold text-[#fef3c7] leading-snug">${escHtml(c.title)}</div>
           </div>
@@ -7405,7 +8840,7 @@ service cloud.firestore {
               </div>
             ` : `
               <div class="flex items-center justify-between gap-1 text-[10px] font-mono text-[#bfa984]">
-                <span class="truncate">${escHtml(tierLabelPt(c.tier))} · ${(c.domains || []).length} domínios</span>
+                <span class="truncate">${earnedRec ? `✨ Oficial${earnedRec.earnedDate ? ' · ' + escHtml(earnedRec.earnedDate) : ''}` : `${escHtml(tierLabelPt(c.tier))} · ${(c.domains || []).length} domínios`}</span>
                 <span class="text-[#fdba74] shrink-0">${escHtml(c.examGuideVersion || 'Em breve')}</span>
               </div>
             `}
@@ -7425,10 +8860,30 @@ service cloud.firestore {
       if (!sel || sel.status === 'active') {
         activeGailEl?.classList.remove('hidden');
         roadmapEl?.classList.add('hidden');
+        const gailCert = CERT_LIST.find(c => c.id === 'gail') || sel;
+        const gailEarned = gailCert ? findEarned(gailCert) : null;
+        const slot = document.getElementById('gail-official-cert-slot');
+        const markBtn = document.getElementById('btn-gail-mark-cert');
+        if (slot) {
+          if (gailEarned) {
+            const safeUrl = /^https?:\/\//i.test(String(gailEarned.credentialUrl || '').trim()) ? String(gailEarned.credentialUrl).trim() : '';
+            slot.className = 'inline-flex items-center gap-1';
+            slot.innerHTML = `<span class="px-2 py-0.5 rounded bg-[#422006] border border-[#facc15] text-[10px] font-black text-[#fde047]">🏅 CERTIFICAÇÃO OFICIAL CONQUISTADA${gailEarned.earnedDate ? ' · ' + escHtml(gailEarned.earnedDate) : ''}</span>` +
+              (safeUrl ? `<a href="${escHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd] hover:brightness-125">🔗 Credencial ↗</a>` : '');
+          } else {
+            slot.className = 'hidden';
+            slot.innerHTML = '';
+          }
+        }
+        if (markBtn) {
+          markBtn.textContent = gailEarned ? '✅ GAIL Conquistada (Editar)' : '🏅 Já tenho GAIL';
+        }
       } else {
         activeGailEl?.classList.add('hidden');
         if (roadmapEl) {
           roadmapEl.classList.remove('hidden');
+          const selEarned = findEarned(sel);
+          const selSafeUrl = selEarned && /^https?:\/\//i.test(String(selEarned.credentialUrl || '').trim()) ? String(selEarned.credentialUrl).trim() : '';
           const domainsHtml = (sel.domains || []).map(d => `
             <div class="rounded bg-[#140e09] border border-[#5a4321] p-2 space-y-1">
               <div class="flex items-center justify-between gap-1">
@@ -7456,7 +8911,9 @@ service cloud.firestore {
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(sel.accentHex)}">${escHtml(sel.code)}</span>
                   <span class="text-[11px] font-bold text-[#fdba74]">${escHtml(sel.providerLabel)} · ${escHtml(tierLabelPt(sel.tier))}</span>
-                  <span class="px-2 py-0.5 rounded bg-[#2b1e0f] border border-[#a17830] text-[10px] font-bold text-[#fcd34d]">🛠️ Trilha em preparação</span>
+                  ${selEarned
+                    ? `<span class="px-2 py-0.5 rounded bg-[#422006] border border-[#facc15] text-[10px] font-black text-[#fde047]">🏅 CERTIFICAÇÃO OFICIAL CONQUISTADA${selEarned.earnedDate ? ' · ' + escHtml(selEarned.earnedDate) : ''}</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-[#2b1e0f] border border-[#a17830] text-[10px] font-bold text-[#fcd34d]">🛠️ Trilha em preparação</span>`}
                 </div>
                 <h3 class="text-base sm:text-lg font-black gold-text leading-tight">${escHtml(sel.title)}</h3>
                 <p class="text-[#d6c29f]">${escHtml(sel.description || '')}</p>
@@ -7467,6 +8924,10 @@ service cloud.firestore {
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                ${selSafeUrl ? `<a href="${escHtml(selSafeUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#86efac]">🔗 Minha Credencial ↗</a>` : ''}
+                <button id="btn-roadmap-mark-cert" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fde047]">
+                  ${selEarned ? `✏️ Editar Selo ${escHtml(sel.code)}` : `🏅 Já tenho ${escHtml(sel.code)}!`}
+                </button>
                 ${sel.officialUrl ? `<a href="${escHtml(sel.officialUrl)}" target="_blank" rel="noopener noreferrer" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">🔗 Guia Oficial ↗</a>` : ''}
                 <button id="btn-roadmap-back-gail" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-extrabold">⚔️ Jogar GAIL Agora</button>
               </div>
@@ -7482,6 +8943,11 @@ service cloud.firestore {
             portal.trailsFilter = 'all';
             portal.selectedCertId = 'gail';
             renderTrailsHall();
+          });
+          document.getElementById('btn-roadmap-mark-cert')?.addEventListener('click', () => {
+            openAuthModal('certs');
+            if (selEarned) certsOpenForm({ ...selEarned, _editing: true });
+            else certsOpenForm({ id: sel.id, code: sel.code, title: sel.title, provider: sel.provider });
           });
         }
       }
@@ -7522,6 +8988,21 @@ service cloud.firestore {
     document.getElementById('btn-portal-top-mp')?.addEventListener('click', () => { introStop(); openMpModal(); });
     document.getElementById('btn-portal-google')?.addEventListener('click', () => { introStop(); fbSignInGoogle(); });
     document.getElementById('btn-portal-email')?.addEventListener('click', () => { introStop(); openAuthModal('account'); });
+    document.getElementById('btn-portal-guest-forge')?.addEventListener('click', () => { introStop(); openAuthModal('avatar'); });
+    document.getElementById('btn-portal-guest-certs')?.addEventListener('click', () => { introStop(); openAuthModal('certs'); });
+    document.getElementById('btn-portal-open-forge')?.addEventListener('click', () => { introStop(); openAuthModal('avatar'); });
+    document.getElementById('btn-portal-signed-certs')?.addEventListener('click', () => { introStop(); openAuthModal('certs'); });
+    document.getElementById('title-auth-avatar')?.addEventListener('click', () => { introStop(); openAuthModal('avatar'); });
+    document.getElementById('trails-user-avatar')?.addEventListener('click', () => { introStop(); openAuthModal('avatar'); });
+    document.getElementById('btn-trails-open-forge')?.addEventListener('click', () => { introStop(); openAuthModal('avatar'); });
+    document.getElementById('btn-trails-open-certs')?.addEventListener('click', () => { introStop(); openAuthModal('certs'); });
+    document.getElementById('btn-gail-mark-cert')?.addEventListener('click', () => {
+      openAuthModal('certs');
+      const gail = CERT_LIST.find(c => c.id === 'gail');
+      const existing = getActiveEarnedCerts().find(e => e.id === 'gail' || String(e.code || '').toUpperCase() === 'GAIL');
+      if (existing) certsOpenForm({ ...existing, _editing: true });
+      else if (gail) certsOpenForm({ id: gail.id, code: gail.code, title: gail.title, provider: gail.provider });
+    });
     document.getElementById('btn-portal-demo')?.addEventListener('click', () => {
       sfxClick();
       introStop();
