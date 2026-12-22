@@ -54,7 +54,7 @@ def build(
     catalog_path: Path,
     firebase_config_path: Path,
     output_paths: list[Path],
-    embed_video_path: Path | None = None,
+    embed_reels: dict[str, Path] | None = None,
 ) -> None:
     if not template_path.is_file():
         raise FileNotFoundError(f"Missing template file: {template_path}")
@@ -70,7 +70,7 @@ def build(
         "__CERT_CATALOG_JSON__",
         "__FIREBASE_CONFIG_JSON__",
         "__INTRO_TIMELINE_JSON__",
-        "__INTRO_VIDEO_B64__",
+        "__INTRO_VIDEOS_B64_JSON__",
         "__ART_ASSETS_B64__",
         "__BGM_AUDIO_B64__",
         "__MASTER_AUDIO_B64__",
@@ -99,16 +99,19 @@ def build(
     if timeline_path.is_file():
         timeline_data = json.loads(timeline_path.read_text(encoding="utf-8"))
     else:
-        timeline_data = {"totalDurationSec": 43.2, "videoPath": "/video/intro.mp4", "acts": []}
+        timeline_data = {"totalDurationSec": 24.0, "videoPath": "/video/intro_longa.mp4", "acts": [], "reels": {}}
     timeline_json = json.dumps(timeline_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-    intro_video_b64 = ""
-    intro_video_kb = 0.0
-    if embed_video_path is not None:
-        if not embed_video_path.is_file():
-            raise FileNotFoundError(f"Missing --embed-video file: {embed_video_path}")
-        intro_video_kb = embed_video_path.stat().st_size / 1024.0
-        intro_video_b64 = encode_file(embed_video_path)
+    intro_videos_map: dict[str, str] = {}
+    intro_videos_kb = 0.0
+    for reel_id, vid_path in (embed_reels or {}).items():
+        if vid_path is None:
+            continue
+        if not vid_path.is_file():
+            raise FileNotFoundError(f"Missing embedded video file for '{reel_id}': {vid_path}")
+        intro_videos_kb += vid_path.stat().st_size / 1024.0
+        intro_videos_map[reel_id] = encode_file(vid_path)
+    intro_videos_json = json.dumps(intro_videos_map, ensure_ascii=True, separators=(",", ":"))
 
     art_files = sorted(p for p in ART_DIR.glob("*.webp") if not p.stem.startswith("intro_scene"))
     if len(art_files) < 25:
@@ -151,7 +154,7 @@ def build(
         .replace("__CERT_CATALOG_JSON__", catalog_json, 1)
         .replace("__FIREBASE_CONFIG_JSON__", fb_json, 1)
         .replace("__INTRO_TIMELINE_JSON__", timeline_json, 1)
-        .replace("__INTRO_VIDEO_B64__", intro_video_b64, 1)
+        .replace("__INTRO_VIDEOS_B64_JSON__", intro_videos_json, 1)
         .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
@@ -167,11 +170,16 @@ def build(
         print(f"Wrote {out_path} ({out_path.stat().st_size / (1024 * 1024):.2f} MB)")
 
     fb_label = fb_data.get("projectId") or "template (aguardando config)"
-    vid_label = f" + Embedded 3D Video ({intro_video_kb:.0f} KB raw)" if intro_video_b64 else ""
+    vid_label = (
+        f" + Embedded Cinema Reels ({', '.join(intro_videos_map.keys())}: {intro_videos_kb:.0f} KB raw)"
+        if intro_videos_map
+        else ""
+    )
+    reel_count = len(timeline_data.get("reels", {})) or 1
     print(
         f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
         f"({q_count} questions) + Multi-Cert Catalog ({cert_count} tracks) + "
-        f"Firebase ({fb_label}) + Intro ({len(timeline_data.get('acts', []))} acts){vid_label} + "
+        f"Firebase ({fb_label}) + Cinema ({reel_count} reels){vid_label} + "
         f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
@@ -180,12 +188,15 @@ def build(
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Build standalone Jogo da Certificacao HTML with exam pack, catalog, Firebase, intro video, art & audio.")
+    parser = argparse.ArgumentParser(description="Build standalone Jogo da Certificacao HTML with exam pack, catalog, Firebase, cinema reels, art & audio.")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="Path to HTML template.")
     parser.add_argument("--pack", type=Path, default=DEFAULT_PACK, help="Path to versioned exam pack JSON.")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG, help="Path to multi-vendor certifications catalog JSON.")
     parser.add_argument("--firebase-config", type=Path, default=DEFAULT_FIREBASE_CONFIG, help="Path to public Firebase Web config JSON.")
-    parser.add_argument("--embed-video", type=Path, default=None, help="Optional compact MP4 to embed for standalone offline/artifact preview.")
+    parser.add_argument("--embed-video", type=Path, default=None, help="Legacy alias for --embed-long.")
+    parser.add_argument("--embed-long", type=Path, default=None, help="Optional compact MP4 for Long Opening (24s).")
+    parser.add_argument("--embed-short", type=Path, default=None, help="Optional compact MP4 for Short Opening (6s).")
+    parser.add_argument("--embed-trailer", type=Path, default=None, help="Optional compact MP4 for Official Trailer (43s).")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="Primary output HTML path.")
     parser.add_argument(
         "--extra-out",
@@ -196,8 +207,17 @@ def main(argv: list[str]) -> int:
     )
     args = parser.parse_args(argv)
 
+    embed_reels: dict[str, Path] = {}
+    long_path = args.embed_long or args.embed_video
+    if long_path:
+        embed_reels["long"] = long_path
+    if args.embed_short:
+        embed_reels["short"] = args.embed_short
+    if args.embed_trailer:
+        embed_reels["trailer"] = args.embed_trailer
+
     outputs = [args.out, *args.extra_out]
-    build(args.template, args.pack, args.catalog, args.firebase_config, outputs, args.embed_video)
+    build(args.template, args.pack, args.catalog, args.firebase_config, outputs, embed_reels)
     return 0
 
 

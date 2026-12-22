@@ -338,7 +338,7 @@
       <div class="flex items-center gap-2">
         <button id="btn-back-portal" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Voltar ao Portal do Jogo da Certificação e trocar de trilha">⬅️ Portal</button>
         <div class="flex items-center gap-1.5 pr-1">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded border border-[#e6be6a] bg-gradient-to-b from-[#6e4b16] to-[#342108] text-sm shadow">🏰</span>
+          <img id="hud-brand-crest" class="h-7 w-7 rounded border border-[#e6be6a] bg-[#1a120a] object-cover shadow" alt="Brasão Coruja da Sabedoria" />
           <div class="leading-tight">
             <div id="header-trail-name" class="font-bold text-xs tracking-wider gold-text">IMPÉRIO GAIL</div>
             <div id="era-label" class="text-[12px] text-[#c7b494] font-semibold">Era I · Dados Brutos</div>
@@ -430,11 +430,11 @@
         Atalhos: [1-5] Ordem · [O] Ataque Imperial · [H] Ajuda · [Enter] Avançar
       </div>
 
-      <!-- TELA CHEIA · ABERTURA CINEMATOGRÁFICA DO JOGO DA CERTIFICAÇÃO (COM BOTÃO PULAR NO CANTO) -->
+      <!-- TELA CHEIA · ABERTURA CINEMATOGRÁFICA DO JOGO DA CERTIFICAÇÃO (COM LOGO OFICIAL, 2 ABERTURAS & TRAILER) -->
       <div id="intro-cinema-overlay" class="fixed inset-0 z-40 flex flex-col bg-[#05080f] select-none">
-        <!-- Top-Left Discreet Brand Pill -->
-        <div class="pointer-events-none fixed top-3.5 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0f18]/80 border border-[#b98a35]/70 backdrop-blur-sm shadow-xl">
-          <span class="text-sm">🏆</span>
+        <!-- Top-Left Discreet Brand Pill with Official Owl Crest -->
+        <div class="pointer-events-none fixed top-3.5 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a0f18]/85 border border-[#b98a35]/80 backdrop-blur-sm shadow-xl">
+          <img id="intro-brand-crest" class="w-5 h-5 rounded-full object-cover border border-[#f5c762]/90 shadow" alt="Brasão Coruja da Sabedoria" />
           <span class="text-xs font-black tracking-wider gold-text">JOGO DA CERTIFICAÇÃO</span>
         </div>
 
@@ -446,31 +446,45 @@
 
         <!-- Full-Viewport Widescreen Stage -->
         <div id="intro-player-stage" class="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#05080f]">
-          <!-- Primary HTML5 3D Video (/video/intro.mp4 — 43s Veo 3D + Narração Ação + Apresentador + Encerramento) -->
+          <!-- Primary HTML5 Video (supports Long 24s, Short 6s, and Official Trailer 43s) -->
           <video id="intro-video" class="hidden w-full h-full object-contain bg-black" playsinline preload="metadata"></video>
 
-          <!-- Live 60fps Motion Graphics Canvas (ambient animated portal behind cover + offline standalone fallback) -->
+          <!-- Live 60fps Motion Graphics Canvas (ambient animated forge portal behind cover + offline fallback) -->
           <canvas id="intro-mg-canvas" width="1280" height="720" class="w-full h-full object-contain block"></canvas>
 
-          <!-- Centered Click-to-Play Cinema Cover -->
-          <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05080f]/86 via-[#05080f]/35 to-[#05080f]/70 p-6 text-center transition-opacity">
-            <div class="mb-3 px-3.5 py-1 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/92 text-[11px] sm:text-xs font-extrabold tracking-widest gold-text shadow-xl">
-              🎬 ABERTURA OFICIAL · 43s · ANIMAÇÃO 3D &amp; NARRAÇÃO ÉPICA
+          <!-- Centered Click-to-Play Cinema Cover with Official Owl Logo + 3-Reel Selector -->
+          <div id="intro-play-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05080f]/92 via-[#05080f]/45 to-[#05080f]/78 p-4 sm:p-6 text-center transition-opacity overflow-y-auto">
+            <img id="intro-cover-logo" class="w-64 sm:w-80 md:w-96 max-h-[34vh] object-contain rounded-xl border border-[#f5c762]/65 bg-[#05080f]/80 shadow-2xl mb-3" alt="Jogo da Certificação — Coruja da Sabedoria" />
+            <div id="intro-cover-badge" class="mb-2 px-3.5 py-1 rounded-full border border-[#f5c762]/85 bg-[#1d140a]/92 text-[10px] sm:text-xs font-extrabold tracking-widest gold-text shadow-xl">
+              🔥 ABERTURA OFICIAL · 24s · A FORJA DO BRASÃO DA CORUJA
             </div>
-            <h1 class="text-3xl sm:text-5xl font-black tracking-wider gold-text drop-shadow-2xl leading-tight">JOGO DA CERTIFICAÇÃO</h1>
-            <p class="mt-1.5 text-xs sm:text-base font-bold text-[#fde68a] tracking-wide drop-shadow">
-              DE PROFISSIONAL A MESTRE CERTIFICADO
+            <p id="intro-cover-desc" class="text-xs sm:text-sm text-[#e8d9bc] max-w-xl drop-shadow leading-relaxed">
+              Logo Oficial, Forja do Brasão em ouro líquido, cenas reais do jogo, frases de impacto e gritos de vitória.
             </p>
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-14 px-8 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
-                <span>▶</span>
-                <span>ASSISTIR ABERTURA</span>
+
+            <!-- 3-Reel Cinema Selector Pills -->
+            <div class="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+              <button type="button" data-intro-reel="long" class="intro-reel-pill rts-btn rts-btn-active px-3 py-1.5 rounded-full text-xs font-extrabold text-[#fde68a] cursor-pointer">
+                🔥 Abertura Completa (24s)
+              </button>
+              <button type="button" data-intro-reel="short" class="intro-reel-pill rts-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#93c5fd] cursor-pointer">
+                ⚡ Abertura Curta (6s)
+              </button>
+              <button type="button" data-intro-reel="trailer" class="intro-reel-pill rts-btn px-3 py-1.5 rounded-full text-xs font-bold text-[#c4b5fd] cursor-pointer">
+                📣 Trailer Oficial (43s)
               </button>
             </div>
-            <p class="mt-4 text-xs sm:text-sm text-[#d6c29f] max-w-lg drop-shadow">
-              Estude jogando, enfrente chefes reais de prova, evolua sua cidadela e conquiste suas trilhas de certificações.
-            </p>
-            <button id="btn-intro-skip-inline" type="button" class="mt-4 text-xs font-bold text-[#93c5fd] hover:text-[#fde68a] hover:underline cursor-pointer">
+            <div id="intro-visit-note" class="hidden mt-1.5 text-[11px] font-semibold text-[#86efac]">
+              ⚡ Modo rápido ativado na sua volta — troque para Completa ou Trailer quando quiser!
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <button id="btn-intro-big-play" type="button" class="rts-btn-gold h-12 sm:h-14 px-7 sm:px-8 rounded-full text-sm sm:text-base font-black tracking-wide shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-transform cursor-pointer">
+                <span>▶</span>
+                <span>ASSISTIR ABERTURA (24s)</span>
+              </button>
+            </div>
+            <button id="btn-intro-skip-inline" type="button" class="mt-3 text-xs font-bold text-[#93c5fd] hover:text-[#fde68a] hover:underline cursor-pointer">
               Entrar direto para o Portal e Trilhas →
             </button>
           </div>
@@ -487,9 +501,14 @@
               <button id="btn-intro-mute" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#86efac]">🔊 Som: Ligado</button>
               <button id="btn-intro-replay" type="button" class="rts-btn px-2.5 py-1 rounded font-bold">🔁 Recomeçar</button>
               <button id="btn-intro-fs" type="button" class="rts-btn px-2.5 py-1 rounded font-bold text-[#93c5fd]" title="Expandir para tela inteira do monitor">⛶ Tela Cheia</button>
+              <span class="hidden md:inline-block h-4 w-px bg-[#5a4321] mx-0.5"></span>
+              <button type="button" data-intro-reel="long" class="intro-reel-bar rts-btn rts-btn-active px-2 py-1 rounded text-[11px] font-bold text-[#fde68a] cursor-pointer" title="Abertura Completa da Forja (24s)">🔥 24s</button>
+              <button type="button" data-intro-reel="short" class="intro-reel-bar rts-btn px-2 py-1 rounded text-[11px] font-bold text-[#93c5fd] cursor-pointer" title="Abertura Curta Diária (6s)">⚡ 6s</button>
+              <button type="button" data-intro-reel="trailer" class="intro-reel-bar rts-btn px-2 py-1 rounded text-[11px] font-bold text-[#c4b5fd] cursor-pointer" title="Trailer Oficial de Divulgação com Narração (43s)">📣 Trailer</button>
+              <button id="btn-intro-download" type="button" class="hidden rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#86efac] cursor-pointer" title="Baixar o Trailer Oficial (.mp4) para divulgação">⬇️ Baixar Trailer</button>
             </div>
             <div class="flex items-center gap-2.5">
-              <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:43</span>
+              <span id="intro-scene-pill" class="font-mono text-[#bfa984]">Pronto · 0:00 / 0:24</span>
               <span class="hidden sm:inline text-[11px] text-[#94a3b8]">Esc para pular</span>
             </div>
           </div>
@@ -503,17 +522,18 @@
           <!-- PORTAL TOP HEADER BAR -->
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#f5c762] bg-gradient-to-b from-[#7a5216] to-[#342108] text-base shadow shrink-0">🏆</span>
+              <img id="portal-brand-crest" class="h-9 w-9 rounded-md border border-[#f5c762] bg-[#1a120a] object-cover shadow-lg shrink-0" alt="Brasão Coruja da Sabedoria" />
               <div class="leading-tight min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <h1 class="text-sm sm:text-base font-black tracking-wider gold-text leading-none">JOGO DA CERTIFICAÇÃO</h1>
-                  <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#b99042]/70 bg-[#2a1d0f]/90 text-[10px] font-bold text-[#fde68a]">DE PROFISSIONAL A MESTRE CERTIFICADO</span>
+                  <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#b99042]/70 bg-[#2a1d0f]/90 text-[10px] font-bold text-[#fde68a]">FORJE O SEU TÍTULO DE MESTRE</span>
                 </div>
                 <div class="text-[11px] text-[#c5b394] truncate">Jogo de Conhecimento · Trilhas de Certificações · 100% na Nuvem</div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button id="btn-portal-rewatch-intro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]" title="Assistir novamente à abertura 3D em tela cheia">🎬 Rever Abertura</button>
+              <button id="btn-portal-rewatch-intro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]" title="Assistir à Abertura Completa da Forja (24s)">🔥 Abertura</button>
+              <button id="btn-portal-watch-trailer" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]" title="Assistir ou baixar o Trailer Oficial de Divulgação (43s)">📣 Trailer</button>
               <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏠 Início</button>
               <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Escolher Trilha (12)</button>
               <button id="btn-title-rank" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Classificação</button>
@@ -528,7 +548,7 @@
             <!-- ETAPA 1: PORTAL DE BOAS-VINDAS + LOGIN / PERFIL DE MESTRE   -->
             <!-- =========================================================== -->
             <div id="portal-stage-welcome" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-              <!-- LEFT (7 cols): HERO SHOWCASE + PILARES + REVER ABERTURA EM TELA CHEIA -->
+              <!-- LEFT (7 cols): HERO SHOWCASE + PILARES + ABERTURAS & TRAILER OFICIAL -->
               <div class="lg:col-span-7 flex flex-col justify-between gap-3 rts-scroll-box rounded-lg p-4 border border-[#b98a35]/80 bg-gradient-to-br from-[#17120c]/95 via-[#101624]/92 to-[#17100a]/95">
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center gap-1.5">
@@ -536,9 +556,9 @@
                     <span class="px-2 py-0.5 rounded-full bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd]">12 Trilhas · Expansível</span>
                   </div>
                   <div>
-                    <h2 class="text-xl sm:text-2xl font-black gold-text leading-tight">Estude Jogando. Evolua sua Cidadela. Conquiste sua Certificação.</h2>
+                    <h2 class="text-xl sm:text-2xl font-black gold-text leading-tight">Desperte o Conhecimento. Supere Cada Desafio. Forje seu Título de Mestre.</h2>
                     <p class="text-xs sm:text-sm text-[#d6c29f] mt-1.5 leading-relaxed">
-                      Cada conceito dominado fortalece sua armadura e transforma profissionais em <strong>Mestres Certificados</strong> — enfrentando chefes reais de prova com sua campanha salva 100% na nuvem.
+                      Cada conceito dominado fortalece sua cidadela e forja seu <strong>Brasão de Mestre Certificado</strong> — enfrentando chefes reais de prova com sua campanha salva 100% na nuvem.
                     </p>
                   </div>
 
@@ -559,12 +579,18 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#4c3a1d]">
-                  <button id="btn-portal-watch-hero" type="button" class="rts-btn-gold px-4 py-2 rounded-md text-xs sm:text-sm font-extrabold tracking-wide shadow-lg flex items-center gap-2 cursor-pointer">
-                    <span>🎬</span>
-                    <span>Assistir Abertura em Tela Cheia (43s)</span>
+                  <button id="btn-portal-watch-hero" type="button" class="rts-btn-gold px-3.5 py-2 rounded-md text-xs sm:text-sm font-extrabold tracking-wide shadow-lg flex items-center gap-1.5 cursor-pointer">
+                    <span>🔥</span>
+                    <span>Abertura Completa (24s)</span>
                   </button>
-                  <button id="btn-portal-browse-trails" type="button" class="rts-btn px-4 py-2 rounded-md text-xs sm:text-sm font-bold text-[#86efac] cursor-pointer">
-                    🗺️ Ver Trilhas de Certificações →
+                  <button id="btn-portal-watch-short" type="button" class="rts-btn px-3 py-2 rounded-md text-xs font-bold text-[#93c5fd] cursor-pointer" title="Assistir à vinheta rápida diária (6s)">
+                    ⚡ Curta (6s)
+                  </button>
+                  <button id="btn-portal-watch-trailer-hero" type="button" class="rts-btn px-3 py-2 rounded-md text-xs font-bold text-[#c4b5fd] cursor-pointer" title="Assistir ou baixar o Trailer Oficial de Divulgação (43s)">
+                    📣 Trailer Oficial (43s)
+                  </button>
+                  <button id="btn-portal-browse-trails" type="button" class="rts-btn px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold text-[#86efac] cursor-pointer">
+                    🗺️ Ver Trilhas →
                   </button>
                 </div>
               </div>
@@ -2310,6 +2336,18 @@
           if (el) el.src = orionUrl;
         });
       }
+      const crestUrl = artDataUrl('crest_coruja_mestre');
+      if (crestUrl) {
+        ['hud-brand-crest', 'intro-brand-crest', 'portal-brand-crest'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.src = crestUrl;
+        });
+      }
+      const logoUrl = artDataUrl('logo_jogo_certificacao');
+      if (logoUrl) {
+        const coverLogo = document.getElementById('intro-cover-logo');
+        if (coverLogo) coverLogo.src = logoUrl;
+      }
       const portalBg = artDataUrl('intro_scene5') || artDataUrl('archipelago_map');
       const titleOv = document.getElementById('title-overlay');
       if (titleOv && portalBg) {
@@ -2329,7 +2367,7 @@
     const CERT_CATALOG = __CERT_CATALOG_JSON__;
     const EMBEDDED_FIREBASE_CONFIG = __FIREBASE_CONFIG_JSON__;
     const INTRO_TIMELINE = __INTRO_TIMELINE_JSON__;
-    const INTRO_VIDEO_B64 = "__INTRO_VIDEO_B64__";
+    const INTRO_VIDEOS_B64 = __INTRO_VIDEOS_B64_JSON__;
     const CERT_LIST = CERT_CATALOG.certifications || [];
     const OFFICIAL_SECTIONS = EXAM_PACK.officialExamSections || [];
     const TERRITORIES = EXAM_PACK.territories || [];
@@ -7992,7 +8030,11 @@ service cloud.firestore {
     };
 
     const intro = {
-      mode: 'mp4', // 'mp4' | 'fallback'
+      mode: 'mp4', // 'mp4' | 'canvas'
+      reelId: 'long', // 'long' | 'short' | 'trailer'
+      isReturnVisit: false,
+      blobUrls: {},
+      triedBlobs: {},
       playing: false,
       muted: false,
       curSec: 0,
@@ -8003,6 +8045,24 @@ service cloud.firestore {
       fbBgmAudio: null,
       mgSprites: {},
     };
+
+    function introGetReel(reelId = intro.reelId) {
+      const reels = INTRO_TIMELINE?.reels || {};
+      return reels[reelId] || reels.long || {
+        id: reelId || 'long',
+        shortLabel: '🔥 Completa (24s)',
+        badge: '🔥 ABERTURA OFICIAL · 24s · A FORJA DO BRASÃO DA CORUJA',
+        buttonLabel: 'ASSISTIR ABERTURA (24s)',
+        subtitle: 'Logo Oficial, Forja do Brasão em ouro líquido, cenas reais do jogo e gritos de vitória.',
+        videoPath: INTRO_TIMELINE?.videoPath || '/video/intro_longa.mp4',
+        totalDurationSec: Number(INTRO_TIMELINE?.totalDurationSec || 24.0),
+        acts: INTRO_TIMELINE?.acts || [],
+      };
+    }
+
+    function introMarkLongSeen() {
+      try { localStorage.setItem('jdc_intro_long_seen', '1'); } catch {}
+    }
 
     function tierLabelPt(tier) {
       const k = String(tier || '').trim().toLowerCase();
@@ -8022,11 +8082,11 @@ service cloud.firestore {
     function introTotalSec() {
       const v = document.getElementById('intro-video');
       if (intro.mode === 'mp4' && v && Number.isFinite(v.duration) && v.duration > 1) return v.duration;
-      return Number(INTRO_TIMELINE?.totalDurationSec || 24.0);
+      return Number(introGetReel()?.totalDurationSec || INTRO_TIMELINE?.totalDurationSec || 24.0);
     }
 
     function introActAt(sec) {
-      const acts = INTRO_TIMELINE?.acts || [];
+      const acts = introGetReel()?.acts || INTRO_TIMELINE?.acts || [];
       for (let i = acts.length - 1; i >= 0; i--) {
         if (sec >= Number(acts[i].startSec || 0)) return { idx: i, act: acts[i] };
       }
@@ -8483,6 +8543,7 @@ service cloud.firestore {
     }
 
     function introExitCinema(targetStage = 'welcome') {
+      if (intro.reelId === 'long') introMarkLongSeen();
       intro.cinemaOpen = false;
       introStop();
       if (intro.ambientRafId) { cancelAnimationFrame(intro.ambientRafId); intro.ambientRafId = null; }
@@ -8492,10 +8553,116 @@ service cloud.firestore {
       portalShowStage(targetStage);
     }
 
-    function introOpenCinema(autoPlay = true) {
+    function introSyncReelCoverUi() {
+      const reel = introGetReel(intro.reelId);
+      const badge = document.getElementById('intro-cover-badge');
+      const desc = document.getElementById('intro-cover-desc');
+      const bigBtn = document.getElementById('btn-intro-big-play');
+      const visitNote = document.getElementById('intro-visit-note');
+      const dlBtn = document.getElementById('btn-intro-download');
+      if (badge) badge.textContent = reel.badge || '🔥 ABERTURA OFICIAL';
+      if (desc) desc.textContent = reel.subtitle || '';
+      if (bigBtn && !intro.playing) {
+        bigBtn.innerHTML = `<span>▶</span><span>${escHtml(reel.buttonLabel || 'ASSISTIR ABERTURA')}</span>`;
+      }
+      if (visitNote) {
+        visitNote.classList.toggle('hidden', !(intro.isReturnVisit && intro.reelId === 'short'));
+      }
+      if (dlBtn) {
+        dlBtn.classList.toggle('hidden', intro.reelId !== 'trailer');
+      }
+      document.querySelectorAll('[data-intro-reel]').forEach(btn => {
+        const active = btn.getAttribute('data-intro-reel') === intro.reelId;
+        btn.classList.toggle('rts-btn-active', active);
+      });
+    }
+
+    function introLoadEmbeddedBlob(v, reelId = intro.reelId) {
+      const b64 = INTRO_VIDEOS_B64 && typeof INTRO_VIDEOS_B64 === 'object' ? INTRO_VIDEOS_B64[reelId] : '';
+      if (!v || !b64 || b64.length < 100) return false;
+      intro.triedBlobs[reelId] = true;
+      try {
+        if (!intro.blobUrls[reelId]) {
+          const bin = atob(b64);
+          const len = bin.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+          intro.blobUrls[reelId] = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+        }
+        intro.mode = 'mp4';
+        v.src = intro.blobUrls[reelId];
+        v.load();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function introSelectReel(reelId, opts = {}) {
+      const targetId = (INTRO_TIMELINE?.reels && INTRO_TIMELINE.reels[reelId]) ? reelId : 'long';
+      const autoPlay = Boolean(opts.autoPlay);
+      introPause();
+      intro.reelId = targetId;
+      intro.curSec = 0;
+      intro.fbOffsetSec = 0;
+      const v = document.getElementById('intro-video');
+      const reel = introGetReel(targetId);
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const hasEmbedded = Boolean(INTRO_VIDEOS_B64 && INTRO_VIDEOS_B64[targetId] && INTRO_VIDEOS_B64[targetId].length > 100);
+
+      if (v && hasEmbedded) {
+        if (!introLoadEmbeddedBlob(v, targetId)) introActivateFallback();
+      } else if (v && isHttp && reel?.videoPath) {
+        intro.mode = 'mp4';
+        v.src = reel.videoPath;
+        v.load();
+      } else {
+        introActivateFallback();
+      }
+
+      introSyncReelCoverUi();
+      introSyncControlsUi();
+      if (autoPlay) introPlay(true);
+    }
+
+    function introDownloadTrailer() {
+      const v = document.getElementById('intro-video');
+      const reel = introGetReel('trailer');
+      let href = intro.blobUrls.trailer || '';
+      if (!href && INTRO_VIDEOS_B64?.trailer && INTRO_VIDEOS_B64.trailer.length > 100) {
+        try {
+          const bin = atob(INTRO_VIDEOS_B64.trailer);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          intro.blobUrls.trailer = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+          href = intro.blobUrls.trailer;
+        } catch {}
+      }
+      if (!href && reel?.videoPath && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+        href = reel.videoPath;
+      }
+      if (!href) {
+        showToast('⚠️ Abra pela versão web publicada para baixar o Trailer Oficial em HD (.mp4).');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = 'Jogo_da_Certificacao_Trailer_Oficial.mp4';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('📣 Baixando Trailer Oficial (.mp4) para divulgação!');
+    }
+
+    function introOpenCinema(autoPlay = true, reelId = null) {
       intro.cinemaOpen = true;
       const overlay = document.getElementById('intro-cinema-overlay');
       if (overlay) overlay.classList.remove('hidden');
+      if (reelId && reelId !== intro.reelId) {
+        introSelectReel(reelId, { autoPlay });
+        return;
+      }
+      introSyncReelCoverUi();
       if (autoPlay) {
         introPlay(true);
       } else {
@@ -8512,6 +8679,7 @@ service cloud.firestore {
       const cover = document.getElementById('intro-play-cover');
       const v = document.getElementById('intro-video');
       const canvas = document.getElementById('intro-mg-canvas');
+      const reel = introGetReel(intro.reelId);
       const total = introTotalSec();
       const pct = Math.max(0, Math.min(100, (intro.curSec / Math.max(1, total)) * 100));
 
@@ -8523,8 +8691,8 @@ service cloud.firestore {
       if (bar) bar.style.width = `${pct.toFixed(1)}%`;
       const { idx } = introActAt(intro.curSec);
       if (pill) {
-        const actCount = (INTRO_TIMELINE?.acts || []).length || 5;
-        const scLabel = intro.playing || intro.curSec > 0.2 ? `Ato ${idx + 1}/${actCount}` : 'Pronto';
+        const actCount = (reel?.acts || []).length || 1;
+        const scLabel = intro.playing || intro.curSec > 0.2 ? `Ato ${idx + 1}/${actCount}` : (reel?.shortLabel || 'Pronto');
         pill.textContent = `${scLabel} · ${fmtMmSs(intro.curSec)} / ${fmtMmSs(total)}`;
       }
       const showCover = !intro.playing && (intro.curSec < 0.2 || intro.curSec >= total - 0.4);
@@ -8558,6 +8726,7 @@ service cloud.firestore {
       introSyncControlsUi();
       if (intro.curSec >= total - 0.05) {
         intro.playing = false;
+        if (intro.reelId === 'long') introMarkLongSeen();
         introStopFallbackAudio();
         const bigBtn = document.getElementById('btn-intro-big-play');
         if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
@@ -8572,6 +8741,7 @@ service cloud.firestore {
       stopMasterVoice();
       if (typeof stopBgm === 'function') stopBgm(0.25);
       if (intro.ambientRafId) { cancelAnimationFrame(intro.ambientRafId); intro.ambientRafId = null; }
+      if (intro.reelId === 'long') introMarkLongSeen();
       const total = introTotalSec();
       if (fromStart || intro.curSec >= total - 0.4) {
         intro.curSec = 0;
@@ -8600,7 +8770,7 @@ service cloud.firestore {
         return;
       }
 
-      // Live 60fps Motion Graphics Canvas playback (offline fallback, zero static photos!)
+      // Live 60fps Motion Graphics Canvas playback (offline fallback)
       introStopFallbackAudio();
       introPreloadMgSprites();
       intro.playing = true;
@@ -8665,39 +8835,25 @@ service cloud.firestore {
       } catch {}
     }
 
-    function introLoadEmbeddedBlob(v) {
-      if (!v || !INTRO_VIDEO_B64 || INTRO_VIDEO_B64.length < 100 || intro.triedBlob) return false;
-      intro.triedBlob = true;
-      try {
-        if (!intro.blobUrl) {
-          const bin = atob(INTRO_VIDEO_B64);
-          const len = bin.length;
-          const bytes = new Uint8Array(len);
-          for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
-          intro.blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
-        }
-        intro.mode = 'mp4';
-        v.src = intro.blobUrl;
-        v.load();
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
     function introInit() {
       intro.cinemaOpen = true;
-      intro.blobUrl = null;
-      intro.triedBlob = false;
+      intro.blobUrls = {};
+      intro.triedBlobs = {};
       introPreloadMgSprites();
-      const v = document.getElementById('intro-video');
-      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      const hasEmbedded = Boolean(INTRO_VIDEO_B64 && INTRO_VIDEO_B64.length > 100);
+      let seenLong = false;
+      try { seenLong = localStorage.getItem('jdc_intro_long_seen') === '1'; } catch {}
+      intro.isReturnVisit = seenLong;
+      const initialReel = seenLong
+        ? (INTRO_TIMELINE?.defaultReturnVisit || 'short')
+        : (INTRO_TIMELINE?.defaultFirstVisit || 'long');
 
+      const v = document.getElementById('intro-video');
       if (v) {
         v.addEventListener('error', () => {
           const wasPlaying = intro.playing;
-          if (hasEmbedded && !intro.triedBlob && introLoadEmbeddedBlob(v)) {
+          const rid = intro.reelId;
+          const hasEmbedded = Boolean(INTRO_VIDEOS_B64 && INTRO_VIDEOS_B64[rid] && INTRO_VIDEOS_B64[rid].length > 100);
+          if (hasEmbedded && !intro.triedBlobs[rid] && introLoadEmbeddedBlob(v, rid)) {
             if (wasPlaying) introPlay(false);
             return;
           }
@@ -8711,26 +8867,19 @@ service cloud.firestore {
         });
         v.addEventListener('ended', () => {
           intro.playing = false;
+          if (intro.reelId === 'long') introMarkLongSeen();
           intro.curSec = introTotalSec();
           const bigBtn = document.getElementById('btn-intro-big-play');
           if (bigBtn) bigBtn.innerHTML = '<span>🔁</span><span>ASSISTIR NOVAMENTE</span>';
           introSyncControlsUi();
-          setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
+          if (intro.reelId !== 'trailer') {
+            setTimeout(() => { if (intro.cinemaOpen && !intro.playing) introExitCinema('welcome'); }, 700);
+          }
         });
         v.addEventListener('loadedmetadata', () => introSyncControlsUi());
       }
 
-      if (v && hasEmbedded) {
-        // Standalone artifact / offline preview with embedded 43s 3D Veo video!
-        if (!introLoadEmbeddedBlob(v)) introActivateFallback();
-      } else if (v && isHttp && INTRO_TIMELINE?.videoPath) {
-        // Firebase Hosting / Express server: streams full 720p HD /video/intro.mp4
-        intro.mode = 'mp4';
-        v.src = INTRO_TIMELINE.videoPath;
-      } else {
-        introActivateFallback();
-      }
-      introSyncControlsUi();
+      introSelectReel(initialReel, { autoPlay: false });
       introStartAmbientLoop();
     }
 
@@ -8980,8 +9129,11 @@ service cloud.firestore {
 
     // Wire Portal & Full-Screen Cinema Intro Controls
     document.getElementById('btn-back-portal')?.addEventListener('click', portalReturnFromGame);
-    document.getElementById('btn-portal-rewatch-intro')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true); });
-    document.getElementById('btn-portal-watch-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true); });
+    document.getElementById('btn-portal-rewatch-intro')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'long'); });
+    document.getElementById('btn-portal-watch-trailer')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'trailer'); });
+    document.getElementById('btn-portal-watch-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'long'); });
+    document.getElementById('btn-portal-watch-short')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'short'); });
+    document.getElementById('btn-portal-watch-trailer-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'trailer'); });
     document.getElementById('btn-portal-browse-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
     document.getElementById('btn-portal-nav-welcome')?.addEventListener('click', () => { sfxClick(); portalShowStage('welcome'); });
     document.getElementById('btn-portal-nav-trails')?.addEventListener('click', () => { sfxClick(); portalShowStage('trails'); });
@@ -9021,6 +9173,18 @@ service cloud.firestore {
     document.getElementById('trails-filter-google')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'google_cloud'; renderTrailsHall(); });
     document.getElementById('trails-filter-anthropic')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'anthropic'; renderTrailsHall(); });
 
+    document.querySelectorAll('[data-intro-reel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        const targetReel = btn.getAttribute('data-intro-reel') || 'long';
+        const fromBar = btn.classList.contains('intro-reel-bar');
+        introSelectReel(targetReel, { autoPlay: fromBar || intro.playing });
+      });
+    });
+    document.getElementById('btn-intro-download')?.addEventListener('click', () => {
+      sfxClick();
+      introDownloadTrailer();
+    });
     document.getElementById('btn-intro-big-play')?.addEventListener('click', () => introPlay(false));
     document.getElementById('btn-intro-play')?.addEventListener('click', introTogglePlay);
     document.getElementById('btn-intro-mute')?.addEventListener('click', introToggleMute);

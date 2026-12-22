@@ -1,45 +1,168 @@
 {
-  "version": "3.1-david-cinema-quente",
+  "version": "4.0-forja-coruja-dual-intro",
   "title": "JOGO DA CERTIFICAÇÃO",
-  "subtitle": "DE PROFISSIONAL A MESTRE CERTIFICADO",
-  "totalDurationSec": 43.2,
-  "videoPath": "/video/intro.mp4",
-  "audioMode": "veo_elevenlabs_presenter",
+  "subtitle": "FORJE O SEU TÍTULO DE MESTRE",
+  "defaultFirstVisit": "long",
+  "defaultReturnVisit": "short",
+  "reels": {
+    "long": {
+      "id": "long",
+      "shortLabel": "🔥 Completa (24s)",
+      "title": "Abertura Completa (24s)",
+      "badge": "🔥 ABERTURA OFICIAL · 24s · A FORJA DO BRASÃO DA CORUJA",
+      "buttonLabel": "ASSISTIR ABERTURA (24s)",
+      "subtitle": "Logo Oficial, Forja do Brasão em ouro líquido, cenas reais do jogo, frases de impacto e gritos de vitória.",
+      "videoPath": "/video/intro_longa.mp4",
+      "totalDurationSec": 24.0,
+      "acts": [
+        {
+          "id": "l1",
+          "tag": "LOGO OFICIAL",
+          "headline": "JOGO DA CERTIFICAÇÃO · CORUJA DA SABEDORIA",
+          "startSec": 0.0,
+          "endSec": 3.5
+        },
+        {
+          "id": "l2",
+          "tag": "A FORJA DO SABER",
+          "headline": "DESPERTE O CONHECIMENTO.",
+          "startSec": 3.5,
+          "endSec": 9.05
+        },
+        {
+          "id": "l3",
+          "tag": "A BIGORNA DA PROVA",
+          "headline": "SUPERE CADA DESAFIO.",
+          "startSec": 9.05,
+          "endSec": 14.4
+        },
+        {
+          "id": "l4",
+          "tag": "AS GEMAS DOS REINOS",
+          "headline": "CONQUISTE OS REINOS.",
+          "startSec": 14.4,
+          "endSec": 19.2
+        },
+        {
+          "id": "l5",
+          "tag": "CONSAGRAÇÃO DO MESTRE",
+          "headline": "FORJE O SEU TÍTULO DE MESTRE.",
+          "startSec": 19.2,
+          "endSec": 24.0
+        }
+      ]
+    },
+    "short": {
+      "id": "short",
+      "shortLabel": "⚡ Curta (6s)",
+      "title": "Abertura Rápida (6s)",
+      "badge": "⚡ ABERTURA RÁPIDA · 6s · ASSINATURA DIÁRIA DA FORJA",
+      "buttonLabel": "ASSISTIR ABERTURA RÁPIDA (6s)",
+      "subtitle": "Entrada ágil nas visitas seguintes: golpe monumental da bigorna, clarão dourado e o Brasão da Coruja.",
+      "videoPath": "/video/intro_curta.mp4",
+      "totalDurationSec": 6.0,
+      "acts": [
+        {
+          "id": "s1",
+          "tag": "GOLPE DA BIGORNA",
+          "headline": "A FORJA DO MESTRE",
+          "startSec": 0.0,
+          "endSec": 1.85
+        },
+        {
+          "id": "s2",
+          "tag": "JOGO DA CERTIFICAÇÃO",
+          "headline": "FORJE O SEU TÍTULO DE MESTRE.",
+          "startSec": 1.85,
+          "endSec": 6.0
+        }
+      ]
+    },
+    "trailer": {
+      "id": "trailer",
+      "shortLabel": "📣 Trailer (43s)",
+      "title": "Trailer Oficial de Divulgação (43s)",
+      "badge": "📣 TRAILER OFICIAL DE DIVULGAÇÃO · 43s · 3D & NARRAÇÃO CINEMA",
+      "buttonLabel": "ASSISTIR TRAILER OFICIAL (43s)",
+      "subtitle": "Vídeo promocional completo com animação 3D, narração épica e apresentador — ideal para divulgar o jogo para a equipe.",
+      "videoPath": "/video/trailer_oficial.mp4",
+      "totalDurationSec": 43.2,
+      "acts": [
+        {
+          "id": "t1",
+          "tag": "PORTAL DA TRANSFORMAÇÃO",
+          "headline": "ESTUDE JOGANDO · TORNE-SE UM MESTRE",
+          "startSec": 0.0,
+          "endSec": 12.0
+        },
+        {
+          "id": "t2",
+          "tag": "BATALHA PELO CONHECIMENTO",
+          "headline": "CHEFES REAIS DE PROVA · EVOLUA SUA CIDADELA",
+          "startSec": 12.0,
+          "endSec": 20.3
+        },
+        {
+          "id": "t3",
+          "tag": "EQUIPE & TRILHAS DE CERTIFICAÇÕES",
+          "headline": "DESAFIE SEUS COLEGAS · CONQUISTE NOVOS REINOS",
+          "startSec": 20.3,
+          "endSec": 30.0
+        },
+        {
+          "id": "t4",
+          "tag": "MESTRE DO PORTAL",
+          "headline": "ESCOLHA SUA CLASSE · ENTRE NA ARENA",
+          "startSec": 30.0,
+          "endSec": 39.4
+        },
+        {
+          "id": "t5",
+          "tag": "JOGO DA CERTIFICAÇÃO",
+          "headline": "FORJE O SEU TÍTULO DE MESTRE",
+          "startSec": 39.4,
+          "endSec": 43.2
+        }
+      ]
+    }
+  },
+  "totalDurationSec": 24.0,
+  "videoPath": "/video/intro_longa.mp4",
   "acts": [
     {
-      "id": "a1",
-      "tag": "PORTAL DA TRANSFORMAÇÃO",
-      "headline": "ESTUDE JOGANDO · TORNE-SE UM MESTRE",
+      "id": "l1",
+      "tag": "LOGO OFICIAL",
+      "headline": "JOGO DA CERTIFICAÇÃO · CORUJA DA SABEDORIA",
       "startSec": 0.0,
-      "endSec": 12.0
+      "endSec": 3.5
     },
     {
-      "id": "a2",
-      "tag": "BATALHA PELO CONHECIMENTO",
-      "headline": "CHEFES REAIS DE PROVA · EVOLUA SUA CIDADELA",
-      "startSec": 12.0,
-      "endSec": 20.3
+      "id": "l2",
+      "tag": "A FORJA DO SABER",
+      "headline": "DESPERTE O CONHECIMENTO.",
+      "startSec": 3.5,
+      "endSec": 9.05
     },
     {
-      "id": "a3",
-      "tag": "EQUIPE & TRILHAS DE CERTIFICAÇÕES",
-      "headline": "DESAFIE SEUS COLEGAS · CONQUISTE NOVOS REINOS",
-      "startSec": 20.3,
-      "endSec": 30.0
+      "id": "l3",
+      "tag": "A BIGORNA DA PROVA",
+      "headline": "SUPERE CADA DESAFIO.",
+      "startSec": 9.05,
+      "endSec": 14.4
     },
     {
-      "id": "a4",
-      "tag": "MESTRE DO PORTAL",
-      "headline": "ESCOLHA SUA CLASSE · ENTRE NA ARENA",
-      "startSec": 30.0,
-      "endSec": 39.4
+      "id": "l4",
+      "tag": "AS GEMAS DOS REINOS",
+      "headline": "CONQUISTE OS REINOS.",
+      "startSec": 14.4,
+      "endSec": 19.2
     },
     {
-      "id": "a5",
-      "tag": "JOGO DA CERTIFICAÇÃO",
-      "headline": "DE PROFISSIONAL A MESTRE CERTIFICADO",
-      "startSec": 39.4,
-      "endSec": 43.2
+      "id": "l5",
+      "tag": "CONSAGRAÇÃO DO MESTRE",
+      "headline": "FORJE O SEU TÍTULO DE MESTRE.",
+      "startSec": 19.2,
+      "endSec": 24.0
     }
   ]
 }
