@@ -1,7 +1,7 @@
 /**
- * CertLegend — Free AI Worker v2.1 (Cloudflare Workers AI)
+ * CertLegend — Free AI Worker v2.2 (Cloudflare Workers AI)
  *   1) POST /         -> AI Avatar Forge (FLUX.2 Klein 4B image-to-image & text-to-image)
- *   2) POST /tutor    -> Mestre Orion Ao Vivo (Llama 3.1 8B Instruct PT-BR doubt tutor)
+ *   2) POST /tutor    -> Mestre Orion Ao Vivo (Llama 3.3 70B FP8 Fast + Llama 4 Scout fallback)
  *   3) GET  /health   -> Live health & capabilities check
  *
  * Free tier: 10,000 Neurons/day — NO credit card required!
@@ -24,7 +24,11 @@ const ALLOWED_IMAGE_MODELS = new Set([
   '@cf/black-forest-labs/flux-1-schnell',
 ]);
 
-const TUTOR_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const TUTOR_MODELS = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/meta/llama-4-scout-17b-16e-instruct',
+  '@cf/mistralai/mistral-small-3.1-24b-instruct',
+];
 
 function getCorsHeaders(request) {
   const origin = request.headers.get('Origin') || '';
@@ -113,20 +117,24 @@ async function handleTutor(env, body, cors) {
     messages.push({ role: 'user', content: userFollowUp });
   }
 
-  try {
-    const aiResp = await env.AI.run(TUTOR_MODEL, {
-      messages,
-      max_tokens: 340,
-      temperature: 0.45,
-    });
-    const reply = String(aiResp?.response || aiResp?.choices?.[0]?.message?.content || '').trim();
-    if (!reply) {
-      return jsonResponse({ ok: false, error: 'O Tutor IA não retornou resposta.' }, 502, cors);
+  let lastErr = 'Erro no Tutor IA.';
+  for (const modelId of TUTOR_MODELS) {
+    try {
+      const aiResp = await env.AI.run(modelId, {
+        messages,
+        max_tokens: 360,
+        temperature: 0.45,
+      });
+      const reply = String(aiResp?.response || aiResp?.choices?.[0]?.message?.content || '').trim();
+      if (reply) {
+        return jsonResponse({ ok: true, model: modelId, reply }, 200, cors);
+      }
+      lastErr = `Modelo ${modelId} retornou resposta vazia.`;
+    } catch (err) {
+      lastErr = String(err?.message || err || lastErr);
     }
-    return jsonResponse({ ok: true, model: TUTOR_MODEL, reply }, 200, cors);
-  } catch (err) {
-    return jsonResponse({ ok: false, error: String(err?.message || err || 'Erro no Tutor IA.') }, 502, cors);
   }
+  return jsonResponse({ ok: false, error: lastErr }, 502, cors);
 }
 
 export default {
@@ -144,12 +152,12 @@ export default {
       return jsonResponse(
         {
           ok: true,
-          version: '2.1',
+          version: '2.2',
           service: 'certlegend-ai-worker',
           aiBindingReady: Boolean(env && env.AI),
           tutorReady: Boolean(env && env.AI),
           defaultModel: '@cf/black-forest-labs/flux-2-klein-4b',
-          tutorModel: TUTOR_MODEL,
+          tutorModels: TUTOR_MODELS,
           models: Array.from(ALLOWED_IMAGE_MODELS),
         },
         200,
