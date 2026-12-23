@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ccdv_f_d1_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_agentes",
+    "title": "1.1 Workflows vs. Agentes e Loop",
+    "text": "Comandante... bem-vindo à Cidadela dos Agentes. Antes de criar um agente autônomo, decida: etapas fixas pedem workflow em código; só problemas abertos pedem agente. No loop da A-P-I, inspecione sempre o stop reason — nunca só o primeiro bloco, pois o Clóde envia texto ou várias chamadas paralelas. Devolva cada tool result e trave o loop com max turns."
+  },
+  {
+    "id": "ccdv_f_d1_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_agentes",
+    "title": "1.2 SDK, Managed, Subagentes e Hooks",
+    "text": "Quando um agente cresce, isole investigações barulhentas em subagentes com contexto próprio, devolvendo só o resumo ao supervisor. Escolha o runtime certo: loop puro para controle total, Clóde Agent S-D-K para execução local completa, ou Managed Agents para zero infraestrutura. E guarde a regra: ações obrigatórias exigem Hooks determinísticos... nunca só prompt."
+  },
+  {
+    "id": "ccdv_f_d2_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_api",
+    "title": "2.1 Messages API, SSE e Multimodal",
+    "text": "Entramos na Forja da Messages A-P-I, o maior peso da prova: trinta e três por cento. A A-P-I não guarda estado e exige o prompt de sistema no campo de topo, jamais dentro das mensagens. Ative S-S-E para evitar timeouts — lembrando que o stop reason chega no evento message delta. Envie arquivos P-D-F nativamente e preserve blocos de thinking com assinatura."
+  },
+  {
+    "id": "ccdv_f_d2_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_api",
+    "title": "2.2 Batches, Files API, Retries e SDLC",
+    "text": "Para grandes volumes com prazo de até vinte e quatro horas, use a Message Batches A-P-I com cinquenta por cento de desconto e reconcilie respostas fora de ordem pelo custom I-D. Cuidado com a pegadinha: a Files A-P-I economiza upload, mas não aplica desconto de cache. Ajuste max tokens contra erros 429, use Retry After com backoff e fixe a versão do modelo."
+  },
+  {
+    "id": "ccdv_f_d3_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_code",
+    "title": "3.1 CLAUDE.md, Rules, Skills e Agents",
+    "text": "No Bastião do Clóde Code, a disciplina de contexto define o resultado. Mantenha o arquivo Clóde ponto M-D curto e acionável — inchar esse arquivo consome a janela em toda sessão e dilui as regras. Em monorepos, separe convenções por caminho usando Rules, carregue procedimentos sob demanda com Skills e isole auditorias em subagentes com ferramentas restritas."
+  },
+  {
+    "id": "ccdv_f_d3_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_code",
+    "title": "3.2 Headless, Streaming e Settings",
+    "text": "Para rodar o Clóde Code em pipelines de C-I-C-D, use sempre o modo headless com a flag traço P, formato JSON para scripts ou stream JSON para progresso ao vivo. Cuidado com a falha clássica: pipelines travados quase sempre esqueceram o modo headless ou deixaram ferramentas pedindo aprovação. Trave max turns, restrinja ferramentas e compartilhe settings ponto JSON."
+  },
+  {
+    "id": "ccdv_f_d4_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_evals",
+    "title": "4.1 Erros HTTP e Análise de Traces",
+    "text": "Na Arena de Evals e Traces, nunca faça retry cego. Erros 400, 401, 403 e 413 apontam falha no pedido ou credencial — falhe rápido e corrija. Já 429, 500 e a pegadinha clássica, o erro 529 de sobrecarga, são transitórios e exigem backoff exponencial com jitter. Antes de mexer no prompt... audite o trace completo: request I-D, saídas de ferramentas e stop reason."
+  },
+  {
+    "id": "ccdv_f_d4_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_evals",
+    "title": "4.2 Evals, Golden Sets e Validação",
+    "text": "Testar três exemplos no olho é receita certa para quebrar produção. Toda mudança de prompt, ferramenta ou modelo exige um Golden Set no C-I cobrindo casos reais, bordas e abstenções. E grave a armadilha: jamais use modelo como juiz para checar JSON, contas ou identificadores. Valide critérios objetivos com código determinístico e deixe juízes só para nuance."
+  },
+  {
+    "id": "ccdv_f_d5_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_modelos",
+    "title": "5.1 Tiers, Thinking, Effort e Fast Mode",
+    "text": "No Observatório de Modelos, dezesseis por cento da prova, roteie com precisão: Haiku na triagem, Sonnet no dia a dia e Opus na alta complexidade. Use Adaptive Thinking com esforço ajustado, e Fast Mode para mais velocidade sem perder inteligência. Guarde a armadilha: temperatura zero não é determinística, saída custa cinco vezes mais e max tokens supera o budget."
+  },
+  {
+    "id": "ccdv_f_d5_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_modelos",
+    "title": "5.2 Prompt Caching e Orçamento",
+    "text": "O Prompt Caching reduz até noventa por cento do custo de entrada, seguindo ordem estrita: ferramentas, system e mensagens. Tudo que é estático vem primeiro; um simples relógio no topo ou reordenar ferramentas invalida o cache inteiro. Escolha T-T-L de cinco minutos ou uma hora, use checkpoint deslizante em agentes longos e monitore os tokens lidos do cache."
+  },
+  {
+    "id": "ccdv_f_d6_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_prompts",
+    "title": "6.1 Higiene de Contexto e Few-Shot",
+    "text": "Bem-vindo ao Templo do Contexto. Janelas enormes não imunizam o Clóde contra ruído — acumular logs antigos causa degradação. Faça poda em saídas volumosas de ferramentas, compacte históricos longos em resumos de estado e isole buscas em subagentes. Separe regras em system e dados externos em tags X-M-L na mensagem do usuário, usando few-shot com abstenções."
+  },
+  {
+    "id": "ccdv_f_d6_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_prompts",
+    "title": "6.2 Saídas Estruturadas e Ceticismo",
+    "text": "Nunca dependa de expressões regulares frágeis para extrair dados do Clóde: use Structured Outputs nativos com JSON Schema. Antes de ler o JSON, cheque sempre o stop reason para detectar corte por max tokens ou recusa. E guarde a pegadinha: JSON válido não garante verdade factual. Nunca aprove ações pela confiança declarada — valide códigos e cifras na fonte real."
+  },
+  {
+    "id": "ccdv_f_d7_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_seguranca",
+    "title": "7.1 Prompt Injection, PII e Segredos",
+    "text": "Na Fortaleza de Segurança, a maior ameaça é a injeção indireta de prompt oculta em e-mails ou documentos externos. Avisar no prompt para ignorar ataques jamais basta sozinho: combine separação de dados, privilégio mínimo nas ferramentas e aprovação humana para ações sensíveis. Remova Pê-I-I, isole clientes em cache e memória, e mantenha a chave da A-P-I no backend."
+  },
+  {
+    "id": "ccdv_f_d7_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_seguranca",
+    "title": "7.2 Claude Hooks e Guardrails",
+    "text": "Hooks são sua muralha determinística no Clóde Code e no Agent S-D-K. Para impedir comandos destrutivos ou leitura de segredos antes que aconteçam, use sempre um Hook Pre Tool Use retornando bloqueio com o motivo claro ao modelo. Atenção à pegadinha: Post Tool Use roda só depois, servindo para auditoria e formatação. Some regras de negação e sandbox isolado."
+  },
+  {
+    "id": "ccdv_f_d8_1",
+    "kind": "lesson",
+    "terr": "ccdv_f_mcp",
+    "title": "8.1 Schemas de Tools e Aprovação",
+    "text": "No Porto de Ferramentas e M-C-P, a descrição e o JSON Schema são toda a documentação que o Clóde enxerga: explique quando usar e quando não usar cada função. Se vier um parâmetro inválido, jamais derrube o processo nem devolva vazio — retorne erro acionável no tool result para autocorreção. Use seu backend para bancos privados e exija aprovação humana para escritas."
+  },
+  {
+    "id": "ccdv_f_d8_2",
+    "kind": "lesson",
+    "terr": "ccdv_f_mcp",
+    "title": "8.2 Servidores MCP e Transportes",
+    "text": "Um servidor M-C-P expõe três primitivas: Tools do modelo, Resources de leitura por U-R-I e Prompts do usuário. Para times remotos, use Streamable H-T-T-P com O-Auth; localmente, S-T-D-I-O — e guarde a pegadinha: jamais imprima logs na saída padrão, só no standard error. Na escolha: uma aplicação pede custom tool, guias pedem Skills e reuso em rede pede M-C-P."
+  },
+  {
+    "id": "hint_ccdv_f_agentes",
+    "kind": "hint",
+    "terr": "ccdv_f_agentes",
+    "title": "Dica Tática · Cidadela dos Agentes",
+    "text": "Comandante... avalie se o fluxo é previsível ou aberto. Desconfie de loops sem max turns, checagem só do primeiro bloco, ou regras obrigatórias confiadas apenas ao prompt sem Hooks."
+  },
+  {
+    "id": "hint_ccdv_f_api",
+    "kind": "hint",
+    "terr": "ccdv_f_api",
+    "title": "Dica Tática · Forja da Messages API",
+    "text": "Atenção ao maior peso da prova: lembre que system fica no topo, stop reason no S-S-E vem no message delta, Batches exige custom I-D e Files A-P-I não substitui Prompt Caching."
+  },
+  {
+    "id": "hint_ccdv_f_code",
+    "kind": "hint",
+    "terr": "ccdv_f_code",
+    "title": "Dica Tática · Bastião do Claude Code",
+    "text": "Mantenha o contexto enxuto: arquivo Clóde ponto M-D conciso, regras por pasta em Rules e playbooks em Skills. Em C-I-C-D travado, busque falta do modo headless ou permissões."
+  },
+  {
+    "id": "hint_ccdv_f_evals",
+    "kind": "hint",
+    "terr": "ccdv_f_evals",
+    "title": "Dica Tática · Arena de Evals e Traces",
+    "text": "Separe erro permanente de transitório: nunca retente 400 ou 401, mas retente 429 e 529 com backoff e jitter. Leia o trace antes do prompt e prefira código determinístico a modelo juiz."
+  },
+  {
+    "id": "hint_ccdv_f_modelos",
+    "kind": "hint",
+    "terr": "ccdv_f_modelos",
+    "title": "Dica Tática · Observatório de Modelos",
+    "text": "Roteie do mais leve ao mais capaz e cheque a ordem do cache: ferramentas, system e mensagens. Se a leitura de cache zerou, busque dado dinâmico no prefixo ou ferramentas reordenadas."
+  },
+  {
+    "id": "hint_ccdv_f_prompts",
+    "kind": "hint",
+    "terr": "ccdv_f_prompts",
+    "title": "Dica Tática · Templo do Contexto",
+    "text": "Corte ruído com poda e compactação, separe dados em tags X-M-L e ensine abstenção com few-shot. Lembre: JSON Schema garante sintaxe, nunca verdade factual sem validar na fonte."
+  },
+  {
+    "id": "hint_ccdv_f_seguranca",
+    "kind": "hint",
+    "terr": "ccdv_f_seguranca",
+    "title": "Dica Tática · Fortaleza de Segurança",
+    "text": "Descarte opções que combatam injeção indireta só com texto no prompt ou exponham a chave da A-P-I no navegador. Bloquear antes pede Pre Tool Use; Post Tool Use só audita depois."
+  },
+  {
+    "id": "hint_ccdv_f_mcp",
+    "kind": "hint",
+    "terr": "ccdv_f_mcp",
+    "title": "Dica Tática · Porto dos Servidores MCP",
+    "text": "Exija descrições claras e erros acionáveis para autocorreção. Em falha de JSON no M-C-P local, suspeite de log na saída padrão. Não suba servidor M-C-P onde Skill ou custom tool basta."
+  }
+]

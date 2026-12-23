@@ -1,0 +1,142 @@
+[
+  {
+    "id": "pcse_d1_1",
+    "kind": "lesson",
+    "terr": "pcse_acesso",
+    "title": "1.1 Cloud Identity, GCDS e Federação",
+    "text": "Comandante... bem-vindo à Fortaleza de Identidade e Zero Trust, maior peso da prova de Security Engineer: vinte e quatro por cento. O lema é identidade federada curta e zero chaves JSON. O G-C-D-S sincroniza o Active Directory sem enviar senhas — combine com S-S-O. E atenção: Workforce autentica humanos sem Cloud Identity; W-I-F autentica máquinas e nuvens."
+  },
+  {
+    "id": "pcse_d1_2",
+    "kind": "lesson",
+    "terr": "pcse_acesso",
+    "title": "1.2 IAM, Deny, PAB e PAM",
+    "text": "Na hierarquia do Google Cloud, políticas Allow no I-A-M são sempre aditivas. Blinde o privilégio mínimo com quatro defesas: Deny sempre vence Allow, até contra donos de projeto; P-A-B limita quais recursos a identidade alcança; Conditions filtram por contexto; e P-A-M troca acessos fixos por elevação Just-in-Time. Nunca confunda Deny, P-A-B e Organization Policy."
+  },
+  {
+    "id": "pcse_d1_3",
+    "kind": "lesson",
+    "terr": "pcse_acesso",
+    "title": "1.3 Service Accounts, IAP e BeyondCorp",
+    "text": "Service Accounts expostas lideram invasões em nuvem. Abandone a conta padrão, crie uma conta mínima por carga e use Impersonation para tokens curtos sem chaves JSON. Para apps ou S-S-H sem V-P-N nem I-P público, use I-A-P; para validar o dispositivo, adicione BeyondCorp. E cuidado: conceder usuário de Service Account no projeto inteiro abre escalada de privilégios."
+  },
+  {
+    "id": "pcse_d2_1",
+    "kind": "lesson",
+    "terr": "pcse_rede",
+    "title": "2.1 VPC Service Controls e Perímetros",
+    "text": "Entramos na Cidadela de Perímetro e V-P-C Service Controls, segundo maior peso: vinte e dois por cento. Mesmo com credenciais válidas, o perímetro bloqueia exfiltração de serviços gerenciados. Implante em Dry-Run, prefira regras granulares de Ingress e Egress versus pontes abertas, e use o domínio restrito. Lembre: firewall de V-P-C não barra cópia para bucket externo."
+  },
+  {
+    "id": "pcse_d2_2",
+    "kind": "lesson",
+    "terr": "pcse_rede",
+    "title": "2.2 Cloud Armor, NGFW e Cloud IDS",
+    "text": "Defesa em profundidade exige a camada certa em cada ponto. Na borda externa, Cloud Armor entrega W-A-F, proteção contra negação de serviço e modo Preview. Na V-P-C, Cloud N-G-F-W Enterprise bloqueia ameaças inline com I-P-S e tags seguras; já o Cloud I-D-S apenas detecta e alerta sem bloquear. E grave a armadilha: Flow Logs não trazem payload... inspeção bruta pede Packet Mirroring."
+  },
+  {
+    "id": "pcse_d2_3",
+    "kind": "lesson",
+    "terr": "pcse_rede",
+    "title": "2.3 Shared VPC, PSC, NAT e mTLS",
+    "text": "Na segmentação corporativa, Shared V-P-C centraliza redes no projeto host e isola cargas nos projetos de serviço. Para conectar serviços privados ou faixas de I-P sobrepostas, prefira Private Service Connect versus peering. Reforce o trânsito com políticas T-L-S restritas e T-L-S mútuo. E atenção: Cloud NAT dá saída sem I-P público, mas filtrar domínio exige Secure Web Proxy."
+  },
+  {
+    "id": "pcse_d3_1",
+    "kind": "lesson",
+    "terr": "pcse_dados",
+    "title": "3.1 Hierarquia KMS: CMEK, CSEK, HSM e EKM",
+    "text": "Chegamos ao Cofre Criptográfico K-M-S e D-L-P. Domine a escada de criptografia em repouso: C-M-E-K no Cloud K-M-S controla rotação; Cloud H-S-M usa hardware certificado; Cloud E-K-M guarda a chave fora do Google Cloud; e C-S-E-K envia a chave só em Compute e Cloud Storage. Isole o K-M-S em projeto separado. E lembre: rotacionar chave não recriptografa objetos antigos."
+  },
+  {
+    "id": "pcse_d3_2",
+    "kind": "lesson",
+    "terr": "pcse_dados",
+    "title": "3.2 Secret Manager e Cloud DLP",
+    "text": "Nunca misture chaves de criptografia com segredos de aplicação. Senhas, tokens e certificados vivem no Secret Manager, com versões imutáveis, I-A-M por segredo e rotação via Pub Sub — nunca no Cloud K-M-S. Para descobrir Pê-I-I na Organização, ative o Data Profiling do D-L-P. Ao desidentificar, F-P-E mantém o formato e criptografia determinística mantém junções reversíveis."
+  },
+  {
+    "id": "pcse_d3_3",
+    "kind": "lesson",
+    "terr": "pcse_dados",
+    "title": "3.3 Confidential Computing, Shielded e Lock",
+    "text": "Proteger trânsito e repouso não basta. Para criptografar dados em uso na memória RAM sem reescrever código, ative Confidential V-Ms; para parceiros cruzarem dados às cegas, use Confidential Space. Contra rootkits no boot, use Shielded V-Ms. E atenção à pegadinha regulatória: versionamento permite que um administrador apague arquivos... retenção imutável real exige Bucket Lock."
+  },
+  {
+    "id": "pcse_d4_1",
+    "kind": "lesson",
+    "terr": "pcse_operacoes",
+    "title": "4.1 Security Command Center e SecOps",
+    "text": "Entramos na Torre de S-C-C, SecOps e Supply Chain. No S-C-C, Security Health Analytics acha erros de postura, Event Threat Detection vigia logs, V-M Threat Detection varre memória sem agente e Attack Path prioriza riscos. Para S-I-E-M e S-O-A-R multi-nuvem com Yara L, use Google SecOps. Lembre: ataque em execução no G-K-E é Container Threat Detection, não Artifact Analysis."
+  },
+  {
+    "id": "pcse_d4_2",
+    "kind": "lesson",
+    "terr": "pcse_operacoes",
+    "title": "4.2 Cloud Audit Logs e Forense Imutável",
+    "text": "Na forense, memorize os quatro Cloud Audit Logs. Admin Activity, System Event e Policy Denied nascem ligados; já Data Access vem desligado por padrão em quase tudo, exceto no BigQuery. Para auditoria imutável, crie um Log Sink agregado na Organização gravando em um Log Bucket travado no projeto de segurança. E atenção: sem incluir filhos, o sink ignora os projetos."
+  },
+  {
+    "id": "pcse_d4_3",
+    "kind": "lesson",
+    "terr": "pcse_operacoes",
+    "title": "4.3 Binary Authorization e GKE Security",
+    "text": "Blinde entregas unindo Artifact Analysis contra vulnerabilidades e Binary Authorization barrando imagens sem atestação assinada no Cloud K-M-S — usando Breakglass só em emergências. No G-K-E, ative Autopilot, W-I-F para pods, Dataplane versão dois e gVisor para código não confiável. E grave a armadilha: Binary Authorization exige digest imutável, jamais tags como latest."
+  },
+  {
+    "id": "pcse_d5_1",
+    "kind": "lesson",
+    "terr": "pcse_compliance",
+    "title": "5.1 Organization Policy e Guardrails",
+    "text": "Chegamos ao Tribunal de Organization Policy e Soberania. Enquanto o I-A-M controla quem age, Organization Policy controla como recursos nascem, valendo até contra donos de projeto. Trave regiões, proíba chaves JSON, barre domínios externos e teste regras C-E-L em Dry-Run. Cuidado com a pegadinha: a política barra novos desvios, mas não revoga chaves nem destrói V-Ms antigas."
+  },
+  {
+    "id": "pcse_d5_2",
+    "kind": "lesson",
+    "terr": "pcse_compliance",
+    "title": "5.2 Assured Workloads e Access Approval",
+    "text": "Setores regulados exigem controle sobre jurisdição e acesso do provedor. Assured Workloads cria pastas com residência, serviços elegíveis e suporte restrito por região. Para auditar acessos da equipe do Google, ative Access Transparency; para bloquear até sua aprovação criptográfica, ative Access Approval. E lembre: Data Access Logs auditam sua empresa, não o suporte do Google."
+  },
+  {
+    "id": "pcse_d5_3",
+    "kind": "lesson",
+    "terr": "pcse_compliance",
+    "title": "5.3 Model Armor, SAIF e Compliance",
+    "text": "Fechamos unindo segurança de inteligência artificial e regulação. O framework SAIF e o Model Armor filtram Prompt Injection, jailbreaks e vazamento de Pê-I-I em prompts e respostas. Na regulação, HIPAA exige contrato B-A-A e serviços cobertos; P-C-I isola cartões com D-L-P; e backups sob L-G-P-D usam crypto-shredding. Lembre: Cloud Armor W-A-F não detém ataques semânticos em prompts."
+  },
+  {
+    "id": "hint_pcse_acesso",
+    "kind": "hint",
+    "terr": "pcse_acesso",
+    "title": "Dica Tática · Fortaleza de Identidade",
+    "text": "Comandante... descarte opções com chaves JSON estáticas. Separe humanos com Workforce de máquinas com W-I-F, distinga Deny de P-A-B e use P-A-M com I-A-P para eliminar privilégios fixos e V-P-Ns."
+  },
+  {
+    "id": "hint_pcse_rede",
+    "kind": "hint",
+    "terr": "pcse_rede",
+    "title": "Dica Tática · Cidadela de Perímetro",
+    "text": "Combine a defesa ao ponto do tráfego, comandante. Exfiltração pede V-P-C Service Controls em Dry-Run; borda pede Cloud Armor; payload bruto pede Packet Mirroring; e filtro por domínio pede Secure Web Proxy."
+  },
+  {
+    "id": "hint_pcse_dados",
+    "kind": "hint",
+    "terr": "pcse_dados",
+    "title": "Dica Tática · Cofre Criptográfico",
+    "text": "Separe o cofre do uso: segredos vão no Secret Manager e chaves no Cloud K-M-S isolado. Chave externa pede E-K-M, memória RAM pede Confidential Computing, e retenção imutável exige Bucket Lock."
+  },
+  {
+    "id": "hint_pcse_operacoes",
+    "kind": "hint",
+    "terr": "pcse_operacoes",
+    "title": "Dica Tática · Torre de SCC e SecOps",
+    "text": "Ligue o sinal ao detector: postura é Security Health Analytics, runtime de pod é Container Threat Detection e S-I-E-M multi-nuvem é SecOps. Atenção ao Data Access desligado e ao digest no deploy."
+  },
+  {
+    "id": "hint_pcse_compliance",
+    "kind": "hint",
+    "terr": "pcse_compliance",
+    "title": "Dica Tática · Tribunal de Org Policy",
+    "text": "Olhe o verbo da questão: impedir novos desvios pede Organization Policy; restringir suporte pede Assured Workloads; bloquear acesso do Google pede Access Approval; e Prompt Injection pede Model Armor."
+  }
+]

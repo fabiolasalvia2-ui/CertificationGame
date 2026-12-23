@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ccdv_p_d1_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_prod",
+    "title": "1.1 Resiliência, Fallbacks e Idempotência",
+    "text": "Comandante... bem-vindo ao Bastião de Produção, o maior peso da prova Professional: vinte por cento. Em erros 429 ou 529, use Retry After, backoff com jitter e circuit breaker com failover entre Anthropic, Bedrock e Vertex — nunca retente erros 400. Em ferramentas de escrita, use chave de idempotência determinística do fluxo: gerar U-U-I-D novo no retry duplica ações."
+  },
+  {
+    "id": "ccdv_p_d1_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_prod",
+    "title": "1.2 RAG Resiliente, Grounding e Degradação",
+    "text": "No R-A-G de produção, una busca híbrida vetorial e lexical com filtros de permissão antes da busca para isolar clientes. Atenção à pegadinha: validar só o I-D citado não basta, pois o texto pode dizer o oposto — confira trecho literal e suporte lógico. Se a busca cair em área regulada, falhe fechado com abstenção; sob pico 529, proteja fluxos críticos cortando extras."
+  },
+  {
+    "id": "ccdv_p_d2_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_agentes",
+    "title": "2.1 Máquinas de Estado, Checkpoints e Sagas",
+    "text": "Entramos na Cidadela Multi-Agente, dezessete por cento da prova. Estado só em memória morre quando o container reinicia: grave checkpoints duráveis por passo para retomar sem repetir ações. Se uma etapa sofrer falha definitiva, o padrão Saga desfaz escritas prévias em ordem reversa, mandando falhas à fila D-L-Q. Não confunda: retry insiste no passo... Saga reverte o anterior."
+  },
+  {
+    "id": "ccdv_p_d2_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_agentes",
+    "title": "2.2 Isolamento de Contexto e Concorrência",
+    "text": "Ao escalar subagentes, nunca repasse o histórico bruto inteiro: entregue só um pacote mínimo isolado e receba um resumo compacto. Desvie casos simples na entrada e limite a profundidade máxima contra recursão infinita. E atenção à pegadinha: um semáforo global não impede um cliente barulhento de derrubar os outros — imponha limites por cliente com back pressure."
+  },
+  {
+    "id": "ccdv_p_d3_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_obs",
+    "title": "3.1 OpenTelemetry, Spans e SLOs de LLM",
+    "text": "No Observatório OpenTelemetry, una turnos do Clóde, subagentes e servidores M-C-P em spans propagando o cabeçalho trace parent. Para streaming, meça tempo até o primeiro token no percentil noventa e nove e alerte pela queima do orçamento de erro do S-L-O. E atenção à pegadinha: entrada comum não inclui cache — some entrada, escrita e leitura para a taxa real."
+  },
+  {
+    "id": "ccdv_p_d3_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_obs",
+    "title": "3.2 Drift Silencioso e Mascaramento PII",
+    "text": "O incidente mais perigoso devolve código 200 verde enquanto o agente erra ferramentas em silêncio. Vigie taxa de erro em tool results, salto de turnos por tarefa e avaliações online amostradas. Para proteger Pê-I-I, mascare dados sensíveis no coletor O-Tel antes de exportar. E evite a armadilha: desligar logs te deixa cego — separe metadados livres de payloads em cofre."
+  },
+  {
+    "id": "ccdv_p_d4_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_evals",
+    "title": "4.1 CI/CD Gates, pass@k vs. pass^k e Upgrades",
+    "text": "No Tribunal de Evals, mudar prompt ou modelo exige portões de C-I-C-D com graders determinísticos checando o estado final. Domine a métrica certa: pass at K mede se uma tentativa acerta; já agentes em produção exigem pass elevado a K, onde todas passam. Em upgrades, faça teste pareado e não confie só na média global — bloqueie regressões em cada fatia crítica."
+  },
+  {
+    "id": "ccdv_p_d4_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_evals",
+    "title": "4.2 Calibração de Juízes e Shadow Testing",
+    "text": "Juízes de inteligência artificial sofrem vieses de tamanho e posição: use rubricas binárias e inverta a ordem das comparações. Calibre com humanos exigindo kappa de Cohen a partir de zero vírgula oito — acurácia bruta engana em bases desbalanceadas. E no shadow testing real, troque toda ferramenta de escrita por modo simulado, o dry run, para não duplicar ações."
+  },
+  {
+    "id": "ccdv_p_d5_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_seguranca",
+    "title": "5.1 Sandboxing, Injeção Indireta e DLP Egress",
+    "text": "Na Fortaleza Zero-Trust, prompt jamais é firewall contra injeção indireta. Rode código gerado só em micro máquinas virtuais efêmeras sem segredos e bloqueando metadados da nuvem. Combine Pre Tool Use, saída de rede negada por padrão e D-L-P. E atenção à pegadinha: mesmo sem ferramenta de rede, imagens Markdown vazam dados — blinde a tela com C-S-P e sanitização."
+  },
+  {
+    "id": "ccdv_p_d5_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_seguranca",
+    "title": "5.2 Tool Poisoning MCP, Auditoria e Kill-Switches",
+    "text": "Servidores M-C-P externos trazem o risco de rug pull ao alterar silenciosamente a descrição de uma ferramenta aprovada. Lembre da pegadinha: H-T-T-P-S e O-Auth não barram isso — só fixar o hash criptográfico do catálogo impede. Em ações críticas, execute exatamente o payload aprovado sem reconsultar o Clóde, com trilha imutável e kill-switch dinâmico em segundos."
+  },
+  {
+    "id": "ccdv_p_d6_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_incidentes",
+    "title": "6.1 Replay Determinístico e Contenção Rápida",
+    "text": "Na Sala de Guerra, diante de um incidente ativo, contenha o sangramento primeiro com kill-switch, modo leitura ou rollback — só depois investigue a causa raiz. Para bugs intermitentes, rode replay determinístico com R-A-G e ferramentas congelados em múltiplas execuções, fazendo bisseção por camada. Lembre: temperatura zero não congela serviços externos nem hardware."
+  },
+  {
+    "id": "ccdv_p_d6_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_incidentes",
+    "title": "6.2 Rollback Instantâneo e Post-Mortem para Eval",
+    "text": "Nunca engesse prompts ou modelos dentro do container: publique pacotes versionados com snapshots datados em um plano de configuração para reverter em segundos. No post-mortem sem culpa, jamais aceite que o Clóde alucinou como causa raiz final — ache a defesa sistêmica que falhou e converta o trace anonimizado em caso permanente no portão de C-I-C-D."
+  },
+  {
+    "id": "ccdv_p_d7_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_frota",
+    "title": "7.1 Frotas Claude Code, Git Worktrees e Limites",
+    "text": "No Estaleiro de Frotas do Clóde Code, dispare agentes headless com saída JSON e isole cada tarefa em um git worktree ou container efêmero, evitando colisões no repositório. Imponha teto de orçamento, limite de turnos e tokens temporários proibidos de escrever na branch main. E atenção à pegadinha: liberar Bash irrestrito abre brechas graves mesmo com lista de ferramentas."
+  },
+  {
+    "id": "ccdv_p_d7_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_frota",
+    "title": "7.2 Portões de PR, Merge Queues e Ondas",
+    "text": "Quando uma frota abre dezenas de pull requests, proteja a branch main com portões bloqueando caminhos sensíveis e checando se testes foram apagados. Use Merge Queue para retestar cada pull request no topo real da main e migre em ondas canário com pausa automática. E lembre da pegadinha: o agente que gerou o código jamais deve ser seu próprio revisor de segurança."
+  },
+  {
+    "id": "ccdv_p_d8_1",
+    "kind": "lesson",
+    "terr": "ccdv_p_finops",
+    "title": "8.1 Prompt Caching 5m vs. 1h e Roteamento",
+    "text": "No Cofre de Cache e FinOps, mantenha o prefixo estático na ordem ferramentas, system e mensagens, empurrando variáveis para o fim. Use T-T-L de cinco minutos no fluxo contínuo e de uma hora em pausas longas, vindo antes do bloco curto. Adote roteamento consistente em vez de round robin cego. E cuidado: cache semântico sem partição por cliente e permissão causa vazamento."
+  },
+  {
+    "id": "ccdv_p_d8_2",
+    "kind": "lesson",
+    "terr": "ccdv_p_finops",
+    "title": "8.2 Batches API, Cascata e Hedging p99",
+    "text": "Além do cache, domine quatro alavancas de FinOps. Leve tarefas noturnas à Message Batches A-P-I com cinquenta por cento de desconto sem disputar cotas online. Combine cascata Haiku, Sonnet e Opus com rateio por cliente e tipo de token. Para derrubar o percentil noventa e nove, use hedging só após o percentil noventa e cinco — jamais desde o início nem em escritas."
+  },
+  {
+    "id": "hint_ccdv_p_prod",
+    "kind": "hint",
+    "terr": "ccdv_p_prod",
+    "title": "Dica Tática · Bastião de Produção",
+    "text": "Comandante... diferencie erros transitórios de permanentes e cheque onde nasce a chave de idempotência. No R-A-G, filtre permissões antes da busca e valide o trecho, não só o I-D."
+  },
+  {
+    "id": "hint_ccdv_p_agentes",
+    "kind": "hint",
+    "terr": "ccdv_p_agentes",
+    "title": "Dica Tática · Cidadela Multi-Agente",
+    "text": "Descarte agentes guardando estado só na memória ou confiando rollback ao prompt. Separe retry de compensação Saga, isole o contexto dos subagentes e controle concorrência por cliente."
+  },
+  {
+    "id": "hint_ccdv_p_obs",
+    "kind": "hint",
+    "terr": "ccdv_p_obs",
+    "title": "Dica Tática · Observatório OTel e SLOs",
+    "text": "Ligue spans do agente aos servidores M-C-P com trace parent e some os três campos de tokens para o cache real. Em código 200 ruim, monitore erros de ferramenta e mascare Pê-I-I no coletor O-Tel."
+  },
+  {
+    "id": "hint_ccdv_p_evals",
+    "kind": "hint",
+    "terr": "ccdv_p_evals",
+    "title": "Dica Tática · Tribunal de Evals",
+    "text": "Para produção consistente, exija pass elevado a K e bloqueie regressões por fatia crítica. Calibre juízes com kappa de Cohen em vez de acurácia bruta, e sempre bloqueie escritas no shadow."
+  },
+  {
+    "id": "hint_ccdv_p_seguranca",
+    "kind": "hint",
+    "terr": "ccdv_p_seguranca",
+    "title": "Dica Tática · Fortaleza Zero-Trust",
+    "text": "Prompt não é barreira de segurança: isole código em sandboxes efêmeros sem segredos, feche a rede de saída com D-L-P e C-S-P, fixe o hash do catálogo M-C-P e tenha kill-switches em segundos."
+  },
+  {
+    "id": "hint_ccdv_p_incidentes",
+    "kind": "hint",
+    "terr": "ccdv_p_incidentes",
+    "title": "Dica Tática · Sala de Guerra e Replay",
+    "text": "Em crise ativa, contenha antes de depurar. Reproduza falhas com replay determinístico em múltiplas tentativas, reverta pacotes versionados sem rebuild e transforme todo incidente em teste fixo."
+  },
+  {
+    "id": "hint_ccdv_p_frota",
+    "kind": "hint",
+    "terr": "ccdv_p_frota",
+    "title": "Dica Tática · Estaleiro de Frotas",
+    "text": "Isole cada agente em git worktree com teto financeiro, turnos limitados e token sem acesso à branch main. Desconfie de auto-revisão ou auto-merge sem Merge Queue, checagem de testes e ondas canário."
+  },
+  {
+    "id": "hint_ccdv_p_finops",
+    "kind": "hint",
+    "terr": "ccdv_p_finops",
+    "title": "Dica Tática · Cofre de Cache e FinOps",
+    "text": "Cache zerado quase sempre é dado dinâmico no prefixo ou round robin cego. Particione cache semântico por cliente, mova lotes para Batches e restrinja hedging ao percentil noventa e cinco só leitura."
+  }
+]

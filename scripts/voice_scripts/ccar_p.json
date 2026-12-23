@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ccar_p_d1_1",
+    "kind": "lesson",
+    "terr": "ccar_p_design",
+    "title": "1.1 Workflows, Agentes e Arquitetura E2E",
+    "text": "Comandante... bem-vindo ao Santuário da Arquitetura ponta a ponta. Comece sempre pelo padrão mais simples e confiável: código determinístico para contas exatas, workflows orquestrados para rotas previsíveis e agentes autônomos só em tarefas abertas com teto de passos. Desconfie de enxames multiagente sem necessidade... e feche sempre os quatro elos até o ciclo de feedback."
+  },
+  {
+    "id": "ccar_p_d1_2",
+    "kind": "lesson",
+    "terr": "ccar_p_design",
+    "title": "1.2 Multiagente, SLAs e Valor",
+    "text": "Em sistemas multiagente, o ganho real é o isolamento de contexto: subagentes analisam fatias limpas e devolvem resumos estruturados sob tetos, timeouts e idempotência. Atenção à pegadinha de S-L-A: se um agente demorado estoura o gateway, não rebaixe o modelo — use fila assíncrona com webhook; streaming para telas rápidas e Batches para lotes noturnos."
+  },
+  {
+    "id": "ccar_p_d2_1",
+    "kind": "lesson",
+    "terr": "ccar_p_modelos",
+    "title": "2.1 Família Claude e Extended Thinking",
+    "text": "No Observatório de Modelos, roteie por risco e custo: Haiku para triagem e volume; Sonnet como núcleo corporativo de ferramentas e código; Opus só nos casos mais complexos. Separe instruções de dados com tags X-M-L, defina abstenção e use saídas tipadas. E vigie a armadilha: ativar Extended Thinking em extrações simples dispara latência e gasto sem ganho."
+  },
+  {
+    "id": "ccar_p_d2_2",
+    "kind": "lesson",
+    "terr": "ccar_p_modelos",
+    "title": "2.2 Prompt Caching e Higiene de Contexto",
+    "text": "O Prompt Caching exige prefixo idêntico na ordem: ferramentas, sistema e mensagens até o marcador de cache. Atenção à pegadinha: qualquer campo volátil antes disso — horário, identificador único ou lista reordenada — zera o acerto. Deixe sempre o estático primeiro e o dinâmico por último. Em sessões longas, combata degradação com compactação e Skills modulares."
+  },
+  {
+    "id": "ccar_p_d3_1",
+    "kind": "lesson",
+    "terr": "ccar_p_integracao",
+    "title": "3.1 MCP, Menor Privilégio e Protocolos",
+    "text": "Chegamos à Ponte de Integração, maior peso da prova: dezenove por cento. Expor ferramentas M-C-P demais piora a acurácia e o risco — corte endpoints extras por menor privilégio, não remende o prompt. Jamais use conta superadmin: imponha autorização no servidor por usuário. Escolha M-C-P para ferramentas compartilhadas, A-P-I direta para velocidade e A-dois-A entre agentes."
+  },
+  {
+    "id": "ccar_p_d3_2",
+    "kind": "lesson",
+    "terr": "ccar_p_integracao",
+    "title": "3.2 RAG, Chunking e Observabilidade",
+    "text": "No R-A-G corporativo, case a busca ao dado: contratos pedem corte estrutural contextual; códigos exatos exigem busca híbrida lexical e vetorial; planilhas largas ficam em S-Q-L somente leitura. Respostas antigas após atualizar políticas denunciam chunks velhos não invalidados no índice. Em produção, rastreie cada salto com OpenTelemetry, sempre removendo Pê-I-I dos logs."
+  },
+  {
+    "id": "ccar_p_d4_1",
+    "kind": "lesson",
+    "terr": "ccar_p_evals",
+    "title": "4.1 Evals Mistas e LLM-as-a-Judge",
+    "text": "No Tribunal de Evals, nunca aprove um release por métrica única: meça juntos acurácia, latência, custo e segurança. Combine três camadas: validadores em código, juiz L-L-M com rubrica calibrada por humanos e especialistas nos casos críticos. Controle vieses de posição e verbosidade no juiz... e valide no conjunto dourado estratificado antes de canário e teste A-B."
+  },
+  {
+    "id": "ccar_p_d4_2",
+    "kind": "lesson",
+    "terr": "ccar_p_evals",
+    "title": "4.2 Diagnóstico RAG e Otimização",
+    "text": "Quando o R-A-G cai de qualidade, separe busca de geração. Se o recall caiu, trocar para Opus não resolve — corrija chunking, filtros ou índice. Se o trecho certo chegou mas o Clóde falhou na fidelidade, ajuste prompt ou modelo. Corte custos filtrando payloads verbosos, elevando cache e usando cascata. E cuidado: status H-T-T-P duzentos não descarta deriva silenciosa."
+  },
+  {
+    "id": "ccar_p_d5_1",
+    "kind": "lesson",
+    "terr": "ccar_p_governanca",
+    "title": "5.1 Guardrails, Falhas e HITL",
+    "text": "Na Fortaleza de Guardrails, aplique defesa em profundidade: entrada, contexto delimitado, execução determinística e saída. Jamais confie em prompt severo contra injeção indireta em documentos — privilégio mínimo e limites ficam no servidor, fora do Clóde. E foque a revisão humana no alto risco: exigir checagem no trivial gera fadiga e aprovações sem leitura."
+  },
+  {
+    "id": "ccar_p_d5_2",
+    "kind": "lesson",
+    "terr": "ccar_p_governanca",
+    "title": "5.2 Compliance, ZDR e IA Ética",
+    "text": "Em compliance, jamais confunda garantias distintas: não treinar na A-P-I comercial não equivale a Z-D-R, a retenção zero de dados, nem entrega rede privada. Para residência regional, chaves próprias, HIPAA ou FedRAMP, escolha Bedrock ou Vertex. E em ética: remover colunas sensíveis não evita viés por proxies — audite subgrupos e preserve contestação humana."
+  },
+  {
+    "id": "ccar_p_d6_1",
+    "kind": "lesson",
+    "terr": "ccar_p_stakeholders",
+    "title": "6.1 Discovery, ADRs e Trade-offs",
+    "text": "No Conselho de A-D-R e Ciclo de Vida, jamais comece pelo código: faça discovery de baseline, dados e custo assimétrico de erros. Documente trade-offs em registros A-D-R para cada público: R-O-I para líderes, ameaças para segurança e S-L-A para engenharia. Nunca prometa cem por cento de acurácia — negocie metas de eval, sinalização de incerteza e portões rígidos."
+  },
+  {
+    "id": "ccar_p_d6_2",
+    "kind": "lesson",
+    "terr": "ccar_p_stakeholders",
+    "title": "6.2 Handoff, Feedback e Lifecycle",
+    "text": "Um piloto brilhante precisa sobreviver em produção: entregue handoff com versões pinadas do Clóde, runbooks, painéis de S-L-O e matriz de responsabilidades. Jamais faça virada big-bang — avance do modo shadow para piloto com critérios de saída, retroalimentando o conjunto dourado. E no upgrade, nunca troque só o identificador: rode evals completas e canário com rollback."
+  },
+  {
+    "id": "ccar_p_d7_1",
+    "kind": "lesson",
+    "terr": "ccar_p_devprod",
+    "title": "7.1 Claude Code e Ambiente de Time",
+    "text": "Na Oficina do Clóde Code e Operações, escalar times exige separar guia de bloqueio real. O arquivo Clóde ponto M-D no Git padroniza arquitetura e testes, mas é probabilístico — nunca o use sozinho para segurança. Imponha bloqueios de segredos e comandos destrutivos em configurações gerenciadas e hooks determinísticos, rodando C-I-C-D no modo headless somente leitura."
+  },
+  {
+    "id": "ccar_p_d7_2",
+    "kind": "lesson",
+    "terr": "ccar_p_devprod",
+    "title": "7.2 Fluxos Dev e Incidentes Ops",
+    "text": "Evite pull requests gigantes com o ciclo explorar, planejar, implementar e verificar em mudanças atômicas com testes, limpando a sessão entre tarefas. Em incidentes críticos, fuja da armadilha: nunca dê escrita autônoma ao Clóde. Use acesso somente leitura em logs e métricas para achar a causa raiz, mantendo toda remediação sob comando humano e teste de regressão."
+  },
+  {
+    "id": "hint_ccar_p_design",
+    "kind": "hint",
+    "terr": "ccar_p_design",
+    "title": "Dica Tática · Arquitetura E2E",
+    "text": "Comandante... prefira sempre o padrão mais simples que cumpre o objetivo e rejeite autonomia excessiva. Para tarefas longas atrás de gateway, pense em fila assíncrona, não em rebaixar o modelo."
+  },
+  {
+    "id": "hint_ccar_p_modelos",
+    "kind": "hint",
+    "terr": "ccar_p_modelos",
+    "title": "Dica Tática · Modelos e Cache",
+    "text": "Combine o modelo à complexidade real, corte Extended Thinking em extrações simples e verifique o prefixo do Prompt Caching: qualquer dado dinâmico antes do marcador zera o ganho."
+  },
+  {
+    "id": "hint_ccar_p_integracao",
+    "kind": "hint",
+    "terr": "ccar_p_integracao",
+    "title": "Dica Tática · Ponte MCP e RAG",
+    "text": "Corte ferramentas M-C-P excedentes, exija autorização no servidor por usuário e case o R-A-G ao dado: híbrido para códigos, estrutural para cláusulas, S-Q-L para tabelas e invalidação de versões."
+  },
+  {
+    "id": "hint_ccar_p_evals",
+    "kind": "hint",
+    "terr": "ccar_p_evals",
+    "title": "Dica Tática · Tribunal de Evals",
+    "text": "Use scorecard multidimensional com código determinístico e juiz calibrado. Se o R-A-G falhar, separe recall de fidelidade antes de trocar modelo, e nunca confie só em H-T-T-P duzentos."
+  },
+  {
+    "id": "hint_ccar_p_governanca",
+    "kind": "hint",
+    "terr": "ccar_p_governanca",
+    "title": "Dica Tática · Guardrails e Compliance",
+    "text": "Rejeite prompts fortes como barreira única contra injeção; busque bloqueio determinístico no servidor e revisão humana focada no risco. Separe não-treino de Z-D-R, rede privada e auditoria de proxies."
+  },
+  {
+    "id": "hint_ccar_p_stakeholders",
+    "kind": "hint",
+    "terr": "ccar_p_stakeholders",
+    "title": "Dica Tática · ADRs e Ciclo de Vida",
+    "text": "Descarte promessas de cem por cento de acurácia, pulos de discovery ou viradas big-bang. Busque registros A-D-R claros, versões pinadas, handoff com runbooks e evals completas antes de upgrades."
+  },
+  {
+    "id": "hint_ccar_p_devprod",
+    "kind": "hint",
+    "terr": "ccar_p_devprod",
+    "title": "Dica Tática · Claude Code e Ops",
+    "text": "Separe convenções no arquivo Clóde ponto M-D de bloqueios reais em configurações gerenciadas e hooks. Em incidentes críticos, use o Clóde somente leitura e deixe toda ação mutável sob controle humano."
+  }
+]

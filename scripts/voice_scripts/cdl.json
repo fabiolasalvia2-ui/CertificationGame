@@ -1,0 +1,128 @@
+[
+  {
+    "id": "cdl_d1_1",
+    "kind": "lesson",
+    "terr": "cdl_transformacao",
+    "title": "1.1 Capex, Opex, TCO e Nuvem",
+    "text": "Comandante... bem-vindo à Ágora da Transformação Digital. Na nuvem, você troca Capex — comprar hardware para o pico — por Opex sob demanda. No T-C-O real, some energia, espaço, equipe e agilidade. E guarde a pegadinha: nuvem híbrida une data center local à nuvem pública; multicloud soma duas ou mais nuvens públicas, com código aberto evitando aprisionamento."
+  },
+  {
+    "id": "cdl_d1_2",
+    "kind": "lesson",
+    "terr": "cdl_transformacao",
+    "title": "1.2 Serviços, Responsabilidade e ESG",
+    "text": "Subir de infraestrutura para plataforma e software como serviço libera foco no negócio: Compute Engine dá controle do sistema, Cloud Run foca no código e Workspace já vem pronto. Grave a pegadinha da responsabilidade compartilhada: mesmo em software como serviço, dados e acessos são sempre do cliente. E regiões de energia limpa aceleram suas metas E-S-G."
+  },
+  {
+    "id": "cdl_d2_1",
+    "kind": "lesson",
+    "terr": "cdl_dados",
+    "title": "2.1 Dados, Cloud Storage e Bancos",
+    "text": "Entramos no Estuário de Dados e BigQuery. Arquivos brutos vão ao Cloud Storage, onde Standard, Nearline, Coldline e Archive têm a mesma baixa latência — achar que Archive demora horas é pegadinha clássica. Em bancos: Cloud S-Q-L para relacional regional, Spanner para S-Q-L global, Firestore para aplicativos móveis e Bigtable para sensores em petabytes."
+  },
+  {
+    "id": "cdl_d2_2",
+    "kind": "lesson",
+    "terr": "cdl_dados",
+    "title": "2.2 BigQuery, Looker e Tempo Real",
+    "text": "Guardar dados não gera valor sem análise. O BigQuery roda consultas S-Q-L em petabytes sem servidores, e o Looker entrega painéis governados como fonte única da verdade, encerrando a guerra de planilhas. No tempo real, não caia na confusão: Pub Sub é o correio que absorve picos de eventos... Dataflow é a fábrica que limpa e transforma tudo até o BigQuery."
+  },
+  {
+    "id": "cdl_d3_1",
+    "kind": "lesson",
+    "terr": "cdl_ia",
+    "title": "3.1 Comprar, Configurar ou Construir IA",
+    "text": "Bem-vindo ao Observatório de Inteligência Artificial e Gemini. Decida sempre pelo menor esforço entre comprar, configurar ou construir. Tarefa pronta como traduzir ou ler faturas? Compre com Gemini ou A-P-I pré-treinada, como Document I-A. Time de S-Q-L ou rótulos próprios? Configure com BigQuery M-L ou Auto M-L. Só construa no Vertex I-A com equipe avançada."
+  },
+  {
+    "id": "cdl_d3_2",
+    "kind": "lesson",
+    "terr": "cdl_ia",
+    "title": "3.2 IA Responsável, Grounding e Privacidade",
+    "text": "Inteligência artificial corporativa exige confiança. Se o assistente inventa fatos internos, não treine um modelo do zero — essa é a pegadinha clássica — aplique Grounding com R-A-G nas fontes oficiais. Combata vieses auditando dados históricos, exija supervisão humana no alto risco e lembre: dados no Vertex I-A e Gemini Enterprise nunca treinam modelos públicos."
+  },
+  {
+    "id": "cdl_d4_1",
+    "kind": "lesson",
+    "terr": "cdl_modernizacao",
+    "title": "4.1 Estratégias de Migração e Compute",
+    "text": "Entramos na Forja de Infraestrutura e Aplicações. Prazo curto no data center pede Rehost no Compute Engine; ajuste leve pede Replatform; agilidade máxima pede Refactor. Em containers, atenção à pegadinha: escolha Cloud Run para zero cluster e escala até zero; use G-K-E para orquestração avançada, e Cloud Run Functions para código disparado por eventos."
+  },
+  {
+    "id": "cdl_d4_2",
+    "kind": "lesson",
+    "terr": "cdl_modernizacao",
+    "title": "4.2 APIs, Legado e Nuvem Híbrida",
+    "text": "Legados também modernizam sem reescrever tudo. Memorize as quatro peças-chave da prova: Apigee protege e monetiza interfaces A-P-I de parceiros; VMware Engine migra VMware mantendo suas ferramentas; Bare Metal Solution traz hardware físico dedicado para Oracle; e G-K-E Enterprise unifica containers híbridos. Já múltiplas zonas garantem alta disponibilidade."
+  },
+  {
+    "id": "cdl_d5_1",
+    "kind": "lesson",
+    "terr": "cdl_seguranca",
+    "title": "5.1 Tríade CIA, Zero Trust e IAM",
+    "text": "Chegamos ao Bastião Zero Trust. Segurança nasce na tríade C-I-A: confidencialidade, integridade e disponibilidade. No BeyondCorp, toda requisição valida usuário, dispositivo e contexto, dispensando V-P-N tradicional. Atenção à pegadinha: autenticação prova quem você é, com M-F-A; autorização é o I-A-M aplicando menor privilégio em grupos e políticas globais."
+  },
+  {
+    "id": "cdl_d5_2",
+    "kind": "lesson",
+    "terr": "cdl_seguranca",
+    "title": "5.2 Criptografia, Defesa e Compliance",
+    "text": "Dados nascem criptografados em repouso e em trânsito — use Cloud K-M-S para controlar chaves e Confidential Computing para protegê-los em uso na memória RAM. Na borda, Cloud Armor barra invasões web e ataques de negação de serviço. Não troque na prova: Security Command Center acha falhas de postura no Google Cloud; Google SecOps investiga logs como S-I-E-M."
+  },
+  {
+    "id": "cdl_d6_1",
+    "kind": "lesson",
+    "terr": "cdl_operacoes",
+    "title": "6.1 Cloud FinOps e Gestão de Custos",
+    "text": "Chegamos à Cidadela FinOps e S-R-E. Para controlar gastos em Opex, rateie contas com Labels, corte ociosidade no Recommender e economize com uso contínuo ou uso comprometido de um a três anos. Mas atenção à pegadinha: orçamentos só alertam e não bloqueiam consumo — quem impõe teto rígido são as cotas. E acompanhe emissões no Carbon Footprint."
+  },
+  {
+    "id": "cdl_d6_2",
+    "kind": "lesson",
+    "terr": "cdl_operacoes",
+    "title": "6.2 Cultura SRE, Observabilidade e Suporte",
+    "text": "Na cultura S-R-E, S-L-I é a métrica real, S-L-O é a meta interna e S-L-A é o contrato com o cliente. Grave a pegadinha fatal: cem por cento quase sempre é a meta errada de S-L-O, pois zera o orçamento de erros e trava novas entregas. Incidentes pedem análise sem culpa, observabilidade no Monitoring e Logging, e suporte Premium com resposta em quinze minutos."
+  },
+  {
+    "id": "hint_cdl_transformacao",
+    "kind": "hint",
+    "terr": "cdl_transformacao",
+    "title": "Dica Tática · Ágora da Transformação",
+    "text": "Comandante... diferencie Capex de Opex, some custos indiretos no T-C-O e separe híbrida de multicloud. E lembre: mesmo em software como serviço, dados e acessos ficam sempre com o cliente."
+  },
+  {
+    "id": "hint_cdl_dados",
+    "kind": "hint",
+    "terr": "cdl_dados",
+    "title": "Dica Tática · Estuário de Dados",
+    "text": "Ligue o padrão ao serviço exato: arquivos no Cloud Storage com leitura rápida no Archive, Bigtable para sensores, Pub Sub para eventos, Dataflow para transformar e Looker para métricas únicas."
+  },
+  {
+    "id": "hint_cdl_ia",
+    "kind": "hint",
+    "terr": "cdl_ia",
+    "title": "Dica Tática · Observatório de IA",
+    "text": "Busque o menor esforço, comandante: tarefa pronta pede A-P-I pré-treinada ou Gemini; time de S-Q-L pede BigQuery M-L. E descarte treinar do zero quando Grounding com R-A-G resolve alucinações."
+  },
+  {
+    "id": "hint_cdl_modernizacao",
+    "kind": "hint",
+    "terr": "cdl_modernizacao",
+    "title": "Dica Tática · Forja de Aplicações",
+    "text": "Observe o prazo e o legado: urgência pede Rehost; container com escala até zero pede Cloud Run; parceiros pedem Apigee; VMware vai ao VMware Engine; e Oracle dedicado pede Bare Metal."
+  },
+  {
+    "id": "hint_cdl_seguranca",
+    "kind": "hint",
+    "terr": "cdl_seguranca",
+    "title": "Dica Tática · Bastião Zero Trust",
+    "text": "Separe autenticação de autorização e prefira menor privilégio sem V-P-N no BeyondCorp. Em defesa, ligue postura interna ao Security Command Center, borda ao Cloud Armor e logs ao SecOps."
+  },
+  {
+    "id": "hint_cdl_operacoes",
+    "kind": "hint",
+    "terr": "cdl_operacoes",
+    "title": "Dica Tática · Cidadela FinOps e SRE",
+    "text": "Descarte opções com orçamento bloqueando gastos — quem trava são cotas — ou S-L-O em cem por cento. Alinhe Labels ao rateio, uso comprometido à base fixa e análises sem culpa aos incidentes."
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "pde_d1_1",
+    "kind": "lesson",
+    "terr": "pde_design",
+    "title": "1.1 Batch, Streaming e CDC",
+    "text": "Comandante... bem-vindo ao Arquipélago do Lakehouse e C-D-C. Na prova de Data Engineer, escolha sempre o serviço gerenciado de menor atrito. Batch em S-Q-L vai ao BigQuery; streaming com janelas pede Pub Sub e Dataflow; Spark legado usa Dataproc Serverless; integração visual usa Data Fusion. E grave a armadilha: replicar bancos com exclusões e baixo impacto é Datastream."
+  },
+  {
+    "id": "pde_d1_2",
+    "kind": "lesson",
+    "terr": "pde_design",
+    "title": "1.2 Data Mesh, Lakehouse e BigLake",
+    "text": "Unir Data Lake em formato Apache Iceberg e Warehouse define o Lakehouse moderno. Organize em Medalhão: Bronze bruto, Silver limpo e Gold para o negócio. No Data Mesh, domínios publicam produtos com governança federada no Dataplex. E atenção à pegadinha: mascarar colunas em Parquet no Cloud Storage sem abrir o bucket exige BigLake com conexão delegada."
+  },
+  {
+    "id": "pde_d1_3",
+    "kind": "lesson",
+    "terr": "pde_design",
+    "title": "1.3 Confiabilidade, Idempotência e FinOps",
+    "text": "Sistemas de dados falham, mas nunca podem duplicar faturamento. Isole registros inválidos em uma D-L-Q no Pub Sub ou saída lateral no Dataflow, use Avro ou Protobuf para evoluir esquemas e controle custos com cotas e ciclo de vida. Cuidado com a pegadinha clássica: ao reprocessar um lote diário no BigQuery, sobrescreva a partição ou use Merge... jamais apenas anexe."
+  },
+  {
+    "id": "pde_d2_1",
+    "kind": "lesson",
+    "terr": "pde_ingestao",
+    "title": "2.1 Pub/Sub Avançado e Ingestão Direta",
+    "text": "Entramos nas Cataratas do Streaming e Beam. O Pub Sub nativo evita código desnecessário: para copiar eventos direto ao BigQuery ou Cloud Storage sem transformações, use assinatura direta, sem Dataflow. Valide contratos na borda e filtre no servidor. E grave duas armadilhas: chave de ordenação única limita vazão, e o tópico D-L-Q exige permissão I-A-M na conta do Pub Sub."
+  },
+  {
+    "id": "pde_d2_2",
+    "kind": "lesson",
+    "terr": "pde_ingestao",
+    "title": "2.2 Dataflow e Apache Beam",
+    "text": "No Dataflow com Apache Beam, o tempo do evento comanda as janelas. Fixa fatia intervalos; Deslizante gera médias móveis; e Sessão agrupa por tempo de inatividade. Otimize com Combine Per Key, Streaming Engine e Flex Templates. Fique alerta à pegadinha: quando eventos atrasados somem em silêncio, o padrão está zerado... configure Allowed Lateness e gatilho tardio."
+  },
+  {
+    "id": "pde_d2_3",
+    "kind": "lesson",
+    "terr": "pde_ingestao",
+    "title": "2.3 Dataproc, Airflow e Dataform",
+    "text": "Escolha o motor exato para processar e orquestrar. No Dataproc, grave dados no Cloud Storage — nunca em H-D-F-S — usando modo Serverless ou Enhanced Flexibility Mode com nós Spot. Use Managed Airflow para orquestrar fluxos entre vários serviços, jamais para processar gigabytes na memória. E lembre: E-L-T puro em S-Q-L no BigQuery com Git e testes pede Dataform."
+  },
+  {
+    "id": "pde_d3_1",
+    "kind": "lesson",
+    "terr": "pde_storage",
+    "title": "3.1 BigQuery: Partição, Cluster e Slots",
+    "text": "Chegamos ao Cofre do BigQuery e Bigtable. No BigQuery, particione por data com filtro obrigatório e clusterize até quatro colunas frequentes. Acelere painéis com Materialized Views e B-I Engine, ingira via Storage Write A-P-I e escale slots com Editions. Atenção à armadilha: aplicar função na data anula a poda de partições... e limitar linhas não reduz bytes cobrados."
+  },
+  {
+    "id": "pde_d3_2",
+    "kind": "lesson",
+    "terr": "pde_storage",
+    "title": "3.2 Otimização SQL e Modelagem Nested",
+    "text": "Um S-Q-L descuidado sabota a melhor tabela. Em banco colunar, leia apenas as colunas necessárias. Evite junções caras aninhando filhos com Struct e Array, e restaure exclusões recentes em até sete dias com Time Travel. Se uma partição concentrar o plano, há viés de dados — filtre nulos antes da junção. E lembre: ordenação global sem limite estoura um só nó."
+  },
+  {
+    "id": "pde_d3_3",
+    "kind": "lesson",
+    "terr": "pde_storage",
+    "title": "3.3 Bigtable, Spanner, AlloyDB e GCS",
+    "text": "Cada banco operacional resolve um perfil preciso. Para sensores em petabytes abaixo de dez milissegundos sem S-Q-L, use Cloud Bigtable com clusters separados para leitura e lote. Para S-Q-L global consistente, Cloud Spanner com U-U-I-D; para Postgres híbrido, Alloy D-B; para lagos frios, Autoclass. E atenção: diagonal no Key Visualizer denuncia chave monotônica."
+  },
+  {
+    "id": "pde_d4_1",
+    "kind": "lesson",
+    "terr": "pde_analise_gov",
+    "title": "4.1 BigQuery ML, GenAI e Looker",
+    "text": "Entramos na Cidadela do Dataplex e inteligência artificial, maior peso da prova: trinta por cento. Com BigQuery M-L e modelos remotos do Gemini, seu time treina modelos, resume textos e faz busca vetorial em S-Q-L. E grave a pegadinha clássica: quando áreas divergem sobre o mesmo indicador, a resposta é Looker com Look M-L em Git... não Looker Studio."
+  },
+  {
+    "id": "pde_d4_2",
+    "kind": "lesson",
+    "terr": "pde_analise_gov",
+    "title": "4.2 Dataplex, Linhagem e Data Quality",
+    "text": "Governança em escala gira em torno do Dataplex Universal Catalog. Catalogue ativos na Descoberta, mapeie distribuições com Auto Data Profiling e valide regras com alertas no Auto Data Quality. Para medir impacto antes de alterar uma coluna, use Data Lineage. E não caia na confusão: compartilhar datasets sem copiar dados com parceiros é BigQuery Sharing."
+  },
+  {
+    "id": "pde_d4_3",
+    "kind": "lesson",
+    "terr": "pde_analise_gov",
+    "title": "4.3 Segurança, DLP, RLS e Observabilidade",
+    "text": "Fechamos blindando seus dados de ponta a ponta. Proteja Pê-I-I com D-L-P determinístico para manter junções; mascare colunas com Policy Tags, barre exfiltração com V-P-C Service Controls, controle chaves com C-M-E-K e vigie atrasos no Cloud Monitoring. Atenção à armadilha fatal: a primeira regra R-L-S zera a visão dos não listados... inclua sempre administradores."
+  },
+  {
+    "id": "hint_pde_design",
+    "kind": "hint",
+    "terr": "pde_design",
+    "title": "Dica Tática · Arquipélago do Lakehouse",
+    "text": "Comandante... escolha o serviço de menor atrito: replicar bancos com exclusões pede Datastream, mascaramento em arquivos pede BigLake, e reprocessar sem duplicar pede idempotência e D-L-Q."
+  },
+  {
+    "id": "hint_pde_ingestao",
+    "kind": "hint",
+    "terr": "pde_ingestao",
+    "title": "Dica Tática · Cataratas do Streaming",
+    "text": "Atenção ao fluxo, comandante. Sem transformação, prefira assinatura direta do Pub Sub; atrasos pedem Allowed Lateness; Spark usa Cloud Storage sem H-D-F-S; e S-Q-L puro pede Dataform."
+  },
+  {
+    "id": "hint_pde_storage",
+    "kind": "hint",
+    "terr": "pde_storage",
+    "title": "Dica Tática · Cofre do BigQuery",
+    "text": "No BigQuery, particione por data, aninhe filhos com Array e nunca confie em limite para cortar custo. No Bigtable, fuja de chave monotônica; para S-Q-L global consistente, escolha Spanner."
+  },
+  {
+    "id": "hint_pde_analise_gov",
+    "kind": "hint",
+    "terr": "pde_analise_gov",
+    "title": "Dica Tática · Cidadela do Dataplex",
+    "text": "Indicadores divergentes pedem Looker com Look M-L; compartilhar sem cópia é BigQuery Sharing; impacto é Dataplex Lineage. Em segurança, separe R-L-S, Policy Tags e D-L-P determinístico."
+  }
+]

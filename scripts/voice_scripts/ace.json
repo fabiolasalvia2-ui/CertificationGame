@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ace_d1_1",
+    "kind": "lesson",
+    "terr": "ace_setup",
+    "title": "1.1 Hierarquia e Cloud Identity",
+    "text": "Comandante... bem-vindo ao Forte da Hierarquia. Tudo flui de organização para pastas, projetos e recursos. Isole ambientes em projetos distintos pelo I-D imutável, habilite cada A-P-I pelo comando g-cloud e dê acesso I-A-M sempre a grupos corporativos. E grave a pegadinha clássica: o Cloud Identity gratuito já cria a organização sem precisar de Google Workspace."
+  },
+  {
+    "id": "ace_d1_2",
+    "kind": "lesson",
+    "terr": "ace_setup",
+    "title": "1.2 Billing, Budgets e BigQuery",
+    "text": "Cada projeto liga-se a uma conta de faturamento. Para ratear custos com precisão, combine Labels com exportação de faturamento ao BigQuery — lembrando que ela não é retroativa. E atenção à pegadinha: alertas de orçamento nunca param gastos sozinhos! Para travar um projeto de testes, ligue o alerta ao Pub Sub com uma Cloud Run Function; para teto de C-P-U, use cotas."
+  },
+  {
+    "id": "ace_d1_3",
+    "kind": "lesson",
+    "terr": "ace_setup",
+    "title": "1.3 Comando g-cloud, Cloud Shell e Gemini",
+    "text": "Dominar o comando g-cloud vale pontos preciosos na prova. Para alternar entre projetos e contas de desenvolvimento e produção, nunca repita o init — crie perfis com configurations e alterne com activate. No Cloud Shell, a máquina virtual é efêmera, mas sua pasta home mantém cinco gigabytes persistentes. E no Gemini Cloud Assist, revise comandos críticos antes de rodar."
+  },
+  {
+    "id": "ace_d2_1",
+    "kind": "lesson",
+    "terr": "ace_plan_deploy",
+    "title": "2.1 Compute: VMs, GKE e Cloud Run",
+    "text": "Entramos na Cidadela de Computação e Redes, valendo trinta por cento da prova. Escolha pelo menor esforço: Cloud Run para escala até zero, G-K-E Autopilot em Kubernetes e Spot para lotes tolerantes a falha. Em máquinas virtuais, use M-I-G regional. E grave a pegadinha: o template é imutável — para atualizar, crie um novo template e faça atualização gradual."
+  },
+  {
+    "id": "ace_d2_2",
+    "kind": "lesson",
+    "terr": "ace_plan_deploy",
+    "title": "2.2 Storage e Bancos de Dados",
+    "text": "No Cloud Storage, todas as classes leem rápido, mas apagar cedo no Nearline, Coldline ou Archive cobra multa antecipada. Use Autoclass para acessos imprevisíveis, acesso uniforme via I-A-M e Filestore para N-F-S compartilhado. Em bancos, não erre: Cloud S-Q-L regional, Spanner global, Firestore móvel, Bigtable para telemetria e BigQuery para análise."
+  },
+  {
+    "id": "ace_d2_3",
+    "kind": "lesson",
+    "terr": "ace_plan_deploy",
+    "title": "2.3 VPC, Load Balancing e Terraform",
+    "text": "A V-P-C é global e as sub-redes são regionais — crie sempre em modo customizado e expanda sem parada quando faltar I-P. Em máquinas privadas, use Private Google Access para serviços Google e Cloud N-A-T para saída à internet. Atenção à pegadinha: peering entre V-P-C não é transitivo; prefira Shared V-P-C. E guarde o estado Terraform em bucket versionado."
+  },
+  {
+    "id": "ace_d3_1",
+    "kind": "lesson",
+    "terr": "ace_operations",
+    "title": "3.1 Operando Compute Engine e Discos",
+    "text": "Entramos na Torre de Operações e G-K-E, outros trinta por cento da prova. Para S-S-H em máquinas privadas sem I-P público, combine túnel I-A-P — liberando o bloco oficial do I-A-P — com O-S Login ligado ao I-A-M. Ao aumentar um disco pelo comando g-cloud, grave a armadilha: expanda também o sistema de arquivos no Linux. E falha de boot se depura no Serial Console."
+  },
+  {
+    "id": "ace_d3_2",
+    "kind": "lesson",
+    "terr": "ace_operations",
+    "title": "3.2 GKE, kube-control e Cloud Run",
+    "text": "Com kube-control, ligue cada falha à ação certa. Erro de imagem pede describe no Pod e leitura no Artifact Registry; loop de quebra pede logs anteriores e rollout undo. E não caia na pegadinha do Pod pendente: H-P-A só multiplica Pods — quem adiciona nós é o Cluster Autoscaler. No Cloud Run, divida tráfego entre revisões e use instâncias mínimas contra partida fria."
+  },
+  {
+    "id": "ace_d3_3",
+    "kind": "lesson",
+    "terr": "ace_operations",
+    "title": "3.3 Logging, Monitoring e Trace",
+    "text": "No Log Router, envie Sinks para Cloud Storage em retenção longa, BigQuery para S-Q-L ou Pub Sub para S-I-E-M, cortando ruído com filtros de exclusão — mas grave a pegadinha: dê escrita à identidade do Sink no destino, senão nada chega. No Monitoring, só o Ops Agent mede memória RAM e disco livre; use Metrics Scope entre projetos e Cloud Trace para latência."
+  },
+  {
+    "id": "ace_d4_1",
+    "kind": "lesson",
+    "terr": "ace_security",
+    "title": "4.1 Herança IAM, Papéis e Condições",
+    "text": "Chegamos à Fortaleza de I-A-M e Firewall. Regra vital: permissões fluem de cima para baixo e só somam — um projeto nunca revoga acesso herdado da pasta. Aplique menor privilégio com papéis predefinidos antes de customizados, evitando papéis básicos em produção. Use condições de I-A-M para prazos... e lembre: consultar o BigQuery pede permissão de job além de leitura."
+  },
+  {
+    "id": "ace_d4_2",
+    "kind": "lesson",
+    "terr": "ace_security",
+    "title": "4.2 Contas de Serviço e Workload Identity",
+    "text": "Alternativa sugerindo baixar chave J-S-O-N de conta de serviço acende alerta vermelho — quase sempre está errada. Use contas dedicadas nos recursos, Workload Identity Federation para G-K-E e pipelines externos, e personificação para humanos. E grave a pegadinha: Service Account User anexa a conta ao recurso; Token Creator permite personificá-la com token temporário."
+  },
+  {
+    "id": "ace_d4_3",
+    "kind": "lesson",
+    "terr": "ace_security",
+    "title": "4.3 Logs de Auditoria e Firewall VPC",
+    "text": "Nos logs de auditoria, Admin Activity fica sempre ligado de graça por quatrocentos dias, mas Data Access vem desligado fora do BigQuery — ative para rastrear leituras no Cloud Storage. No firewall de V-P-C, a menor prioridade vence e no empate o bloqueio ganha. Prefira contas de serviço a tags de rede contra falsificação... e nunca misture ambas na mesma regra."
+  },
+  {
+    "id": "hint_ace_setup",
+    "kind": "hint",
+    "terr": "ace_setup",
+    "title": "Dica Tática · Forte da Hierarquia",
+    "text": "Comandante... verifique se o cenário pede pastas para políticas em lote, grupos no Cloud Identity, perfis configurations no comando g-cloud ou Pub Sub para automatizar alertas de orçamento."
+  },
+  {
+    "id": "hint_ace_plan_deploy",
+    "kind": "hint",
+    "terr": "ace_plan_deploy",
+    "title": "Dica Tática · Cidadela de Compute e Redes",
+    "text": "Combine o requisito ao serviço exato: escala até zero pede Cloud Run, N-F-S compartilhado pede Filestore, saída privada pede Cloud N-A-T... e lembre que peering de V-P-C não é transitivo."
+  },
+  {
+    "id": "hint_ace_operations",
+    "kind": "hint",
+    "terr": "ace_operations",
+    "title": "Dica Tática · Torre de Operações",
+    "text": "Atenção ao sintoma, comandante: máquina privada pede I-A-P e O-S Login, memória RAM pede Ops Agent, Pod pendente pede Cluster Autoscaler e Sink precisa de permissão de escrita no destino."
+  },
+  {
+    "id": "hint_ace_security",
+    "kind": "hint",
+    "terr": "ace_security",
+    "title": "Dica Tática · Fortaleza de IAM e Firewall",
+    "text": "Descarte de imediato qualquer opção com chave J-S-O-N ou papel básico em produção. Lembre que permissões de pasta só somam, empate no firewall dá bloqueio e Data Access exige ativação manual."
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "pmle_d1_1",
+    "kind": "lesson",
+    "terr": "pmle_lowcode",
+    "title": "1.1 BigQuery ML e Cláusula Transform",
+    "text": "Comandante... bem-vindo à Forja do S-Q-L e Auto M-L na P-M-L-E. Com dados já no BigQuery e time forte em S-Q-L, escolha BigQuery M-L sem mover tabelas: árvores, séries Arima Plus e modelos remotos do Gemini. Embuta escalas na cláusula Transform para zerar desvios. Armadilha: para baixa latência online, registre no Model Registry e sirva em endpoint."
+  },
+  {
+    "id": "pmle_d1_2",
+    "kind": "lesson",
+    "terr": "pmle_lowcode",
+    "title": "1.2 AutoML e APIs Pré-Treinadas",
+    "text": "No guia de junho de dois mil e vinte e seis, o antigo Vertex AI integra a Agent Platform, e vence o menor esforço operacional. Siga três degraus: A-P-I pronta como Vision e Document AI para rótulos genéricos e faturas; Agent Platform Auto M-L para classes próprias sem código pesado; e treino customizado só com arquitetura própria. Pegadinha: cheque se os rótulos são genéricos ou do negócio."
+  },
+  {
+    "id": "pmle_d1_3",
+    "kind": "lesson",
+    "terr": "pmle_lowcode",
+    "title": "1.3 Model Garden e IA Generativa",
+    "text": "No Model Garden da Agent Platform, use Gemini, Imagen e Veo sem servidores, ou hospede pesos abertos como Gemma e Llama quando exigir isolamento. Corte custos com Context Caching para manuais repetidos, garanta vazão com Provisioned Throughput e rode lotes em Batch pela metade do preço. Armadilha: fatos que mudam todo dia pedem R-A-G ou Context Caching... nunca ajuste fino."
+  },
+  {
+    "id": "pmle_d2_1",
+    "kind": "lesson",
+    "terr": "pmle_dados",
+    "title": "2.1 Pré-processamento em Escala e PII",
+    "text": "Entramos no Laboratório de Feature Store. Use BigQuery S-Q-L para lote tabular, Dataflow para streaming e lote unificados, e Dataproc só para Spark legado. Blinde Pê-I-I com Cloud D-L-P usando máscara ou tokenização determinística para manter junções. Divida os dados antes de ajustar escalas. Pegadinha: reduzir a classe majoritária infla probabilidades — recalibre ou use pesos."
+  },
+  {
+    "id": "pmle_d2_2",
+    "kind": "lesson",
+    "terr": "pmle_dados",
+    "title": "2.2 Feature Store e Notebooks Seguros",
+    "text": "Recalcular features em silos gera retrabalho e desvio em produção. O Agent Platform Feature Store, antigo Vertex AI Feature Store, une BigQuery com buscas no tempo exato sem vazamento e entrega online em milissegundos. Prototipe no Colab Enterprise ou no Workbench com G-P-U, V-P-C Service Controls e C-M-E-K. Armadilha: ative desligamento por ociosidade, sem I-P público."
+  },
+  {
+    "id": "pmle_d2_3",
+    "kind": "lesson",
+    "terr": "pmle_dados",
+    "title": "2.3 Experimentos, Linhagem e Avaliação",
+    "text": "Compare treinos no Agent Platform Experiments, veja curvas no TensorBoard e audite a linhagem no M-L Metadata. Em classes raras como fraude, troque acurácia por P-R A-U-C e ajuste o limiar ao custo do erro. Em IA generativa, Bleu e Rouge só contam palavras literais — para avaliar fidelidade ao contexto em milhares de respostas do Gemini, use L-L-M como juiz."
+  },
+  {
+    "id": "pmle_d3_1",
+    "kind": "lesson",
+    "terr": "pmle_treino",
+    "title": "3.1 Arquitetura, Dados Rápidos e Custom Jobs",
+    "text": "Chegamos ao Núcleo de Tensores, maior peso da P-M-L-E: vinte e um por cento. Em dados tabulares, X-G-Boost bate redes pesadas com menor custo. Evite gargalo agrupando arquivos em T-F-Record com pré-busca paralela, ou lendo do BigQuery via Storage Read A-P-I. Prefira containers prontos antes de imagens próprias. Pegadinha: G-P-U ociosa aponta leitura lenta ou bucket em outra região."
+  },
+  {
+    "id": "pmle_d3_2",
+    "kind": "lesson",
+    "terr": "pmle_treino",
+    "title": "3.2 Vizier, Ajuste Fino Lora e Depuração",
+    "text": "Busque hiperparâmetros no Vizier com otimização bayesiana e parada antecipada. Em modelos base, use ajuste fino com Lora para fixar estilo ou formato alterando poucos pesos. Combata sobreajuste com regularização e estouro de memória com precisão mista e lotes menores. Atenção: erro alto no treino e na validação é subajuste — aumente a capacidade."
+  },
+  {
+    "id": "pmle_d3_3",
+    "kind": "lesson",
+    "terr": "pmle_treino",
+    "title": "3.3 CPU, GPU, TPU e Treino Distribuído",
+    "text": "Acertar o hardware decide custo e prazo: C-P-U para árvores leves, G-P-U para aprendizado profundo versátil, e T-P-U para matrizes enormes com lotes grandes. Se o modelo cabe em uma G-P-U mas os dados são imensos, use paralelismo de dados com Reduction Server; se não cabe na placa, divida pesos com paralelismo de modelo. Armadilha: máquinas Spot exigem checkpoints no Cloud Storage."
+  },
+  {
+    "id": "pmle_d4_1",
+    "kind": "lesson",
+    "terr": "pmle_serving",
+    "title": "4.1 Inferência Batch, Online e CPR",
+    "text": "Entramos na Fortaleza de Serving, vinte por cento da prova. Escolha primeiro Batch versus Online: lotes noturnos rodam em Batch Prediction sem ociosidade; milissegundos pedem Agent Platform Endpoints. Tráfego raro a zero pede Cloud Run; malhas complexas pedem G-K-E. Pegadinha: pré e pós-processamento sem servidor próprio pede Custom Prediction Routines."
+  },
+  {
+    "id": "pmle_d4_2",
+    "kind": "lesson",
+    "terr": "pmle_serving",
+    "title": "4.2 Model Registry e Lançamentos Seguros",
+    "text": "Nunca vire cem por cento do tráfego de uma vez. Versione modelos no Model Registry com apelidos como campeão e desafiante para promover ou reverter sem mexer no código. Valide aos poucos com Canary em pequena fatia, meça negócio em testes A-B e use Shadow Deployment para rodar em paralelo sem tocar no cliente. Atenção: risco zero ao usuário final é sempre Shadow Deployment."
+  },
+  {
+    "id": "pmle_d4_3",
+    "kind": "lesson",
+    "terr": "pmle_serving",
+    "title": "4.3 Escala, Rede Privada e Otimização",
+    "text": "Em Endpoints críticos, mantenha duas réplicas mínimas escalando por C-P-U ou G-P-U. Dados sigilosos sem internet pedem Endpoints Privados via Private Service Connect, o P-S-C; inferência offline em celulares pede Lite R-T. E fuja da armadilha clássica: mais réplicas aumentam vazão, mas cortar a latência de uma inferência lenta exige quantização em oito bits, destilação ou G-P-U."
+  },
+  {
+    "id": "pmle_d5_1",
+    "kind": "lesson",
+    "terr": "pmle_mlops",
+    "title": "5.1 Pipelines, Managed Airflow e Ray",
+    "text": "Na Cidadela de M-L-Ops, acerte o orquestrador da prova atual. Agent Platform Pipelines, antigo Vertex AI Pipelines, roda K-F-P dois e T-F-X sem servidores, com linhagem no M-L Metadata e cache. Use Managed Service for Apache Airflow para fluxos gerais de dados e Ray on Agent Platform para Python distribuído em Ray. Pegadinha: desligue o cache ao ingerir tabela viva de mesmo nome."
+  },
+  {
+    "id": "pmle_d5_2",
+    "kind": "lesson",
+    "terr": "pmle_mlops",
+    "title": "5.2 Validação Automática e Retreinamento",
+    "text": "Pipelines maduros nunca promovem no escuro. Valide esquema antes do treino com T-F-D-V e mantenha a mesma transformação no treino e na produção com T-F-T no grafo, Transform no BigQuery M-L ou Feature Store. Acione retreinamentos por agenda ou alertas de deriva via Pub Sub. Armadilha: média global maior pode esconder queda em um segmento — exija portão fatiado por subgrupos."
+  },
+  {
+    "id": "pmle_d5_3",
+    "kind": "lesson",
+    "terr": "pmle_mlops",
+    "title": "5.3 Maturidade MLOps, CI, CD e Cloud Build",
+    "text": "Domine os três níveis M-L-Ops: nível zero é manual; nível um automatiza treinamento contínuo com dados novos em Agent Platform Pipelines; e nível dois soma C-I e C-D — cada envio ao Git dispara Cloud Build para testar, empacotar containers e salvar templates K-F-P no Artifact Registry. Pegadinha: dados novos pedem treino contínuo, mas código mudando toda semana pede C-I e C-D."
+  },
+  {
+    "id": "pmle_d6_1",
+    "kind": "lesson",
+    "terr": "pmle_monitor",
+    "title": "6.1 Model Armor e Segurança de LLMs",
+    "text": "Chegamos à Torre de Model Armor e Drift, destaque do guia atual. O Model Armor inspeciona prompts e respostas em tempo real, barrando injeção de prompt, fugas de regra, links maliciosos e Pê-I-I com Sensitive Data Protection. Combine V-P-C Service Controls, I-A-M mínimo e C-M-E-K. Pegadinha: I-A-M valida quem chama o Gemini, mas só Model Armor protege o conteúdo."
+  },
+  {
+    "id": "pmle_d6_2",
+    "kind": "lesson",
+    "terr": "pmle_monitor",
+    "title": "6.2 Responsible AI e Explainable AI",
+    "text": "Em crédito ou saúde, explicar decisões e provar equidade é obrigatório. No Explainable AI, use Sampled Shapley para modelos tabulares como X-G-Boost; Integrated Gradients para redes diferenciáveis de texto e imagem; e X-Rai para regiões visuais contínuas. Documente limites em Model Cards. Atenção: apagar gênero ou raça não elimina viés — audite por subgrupo."
+  },
+  {
+    "id": "pmle_d6_3",
+    "kind": "lesson",
+    "terr": "pmle_monitor",
+    "title": "6.3 Skew, Data Drift e Concept Drift",
+    "text": "Domine os quatro desvios no Model Monitoring da Agent Platform. Training-Serving Skew diverge do treino; Data Drift muda entradas no tempo; Concept Drift altera a relação com a resposta real, exigindo rótulos; e Attribution Drift alerta cedo nas explicações. Pegadinha: Cloud Monitoring vigia C-P-U e rede... saúde estatística do modelo é sempre Model Monitoring."
+  },
+  {
+    "id": "hint_pmle_lowcode",
+    "kind": "hint",
+    "terr": "pmle_lowcode",
+    "title": "Dica Tática · Forja do SQL e AutoML",
+    "text": "Comandante... escolha sempre o menor esforço operacional: BigQuery M-L com Transform no BigQuery, A-P-I pronta para rótulo genérico, Auto M-L para rótulo próprio e R-A-G para fatos vivos."
+  },
+  {
+    "id": "hint_pmle_dados",
+    "kind": "hint",
+    "terr": "pmle_dados",
+    "title": "Dica Tática · Laboratório de Feature Store",
+    "text": "Descarte escalas ajustadas antes da divisão e consultas diretas ao BigQuery online. Prefira Dataflow em streaming, Cloud D-L-P para Pê-I-I, Feature Store, P-R A-U-C e L-L-M como juiz."
+  },
+  {
+    "id": "hint_pmle_treino",
+    "kind": "hint",
+    "terr": "pmle_treino",
+    "title": "Dica Tática · Núcleo de Tensores e TPU",
+    "text": "G-P-U ociosa aponta leitura lenta ou região errada; erro alto nos dois conjuntos é subajuste; modelo maior que a placa pede paralelismo de modelo; e máquinas Spot exigem checkpoints."
+  },
+  {
+    "id": "hint_pmle_serving",
+    "kind": "hint",
+    "terr": "pmle_serving",
+    "title": "Dica Tática · Fortaleza de Serving",
+    "text": "Lote noturno é Batch; tráfego raro pede Cloud Run escalando a zero; risco zero ao usuário é Shadow Deployment; e mais réplicas sobem vazão, nunca cortam a latência de uma única chamada."
+  },
+  {
+    "id": "hint_pmle_mlops",
+    "kind": "hint",
+    "terr": "pmle_mlops",
+    "title": "Dica Tática · Cidadela de Pipelines MLOps",
+    "text": "Escolha Agent Platform Pipelines para M-L serverless, Managed Airflow para fluxos gerais e Ray para código Ray. Desative cache em dados vivos, valide por fatias e separe treino contínuo de C-I e C-D."
+  },
+  {
+    "id": "hint_pmle_monitor",
+    "kind": "hint",
+    "terr": "pmle_monitor",
+    "title": "Dica Tática · Torre de Model Armor e Drift",
+    "text": "Ataque no prompt ou Pê-I-I pede Model Armor; tabular usa Sampled Shapley, redes usam Integrated Gradients e regiões usam X-Rai; desvios estatísticos são sempre papel do Model Monitoring."
+  }
+]

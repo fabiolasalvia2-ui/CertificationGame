@@ -1,0 +1,128 @@
+[
+  {
+    "id": "pca_d1_1",
+    "kind": "lesson",
+    "terr": "pca_design",
+    "title": "1.1 Requisitos, HA, DR e Matriz de Dados",
+    "text": "Comandante... bem-vindo à Cidadela do Design, maior peso da P-C-A: vinte e cinco por cento. Traduza metas em R-T-O, tempo de parada, versus R-P-O, perda tolerada. Na Cymbal Retail, escrita global pede Cloud Spanner; na E-H-R Healthcare regional, Alloy D-B ou Cloud S-Q-L brilham. E fuja da armadilha: no Spanner, chaves sequenciais criam gargalo quente."
+  },
+  {
+    "id": "pca_d1_2",
+    "kind": "lesson",
+    "terr": "pca_design",
+    "title": "1.2 Event-Driven, Migração e Case Studies",
+    "text": "Sistemas resilientes evitam acoplamento rígido e viradas bruscas. Use Pub Sub com consumidores idempotentes para picos, Cloud Tasks para taxa controlada e Strangler Fig para fatiar monólitos. Na Altostrat Media, eventos escalam mídia; na KnightMotives, telemetria voa ao Cloud Bigtable. Atenção: nunca inicie a chave do Bigtable por data crescente, ou criará gargalo."
+  },
+  {
+    "id": "pca_d2_1",
+    "kind": "lesson",
+    "terr": "pca_infra",
+    "title": "2.1 Shared VPC, PSC e Conectividade Híbrida",
+    "text": "Entramos na Ponte Híbrida e Interconnect. Centralize projetos internos na Shared V-P-C; com I-P sobreposto, use Private Service Connect, o P-S-C, em vez de Peering. No híbrido, V-P-N redundante sobe rápido, enquanto Dedicated Interconnect entrega fibra dedicada. Pegadinha: S-L-A máximo pede quatro links em duas cidades, menor M-E-D no B-G-P e Macsec se exigir criptografia."
+  },
+  {
+    "id": "pca_d2_2",
+    "kind": "lesson",
+    "terr": "pca_infra",
+    "title": "2.2 Load Balancing, CDN e Terraform",
+    "text": "Tráfego web global com Cloud Armor pede Global External Application Load Balancer; vídeo massivo na Altostrat Media pede Media C-D-N; camada quatro preservando o I-P pede Passthrough Network Load Balancer. No Terraform, salve o estado remoto no Cloud Storage com versionamento e rode via Cloud Build. Armadilha: acesso privado ao Google usa Private Google Access, não Cloud N-A-T."
+  },
+  {
+    "id": "pca_d3_1",
+    "kind": "lesson",
+    "terr": "pca_seguranca",
+    "title": "3.1 Defesa em Profundidade, Org Policies e VPC-SC",
+    "text": "Na Fortaleza Zero-Trust, defesa opera em camadas. Organization Policies bloqueiam I-P público e chaves fixas de serviço, trocadas por Workload Identity Federation. Acesse máquinas privadas sem bastião via I-A-P e filtre ataques com Cloud Armor. E contra exfiltração até com permissão I-A-M roubada, aplique V-P-C Service Controls... primeiro em Dry-Run."
+  },
+  {
+    "id": "pca_d3_2",
+    "kind": "lesson",
+    "terr": "pca_seguranca",
+    "title": "3.2 Criptografia, Compliance e Supply Chain",
+    "text": "Escolha a chave certa: C-M-E-K no Cloud K-M-S controla rotação, Cloud H-S-M traz hardware validado e Cloud E-K-M mantém a chave fora da nuvem. Em HIPAA e P-C-I, una Assured Workloads com Cloud D-L-P, e use Binary Authorization para containers assinados na KnightMotives. Pegadinha: Data Access Logs vêm desligados — ative e exporte para bucket com trava imutável."
+  },
+  {
+    "id": "pca_d4_1",
+    "kind": "lesson",
+    "terr": "pca_otimizacao",
+    "title": "4.1 FinOps, CUDs, Autoclass e BigQuery",
+    "text": "Na Forja FinOps, corte ociosidade com Right-Sizing antes de assinar contratos. Cubra a base contínua com descontos C-U-D flexíveis ou por recurso; rode lotes tolerantes em máquinas Spot, como vídeos da Altostrat Media; e ative Cloud Storage Autoclass no acesso imprevisível. No BigQuery, particione, clusterize e use slots. Atenção: alerta de orçamento nunca trava gastos sozinho."
+  },
+  {
+    "id": "pca_d4_2",
+    "kind": "lesson",
+    "terr": "pca_otimizacao",
+    "title": "4.2 CI, CD, Canary e Resiliência",
+    "text": "Entregue código com segurança usando imagens imutáveis no Cloud Build e lançamentos Canary no Cloud Deploy, como no checkout da Cymbal Retail. Evite cascatas com retentativas exponenciais com jitter, disjuntores, cache no Memorystore para degradação graciosa e testes de caos. Pegadinha: em upgrades de banco sem parada, use Expand and Contract antes de apagar colunas."
+  },
+  {
+    "id": "pca_d5_1",
+    "kind": "lesson",
+    "terr": "pca_implementacao",
+    "title": "5.1 DMS, Datastream CDC e Transferências",
+    "text": "Chegamos ao Estaleiro de Migração. Para mover bancos relacionais quase sem parada, como na E-H-R Healthcare, use D-M-S contínuo; para replicação C-D-C rumo ao BigQuery ou destinos heterogêneos, escolha Datastream. Em acervos gigantes da Altostrat Media, link local lento pede Transfer Appliance com delta na rede... mas entre nuvens, use sempre Storage Transfer Service."
+  },
+  {
+    "id": "pca_d5_2",
+    "kind": "lesson",
+    "terr": "pca_implementacao",
+    "title": "5.2 Migrate to VMs, GKE Fleet e Cutover",
+    "text": "Inicie toda migração no Migration Center mapeando dependências e custo. Converta servidores com clones de teste no Migrate to Virtual Machines e unifique clusters G-K-E como Frota com Config Sync e Policy Controller. Antes da virada, baixe o T-T-L do Cloud D-N-S, migre em ondas e teste o retorno. Pegadinha: manter vCenter e stack VMware pede Google Cloud VMware Engine."
+  },
+  {
+    "id": "pca_d6_1",
+    "kind": "lesson",
+    "terr": "pca_operacoes",
+    "title": "6.1 SRE, Golden Signals e Observabilidade",
+    "text": "Entramos no Observatório S-R-E. O S-L-I mede o que o usuário sente; o S-L-O fixa a meta interna, sempre mais rígida que o S-L-A. Zerou o orçamento de erro? Congele recursos e foque em estabilidade. Vigie os quatro sinais de ouro alertando por taxa de queima no Cloud Monitoring. E nunca confunda: lentidão entre serviços pede Cloud Trace; gargalo no código pede Cloud Profiler."
+  },
+  {
+    "id": "pca_d6_2",
+    "kind": "lesson",
+    "terr": "pca_operacoes",
+    "title": "6.2 Incidentes, Postmortem Sem Culpa e DR Drills",
+    "text": "Plano de recuperação nunca testado é apenas esperança. Em crises graves, defina papéis claros e mitigue o impacto ao usuário antes da causa raiz. Depois, faça postmortem sem culpa focado no sistema, rode D-R Drills periódicos e proteja upgrades no G-K-E com Pod Disruption Budgets. Armadilha da Black Friday: autoscaling falha sem teste de carga, cotas e reservas."
+  },
+  {
+    "id": "hint_pca_design",
+    "kind": "hint",
+    "terr": "pca_design",
+    "title": "Dica Tática · Cidadela do Design",
+    "text": "Comandante... alinhe R-T-O e R-P-O ao orçamento. Escrita global pede Spanner sem chave sequencial; telemetria rápida pede Bigtable bem distribuído; monólitos pedem Strangler Fig."
+  },
+  {
+    "id": "hint_pca_infra",
+    "kind": "hint",
+    "terr": "pca_infra",
+    "title": "Dica Tática · Ponte Híbrida e Interconnect",
+    "text": "Separe cada camada: projetos internos usam Shared V-P-C, I-P sobreposto pede P-S-C, S-L-A máximo no Interconnect exige duas cidades, e acesso privado ao Google usa Private Google Access."
+  },
+  {
+    "id": "hint_pca_seguranca",
+    "kind": "hint",
+    "terr": "pca_seguranca",
+    "title": "Dica Tática · Fortaleza Zero-Trust",
+    "text": "Descarte chaves estáticas e servidores bastião. Contra exfiltração, procure V-P-C Service Controls em Dry-Run; para túneis seguros, I-A-P; e lembre que Data Access Logs vêm desligados."
+  },
+  {
+    "id": "hint_pca_otimizacao",
+    "kind": "hint",
+    "terr": "pca_otimizacao",
+    "title": "Dica Tática · Forja FinOps e Resiliência",
+    "text": "Corte ociosidade antes de comprar C-U-D, escolha Autoclass para acesso imprevisível e desconfie de alerta de orçamento sem trava. Em deploys seguros, procure Canary e bancos compatíveis."
+  },
+  {
+    "id": "hint_pca_implementacao",
+    "kind": "hint",
+    "terr": "pca_implementacao",
+    "title": "Dica Tática · Estaleiro de Migração",
+    "text": "Calcule a banda antes de mover terabytes e separe D-M-S de Datastream C-D-C. Manter stack VMware pede VMware Engine, e viradas seguras exigem baixar T-T-L do D-N-S com plano de retorno."
+  },
+  {
+    "id": "hint_pca_operacoes",
+    "kind": "hint",
+    "terr": "pca_operacoes",
+    "title": "Dica Tática · Observatório SRE",
+    "text": "Rejeite postmortem punitivo, alerta ruidoso de C-P-U e plano sem simulação. S-L-O supera S-L-A, Trace mede entre serviços, Profiler inspeciona o código e picos pedem cotas e reservas."
+  }
+]

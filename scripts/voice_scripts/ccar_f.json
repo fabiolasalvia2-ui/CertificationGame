@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ccar_f_d1_1",
+    "kind": "lesson",
+    "terr": "ccar_f_agentes",
+    "title": "1.1 Loop Agêntico e Stop Reason",
+    "text": "Comandante... bem-vindo à Cidadela da Orquestração Agêntica, vinte e sete por cento da prova. No loop com a A-P-I do Clóde, controle tudo pelo stop reason: uso de ferramenta executa e devolve resultado; fim de turno encerra. Jamais procure palavras como concluído no texto livre. Ordem fixa pede encadeamento; terreno desconhecido pede decomposição dinâmica."
+  },
+  {
+    "id": "ccar_f_d1_2",
+    "kind": "lesson",
+    "terr": "ccar_f_agentes",
+    "title": "1.2 Hub-and-Spoke e Paralelismo",
+    "text": "Na arquitetura Hub-and-Spoke, toda delegação passa pelo Coordenador, nunca diretamente entre subagentes. Lembre-se da regra crítica: cada subagente nasce com contexto isolado e não herda histórico nem dados de irmãos — passe sempre os achados estruturados no prompt. No S-D-K do Clóde, libere a ferramenta Task e emita várias chamadas no mesmo turno para agir em paralelo."
+  },
+  {
+    "id": "ccar_f_d1_3",
+    "kind": "lesson",
+    "terr": "ccar_f_agentes",
+    "title": "1.3 Hooks Determinísticos e Sessões",
+    "text": "Prompt é probabilístico; conformidade sem exceção exige hook determinístico no S-D-K do Clóde. O hook pré-ferramenta barra limites financeiros ou passos pulados antes da ação; o pós-ferramenta normaliza saídas. Em sessões longas, use fork de sessão para comparar abordagens sem reanalisar tudo... mas se o código mudou fora, abra sessão limpa com resumo estruturado."
+  },
+  {
+    "id": "ccar_f_d2_1",
+    "kind": "lesson",
+    "terr": "ccar_f_mcp",
+    "title": "2.1 Descrições, Escopo e Tool Choice",
+    "text": "Entramos na Forja do Protocolo M-C-P. A descrição da ferramenta é o motor número um de seleção: defina propósito, formatos, casos de borda e fronteiras negativas claras. Quebre funções genéricas e entregue só quatro ou cinco ferramentas por agente, nunca dezoito. No tool choice, domine a armadilha: auto é opcional, any exige escolher alguma ferramenta e tool força uma específica."
+  },
+  {
+    "id": "ccar_f_d2_2",
+    "kind": "lesson",
+    "terr": "ccar_f_mcp",
+    "title": "2.2 Erros MCP, Configuração e Resources",
+    "text": "Quando uma ferramenta M-C-P falha, jamais devolva lista vazia fingindo ausência de registros. Retorne erro estruturado com categoria e indicação de nova tentativa apenas para falhas transitórias. Na equipe, versione o arquivo M-C-P ponto JSON sempre com variáveis de ambiente, nunca chaves literais; deixe testes no perfil pessoal e exponha catálogos somente leitura em Resources."
+  },
+  {
+    "id": "ccar_f_d2_3",
+    "kind": "lesson",
+    "terr": "ccar_f_mcp",
+    "title": "2.3 Ferramentas Nativas do Claude Code",
+    "text": "No Clóde Code, escolher a ferramenta nativa certa protege a janela de contexto. Use Grep para buscar conteúdo dentro dos arquivos e Glob apenas para filtrar nomes e caminhos — jamais troque os dois na prova. Para ajustes em trecho único, aplique Edit; se o trecho repetir ou pedir reescrita ampla, combine Read e Write. E navegue bases extensas sempre de forma incremental."
+  },
+  {
+    "id": "ccar_f_d3_1",
+    "kind": "lesson",
+    "terr": "ccar_f_code",
+    "title": "3.1 Hierarquia CLAUDE.md e Rules",
+    "text": "Bem-vindo ao Bastião do Clóde Code, vinte por cento da prova. O arquivo Clóde ponto M-D opera em três níveis: pessoal fora do Git, do projeto no Git e por subpasta, modularizado com importações. Mas atenção à pegadinha: regras para arquivos espalhados no repositório exigem a pasta rules com filtros de caminho... e para diagnosticar o que carregou, rode o comando memory."
+  },
+  {
+    "id": "ccar_f_d3_2",
+    "kind": "lesson",
+    "terr": "ccar_f_code",
+    "title": "3.2 Comandos, Skills e Plan Mode",
+    "text": "Não infle o arquivo Clóde ponto M-D com rotinas ocasionais: mova fluxos sob demanda para Skills. Domine três controles da Skill: execução em contexto isolado fork contra poluição de logs, lista estrita de ferramentas permitidas e dica de argumentos. Em refatorações complexas multiarquivo, entre no Plan Mode e refine com testes; para ajustes simples e locais, execute direto."
+  },
+  {
+    "id": "ccar_f_d3_3",
+    "kind": "lesson",
+    "terr": "ccar_f_code",
+    "title": "3.3 Claude Code em CI/CD Headless",
+    "text": "Em esteiras de C-I-C-D, rode o Clóde Code no modo headless com a flag menos pê, saída JSON validada por esquema e tetos rígidos de turnos e orçamento. Atenção à pegadinha: anexe regras ao prompt do sistema em vez de substituí-lo por inteiro. Em revisões de pull requests, envie comentários anteriores para evitar duplicatas e revise sempre em instância independente, sem viés."
+  },
+  {
+    "id": "ccar_f_d4_1",
+    "kind": "lesson",
+    "terr": "ccar_f_prompts",
+    "title": "4.1 Critérios Explícitos e Few-Shot",
+    "text": "No Templo das Saídas Estruturadas, vinte por cento da prova, mandar o Clóde ser conservador ou pedir alta confiança é armadilha clássica. Corte falsos positivos com critérios explícitos do que reportar ou ignorar e dois a quatro exemplos few-shot de casos de borda. E se uma categoria ruidosa destruir a confiança do time... desative-a temporariamente enquanto refina as regras."
+  },
+  {
+    "id": "ccar_f_d4_2",
+    "kind": "lesson",
+    "terr": "ccar_f_prompts",
+    "title": "4.2 JSON Schema, Nulos e Retry Loop",
+    "text": "Guarde esta distinção vital: esquema JSON estrito em uso de ferramenta zera erros de sintaxe, mas nunca impede erros semânticos como campos trocados ou somas erradas. Evite fabricação permitindo valores nulos e opções como outro ou incerto. Para corrigir desvios, rode validador e reenvie o erro exato... mas se o dado não existe na fonte, repetir só induz alucinação."
+  },
+  {
+    "id": "ccar_f_d4_3",
+    "kind": "lesson",
+    "terr": "ccar_f_prompts",
+    "title": "4.3 Message Batches API e Multi-Pass",
+    "text": "A A-P-I de Batches dá cinquenta por cento de desconto em lotes assíncronos de até vinte e quatro horas, usando identificador único por item para reenviar apenas falhas. Nunca caia na armadilha de usá-la em bloqueios pré-merge ou com ferramentas multiturno. E em pull requests extensos, faça revisão independente em dois passos: análise por arquivo e integração entre módulos."
+  },
+  {
+    "id": "ccar_f_d5_1",
+    "kind": "lesson",
+    "terr": "ccar_f_contexto",
+    "title": "5.1 Fatos Persistentes e Trimming",
+    "text": "Chegamos à Torre do Contexto e Confiabilidade. Resumir conversas em prosa apaga números exatos, datas e códigos — e alongar o resumo não resolve. Mantenha um bloco estruturado de fatos do caso imune à compactação, posicionado no topo ou no fim contra perda no meio. E antes de gravar saídas verbosas de ferramentas no histórico, recorte apenas os campos essenciais."
+  },
+  {
+    "id": "ccar_f_d5_2",
+    "kind": "lesson",
+    "terr": "ccar_f_contexto",
+    "title": "5.2 Escalonamento e Erros Multiagente",
+    "text": "Se o cliente pedir atendimento humano, escalone imediatamente com resumo estruturado, sem insistir em mais uma tentativa. Descarte duas armadilhas da prova: usar escore de sentimento ou confiança autodeclarada pelo Clóde. Em sistemas multiagente, nunca disfarce falha de acesso como lista vazia nem aborte o fluxo inteiro: devolva dados parciais e lacunas de cobertura explícitas."
+  },
+  {
+    "id": "ccar_f_d5_3",
+    "kind": "lesson",
+    "terr": "ccar_f_contexto",
+    "title": "5.3 Scratchpads, Amostragem e Proveniência",
+    "text": "Em fluxos longos, salve achados em arquivos scratchpad antes de compactar e mantenha um manifesto para retomar do último checkpoint. Para evitar que médias altas escondam falhas em documentos raros, aplique amostragem estratificada e calibração por campo. Preserve sempre fonte e data... e quando fontes confiáveis divergirem, reporte ambos os dados com metodologia, nunca a média."
+  },
+  {
+    "id": "hint_ccar_f_agentes",
+    "kind": "hint",
+    "terr": "ccar_f_agentes",
+    "title": "Dica Tática · Cidadela da Orquestração",
+    "text": "Comandante... confira se o loop decide pelo stop reason em vez de texto livre, se subagentes recebem dados explícitos pelo contexto isolado e se regras rígidas usam hooks determinísticos, não só prompt."
+  },
+  {
+    "id": "hint_ccar_f_mcp",
+    "kind": "hint",
+    "terr": "ccar_f_mcp",
+    "title": "Dica Tática · Forja do Protocolo MCP",
+    "text": "Atenção às ferramentas: descrições claras e escopo enxuto vencem listas enormes. Separe erro estruturado de lista vazia, conteúdo de nome no Grep versus Glob, e auto, any ou tool no tool choice."
+  },
+  {
+    "id": "hint_ccar_f_code",
+    "kind": "hint",
+    "terr": "ccar_f_code",
+    "title": "Dica Tática · Bastião do Claude Code",
+    "text": "Separe cada camada: regras espalhadas por caminhos pedem pasta rules, rotinas sob demanda pedem Skills com fork, e C-I-C-D exige modo headless menos pê com revisão em instância separada."
+  },
+  {
+    "id": "hint_ccar_f_prompts",
+    "kind": "hint",
+    "terr": "ccar_f_prompts",
+    "title": "Dica Tática · Saídas Estruturadas",
+    "text": "Descarte pedidos vagos como ser conservador; prefira critérios objetivos e poucos exemplos few-shot. Esquema JSON valida sintaxe, não semântica... e Batches nunca entra em bloqueio pré-merge."
+  },
+  {
+    "id": "hint_ccar_f_contexto",
+    "kind": "hint",
+    "terr": "ccar_f_contexto",
+    "title": "Dica Tática · Contexto e Confiabilidade",
+    "text": "Proteja fatos exatos fora do resumo, recorte saídas verbosas antes do histórico e ignore sentimento ou confiança autodeclarada. Diante de fontes divergentes, anote ambas com data e metodologia."
+  }
+]
