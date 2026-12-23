@@ -1,15 +1,13 @@
 /**
- * Jogo da Certificacao — Free AI Avatar Worker (Cloudflare Workers AI · FLUX.2 Klein 4B)
+ * Jogo da Certificacao — Free AI Worker v2 (Cloudflare Workers AI)
+ *   1) POST /         -> AI Avatar Forge (FLUX.2 Klein 4B image-to-image & text-to-image)
+ *   2) POST /tutor    -> Mestre Orion Ao Vivo (Llama 3.1 8B Instruct PT-BR doubt tutor)
+ *   3) GET  /health   -> Live health & capabilities check
  *
- * Free tier: 10,000 Neurons/day (~150-250 avatars 512x512/day) — NO credit card required!
- * Supports BOTH:
- *   - Image-to-Image (transforms the player's selfie into an epic commander portrait via input_image_0)
- *   - Text-to-Image (generates an original commander portrait from scratch)
- *
- * Setup in Cloudflare Dashboard (no CLI needed):
- *   1. Workers & Pages -> Create -> Create Worker (name: jogo-certificacao-avatar-ai)
- *   2. Paste this file into worker.js -> Deploy
- *   3. Settings -> Bindings -> Add -> Workers AI -> Variable name: AI -> Deploy
+ * Free tier: 10,000 Neurons/day — NO credit card required!
+ * Setup in Cloudflare Dashboard:
+ *   1. Workers & Pages -> jogo-certificacao-avatar-ai -> Edit code -> Paste & Deploy
+ *   2. Settings -> Bindings -> Workers AI -> Variable name: AI -> Deploy
  */
 
 const ALLOWED_ORIGIN_PATTERNS = [
@@ -19,11 +17,13 @@ const ALLOWED_ORIGIN_PATTERNS = [
   /^http:\/\/127\.0\.0\.1(:\d+)?$/i,
 ];
 
-const ALLOWED_MODELS = new Set([
+const ALLOWED_IMAGE_MODELS = new Set([
   '@cf/black-forest-labs/flux-2-klein-4b',
   '@cf/black-forest-labs/flux-2-klein-9b',
   '@cf/black-forest-labs/flux-1-schnell',
 ]);
+
+const TUTOR_MODEL = '@cf/meta/llama-3.1-8b-instruct';
 
 function getCorsHeaders(request) {
   const origin = request.headers.get('Origin') || '';
@@ -67,6 +67,67 @@ function hasValidFirebaseTokenShape(authHeader) {
   }
 }
 
+async function handleTutor(env, body, cors) {
+  const certName = String(body?.certName || 'Certificação Cloud/IA').slice(0, 120);
+  const questionPrompt = String(body?.prompt || '').trim().slice(0, 1400);
+  const chosenOption = String(body?.chosenOption || '').trim().slice(0, 500);
+  const correctOption = String(body?.correctOption || '').trim().slice(0, 600);
+  const explanation = String(body?.explanation || '').trim().slice(0, 900);
+  const userFollowUp = String(body?.userMessage || '').trim().slice(0, 400);
+  const history = Array.isArray(body?.history) ? body.history.slice(-4) : [];
+
+  if (!questionPrompt) {
+    return jsonResponse({ ok: false, error: 'Contexto da questão obrigatório.' }, 400, cors);
+  }
+
+  const systemPrompt = [
+    'Você é o Mestre Orion, mentor sábio e didático do "Jogo da Certificação" (criado por Fabio Lasalvia).',
+    'Responda SEMPRE em português do Brasil claro, direto, encorajador e memorável (máximo 170 palavras).',
+    'Sua missão quando um estudante erra ou pede ajuda é:',
+    '1) Usar uma analogia simples do dia a dia ou empresa real;',
+    '2) Mostrar claramente por que a resposta certa vence a pegadinha da prova oficial;',
+    '3) Fechar com 1 regra de ouro curta para nunca mais errar na prova.',
+    'Nunca invente recursos fora do escopo da questão; mantenha o rigor técnico da certificação.'
+  ].join('\n');
+
+  const contextBlock = [
+    `Certificação: ${certName}`,
+    `Questão: ${questionPrompt}`,
+    chosenOption ? `Resposta escolhida pelo estudante: ${chosenOption}` : '',
+    correctOption ? `Gabarito oficial: ${correctOption}` : '',
+    explanation ? `Base técnica oficial: ${explanation}` : '',
+  ].filter(Boolean).join('\n');
+
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    { role: 'user', content: `Contexto da questão atual:\n${contextBlock}\n\n${userFollowUp || 'Mestre Orion, me explique isso de outro jeito com uma analogia prática e como evitar a pegadinha na prova!'}` },
+  ];
+
+  history.forEach((h) => {
+    if (h && (h.role === 'user' || h.role === 'assistant') && typeof h.content === 'string') {
+      messages.push({ role: h.role, content: h.content.slice(0, 500) });
+    }
+  });
+  if (history.length && userFollowUp) {
+    messages.push({ role: 'user', content: userFollowUp });
+  }
+
+  try {
+    const aiResp = await env.AI.run(TUTOR_MODEL, {
+      messages,
+      max_tokens: 340,
+      temperature: 0.45,
+    });
+    const reply = String(aiResp?.response || aiResp?.choices?.[0]?.message?.content || '').trim();
+    if (!reply) {
+      return jsonResponse({ ok: false, error: 'O Tutor IA não retornou resposta.' }, 502, cors);
+    }
+    return jsonResponse({ ok: true, model: TUTOR_MODEL, reply }, 200, cors);
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err?.message || err || 'Erro no Tutor IA.') }, 502, cors);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const cors = getCorsHeaders(request);
@@ -77,15 +138,18 @@ export default {
 
     const url = new URL(request.url);
 
-    // Health check endpoint (open in browser to verify Worker + AI binding!)
+    // Health check endpoint
     if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/health')) {
       return jsonResponse(
         {
           ok: true,
+          version: '2.0',
           service: 'jogo-certificacao-avatar-ai',
           aiBindingReady: Boolean(env && env.AI),
+          tutorReady: Boolean(env && env.AI),
           defaultModel: '@cf/black-forest-labs/flux-2-klein-4b',
-          models: Array.from(ALLOWED_MODELS),
+          tutorModel: TUTOR_MODEL,
+          models: Array.from(ALLOWED_IMAGE_MODELS),
         },
         200,
         cors
@@ -93,16 +157,12 @@ export default {
     }
 
     if (request.method !== 'POST') {
-      return jsonResponse({ ok: false, error: 'Use POST com JSON { prompt, imageBase64?, model? }.' }, 405, cors);
+      return jsonResponse({ ok: false, error: 'Use POST / (avatar) ou POST /tutor (Mestre Orion IA).' }, 405, cors);
     }
 
-    // Protect free daily quota: require allowed origin and signed-in game token
     const origin = request.headers.get('Origin') || '';
     if (origin && !ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(origin))) {
       return jsonResponse({ ok: false, error: 'Origem não autorizada.' }, 403, cors);
-    }
-    if (!hasValidFirebaseTokenShape(request.headers.get('Authorization') || '')) {
-      return jsonResponse({ ok: false, error: 'Faça login no Jogo da Certificação para gerar avatares com IA.' }, 401, cors);
     }
 
     if (!env || !env.AI) {
@@ -123,15 +183,25 @@ export default {
       return jsonResponse({ ok: false, error: 'Corpo JSON inválido.' }, 400, cors);
     }
 
+    // Route 2: Mestre Orion Ao Vivo Tutor (allows signed-in users and verified origin guests)
+    if (url.pathname === '/tutor' || body?.action === 'tutor') {
+      return handleTutor(env, body, cors);
+    }
+
+    // Route 1: AI Avatar Forge (requires Firebase auth token to protect daily image quota)
+    if (!hasValidFirebaseTokenShape(request.headers.get('Authorization') || '')) {
+      return jsonResponse({ ok: false, error: 'Faça login no Jogo da Certificação para gerar avatares com IA.' }, 401, cors);
+    }
+
     const prompt = String(body?.prompt || '').trim().slice(0, 1200);
     if (!prompt) {
       return jsonResponse({ ok: false, error: 'Prompt obrigatório.' }, 400, cors);
     }
 
     const requestedModel = String(body?.model || '@cf/black-forest-labs/flux-2-klein-4b').trim();
-    const model = ALLOWED_MODELS.has(requestedModel) ? requestedModel : '@cf/black-forest-labs/flux-2-klein-4b';
+    const model = ALLOWED_IMAGE_MODELS.has(requestedModel) ? requestedModel : '@cf/black-forest-labs/flux-2-klein-4b';
     const imageBase64 = typeof body?.imageBase64 === 'string' && body.imageBase64.length > 100 ? body.imageBase64 : '';
-    const seed = Number.isFinite(Number(body?.seed)) ? Math.abs(Math.floor(Number(body.seed))) % 2147483647 : Math.floor(Math.random() * 1000000);
+    const seed = Number.isFinite(Number(body?.seed)) ? Math.abs(Math.floor(Number(body?.seed))) % 2147483647 : Math.floor(Math.random() * 1000000);
 
     if (imageBase64.length > 650000) {
       return jsonResponse({ ok: false, error: 'Imagem de referência muito grande (máx. 480x480 JPEG).' }, 413, cors);
@@ -142,7 +212,6 @@ export default {
       if (model === '@cf/black-forest-labs/flux-1-schnell') {
         resp = await env.AI.run(model, { prompt, steps: 4, seed });
       } else {
-        // FLUX.2 Klein 4B / 9B require multipart/form-data (with optional input_image_0 < 512x512)
         const form = new FormData();
         form.append('prompt', prompt);
         form.append('width', '512');
@@ -166,16 +235,7 @@ export default {
         return jsonResponse({ ok: false, error: 'O modelo não retornou imagem.' }, 502, cors);
       }
 
-      return jsonResponse(
-        {
-          ok: true,
-          model,
-          mimeType: 'image/jpeg',
-          image: b64Out,
-        },
-        200,
-        cors
-      );
+      return jsonResponse({ ok: true, model, mimeType: 'image/jpeg', image: b64Out }, 200, cors);
     } catch (err) {
       return jsonResponse(
         {

@@ -2,8 +2,15 @@
 <html lang="pt-BR"><!-- Jogo da Certificacao · Fabio Lasalvia · Auto-Deploy Firebase Hosting -->
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a140e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CertGame" />
   <title>Jogo da Certificação · Portal das Certificações</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c140e'/%3E%3Cpath d='M14 50V24h8v6h6V18h8v12h6v-6h8v26H14z' fill='%23e2b659'/%3E%3Cpath d='M28 50V38a4 4 0 0 1 8 0v12h-8z' fill='%232c2117'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -17,6 +24,15 @@
       background: #0c1017;
       color: #f3e8d2;
       user-select: none;
+    }
+    @media (max-width: 640px) {
+      html, body { overflow-y: auto; -webkit-tap-highlight-color: transparent; }
+      #game-shell { min-height: 100dvh; height: auto; overflow-y: auto; }
+      #game-shell main { min-height: 185px; max-height: 34vh; }
+      #game-shell .rts-dock { max-height: none; overflow-y: visible; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+      .rts-btn, .rts-btn-gold { min-height: 36px; }
+      #shortcuts-hint-bar { display: none; }
+      #mp-hud { width: 92% !important; bottom: 4px !important; }
     }
 
     /* Classic Carved Stone / Wood / Hammered Gold HUD */
@@ -356,9 +372,12 @@
         <button id="btn-bgm" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fde68a]" title="Trilha sonora da campanha">🎵 Música: ON</button>
         <button id="btn-sfx" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Efeitos sonoros de batalha">🔊 Som: ON</button>
         <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
+        <button id="btn-top-podcast" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#86efac]" title="Modo Podcast do Mestre Orion — ouça todas as aulas em sequência (funciona com tela bloqueada)">🎧 Podcast</button>
+        <button id="btn-top-radar" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Ritmo de Prova e Missão Cirúrgica)">📊 Radar</button>
         <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Portal de Certificações: Google Cloud e Anthropic Claude">🌍 Reinos (12)</button>
-        <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multijogador: Salas ao Vivo, Duelo vs Rival IA e Desafio por Código">⚔️ Multijogador</button>
+        <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multijogador: PvP, Raid Cooperativa em Guilda e Rival IA">⚔️ Multijogador</button>
         <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail e Senha para salvar sua campanha na nuvem e entrar na Classificação da Equipe">🔑 Entrar</button>
+        <button id="btn-pwa-install-top" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar Jogo da Certificação como App">📲 App</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
         <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
       </div>
@@ -403,8 +422,8 @@
       <!-- Floating Dramatic Era / Victory / Combat Banner -->
       <div id="event-banner" class="pointer-events-none hidden absolute top-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
 
-      <!-- Floating Bottom-Center Live Multiplayer Scoreboard & Co-op Boss HUD (sits cleanly over the open valley beneath the bridge) -->
-      <aside id="mp-hud" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-[310px] rts-panel rounded-md border border-[#a78bfa] px-2.5 py-1.5 space-y-1 text-[11px] shadow-2xl">
+      <!-- Floating Bottom-Center Live Multiplayer Scoreboard & Co-op Raid Boss HUD -->
+      <aside id="mp-hud" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-[332px] rts-panel rounded-md border border-[#a78bfa] px-2.5 py-1.5 space-y-1 text-[11px] shadow-2xl">
         <div class="flex items-center justify-between gap-1.5 border-b border-[#5a4321] pb-1">
           <div class="min-w-0">
             <div id="mp-hud-title" class="font-extrabold text-[#ddd6fe] truncate">⚔️ ARENA MULTIPLAYER</div>
@@ -412,13 +431,20 @@
           </div>
           <div id="mp-hud-timer" class="px-1.5 py-0.5 rounded bg-[#140e09] border border-[#b98a35] font-mono font-black text-xs text-[#fde68a] tabular-nums shrink-0">45s</div>
         </div>
-        <div id="mp-hud-coop-box" class="hidden space-y-0.5">
+        <div id="mp-hud-coop-box" class="hidden space-y-1">
           <div class="flex items-center justify-between text-[10px]">
-            <span class="font-bold text-[#fca5a5]">🐉 Chefe Co-op</span>
-            <span id="mp-hud-coop-pct" class="font-mono font-bold text-[#fde68a]">100%</span>
+            <span class="font-bold text-[#fca5a5]">🐉 Mega-Chefe da Raid</span>
+            <div class="flex items-center gap-1.5">
+              <span id="mp-hud-raid-shield-pill" class="hidden px-1.5 py-0.2 rounded bg-[#0e2a3a] border border-[#38bdf8] text-[9px] font-extrabold text-[#7dd3fc]">🛡️ ESCUDO ATIVO</span>
+              <span id="mp-hud-coop-pct" class="font-mono font-bold text-[#fde68a]">100%</span>
+            </div>
           </div>
           <div class="h-1.5 w-full rounded bg-[#0c0907] border border-[#7c5f2d] overflow-hidden">
             <div id="mp-hud-coop-bar" class="h-full bg-gradient-to-r from-[#dc2626] via-[#f97316] to-[#facc15] transition-all duration-300" style="width:100%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1.5 pt-0.5">
+            <div id="mp-hud-raid-avatars" class="flex items-center -space-x-1 overflow-hidden"></div>
+            <button id="btn-mp-ally-shield" type="button" class="rts-btn px-2 py-0.5 rounded text-[10px] font-extrabold text-[#7dd3fc] border-[#38bdf8]/70 whitespace-nowrap" title="Erguer Escudo do Aliado (1× por Raid): protege a Guilda contra o próximo erro!">🛡️ Escudo do Aliado</button>
           </div>
         </div>
         <div id="mp-hud-board" class="space-y-1 max-h-[84px] overflow-y-auto rts-scroll"></div>
@@ -496,13 +522,17 @@
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button id="btn-portal-rewatch-intro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]" title="Assistir à Abertura Completa da Forja (30s)">🔥 Abertura</button>
-              <button id="btn-portal-watch-trailer" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]" title="Assistir ou baixar o Trailer Oficial de Divulgação (43s)">📣 Trailer</button>
-              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">🏠 Início</button>
-              <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Escolher Trilha (12)</button>
-              <button id="btn-title-rank" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Classificação</button>
-              <button id="btn-portal-top-mp" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multijogador</button>
-              <button id="btn-title-auth" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar</button>
+              <button id="btn-portal-rewatch-intro" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Assistir à Abertura Completa da Forja (30s)">🔥 Abertura</button>
+              <button id="btn-portal-watch-trailer" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]" title="Assistir ou baixar o Trailer Oficial de Divulgação (43s)">📣 Trailer</button>
+              <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2 py-1 rounded text-xs font-bold text-[#fde68a]">🏠 Início</button>
+              <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Trilhas (12)</button>
+              <button id="btn-portal-podcast" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]" title="Modo Podcast do Mestre Orion — ouça aulas em sequência (com tela bloqueada)">🎧 Podcast</button>
+              <button id="btn-portal-daily" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fb923c]" title="Desafio Diário Global + Ofensiva de Dias Seguidos">🔥 Diário</button>
+              <button id="btn-portal-radar" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Ritmo e Missão Cirúrgica)">📊 Radar</button>
+              <button id="btn-title-rank" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Ranking</button>
+              <button id="btn-portal-top-mp" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multi/Raid</button>
+              <button id="btn-pwa-install-portal" type="button" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar Jogo da Certificação na tela inicial">📲 Instalar App</button>
+              <button id="btn-title-auth" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar</button>
             </div>
           </div>
 
@@ -709,16 +739,31 @@
                     <button id="btn-trails-guide" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#93c5fd]" title="Estudar todos os módulos, tabelas de decisão e pegadinhas em português">
                       📖 Guia de Estudo (PT)
                     </button>
+                    <button id="btn-trails-podcast" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]" title="Ouvir todas as aulas desta trilha no Modo Podcast do Mestre Orion (funciona no carro/celular)">
+                      🎧 Modo Podcast
+                    </button>
+                    <button id="btn-trails-radar" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#38bdf8]" title="Ver Nota Prevista (0–1000), Ritmo de Prova e lançar Missão Cirúrgica de 15 min">
+                      📊 Radar &amp; Prontidão
+                    </button>
+                    <button id="btn-trails-daily" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fb923c]" title="Enfrentar o Chefe Diário Global e manter sua ofensiva acesa">
+                      🔥 Desafio do Dia
+                    </button>
                     <button id="btn-title-mp" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]">
-                      ⚔️ Multijogador
+                      🐉 Raid / Multi
                     </button>
                     <button id="btn-trails-codex" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]">
                       📜 Bestiário &amp; Raio-X
+                    </button>
+                    <button id="btn-trails-card" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]" title="Gerar Cartão de Mestre 1200×630 em PNG pronto para LinkedIn e WhatsApp">
+                      📸 Cartão LinkedIn
                     </button>
                     <button id="btn-gail-mark-cert" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]" title="Registrar ou visualizar sua certificação oficial conquistada">
                       🏅 Já tenho GAIL
                     </button>
                     <button id="btn-title-hub" type="button" class="hidden rts-btn px-3 py-2 rounded text-xs font-bold text-[#fdba74]">🌍 Reinos</button>
+                    <button id="btn-trails-srs" type="button" class="hidden rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-extrabold text-[#fda4af] border-[#f43f5e]" title="Conceitos antigos prestes a enferrujar pela curva de esquecimento — defenda suas ilhas em 2 min!">
+                      🛡️ Ilhas sob Cerco
+                    </button>
                     <button id="btn-start-weak" type="button" class="hidden rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]">
                       🛡️ Revisar Erros
                     </button>
@@ -1583,6 +1628,213 @@
           <div class="flex flex-wrap justify-center gap-2 pt-1">
             <button id="btn-replay-all" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm">⚔️ Nova Campanha Adaptativa</button>
             <button id="btn-replay-missed" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm hidden">🛡️ Contra-Atacar Erros</button>
+            <button id="btn-sum-linkedin-card" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]">📸 Cartão LinkedIn</button>
+            <button id="btn-sum-radar" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#38bdf8]">📊 Radar &amp; Missão</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. MODO PODCAST DO MESTRE ORION (MEDIA SESSION + 12 PLAYLISTS + CASOS PCA) -->
+      <div id="podcast-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#34d399] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-lg">🎧</span>
+              <div class="min-w-0">
+                <div class="font-black text-sm gold-text truncate">MODO PODCAST · MESTRE ORION</div>
+                <div class="text-[11px] text-[#86efac] truncate">Funciona com tela bloqueada &amp; fone Bluetooth · 12 Trilhas Dubladas</div>
+              </div>
+            </div>
+            <button id="btn-close-podcast" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3 sm:p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                <label for="pod-track-select" class="text-[11px] font-bold text-[#fde68a] shrink-0">Trilha:</label>
+                <select id="pod-track-select" class="flex-1 rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-bold text-[#fef3c7]"></select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <label class="inline-flex items-center gap-1 cursor-pointer text-[#d6c29f]"><input id="pod-include-hints" type="checkbox" checked class="accent-[#f59e0b]" /> Dicas das Ilhas</label>
+                <span id="pod-progress-pill" class="px-2 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 font-mono text-[10px] font-bold text-[#86efac]">0/0 ouvidas</span>
+              </div>
+            </div>
+
+            <!-- Active Player Deck -->
+            <div class="rts-scroll-box rounded-lg p-3.5 border border-[#8f6e34] space-y-3 bg-gradient-to-br from-[#19130d] via-[#121922] to-[#17100a]">
+              <div class="flex items-center gap-3">
+                <div id="pod-orion-ring" class="h-16 w-16 shrink-0 rounded-lg overflow-hidden border-2 border-[#f5c762] bg-[#1a1410] shadow-xl">
+                  <img id="pod-orion-img" alt="Mestre Orion" class="w-full h-full orion-portrait" />
+                </div>
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <div id="pod-now-badge" class="text-[10px] font-mono uppercase tracking-wider text-[#86efac] font-bold">MESTRE ORION · PRONTO</div>
+                  <div id="pod-now-title" class="text-sm sm:text-base font-black text-[#fef3c7] leading-tight truncate">Escolha um episódio abaixo ou aperte Play</div>
+                  <div id="pod-now-rule" class="text-[11px] text-[#d6c29f] leading-snug line-clamp-2">Todas as 12 certificações dubladas em PT-BR para revisar no trânsito, academia ou caminhada.</div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div id="pod-scrub-track" class="h-2 w-full rounded-full bg-[#090d14] border border-[#6e5428] overflow-hidden cursor-pointer">
+                  <div id="pod-scrub-bar" class="h-full bg-gradient-to-r from-[#34d399] via-[#fbbf24] to-[#f59e0b] transition-all duration-100" style="width:0%"></div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] text-[#bfa984] tabular-nums">
+                  <span id="pod-time-cur">0:00</span>
+                  <span id="pod-time-dur">0:00</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="pod-btn-prev" type="button" class="rts-btn px-2.5 py-1.5 rounded text-xs font-bold" title="Episódio anterior">⏮</button>
+                  <button id="pod-btn-rew" type="button" class="rts-btn px-2.5 py-1.5 rounded text-xs font-mono font-bold" title="Voltar 15s">-15s</button>
+                  <button id="pod-btn-play" type="button" class="rts-btn-gold px-5 py-1.5 rounded text-xs sm:text-sm font-black">▶ TOCAR</button>
+                  <button id="pod-btn-fwd" type="button" class="rts-btn px-2.5 py-1.5 rounded text-xs font-mono font-bold" title="Avançar 15s">+15s</button>
+                  <button id="pod-btn-next" type="button" class="rts-btn px-2.5 py-1.5 rounded text-xs font-bold" title="Próximo episódio">⏭</button>
+                </div>
+                <div class="flex items-center gap-1" id="pod-speed-bar">
+                  <button data-pod-spd="0.9" type="button" class="rts-btn px-2 py-1 rounded text-[11px] font-mono">0.9x</button>
+                  <button data-pod-spd="1" type="button" class="rts-btn rts-btn-active px-2 py-1 rounded text-[11px] font-mono font-bold">1.0x</button>
+                  <button data-pod-spd="1.25" type="button" class="rts-btn px-2 py-1 rounded text-[11px] font-mono">1.25x</button>
+                  <button data-pod-spd="1.5" type="button" class="rts-btn px-2 py-1 rounded text-[11px] font-mono">1.5x</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Episode Playlist -->
+            <div id="pod-playlist" class="space-y-1.5 max-h-[260px] overflow-y-auto rts-scroll pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DESAFIO DIÁRIO GLOBAL & OFENSIVA (ESTILO DUOLINGO) -->
+      <div id="daily-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#fb923c] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🔥</span>
+              <div>
+                <div class="font-black text-sm gold-text">DESAFIO DIÁRIO GLOBAL · OFENSIVA</div>
+                <div id="daily-date-label" class="text-[11px] text-[#fdba74]">Chefe do Dia · Igual para todos os Comandantes</div>
+              </div>
+            </div>
+            <button id="btn-close-daily" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3.5 space-y-3 text-xs">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rts-scroll-box rounded-lg p-2.5 border border-[#f59e0b]/70">
+                <div id="daily-streak-num" class="text-2xl font-black text-[#fb923c] font-mono">🔥 0</div>
+                <div class="text-[10px] text-[#bfa984] font-bold">DIAS SEGUIDOS</div>
+              </div>
+              <div class="rts-scroll-box rounded-lg p-2.5 border border-[#38bdf8]/70">
+                <div id="daily-freeze-num" class="text-2xl font-black text-[#7dd3fc] font-mono">🧊 1</div>
+                <div class="text-[10px] text-[#bfa984] font-bold">ESCUDOS DE GELO</div>
+              </div>
+              <div class="rts-scroll-box rounded-lg p-2.5 border border-[#34d399]/70">
+                <div id="daily-total-num" class="text-2xl font-black text-[#86efac] font-mono">🏆 0</div>
+                <div class="text-[10px] text-[#bfa984] font-bold">DIAS VENCIDOS</div>
+              </div>
+            </div>
+            <div class="rts-scroll-box rounded-lg p-2.5 border border-[#5a4321] space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#fde68a]">📅 Últimos 7 Dias</div>
+              <div id="daily-week-strip" class="grid grid-cols-7 gap-1.5 text-center"></div>
+            </div>
+            <div id="daily-boss-card" class="rts-scroll-box rounded-lg p-3.5 border-2 border-[#f59e0b] space-y-2"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="btn-daily-play-global" type="button" class="rts-btn-gold flex-1 py-2.5 rounded text-xs sm:text-sm font-black">⚔️ ENFRENTAR CHEFE GLOBAL DE HOJE</button>
+              <button id="btn-daily-play-track" type="button" class="rts-btn px-3.5 py-2.5 rounded text-xs font-bold text-[#93c5fd]">🎯 Desafio da Trilha Ativa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. RADAR DE PRONTIDÃO PARA A PROVA + REVISÃO ESPAÇADA (SRS) + MISSÃO CIRÚRGICA -->
+      <div id="radar-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#38bdf8] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-lg">📊</span>
+              <div class="min-w-0">
+                <div class="font-black text-sm gold-text truncate">RADAR DE PRONTIDÃO · PREDITOR DE NOTA (0–1000)</div>
+                <div class="text-[11px] text-[#93c5fd] truncate">Ponderado pelos pesos oficiais da prova + Ritmo de Relógio + Memória SRS</div>
+              </div>
+            </div>
+            <button id="btn-close-radar" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3.5 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <select id="radar-track-select" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-bold text-[#fef3c7] min-w-[220px]"></select>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-radar-surgical" type="button" class="rts-btn-gold px-3.5 py-1.5 rounded text-xs font-black">🎯 Missão Cirúrgica (15 min)</button>
+                <button id="btn-radar-srs" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fda4af] border-[#f43f5e]/70">🛡️ Defender Memória (SRS)</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+              <div id="radar-gauge-box" class="md:col-span-5 rts-scroll-box rounded-lg p-3 border border-[#6e5428] flex flex-col items-center justify-center text-center gap-2"></div>
+              <div id="radar-kpis-box" class="md:col-span-7 space-y-2"></div>
+            </div>
+            <div class="rts-scroll-box rounded-lg p-3 border border-[#6e5428] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-[#fde68a]">📈 Desempenho Ponderado por Domínio Oficial</span>
+                <span id="radar-plan-hint" class="text-[11px] text-[#86efac] font-semibold"></span>
+              </div>
+              <div id="radar-domains-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. MESTRE ORION AO VIVO · TUTOR IA DE DÚVIDAS -->
+      <div id="tutor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-[90vh] flex flex-col rounded-xl border-2 border-[#f5c762] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img id="tutor-orion-img" alt="Mestre Orion" class="h-8 w-8 rounded-full border border-[#f5c762] orion-portrait shrink-0" />
+              <div class="min-w-0">
+                <div class="font-black text-sm gold-text truncate">MESTRE ORION AO VIVO · TUTOR IA</div>
+                <div id="tutor-mode-badge" class="text-[10px] font-mono text-[#86efac] truncate">Analogia prática + diagnóstico da pegadinha em português</div>
+              </div>
+            </div>
+            <button id="btn-close-tutor" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3.5 space-y-2.5 text-xs">
+            <div id="tutor-q-context" class="rounded bg-[#120d08] border border-[#5a4321] p-2 text-[11px] text-[#cbb896]"></div>
+            <div id="tutor-messages" class="space-y-2 max-h-[300px] overflow-y-auto rts-scroll pr-1"></div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button data-tutor-chip="Me dê uma analogia do dia a dia para memorizar isso!" type="button" class="rts-btn px-2 py-1 rounded text-[11px] text-[#fde68a]">💡 Outra analogia</button>
+              <button data-tutor-chip="Por que as outras alternativas são pegadinhas nesta prova?" type="button" class="rts-btn px-2 py-1 rounded text-[11px] text-[#fda4af]">⚠️ Comparar pegadinhas</button>
+              <button data-tutor-chip="Qual palavra-chave no enunciado em inglês entrega a resposta na hora?" type="button" class="rts-btn px-2 py-1 rounded text-[11px] text-[#93c5fd]">🇺🇸 Palavras-chave EN</button>
+            </div>
+            <form id="tutor-form" class="flex gap-1.5 pt-1">
+              <input id="tutor-input" type="text" maxlength="320" placeholder="Pergunte qualquer dúvida sobre esta questão ao Mestre Orion..." class="flex-1 rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-2 text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+              <button id="tutor-send-btn" type="submit" class="rts-btn-gold px-4 py-2 rounded text-xs font-extrabold shrink-0">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. CARTÃO ÉPICO DE CONQUISTA (1200x630 PNG PRONTO PARA LINKEDIN / WHATSAPP) -->
+      <div id="card-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/88 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#fde047] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📸</span>
+              <div>
+                <div class="font-black text-sm gold-text">CARTÃO DE MESTRE · PRONTO PARA LINKEDIN</div>
+                <div class="text-[11px] text-[#fde68a]">Arte oficial 1200×630 HD com seu Avatar, Brasão, Nota e Certificações</div>
+              </div>
+            </div>
+            <button id="btn-close-card" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3.5 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <select id="card-track-select" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2.5 py-1.5 text-xs font-bold text-[#fef3c7]"></select>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-card-download" type="button" class="rts-btn-gold px-4 py-1.5 rounded text-xs font-black">⬇️ Baixar PNG (1200×630)</button>
+                <button id="btn-card-copy-post" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">📋 Copiar Post LinkedIn</button>
+                <button id="btn-card-share" type="button" class="hidden rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#86efac]">🔗 Compartilhar</button>
+              </div>
+            </div>
+            <div class="rounded-lg overflow-hidden border-2 border-[#d9ae56] bg-[#0a0d12] shadow-2xl">
+              <canvas id="master-card-canvas" width="1200" height="630" class="w-full h-auto block"></canvas>
+            </div>
+            <div class="text-[11px] text-[#bfa984] text-center">Dica: clique em <strong>Baixar PNG</strong> e em <strong>Copiar Post LinkedIn</strong> para publicar sua conquista em 10 segundos!</div>
           </div>
         </div>
       </div>
@@ -2754,16 +3006,36 @@
       else if (Array.from(sel.options).some(o => o.value === activeCertId)) sel.value = activeCertId;
     }
 
-    function recordQuestionResult(qId, ok, usedHint) {
-      const prev = masteryStore[qId] || { seen: 0, ok: 0, wrong: 0, hintUsed: 0, streak: 0, lastOk: null, lastSeen: 0 };
+    function recordQuestionResult(qId, ok, usedHint, elapsedSec = 0) {
+      const prev = masteryStore[qId] || { seen: 0, ok: 0, wrong: 0, hintUsed: 0, streak: 0, lastOk: null, lastSeen: 0, intervalDays: 0, ease: 2.3, nextReviewAt: 0, totalSec: 0, lastSec: 0 };
+      const now = Date.now();
+      const nextStreak = ok ? (usedHint ? Math.max(1, prev.streak) : prev.streak + 1) : 0;
+      const prevEase = Number(prev.ease || 2.3);
+      const nextEase = ok ? Math.min(2.8, Math.max(1.4, prevEase + (usedHint ? -0.05 : 0.1))) : Math.max(1.3, prevEase - 0.25);
+      // SM-2 spaced repetition intervals: wrong -> 4 hours; streak 1 -> 1d, 2 -> 3d, 3 -> 7d, 4+ -> 14-30d
+      const nextIntervalDays = !ok
+        ? 0.16
+        : nextStreak <= 1
+        ? 1
+        : nextStreak === 2
+        ? 3
+        : nextStreak === 3
+        ? 7
+        : Math.min(30, Math.round((Number(prev.intervalDays || 7)) * nextEase));
+      const cleanSec = Number.isFinite(Number(elapsedSec)) && Number(elapsedSec) > 0 ? Math.min(300, Math.round(Number(elapsedSec))) : 0;
       masteryStore[qId] = {
         seen: prev.seen + 1,
         ok: prev.ok + (ok ? 1 : 0),
         wrong: prev.wrong + (ok ? 0 : 1),
         hintUsed: prev.hintUsed + (usedHint ? 1 : 0),
-        streak: ok ? (usedHint ? Math.max(1, prev.streak) : prev.streak + 1) : 0,
+        streak: nextStreak,
         lastOk: ok,
-        lastSeen: Date.now(),
+        lastSeen: now,
+        intervalDays: nextIntervalDays,
+        ease: Number(nextEase.toFixed(2)),
+        nextReviewAt: now + Math.round(nextIntervalDays * 86400000),
+        totalSec: Number(prev.totalSec || 0) + cleanSec,
+        lastSec: cleanSec || Number(prev.lastSec || 0),
       };
       sessionStoresByCert[activeCertId] = { mastery: { ...masteryStore }, flags: { ...flagStore } };
       if (typeof fb !== 'undefined' && fb.campaign) {
@@ -2772,6 +3044,7 @@
         if (fb.campaignsByCert) fb.campaignsByCert[activeCertId] = fb.campaign;
       }
       if (typeof fbScheduleCampaignSync === 'function') fbScheduleCampaignSync('answer');
+      if (typeof refreshSrsAndDailyBadges === 'function') refreshSrsAndDailyBadges();
     }
 
     function isQuestionMastered(qId) {
@@ -3724,10 +3997,17 @@
         const tx = t.mx * mw, ty = t.my * mh;
         const conquered = state.conqueredTerrs.has(t.id);
         const active = t.id === activeTerr;
+        const srsDue = typeof getSrsDueCountForTerr === 'function' ? getSrsDueCountForTerr(t.id) : 0;
 
         if (!conquered && !active) {
           mctx.fillStyle = 'rgba(8, 12, 18, 0.52)';
           mctx.beginPath(); mctx.arc(tx, ty, 11, 0, Math.PI * 2); mctx.fill();
+        }
+        if (srsDue > 0 && !active) {
+          const sPulse = 8.5 + Math.sin(world.t * 4.5 + t.num) * 2.5;
+          mctx.strokeStyle = 'rgba(251, 113, 133, 0.88)';
+          mctx.lineWidth = 1.9;
+          mctx.beginPath(); mctx.arc(tx, ty, sPulse, 0, Math.PI * 2); mctx.stroke();
         }
         if (active) {
           const pulse = 8 + Math.sin(world.t * 6) * 3.5;
@@ -3738,16 +4018,17 @@
         // Dark ring behind pin for crisp legibility over painted islands
         mctx.fillStyle = 'rgba(10, 8, 6, 0.88)';
         mctx.beginPath(); mctx.arc(tx, ty, active ? 7.2 : 6, 0, Math.PI * 2); mctx.fill();
-        mctx.fillStyle = conquered ? '#22c55e' : active ? '#fbbf24' : '#64748b';
+        mctx.fillStyle = srsDue > 0 && !active ? '#fb7185' : conquered ? '#22c55e' : active ? '#fbbf24' : '#64748b';
         mctx.beginPath(); mctx.arc(tx, ty, active ? 5.2 : 4.2, 0, Math.PI * 2); mctx.fill();
 
         mctx.font = 'bold 10px monospace';
         mctx.textAlign = 'center';
         mctx.strokeStyle = 'rgba(0,0,0,0.9)';
         mctx.lineWidth = 2.5;
-        mctx.strokeText(String(t.num), tx, ty - 8);
-        mctx.fillStyle = conquered || active ? '#fef3c7' : '#cbd5e1';
-        mctx.fillText(String(t.num), tx, ty - 8);
+        const lbl = srsDue > 0 ? `${t.num}!` : String(t.num);
+        mctx.strokeText(lbl, tx, ty - 8);
+        mctx.fillStyle = srsDue > 0 ? '#fda4af' : (conquered || active ? '#fef3c7' : '#cbd5e1');
+        mctx.fillText(lbl, tx, ty - 8);
       });
     }
 
@@ -3807,6 +4088,7 @@
       state.overclock = false;
       state.showTranslation = false;
       state.enemyHp = 100;
+      state.waveStartTs = Date.now();
       world.enemyX = 1.06; // Enemy marches in from East!
       world.enemyDead = false;
       world.enemyDeadT = 0;
@@ -4234,8 +4516,9 @@
       let shielded = false;
       let pts = 0;
 
-      // Persist Spaced Repetition mastery immediately!
-      recordQuestionResult(q.id, isOk, state.usedHint);
+      // Persist Spaced Repetition mastery & real exam pace immediately!
+      const elapsedSec = Math.max(1, Math.min(300, Math.round((Date.now() - (state.waveStartTs || Date.now())) / 1000)));
+      recordQuestionResult(q.id, isOk, state.usedHint, elapsedSec);
 
       if (isOk) {
         state.streak += 1;
@@ -4256,9 +4539,10 @@
         launchPlayerAttack(q.weapon, oc, `+${pts} XP`);
       } else {
         if (!state.missedIds.includes(q.id)) state.missedIds.push(q.id);
-        if (state.shields > 0 && !oc) {
+        const raidShielded = state.mode === 'mp' && typeof mpConsumeRaidShieldOnMiss === 'function' && mpConsumeRaidShieldOnMiss();
+        if (raidShielded || (state.shields > 0 && !oc)) {
           shielded = true;
-          state.shields -= 1;
+          if (!raidShielded) state.shields -= 1;
           launchEnemyAttack(true, false);
         } else {
           state.streak = 0;
@@ -4272,7 +4556,7 @@
         }
       }
 
-      state.answers.push({ id: q.id, ok: isOk });
+      state.answers.push({ id: q.id, ok: isOk, sec: elapsedSec });
       state.submitted = { ok: isOk, shielded, overclock: oc, pts };
 
       // Check Age Advancement (clean visual + brass fanfare SFX)
@@ -4288,7 +4572,7 @@
         }, 420);
       }
 
-      // Play territory-conquered milestone voice only after the last wave of an island (never overlapping SFX!)
+      // Play territory-conquered milestone voice or dynamic Mestre Orion combat reaction cue
       const nextQ = state.idx + 1 < state.qIds.length ? Q_BY_ID[state.qIds[state.idx + 1]] : null;
       const finishedTerritory = isOk && nextQ && nextQ.terr !== q.terr;
       if (finishedTerritory && state.mode === 'campaign' && narratorAuto && MASTER_AUDIO_B64['camp_island_won']) {
@@ -4303,6 +4587,8 @@
             );
           }
         }, leveledUp ? 1150 : 780);
+      } else if (typeof onCombatVoiceHook === 'function') {
+        onCombatVoiceHook({ q, isOk, shielded, oc, streak: state.streak, finishedTerritory, leveledUp });
       }
 
       if (state.mode === 'mp' && typeof mpOnLocalAnswer === 'function') {
@@ -4336,6 +4622,8 @@
                 playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
               }
             }, 350);
+          } else if (typeof onWaveReadyVoiceHook === 'function' && qNext) {
+            onWaveReadyVoiceHook(qNext);
           }
         }
       } else {
@@ -4353,6 +4641,10 @@
       const score1000 = Math.round(pct * 10);
       const passMark = Number(EXAM_PACK.passingScore1000 || 700);
       const won = score1000 >= passMark;
+
+      if (typeof onRunSummaryHook === 'function') {
+        onRunSummaryHook({ score1000, passMark, won, mode: state.mode, ok, total: state.answers.length, pct });
+      }
 
       if (typeof fbRecordCompletedRun === 'function') {
         fbRecordCompletedRun({
@@ -4687,6 +4979,7 @@
               ${wrongReasons}
             </div>
             <div class="flex flex-col gap-1 shrink-0">
+              <button id="btn-debrief-tutor" class="rts-btn-gold px-2 py-0.5 rounded text-[11px] font-extrabold whitespace-nowrap" title="Pedir ao Mestre Orion uma analogia prática e tirar dúvidas sobre esta questão">💬 Explica de outro jeito</button>
               <button id="btn-debrief-lesson" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd] whitespace-nowrap" title="Reabrir a aula explicativa em português deste módulo">📖 Ver Aula</button>
               <button id="btn-flag-q" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold whitespace-nowrap ${isFlagged ? 'text-[#fda4af] border-[#f43f5e]' : 'text-[#bfa984]'}" title="Sinalizar esta questão se notar mudança no exame oficial">
                 ${isFlagged ? '🚩 Sinalizada' : '🚩 Desatualizada?'}
@@ -4694,6 +4987,9 @@
             </div>
           </div>
         `;
+        document.getElementById('btn-debrief-tutor')?.addEventListener('click', () => {
+          if (typeof openOrionTutor === 'function') openOrionTutor(q);
+        });
         document.getElementById('btn-flag-q')?.addEventListener('click', () => toggleFlagQuestion(q.id));
         document.getElementById('btn-debrief-lesson')?.addEventListener('click', () => openTerritoryBriefing(q.terr, { playIntro: false, autoPlay: false }));
       } else {
@@ -5474,6 +5770,10 @@
       mp.localRival = null;
       mp.ghostData = null;
       mp.localAnswers = [];
+      if (typeof raidLocalShieldActive !== 'undefined') {
+        raidLocalShieldActive = false;
+        raidLocalShieldUsed = false;
+      }
       if (hideHud) {
         document.getElementById('mp-hud')?.classList.add('hidden');
         document.getElementById('mp-podium-modal')?.classList.add('hidden');
@@ -6631,11 +6931,19 @@
           </div>
         </div>
       `).join('');
+
+      if (typeof syncCoopRaidHudExtras === 'function') {
+        syncCoopRaidHudExtras(rows);
+      }
     }
 
     function mpOpenPodium() {
       stopMasterVoice();
       sfxEraAdvance();
+      if (mp.mode === 'coop' && typeof playOrionFxCue === 'function') {
+        const bossDown = mp.kind === 'online' && mp.room ? Number(mp.room.bossHpPct || 0) <= 0 : Number(mp.bossHp || 0) <= 0;
+        if (bossDown) setTimeout(() => playOrionFxCue('fx_raid_victory', 'Vitória da Guilda!'), 550);
+      }
       const modal = document.getElementById('mp-podium-modal');
       const badge = document.getElementById('mp-pod-badge');
       const title = document.getElementById('mp-pod-title');
@@ -11110,6 +11418,7 @@ service cloud.firestore {
           });
         }
       }
+      if (typeof refreshSrsAndDailyBadges === 'function') refreshSrsAndDailyBadges();
     }
 
     function portalReturnFromGame() {
@@ -11252,6 +11561,16 @@ service cloud.firestore {
         if (e.key === 'Escape') closeHub();
         return;
       }
+      for (const mid of ['podcast-modal', 'daily-modal', 'radar-modal', 'tutor-modal', 'card-modal']) {
+        const mel = document.getElementById(mid);
+        if (mel && !mel.classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            if (mid === 'podcast-modal' && typeof closePodcastModal === 'function') closePodcastModal();
+            else mel.classList.add('hidden');
+          }
+          return;
+        }
+      }
       if (!document.getElementById('codex-modal').classList.contains('hidden')) {
         if (e.key === 'Escape') {
           stopMasterVoice();
@@ -11302,11 +11621,1239 @@ service cloud.firestore {
       }
     });
 
+    // =========================================================================
+    // 11. AAA EXPANSION SUITE: ORION FX · PODCAST · PWA · SRS · DAILY · RADAR ·
+    //     TUTOR IA · CO-OP RAID SHIELD · LINKEDIN MASTER CARD
+    // =========================================================================
+    const CERT_BY_ID = Object.fromEntries(CERT_LIST.map(c => [c.id, c]));
+
+    // --- 11A. Dynamic Mestre Orion Combat & Event Cues ---
+    let _lastOrionFxAt = 0;
+    function playOrionFxCue(audioId, title = 'Mestre Orion', force = false) {
+      if (!narratorAuto || !hasMasterAudio(audioId)) return false;
+      const now = Date.now();
+      if (!force && now - _lastOrionFxAt < 2400) return false;
+      _lastOrionFxAt = now;
+      playMasterVoice(audioId, title, 'Mestre Orion', true);
+      return true;
+    }
+
+    function onCombatVoiceHook({ q, isOk, shielded, oc, streak, leveledUp }) {
+      if (!narratorAuto || state.briefingOpen) return;
+      const delay = leveledUp ? 1250 : 620;
+      let cue = null;
+      let label = 'Mestre Orion';
+      if (isOk) {
+        if (streak === 8) { cue = 'fx_streak_8'; label = 'Combo 8x Lendário!'; }
+        else if (streak === 5) { cue = 'fx_streak_5'; label = 'Combo 5x!'; }
+        else if (streak === 3) { cue = 'fx_streak_3'; label = 'Combo 3x!'; }
+        else if (oc) { cue = 'fx_crit_hit'; label = 'Golpe Imperial!'; }
+        else if (state.answers.length % 3 === 0) {
+          cue = (state.answers.length % 6 === 0) ? 'fx_nice_2' : 'fx_nice_1';
+          label = 'Decisão Cirúrgica';
+        }
+      } else if (shielded) {
+        cue = 'fx_shield_block'; label = 'Escudo Ativado!';
+      } else if (state.answers.length % 2 === 1) {
+        cue = (state.answers.length % 4 === 1) ? 'fx_miss_1' : 'fx_miss_2';
+        label = 'Conselho de Batalha';
+      }
+      if (cue && hasMasterAudio(cue)) {
+        setTimeout(() => {
+          if (state.submitted && !state.briefingOpen) playOrionFxCue(cue, label, false);
+        }, delay);
+      }
+    }
+
+    function onWaveReadyVoiceHook(qNext) {
+      if (!narratorAuto || !qNext || state.briefingOpen || state.submitted) return;
+      if ((qNext.requiredSelections || 1) > 1 && hasMasterAudio('fx_select_two')) {
+        setTimeout(() => {
+          if (!state.briefingOpen && !state.submitted && currentQ()?.id === qNext.id) {
+            playOrionFxCue('fx_select_two', 'Atenção: Escolha 2 Ordens', true);
+          }
+        }, 380);
+      }
+    }
+
+    function onRunSummaryHook({ score1000, passMark, won, mode }) {
+      if (mode === 'daily') {
+        recordDailyResult(won);
+      }
+      refreshSrsAndDailyBadges();
+      if (!narratorAuto) return;
+      let cue = null;
+      let title = 'Veredicto do Império';
+      if (mode === 'daily' && won) { cue = 'fx_daily_win'; title = 'Desafio Diário Vencido!'; }
+      else if (mode === 'simulado') {
+        cue = won ? 'fx_sim_pass' : (score1000 >= passMark - 80 ? 'fx_sim_close' : 'fx_sim_retry');
+        title = won ? 'Aprovado no Simulado!' : 'Análise do Simulado';
+      } else if (won && mode === 'campaign') {
+        cue = 'fx_camp_win'; title = 'Campanha Concluída!';
+      }
+      if (cue && hasMasterAudio(cue)) {
+        setTimeout(() => playOrionFxCue(cue, title, true), 520);
+      }
+    }
+
+    // --- 11B. Installable PWA (Service Worker + Install Prompt + iOS Tip) ---
+    let pwaDeferredPrompt = null;
+    function isIosSafari() {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) && !window.MSStream && !window.navigator.standalone;
+    }
+    function syncPwaButtons() {
+      const show = Boolean(pwaDeferredPrompt) || isIosSafari();
+      ['btn-pwa-install-top', 'btn-pwa-install-portal'].forEach(id => {
+        document.getElementById(id)?.classList.toggle('hidden', !show);
+      });
+    }
+    async function triggerPwaInstall() {
+      sfxClick();
+      if (pwaDeferredPrompt) {
+        try {
+          pwaDeferredPrompt.prompt();
+          const choice = await pwaDeferredPrompt.userChoice;
+          if (choice?.outcome === 'accepted') showToast('📲 Jogo da Certificação instalado na sua tela inicial!');
+        } catch {}
+        pwaDeferredPrompt = null;
+        syncPwaButtons();
+        return;
+      }
+      if (isIosSafari()) {
+        showToast('📲 No iPhone/iPad: toque no botão Compartilhar (⬆️) do Safari e escolha "Adicionar à Tela de Início"!');
+      } else {
+        showToast('📲 Use o menu do navegador → "Instalar aplicativo" para fixar o Jogo da Certificação.');
+      }
+    }
+    function initPwaSupport() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        pwaDeferredPrompt = e;
+        syncPwaButtons();
+      });
+      window.addEventListener('appinstalled', () => {
+        pwaDeferredPrompt = null;
+        syncPwaButtons();
+      });
+      document.getElementById('btn-pwa-install-top')?.addEventListener('click', triggerPwaInstall);
+      document.getElementById('btn-pwa-install-portal')?.addEventListener('click', triggerPwaInstall);
+      syncPwaButtons();
+    }
+
+    // --- 11C. Modo Podcast do Mestre Orion (Media Session API + 12 Playlists + PCA Case Studies) ---
+    const POD_HEARD_KEY = 'certgame_podcast_heard_v1';
+    const PCA_CASE_EPISODES = [
+      { audioId: 'pca_case_ehr', kind: 'case', title: 'Estudo de Caso 1 · EHR Healthcare', sub: 'HIPAA · Alta Disponibilidade Multi-Região · GKE & Interconnect', rule: 'Priorize conformidade HIPAA, resiliência clínica multi-região, GKE monitorado e rede privada Interconnect.' },
+      { audioId: 'pca_case_altostrat', kind: 'case', title: 'Estudo de Caso 2 · Altostrat Media', sub: 'Escala Elástica · Media CDN · Pub/Sub + BigQuery Real-Time', rule: 'Priorize Media CDN global, escalabilidade elástica para picos de audiência, analytics em tempo real e storage em camadas.' },
+      { audioId: 'pca_case_cymbal', kind: 'case', title: 'Estudo de Caso 3 · Cymbal Retail', sub: 'Cloud Spanner Global · PCI-DSS · Black Friday Zero Downtime', rule: 'Priorize consistência global (Spanner), PCI-DSS, deploys graduais em GKE/Cloud Run e analytics unificados no BigQuery.' },
+      { audioId: 'pca_case_knightmotives', kind: 'case', title: 'Estudo de Caso 4 · KnightMotives Automotive', sub: 'Telemetria IoT · Pub/Sub + Dataflow + Bigtable · VPC-SC', rule: 'Priorize ingestão massiva com Pub/Sub + Dataflow, séries temporais no Bigtable, VPC-SC e Binary Authorization.' },
+    ];
+    const podState = {
+      certId: 'gail',
+      includeHints: true,
+      speed: 1.0,
+      episodes: [],
+      idx: -1,
+      audio: null,
+      playing: false,
+      heard: {},
+    };
+    try { podState.heard = JSON.parse(localStorage.getItem(POD_HEARD_KEY) || '{}') || {}; } catch { podState.heard = {}; }
+    function podSaveHeard() {
+      try { localStorage.setItem(POD_HEARD_KEY, JSON.stringify(podState.heard)); } catch {}
+    }
+    function podFmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function podAudioSrc(audioId) {
+      if (MASTER_AUDIO_B64[audioId]) return 'data:audio/mpeg;base64,' + MASTER_AUDIO_B64[audioId];
+      if (MASTER_AUDIO_URLS[audioId] && location.protocol !== 'file:') return MASTER_AUDIO_URLS[audioId];
+      return '';
+    }
+    function podBuildEpisodes(certId) {
+      const pack = getPackByCertId(certId);
+      if (!pack) return [];
+      const eps = [];
+      (pack.territories || []).forEach(t => {
+        const b = (pack.briefings || {})[t.id];
+        if (!b) return;
+        (b.lessons || []).forEach(les => {
+          if (!hasMasterAudio(les.audioId)) return;
+          eps.push({
+            audioId: les.audioId,
+            kind: 'lesson',
+            title: `${les.tabLabel || ''} · ${les.headline || t.name}`.replace(/^\s*·\s*/, ''),
+            sub: `Ilha 0${t.num} · ${t.name}`,
+            rule: les.rule || (les.script || '').slice(0, 160),
+          });
+        });
+        if (podState.includeHints && b.hintAudioId && hasMasterAudio(b.hintAudioId)) {
+          eps.push({
+            audioId: b.hintAudioId,
+            kind: 'hint',
+            title: `Dica Tática · ${t.name}`,
+            sub: `Ilha 0${t.num} · Conselho sem spoiler`,
+            rule: 'Resumo tático relâmpago do Mestre Orion para eliminar pegadinhas na prova.',
+          });
+        }
+      });
+      if (certId === 'pca') {
+        PCA_CASE_EPISODES.forEach(c => { if (hasMasterAudio(c.audioId)) eps.push(c); });
+      }
+      return eps;
+    }
+    function podUpdateMediaSession(ep) {
+      if (!('mediaSession' in navigator) || !ep) return;
+      try {
+        const pack = getPackByCertId(podState.certId);
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: ep.title,
+          artist: 'Mestre Orion · Jogo da Certificação',
+          album: `${pack?.certCode || 'CertGame'} · Modo Podcast`,
+          artwork: [{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
+        });
+        navigator.mediaSession.setActionHandler('play', () => podTogglePlay(true));
+        navigator.mediaSession.setActionHandler('pause', () => podTogglePlay(false));
+        navigator.mediaSession.setActionHandler('previoustrack', () => podStep(-1));
+        navigator.mediaSession.setActionHandler('nexttrack', () => podStep(1));
+        navigator.mediaSession.setActionHandler('seekbackward', () => podSeekDelta(-15));
+        navigator.mediaSession.setActionHandler('seekforward', () => podSeekDelta(15));
+      } catch {}
+    }
+    function podRenderPlaylist() {
+      const listEl = document.getElementById('pod-playlist');
+      const pill = document.getElementById('pod-progress-pill');
+      if (!listEl) return;
+      const heardCount = podState.episodes.filter(e => podState.heard[e.audioId]).length;
+      if (pill) pill.textContent = `${heardCount}/${podState.episodes.length} ouvidas`;
+      if (!podState.episodes.length) {
+        listEl.innerHTML = '<div class="p-3 text-center text-[#bfa984]">Nenhum episódio de áudio encontrado para esta trilha.</div>';
+        return;
+      }
+      listEl.innerHTML = podState.episodes.map((ep, i) => {
+        const isCur = i === podState.idx;
+        const isHeard = Boolean(podState.heard[ep.audioId]);
+        const icon = ep.kind === 'case' ? '🏢' : ep.kind === 'hint' ? '💡' : '🎙️';
+        return `
+          <button type="button" data-pod-idx="${i}" class="w-full text-left rounded-md px-2.5 py-2 flex items-center justify-between gap-2 border transition cursor-pointer ${isCur ? 'bg-[#2a1d11] border-[#34d399] ring-1 ring-[#34d399]/60' : 'bg-[#140e09]/90 border-[#4c3a1d] hover:border-[#b98a35]'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm shrink-0">${isCur && podState.playing ? '🔊' : icon}</span>
+              <div class="min-w-0">
+                <div class="font-bold truncate ${isCur ? 'text-[#86efac]' : 'text-[#fef3c7]'}">${i + 1}. ${escHtml(ep.title)}</div>
+                <div class="text-[10px] text-[#bfa984] truncate">${escHtml(ep.sub)}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono shrink-0 ${isHeard ? 'text-[#34d399] font-bold' : 'text-[#8e7d63]'}">${isHeard ? '✓ Ouvida' : (isCur ? 'Ativa' : '▶')}</span>
+          </button>
+        `;
+      }).join('');
+      listEl.querySelectorAll('[data-pod-idx]').forEach(btn => {
+        btn.addEventListener('click', () => podPlayIndex(Number(btn.getAttribute('data-pod-idx'))));
+      });
+    }
+    function podStopAudio() {
+      if (podState.audio) {
+        podState.audio.pause();
+        podState.audio.src = '';
+        podState.audio = null;
+      }
+      podState.playing = false;
+      const playBtn = document.getElementById('pod-btn-play');
+      if (playBtn) playBtn.textContent = '▶ TOCAR';
+      document.getElementById('pod-orion-ring')?.classList.remove('speaking-ring');
+    }
+    function podPlayIndex(idx) {
+      if (!podState.episodes.length) return;
+      const targetIdx = Math.max(0, Math.min(podState.episodes.length - 1, idx));
+      const ep = podState.episodes[targetIdx];
+      const src = podAudioSrc(ep.audioId);
+      if (!src) { showToast('Áudio indisponível no modo arquivo local.'); return; }
+      stopMasterVoice();
+      if (typeof stopBgm === 'function') stopBgm(0.15);
+      podStopAudio();
+      podState.idx = targetIdx;
+      const audio = new Audio(src);
+      audio.playbackRate = podState.speed;
+      podState.audio = audio;
+      podState.playing = true;
+
+      const pack = getPackByCertId(podState.certId);
+      document.getElementById('pod-now-badge').textContent = `${pack?.certCode || ''} · EPISÓDIO ${targetIdx + 1}/${podState.episodes.length} · ${ep.sub.toUpperCase()}`;
+      document.getElementById('pod-now-title').textContent = ep.title;
+      document.getElementById('pod-now-rule').textContent = ep.rule;
+      document.getElementById('pod-btn-play').textContent = '⏸ PAUSAR';
+      document.getElementById('pod-orion-ring')?.classList.add('speaking-ring');
+      podUpdateMediaSession(ep);
+      podRenderPlaylist();
+
+      audio.addEventListener('timeupdate', () => {
+        if (podState.audio !== audio) return;
+        const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+        const pct = dur > 0 ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
+        document.getElementById('pod-scrub-bar').style.width = `${pct.toFixed(1)}%`;
+        document.getElementById('pod-time-cur').textContent = podFmtTime(audio.currentTime);
+        document.getElementById('pod-time-dur').textContent = podFmtTime(dur);
+      });
+      audio.addEventListener('ended', () => {
+        if (podState.audio !== audio) return;
+        podState.heard[ep.audioId] = Date.now();
+        podSaveHeard();
+        if (podState.idx + 1 < podState.episodes.length) {
+          podPlayIndex(podState.idx + 1);
+        } else {
+          podStopAudio();
+          podRenderPlaylist();
+          showToast('🎉 Playlist concluída! Todas as aulas desta trilha foram revisadas.');
+          playOrionFxCue('fx_podcast_complete', 'Playlist Concluída', true);
+        }
+      });
+      audio.play().catch(() => {
+        podState.playing = false;
+        document.getElementById('pod-btn-play').textContent = '▶ TOCAR';
+        document.getElementById('pod-orion-ring')?.classList.remove('speaking-ring');
+      });
+    }
+    function podTogglePlay(forceState = null) {
+      if (!podState.audio) {
+        podPlayIndex(podState.idx >= 0 ? podState.idx : 0);
+        return;
+      }
+      const wantPlay = forceState === null ? podState.audio.paused : Boolean(forceState);
+      if (wantPlay) {
+        podState.audio.play().catch(() => {});
+        podState.playing = true;
+        document.getElementById('pod-btn-play').textContent = '⏸ PAUSAR';
+        document.getElementById('pod-orion-ring')?.classList.add('speaking-ring');
+      } else {
+        podState.audio.pause();
+        podState.playing = false;
+        document.getElementById('pod-btn-play').textContent = '▶ TOCAR';
+        document.getElementById('pod-orion-ring')?.classList.remove('speaking-ring');
+      }
+      podRenderPlaylist();
+    }
+    function podStep(delta) {
+      if (!podState.episodes.length) return;
+      const next = (podState.idx < 0 ? 0 : podState.idx + delta);
+      if (next >= 0 && next < podState.episodes.length) podPlayIndex(next);
+    }
+    function podSeekDelta(sec) {
+      if (!podState.audio || !Number.isFinite(podState.audio.duration)) return;
+      podState.audio.currentTime = Math.max(0, Math.min(podState.audio.duration, podState.audio.currentTime + sec));
+    }
+    function openPodcastModal(certId = null) {
+      sfxClick();
+      stopMasterVoice();
+      const targetCid = certId || (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId] ? portal.selectedCertId : activeCertId);
+      podState.certId = EXAM_PACKS[targetCid] ? targetCid : activeCertId;
+      const sel = document.getElementById('pod-track-select');
+      if (sel) {
+        sel.innerHTML = CERT_LIST.filter(c => EXAM_PACKS[c.id]).map(c => `<option value="${escHtml(c.id)}">${escHtml(c.code)} · ${escHtml(c.title)}</option>`).join('');
+        sel.value = podState.certId;
+      }
+      const img = document.getElementById('pod-orion-img');
+      if (img && !img.src) img.src = artDataUrl('mestre_orion');
+      podState.episodes = podBuildEpisodes(podState.certId);
+      podState.idx = -1;
+      podStopAudio();
+      podRenderPlaylist();
+      document.getElementById('podcast-modal')?.classList.remove('hidden');
+    }
+    function closePodcastModal() {
+      sfxClick();
+      podStopAudio();
+      document.getElementById('podcast-modal')?.classList.add('hidden');
+    }
+
+    // --- 11D. Revisão Espaçada (SRS SM-2) — Ilhas sob Cerco ---
+    function getTrackMasteryMap(certId) {
+      if (certId === activeCertId) return masteryStore || {};
+      if (typeof fb !== 'undefined' && fb.user && fb.campaignsByCert && fb.campaignsByCert[certId]?.mastery) {
+        return fb.campaignsByCert[certId].mastery;
+      }
+      return (sessionStoresByCert[certId]?.mastery) || {};
+    }
+    function getSrsDueQuestions(certId = activeCertId) {
+      const pack = getPackByCertId(certId);
+      if (!pack) return [];
+      const store = getTrackMasteryMap(certId);
+      const now = Date.now();
+      return (pack.questions || []).filter(q => {
+        const m = store[q.id];
+        if (!m || !m.seen) return false;
+        if (m.lastOk === false) return true;
+        if (m.nextReviewAt && m.nextReviewAt <= now) return true;
+        // Legacy records without nextReviewAt: flag after 4 days
+        if (!m.nextReviewAt && m.lastSeen && (now - m.lastSeen) > 4 * 86400000) return true;
+        return false;
+      }).sort((a, b) => {
+        const ma = store[a.id], mb = store[b.id];
+        return (Number(ma.lastOk) - Number(mb.lastOk)) || ((ma.nextReviewAt || ma.lastSeen || 0) - (mb.nextReviewAt || mb.lastSeen || 0));
+      });
+    }
+    function getSrsDueCountForTerr(terrId) {
+      return getSrsDueQuestions(activeCertId).filter(q => q.terr === terrId).length;
+    }
+    function launchSrsDefense(certId = activeCertId) {
+      if (certId !== activeCertId) switchActiveTrack(certId, { silent: true });
+      const due = getSrsDueQuestions(activeCertId);
+      if (!due.length) {
+        showToast('🛡️ Todas as suas ilhas estão fortalecidas! Nenhum conceito em risco de esquecimento agora.');
+        return;
+      }
+      document.getElementById('radar-modal')?.classList.add('hidden');
+      const ids = due.slice(0, 6).map(q => q.id);
+      fbRequireAccountOrDemo(() => {
+        startMode('review', ids);
+        showBanner(`🛡️ DEFESA DE MEMÓRIA (SRS) · ${ids.length} CONCEITOS SOB CERCO!`);
+        setTimeout(() => playOrionFxCue('fx_srs_alert', 'Ilhas sob Cerco!', true), 450);
+      });
+    }
+
+    // --- 11E. Desafio Diário Global & Ofensiva (BRT Date Seed + Freeze Shields) ---
+    const DAILY_KEY = 'certgame_daily_v1';
+    function getBrtDateKey(offsetDays = 0) {
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+      } catch {
+        return d.toISOString().slice(0, 10);
+      }
+    }
+    function loadDailyState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}') || {};
+        return {
+          streak: Number(raw.streak || 0),
+          freezes: Number(raw.freezes ?? 1),
+          history: raw.history || {},
+          lastWinDate: raw.lastWinDate || '',
+        };
+      } catch {
+        return { streak: 0, freezes: 1, history: {}, lastWinDate: '' };
+      }
+    }
+    function saveDailyState(ds) {
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify(ds)); } catch {}
+    }
+    function dailyHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function getDailyChallengeSpec(forceCertId = null) {
+      const dateKey = getBrtDateKey(0);
+      const activeIds = CERT_LIST.map(c => c.id).filter(id => EXAM_PACKS[id]);
+      const cid = forceCertId && EXAM_PACKS[forceCertId]
+        ? forceCertId
+        : activeIds[dailyHash('cert:' + dateKey) % Math.max(1, activeIds.length)];
+      const pack = getPackByCertId(cid);
+      const qs = pack?.questions || [];
+      const q = qs[dailyHash('q:' + dateKey + ':' + cid) % Math.max(1, qs.length)];
+      return { dateKey, certId: cid, pack, question: q };
+    }
+    function recordDailyResult(won) {
+      const ds = loadDailyState();
+      const today = getBrtDateKey(0);
+      const yesterday = getBrtDateKey(-1);
+      const twoDaysAgo = getBrtDateKey(-2);
+      if (!won) {
+        if (!ds.history[today]) ds.history[today] = 'tried';
+        saveDailyState(ds);
+        return;
+      }
+      if (ds.lastWinDate !== today) {
+        if (ds.lastWinDate === yesterday) {
+          ds.streak += 1;
+        } else if (ds.lastWinDate === twoDaysAgo && ds.freezes > 0) {
+          ds.freezes -= 1;
+          ds.streak += 1;
+          showToast('🧊 Escudo de Gelo usado automaticamente para proteger sua ofensiva!');
+        } else {
+          ds.streak = 1;
+        }
+        if (ds.streak > 0 && ds.streak % 5 === 0) ds.freezes = Math.min(3, ds.freezes + 1);
+        ds.lastWinDate = today;
+      }
+      ds.history[today] = 'won';
+      saveDailyState(ds);
+      refreshSrsAndDailyBadges();
+    }
+    function openDailyModal() {
+      sfxClick();
+      const ds = loadDailyState();
+      const spec = getDailyChallengeSpec(null);
+      const today = spec.dateKey;
+      const wonToday = ds.history[today] === 'won';
+      document.getElementById('daily-date-label').textContent = `Edição ${today} (Horário de Brasília) · Mesmo guardião para toda a comunidade`;
+      document.getElementById('daily-streak-num').textContent = `🔥 ${ds.streak}`;
+      document.getElementById('daily-freeze-num').textContent = `🧊 ${ds.freezes}`;
+      document.getElementById('daily-total-num').textContent = `🏆 ${Object.values(ds.history).filter(v => v === 'won').length}`;
+
+      const weekEl = document.getElementById('daily-week-strip');
+      const daysHtml = [];
+      for (let off = -6; off <= 0; off++) {
+        const dk = getBrtDateKey(off);
+        const st = ds.history[dk];
+        const isToday = off === 0;
+        daysHtml.push(`
+          <div class="rounded py-1.5 border ${st === 'won' ? 'bg-[#064e3b] border-[#34d399] text-[#86efac]' : isToday ? 'bg-[#2a1d0f] border-[#fb923c] text-[#fde68a]' : 'bg-[#120d08] border-[#4c3a1d] text-[#8e7d63]'}">
+            <div class="text-[9px] font-mono">${dk.slice(8, 10)}/${dk.slice(5, 7)}</div>
+            <div class="text-sm font-black">${st === 'won' ? '🔥' : isToday ? '⚔️' : '·'}</div>
+          </div>
+        `);
+      }
+      weekEl.innerHTML = daysHtml.join('');
+
+      const q = spec.question;
+      const bossCard = document.getElementById('daily-boss-card');
+      const bossUrl = q ? artDataUrl(q.bossKey || ('boss_' + q.id)) : '';
+      const activeCode = (CERT_BY_ID[activeCertId]?.code || 'GAIL');
+      bossCard.innerHTML = `
+        <div class="flex items-center gap-3">
+          ${bossUrl ? `<img src="${bossUrl}" alt="Guardião do Dia" class="h-16 w-16 object-contain shrink-0 drop-shadow-lg" />` : ''}
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(spec.pack?.accentHex || '#f59e0b')}">${escHtml(spec.pack?.certCode || '')}</span>
+              <span class="text-[10px] font-bold ${wonToday ? 'text-[#86efac]' : 'text-[#fdba74]'}">${wonToday ? '✅ VENCIDO HOJE!' : '⚡ CHEFE GLOBAL ATIVO'}</span>
+            </div>
+            <div class="text-sm font-black gold-text leading-tight">${escHtml(q?.enemy?.name || 'Guardião Diário')}</div>
+            <div class="text-[11px] text-[#d6c29f]">${escHtml(q?.dept || '')} · 1 onda épica de alto impacto para manter sua ofensiva acesa!</div>
+          </div>
+        </div>
+      `;
+      const btnTrack = document.getElementById('btn-daily-play-track');
+      if (btnTrack) btnTrack.textContent = `🎯 Desafio ${activeCode}`;
+      document.getElementById('daily-modal')?.classList.remove('hidden');
+    }
+    function launchDailyChallenge(forceCertId = null) {
+      const spec = getDailyChallengeSpec(forceCertId);
+      if (!spec.question) return;
+      document.getElementById('daily-modal')?.classList.add('hidden');
+      if (spec.certId !== activeCertId) switchActiveTrack(spec.certId, { silent: true });
+      if (typeof portal !== 'undefined') portal.selectedCertId = spec.certId;
+      fbRequireAccountOrDemo(() => {
+        startMode('daily', [spec.question.id]);
+        showBanner(`🔥 DESAFIO DIÁRIO ${spec.pack.certCode} (${spec.dateKey}) · MANTENHA SUA OFENSIVA!`);
+        setTimeout(() => playOrionFxCue('fx_daily_start', 'Desafio Diário Global!', true), 420);
+      });
+    }
+    function refreshSrsAndDailyBadges() {
+      const ds = loadDailyState();
+      const pDaily = document.getElementById('btn-portal-daily');
+      if (pDaily) pDaily.textContent = ds.streak > 0 ? `🔥 Diário (${ds.streak}d)` : '🔥 Diário';
+      const tDaily = document.getElementById('btn-trails-daily');
+      if (tDaily) tDaily.textContent = ds.streak > 0 ? `🔥 Desafio (${ds.streak}d)` : '🔥 Desafio do Dia';
+
+      const targetCid = (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId]) ? portal.selectedCertId : activeCertId;
+      const due = getSrsDueQuestions(targetCid);
+      const srsBtn = document.getElementById('btn-trails-srs');
+      if (srsBtn) {
+        srsBtn.classList.toggle('hidden', due.length === 0);
+        if (due.length > 0) srsBtn.textContent = `🛡️ Ilhas sob Cerco (${due.length})`;
+      }
+    }
+
+    // --- 11F. Radar de Prontidão (Score 0-1000 + Pace Clock + Surgical Mission 15 min) ---
+    function computeExamReadiness(certId) {
+      const pack = getPackByCertId(certId);
+      if (!pack) return null;
+      const store = getTrackMasteryMap(certId);
+      const qs = pack.questions || [];
+      const sections = pack.officialExamSections || [];
+      const passMark = Number(pack.passingScore1000 || 700);
+      const sim = getSimuladoConfig(pack);
+      const targetSecPerQ = Math.round(((sim.durationMin || 90) * 60) / Math.max(1, sim.total || 50));
+
+      let totalWeight = 0;
+      let weightedSum = 0;
+      let totalSeen = 0;
+      let totalOk = 0;
+      let totalAttempts = 0;
+      let paceSecSum = 0;
+      let paceSamples = 0;
+
+      const domainRows = sections.map(sec => {
+        const secQs = qs.filter(q => q.sectionNumber === sec.sectionNumber || (sec.categoryIds || []).includes(q.terr));
+        let seen = 0, mastered = 0, okAtt = 0, att = 0;
+        secQs.forEach(q => {
+          const m = store[q.id];
+          if (m && m.seen > 0) {
+            seen += 1;
+            if (m.ok > 0 && m.lastOk) mastered += 1;
+            okAtt += Number(m.ok || 0);
+            att += Number(m.seen || 0);
+            if (m.totalSec > 0) { paceSecSum += Number(m.totalSec); paceSamples += Number(m.seen); }
+          }
+        });
+        totalSeen += seen;
+        totalOk += okAtt;
+        totalAttempts += att;
+        const w = Number(sec.weightPercent || 0);
+        totalWeight += w;
+        // Bayesian shrinkage toward 55% baseline when few attempts so early 1/1 doesn't claim 1000/1000!
+        const shrunkAcc = (okAtt + 1.65) / (att + 3.0);
+        const rawAcc = att > 0 ? (okAtt / att) : 0;
+        const coverage = secQs.length ? (seen / secQs.length) : 0;
+        const domainScore = att > 0 ? (shrunkAcc * 0.75 + Math.min(1, coverage * 1.4) * 0.25) : 0;
+        weightedSum += w * domainScore;
+        const marginalGainPts = Math.round((w / 100) * Math.max(0, 1 - domainScore) * 1000);
+        return {
+          sectionNumber: sec.sectionNumber,
+          title: sec.title,
+          weightPercent: w,
+          accentHex: sec.accentHex || pack.accentHex || '#38bdf8',
+          totalQs: secQs.length,
+          seen,
+          mastered,
+          rawAccPct: Math.round(rawAcc * 100),
+          coveragePct: Math.round(coverage * 100),
+          marginalGainPts,
+          categoryIds: sec.categoryIds || [],
+        };
+      });
+
+      const predictedScore = totalAttempts > 0 ? Math.min(990, Math.max(250, Math.round((weightedSum / Math.max(1, totalWeight)) * 1000))) : 0;
+      const diff = predictedScore - passMark;
+      const passProb = totalAttempts === 0 ? 0 : Math.round(100 / (1 + Math.exp(-diff / 55)));
+      const avgSecPerQ = paceSamples > 0 ? Math.round(paceSecSum / paceSamples) : 0;
+      const srsDue = getSrsDueQuestions(certId);
+      const topWeak = [...domainRows].sort((a, b) => b.marginalGainPts - a.marginalGainPts).slice(0, 2);
+
+      return {
+        pack, certId, passMark, predictedScore, passProb, targetSecPerQ, avgSecPerQ,
+        totalQs: qs.length, totalSeen, coveragePct: Math.round((totalSeen / Math.max(1, qs.length)) * 100),
+        rawAccPct: totalAttempts ? Math.round((totalOk / totalAttempts) * 100) : 0,
+        srsDueCount: srsDue.length,
+        domainRows, topWeak,
+      };
+    }
+    function renderRadarModal(certId) {
+      const data = computeExamReadiness(certId);
+      if (!data) return;
+      const gBox = document.getElementById('radar-gauge-box');
+      const kBox = document.getElementById('radar-kpis-box');
+      const dBox = document.getElementById('radar-domains-list');
+      const pHint = document.getElementById('radar-plan-hint');
+      const srsBtn = document.getElementById('btn-radar-srs');
+      if (srsBtn) srsBtn.textContent = `🛡️ Defender Memória (${data.srsDueCount} SRS)`;
+
+      const strokeCol = data.predictedScore >= data.passMark ? '#34d399' : data.predictedScore >= data.passMark - 100 ? '#fbbf24' : '#fb7185';
+      const r = 56, circ = 2 * Math.PI * r;
+      const dashOff = circ * (1 - Math.min(1, data.predictedScore / 1000));
+      gBox.innerHTML = `
+        <svg viewBox="0 0 140 140" class="w-32 h-32">
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="#2c2115" stroke-width="12" />
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="${strokeCol}" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOff.toFixed(1)}" transform="rotate(-90 70 70)" />
+          <text x="70" y="66" text-anchor="middle" fill="#fef3c7" font-size="24" font-weight="900" font-family="monospace">${data.predictedScore || '—'}</text>
+          <text x="70" y="84" text-anchor="middle" fill="#bfa984" font-size="10" font-family="monospace">DE 1000 · CORTE ${data.passMark}</text>
+        </svg>
+        <div class="text-sm font-black" style="color:${strokeCol}">
+          ${data.totalSeen === 0 ? 'Jogue sua 1ª campanha para calibrar!' : (data.predictedScore >= data.passMark ? `🏆 PRONTO PARA APROVAR (${data.passProb}%)` : `📈 CHANCE ATUAL: ${data.passProb}%`)}
+        </div>
+        <div class="text-[11px] text-[#bfa984]">${escHtml(data.pack.certCode)} · Cobertura ${data.totalSeen}/${data.totalQs} (${data.coveragePct}%)</div>
+      `;
+
+      const paceStatus = data.avgSecPerQ === 0
+        ? 'Responda questões para medir seu ritmo'
+        : (data.avgSecPerQ <= data.targetSecPerQ
+          ? `✅ Ritmo excelente (${data.avgSecPerQ}s vs limite ${data.targetSecPerQ}s/questão)`
+          : `⚠️ Acelere um pouco (${data.avgSecPerQ}s vs limite ${data.targetSecPerQ}s/questão)`);
+      const gainEst = data.topWeak.reduce((s, d) => s + Math.min(90, Math.round(d.marginalGainPts * 0.45)), 0);
+      kBox.innerHTML = `
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rts-scroll-box rounded p-2.5 border border-[#5a4321]">
+            <div class="text-[10px] text-[#bfa984]">PRECISÃO HISTÓRICA</div>
+            <div class="text-lg font-black font-mono text-[#86efac]">${data.rawAccPct}%</div>
+          </div>
+          <div class="rts-scroll-box rounded p-2.5 border border-[#5a4321]">
+            <div class="text-[10px] text-[#bfa984]">MEMÓRIA EM RISCO (SRS)</div>
+            <div class="text-lg font-black font-mono ${data.srsDueCount > 0 ? 'text-[#fda4af]' : 'text-[#86efac]'}">${data.srsDueCount} conceito(s)</div>
+          </div>
+        </div>
+        <div class="rts-scroll-box rounded p-2.5 border border-[#5a4321] space-y-1">
+          <div class="text-[10px] font-bold text-[#93c5fd]">⏱️ RITMO DE RELÓGIO DA PROVA OFICIAL</div>
+          <div class="text-xs font-semibold text-[#fef3c7]">${paceStatus}</div>
+        </div>
+        <div class="rts-scroll-box rounded p-2.5 border border-[#f5c762]/80 bg-[#23190e] space-y-1">
+          <div class="text-[10px] font-extrabold text-[#fde047]">🎯 PLANO CIRÚRGICO DOS PRÓXIMOS 15 MINUTOS (+${Math.max(35, gainEst)} PTS)</div>
+          <div class="text-[11px] text-[#e5d5b7]">Foque em: <strong>${data.topWeak.map(d => `${escHtml(d.title.split('·').pop().trim())} (${d.weightPercent}%)`).join(' + ')}</strong>.</div>
+        </div>
+      `;
+      if (pHint) pHint.textContent = `Corte oficial: ${data.passMark}/1000`;
+
+      dBox.innerHTML = data.domainRows.map(d => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold text-[#fef3c7] truncate">${escHtml(d.title)}</span>
+            <span class="font-mono text-[10px] shrink-0 text-[#fde68a]">Peso ${d.weightPercent}% · ${d.mastered}/${d.totalQs} dom. · ${d.rawAccPct}% acc</span>
+          </div>
+          <div class="h-2 rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
+            <div class="h-full transition-all" style="width:${Math.max(4, d.rawAccPct)}%;background:${escHtml(d.accentHex)}"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function openRadarModal(certId = null) {
+      sfxClick();
+      const targetCid = certId || (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId] ? portal.selectedCertId : activeCertId);
+      const sel = document.getElementById('radar-track-select');
+      if (sel) {
+        sel.innerHTML = CERT_LIST.filter(c => EXAM_PACKS[c.id]).map(c => `<option value="${escHtml(c.id)}">${escHtml(c.code)} · ${escHtml(c.title)}</option>`).join('');
+        sel.value = targetCid;
+      }
+      renderRadarModal(targetCid);
+      document.getElementById('radar-modal')?.classList.remove('hidden');
+    }
+    function launchSurgicalMission(certId) {
+      const data = computeExamReadiness(certId);
+      if (!data) return;
+      if (certId !== activeCertId) switchActiveTrack(certId, { silent: true });
+      if (typeof portal !== 'undefined') portal.selectedCertId = certId;
+      const targetSecs = new Set(data.topWeak.map(d => d.sectionNumber));
+      const pool = QUESTIONS.filter(q => targetSecs.has(q.sectionNumber));
+      const picked = pickTopAdaptive(pool.length ? pool : QUESTIONS, Math.min(8, (pool.length ? pool : QUESTIONS).length)).map(q => q.id);
+      document.getElementById('radar-modal')?.classList.add('hidden');
+      fbRequireAccountOrDemo(() => {
+        startMode('siege', picked);
+        showBanner(`🎯 MISSÃO CIRÚRGICA ${EXAM_PACK.certCode} (8 ONDAS NOS 2 DOMÍNIOS DE MAIOR GANHO)!`);
+      });
+    }
+
+    // --- 11G. Mestre Orion Ao Vivo · Tutor IA (Cloudflare Worker /tutor + Smart Local Fallback) ---
+    const tutorState = { q: null, history: [], liveWorkerAvailable: null };
+    function buildLocalOrionExplanation(q, userMsg = '') {
+      const low = String(userMsg || '').toLowerCase();
+      const terr = TERR_BY_ID[q.terr];
+      const brief = TERRITORY_BRIEFINGS[q.terr];
+      const lesson = (brief?.lessons || []).find(l => l.audioId === q.audioId) || (brief?.lessons || [])[0];
+      const correctOpts = (q.opts || []).filter(o => o.ok);
+      const wrongOpts = (q.opts || []).filter(o => !o.ok);
+
+      if (low.includes('pegadinha') || low.includes('outras')) {
+        const bullets = wrongOpts.map(o => `• **${(o.tPt || o.t || '').slice(0, 75)}**: ${o.why || 'Foge do requisito principal do enunciado.'}`).join('\n');
+        return `**Mapeamento das Pegadinhas desta questão:**\n${bullets}\n\n**Regra de ouro:** ${q.relic || lesson?.rule || ''}`;
+      }
+      if (low.includes('inglês') || low.includes('ingles') || low.includes('palavra')) {
+        const gloss = (lesson?.glossaryEn || []).slice(0, 4).map(g => `• \`${g.en}\` → ${g.pt}`).join('\n');
+        return `**Sinais no enunciado em inglês que entregam a resposta:**\n${gloss || '• Leia o requisito restritivo final (custo mínimo, menor privilégio, baixa latência ou compliance).'}\n\n**Gabarito em foco:** ${correctOpts.map(o => o.tPt || o.t).join(' + ')}\n**Resumo:** ${q.relic}`;
+      }
+      const ex = lesson?.realExample
+        ? (typeof lesson.realExample === 'string'
+          ? `**Analogia prática (Errado vs. Certo):**\n${lesson.realExample}`
+          : `**Analogia prática (Errado vs. Certo):**\n• ❌ *Armadilha:* ${lesson.realExample.bad}\n• ✅ *Padrão da prova:* ${lesson.realExample.good}`)
+        : `**Pense assim na prática:**\n${q.exp}`;
+      return `Comandante, olha como fica cristalino na ilha **${terr?.name || ''}**:\n\n${ex}\n\n**Por que o gabarito vence:** ${q.exp}\n\n**Regra de ouro para a prova:** ${q.relic || lesson?.rule || ''}`;
+    }
+    function appendTutorBubble(role, text, badge = '') {
+      const box = document.getElementById('tutor-messages');
+      if (!box) return;
+      const isUser = role === 'user';
+      const el = document.createElement('div');
+      el.className = isUser
+        ? 'ml-8 rounded-lg bg-[#1d2838] border border-[#38bdf8]/60 p-2.5 text-[#e0f2fe]'
+        : 'mr-4 rounded-lg bg-[#221a11] border border-[#b98a35] p-2.5 text-[#f5ebd6] space-y-1';
+      el.innerHTML = isUser
+        ? `<div class="text-[10px] font-bold text-[#93c5fd] mb-0.5">Você</div><div class="leading-relaxed">${escHtml(text)}</div>`
+        : `<div class="flex items-center justify-between gap-2 text-[10px] font-bold text-[#fde68a]"><span>🧙‍♂️ Mestre Orion</span>${badge ? `<span class="font-mono text-[9px] text-[#86efac]">${escHtml(badge)}</span>` : ''}</div><div class="leading-relaxed space-y-1">${formatRichProseHtml(text)}</div>`;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+    async function askOrionTutor(userMessage = '') {
+      const q = tutorState.q;
+      if (!q) return;
+      if (userMessage) appendTutorBubble('user', userMessage);
+      const sendBtn = document.getElementById('tutor-send-btn');
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '...'; }
+
+      const chosenTxt = (state.selected || []).map(id => { const o = q.opts.find(x => x.id === id); return o ? (o.tPt || o.t) : ''; }).filter(Boolean).join(' | ');
+      const correctTxt = (q.opts || []).filter(o => o.ok).map(o => o.tPt || o.t).join(' | ');
+      const workerBase = (typeof fb !== 'undefined' && fb.cfWorkerUrl) ? String(fb.cfWorkerUrl).trim() : 'https://jogo-certificacao-avatar-ai.fabiolasalvia2.workers.dev';
+      const tutorUrl = workerBase.replace(/\/+$/, '') + '/tutor';
+
+      let reply = '';
+      let badge = '📚 Síntese Pedagógica Orion';
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 7500);
+        const resp = await fetch(tutorUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({
+            action: 'tutor',
+            certName: `${EXAM_PACK.certCode} · ${EXAM_PACK.certName || ''}`,
+            prompt: q.promptPt || q.prompt,
+            chosenOption: chosenTxt,
+            correctOption: correctTxt,
+            explanation: q.exp,
+            userMessage,
+            history: tutorState.history.slice(-4),
+          }),
+        });
+        clearTimeout(tm);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.ok && data.reply) {
+            reply = data.reply;
+            badge = '⚡ Cloudflare AI · Llama 3.1 Ao Vivo';
+            tutorState.liveWorkerAvailable = true;
+          }
+        }
+      } catch {}
+
+      if (!reply) {
+        reply = buildLocalOrionExplanation(q, userMessage);
+      }
+      tutorState.history.push({ role: 'user', content: userMessage || 'Explica de outro jeito' }, { role: 'assistant', content: reply });
+      appendTutorBubble('assistant', reply, badge);
+      const modeBadge = document.getElementById('tutor-mode-badge');
+      if (modeBadge) modeBadge.textContent = badge;
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Enviar'; }
+    }
+    function openOrionTutor(q) {
+      if (!q) return;
+      sfxClick();
+      tutorState.q = q;
+      tutorState.history = [];
+      const img = document.getElementById('tutor-orion-img');
+      if (img && !img.src) img.src = artDataUrl('mestre_orion');
+      const ctx = document.getElementById('tutor-q-context');
+      if (ctx) {
+        ctx.innerHTML = `<strong class="text-[#fde68a]">${escHtml(EXAM_PACK.certCode)} · ${escHtml(q.id.toUpperCase())}:</strong> ${escHtml((q.promptPt || q.prompt || '').slice(0, 220))}${(q.promptPt || q.prompt || '').length > 220 ? '...' : ''}`;
+      }
+      const box = document.getElementById('tutor-messages');
+      if (box) box.innerHTML = '';
+      document.getElementById('tutor-modal')?.classList.remove('hidden');
+      askOrionTutor('');
+    }
+
+    // --- 11H. Co-op Raid Enhancements (Guild Forged Avatars + Escudo do Aliado) ---
+    let raidLocalShieldActive = false;
+    let raidLocalShieldUsed = false;
+    function syncCoopRaidHudExtras(rows) {
+      const avStrip = document.getElementById('mp-hud-raid-avatars');
+      const shieldPill = document.getElementById('mp-hud-raid-shield-pill');
+      const shieldBtn = document.getElementById('btn-mp-ally-shield');
+      const isCoop = mp.mode === 'coop';
+      if (!isCoop) return;
+      const activeOnline = Boolean(mp.kind === 'online' && mp.room && mp.room.raidShieldActive);
+      const isShieldActive = mp.kind === 'online' ? activeOnline : raidLocalShieldActive;
+      if (avStrip) {
+        avStrip.innerHTML = (rows || []).slice(0, 4).map(p => `<div class="ring-1 ring-[#f5c762] rounded-full overflow-hidden bg-[#140e09]" title="${escHtml(p.name)}">${renderAvatarHtml(p.avatar, 'h-5 w-5')}</div>`).join('');
+      }
+      if (shieldPill) shieldPill.classList.toggle('hidden', !isShieldActive);
+      if (shieldBtn) {
+        shieldBtn.disabled = raidLocalShieldUsed || isShieldActive;
+        shieldBtn.textContent = isShieldActive ? '🛡️ Escudo Erguido!' : (raidLocalShieldUsed ? '🛡️ Escudo Usado' : '🛡️ Escudo do Aliado');
+        shieldBtn.classList.toggle('opacity-50', shieldBtn.disabled);
+      }
+    }
+    async function mpActivateAllyShield() {
+      if (mp.mode !== 'coop' || raidLocalShieldUsed) return;
+      sfxClick();
+      raidLocalShieldUsed = true;
+      raidLocalShieldActive = true;
+      playOrionFxCue('fx_ally_shield', 'Escudo do Aliado!', true);
+      showBanner('🛡️ ESCUDO DO ALIADO ERGUIDO · PRÓXIMO ERRO DA GUILDA ABSORVIDO!');
+      if (mp.kind === 'online' && mp.transport === 'firestore' && fb.db && fb.user && mp.roomCode) {
+        try {
+          const { doc, runTransaction } = fb.fs;
+          const roomRef = doc(fb.db, 'mp_rooms', mp.roomCode);
+          await runTransaction(fb.db, async tx => {
+            const snap = await tx.get(roomRef);
+            if (!snap.exists()) return;
+            const r = snap.data();
+            const feed = [{ ts: Date.now(), text: `🛡️ ${fb.profile?.displayName || 'Aliado'} ergueu o Escudo do Aliado para a Guilda!` }, ...(r.feed || [])].slice(0, 20);
+            tx.update(roomRef, { raidShieldActive: true, feed, updatedAt: Date.now() });
+          });
+        } catch {}
+      } else {
+        mp.lastFeed = '🛡️ Você ergueu o Escudo do Aliado! Próximo erro absorvido!';
+      }
+      mpRenderLiveHud();
+    }
+    function mpConsumeRaidShieldOnMiss() {
+      if (mp.mode !== 'coop') return false;
+      const onlineActive = Boolean(mp.kind === 'online' && mp.room && mp.room.raidShieldActive);
+      if (!onlineActive && !raidLocalShieldActive) return false;
+      raidLocalShieldActive = false;
+      if (onlineActive && mp.transport === 'firestore' && fb.db && mp.roomCode) {
+        try {
+          const { doc, updateDoc } = fb.fs;
+          updateDoc(doc(fb.db, 'mp_rooms', mp.roomCode), { raidShieldActive: false }).catch(() => {});
+        } catch {}
+      }
+      showToast('🛡️ O Escudo do Aliado absorveu o golpe do Mega-Chefe!');
+      return true;
+    }
+
+    // --- 11I. Cartão Épico de Conquista (1200x630 HD PNG para LinkedIn / WhatsApp) ---
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function renderMasterCardCanvas(certId) {
+      const canvas = document.getElementById('master-card-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 630;
+      const data = computeExamReadiness(certId) || computeExamReadiness(activeCertId);
+      const pack = data.pack;
+      const certMeta = CERT_BY_ID[certId] || CERT_LIST[0];
+      const accent = certMeta?.accentHex || pack.accentHex || '#f59e0b';
+      const playerName = (typeof fb !== 'undefined' && fb.profile?.displayName) ? fb.profile.displayName : 'Comandante do Império';
+      const earnedCerts = typeof getActiveEarnedCerts === 'function' ? getActiveEarnedCerts() : [];
+      const daily = loadDailyState();
+
+      // 1. Royal obsidian-gold backdrop + subtle arena watermark
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#0c1018');
+      bgGrad.addColorStop(0.55, '#19130c');
+      bgGrad.addColorStop(1, '#090d14');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const arenaKey = getTerritoryArenaKey((pack.territories || [])[0]);
+      const arenaImg = artImg(arenaKey);
+      if (arenaImg) {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        drawCoverImage(ctx, arenaImg, W, H, 1);
+        ctx.restore();
+      }
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 120, W * 0.5, H * 0.5, 760);
+      vig.addColorStop(0, 'rgba(15,11,8,0.22)');
+      vig.addColorStop(1, 'rgba(8,10,16,0.92)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+
+      // Ornate double gold frame
+      ctx.strokeStyle = '#d9ae56';
+      ctx.lineWidth = 4;
+      drawRoundedRect(ctx, 22, 22, W - 44, H - 44, 22);
+      ctx.stroke();
+      ctx.strokeStyle = accent + '88';
+      ctx.lineWidth = 1.5;
+      drawRoundedRect(ctx, 32, 32, W - 64, H - 64, 16);
+      ctx.stroke();
+
+      // 2. Top Header: Brasão + Title
+      const crest = artImg('crest_coruja_mestre');
+      if (crest) {
+        ctx.drawImage(crest, 58, 52, 66, 66);
+      }
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '900 28px Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('JOGO DA CERTIFICAÇÃO', 140, 82);
+      ctx.fillStyle = '#bfa984';
+      ctx.font = '600 15px system-ui, sans-serif';
+      ctx.fillText('FORJE O SEU TÍTULO DE MESTRE · UMA PRODUÇÃO DE FABIO LASALVIA', 140, 108);
+
+      // Track pill top-right
+      ctx.fillStyle = accent;
+      drawRoundedRect(ctx, W - 260, 56, 200, 44, 10);
+      ctx.fill();
+      ctx.fillStyle = '#120d08';
+      ctx.font = '900 22px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(pack.certCode || 'GAIL', W - 160, 85);
+
+      // 3. Left Hero Column: Forged Avatar Medallion + Player Name + Score
+      const avX = 180, avY = 278, avR = 96;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(avX, avY, avR + 7, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(avX, avY, avR, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = '#1d140c';
+      ctx.fillRect(avX - avR, avY - avR, avR * 2, avR * 2);
+
+      const drawPortrait = (imgObj) => {
+        if (!imgObj || !imgObj.naturalWidth) return;
+        const sc = Math.max((avR * 2) / imgObj.naturalWidth, (avR * 2) / imgObj.naturalHeight);
+        const dw = imgObj.naturalWidth * sc, dh = imgObj.naturalHeight * sc;
+        ctx.drawImage(imgObj, avX - dw / 2, avY - dh / 2, dw, dh);
+      };
+      const customAv = (typeof fb !== 'undefined' && (fb.profile?.customAvatarDataUrl || fb.draftCustomAvatar)) || '';
+      const avKey = (typeof fb !== 'undefined' && fb.profile?.avatar) || 'av:arquiteta';
+      const clsKey = (typeof MASTER_CLASS_BY_ID !== 'undefined' && (MASTER_CLASS_BY_ID[avKey]?.artKey || MASTER_CLASS_BY_ID['av:arquiteta']?.artKey)) || 'avatar_arquiteta';
+      const fallbackPortrait = artImg(clsKey) || artImg('mestre_orion');
+      if (!arenaImg || !crest || !fallbackPortrait) {
+        if (!canvas.dataset.redrawQueued) {
+          canvas.dataset.redrawQueued = '1';
+          setTimeout(() => { delete canvas.dataset.redrawQueued; renderMasterCardCanvas(certId); }, 140);
+        }
+      }
+      if (customAv) {
+        const tmpImg = new Image();
+        tmpImg.onload = () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(avX, avY, avR, 0, Math.PI * 2);
+          ctx.clip();
+          drawPortrait(tmpImg);
+          ctx.restore();
+        };
+        tmpImg.src = customAv;
+        drawPortrait(fallbackPortrait);
+      } else {
+        drawPortrait(fallbackPortrait);
+      }
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '800 22px system-ui, sans-serif';
+      ctx.fillText(playerName.slice(0, 24), avX, 416, 268);
+      ctx.fillStyle = accent;
+      ctx.font = '800 17px monospace';
+      ctx.fillText((certMeta?.masterTitle || `Mestre ${pack.certCode}`).toUpperCase(), avX, 446, 268);
+
+      // Earned official badges row
+      const badgeTxt = earnedCerts.length
+        ? `🏅 Oficiais: ${earnedCerts.slice(0, 4).map(e => e.code || e.id).join(' · ')}`
+        : (daily.streak > 0 ? `🔥 Ofensiva Diária: ${daily.streak} dia(s)` : '⚔️ Em Jornada de Certificação');
+      ctx.fillStyle = '#fde047';
+      ctx.font = '700 14px system-ui, sans-serif';
+      ctx.fillText(badgeTxt, avX, 480, 268);
+
+      // 4. Right Column: Big Score + Track Title + Weighted Domain Bars
+      const rx = 368;
+      const rightW = 772;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '900 30px Georgia, serif';
+      ctx.fillText((certMeta?.title || pack.certName || '').slice(0, 44), rx, 188, rightW);
+
+      const displayScore = state.answers.length && certId === activeCertId
+        ? Math.round((state.answers.filter(a => a.ok).length / Math.max(1, state.answers.length)) * 1000)
+        : (data.predictedScore || 750);
+      const scoreLabel = state.answers.length && certId === activeCertId ? 'NOTA NA ÚLTIMA SESSÃO' : 'NOTA PREVISTA NO RADAR';
+
+      // Score Card Box
+      ctx.fillStyle = 'rgba(20, 14, 9, 0.88)';
+      ctx.strokeStyle = '#8f6e34';
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, rx, 208, rightW, 108, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = displayScore >= data.passMark ? '#34d399' : '#fbbf24';
+      ctx.font = '900 52px monospace';
+      ctx.fillText(`${displayScore}`, rx + 22, 274);
+      ctx.fillStyle = '#bfa984';
+      ctx.font = '700 17px monospace';
+      ctx.fillText('/ 1000', rx + 136, 272);
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillText(scoreLabel, rx + 22, 298);
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '800 18px system-ui, sans-serif';
+      ctx.fillText(`🎯 Prontidão: ${data.passProb || 78}%  ·  📚 ${data.totalSeen}/${data.totalQs} questões  ·  🔥 ${data.rawAccPct || 80}% precisão`, rx + 232, 254, rightW - 250);
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '600 15px system-ui, sans-serif';
+      ctx.fillText(`${pack.providerLabel || 'Cloud & AI'} · Guia Oficial ${pack.examVersion || '2026'} · Corte ${data.passMark}/1000`, rx + 232, 286, rightW - 250);
+
+      // Domain Breakdown Bars (up to 6 compact rows)
+      const doms = data.domainRows.slice(0, 6);
+      const colW = 372;
+      doms.forEach((d, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = rx + col * (colW + 28);
+        const by = 342 + row * 62;
+        ctx.fillStyle = '#e5d5b7';
+        ctx.font = '700 13.5px system-ui, sans-serif';
+        const rawT = d.title.split('·').pop().trim();
+        const shortT = rawT.length > 26 ? rawT.slice(0, 25).trim() + '…' : rawT;
+        ctx.fillText(`${shortT} (${d.weightPercent}%)`, bx, by, colW - 44);
+        ctx.fillStyle = '#fde68a';
+        ctx.textAlign = 'right';
+        ctx.font = '700 13.5px monospace';
+        ctx.fillText(`${d.rawAccPct || 0}%`, bx + colW, by);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#120d08';
+        drawRoundedRect(ctx, bx, by + 10, colW, 14, 7);
+        ctx.fill();
+        ctx.fillStyle = d.accentHex || accent;
+        drawRoundedRect(ctx, bx, by + 10, Math.max(12, Math.round(colW * Math.max(0.08, (d.rawAccPct || 0) / 100))), 14, 7);
+        ctx.fill();
+      });
+
+      // 5. Footer Strip
+      ctx.fillStyle = 'rgba(217, 174, 86, 0.25)';
+      ctx.fillRect(58, H - 78, W - 116, 1.5);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '800 18px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('🌐 https://jogodacertificacao.web.app', 58, H - 46);
+      ctx.fillStyle = '#86efac';
+      ctx.textAlign = 'right';
+      ctx.font = '700 16px system-ui, sans-serif';
+      ctx.fillText('12 Certificações Google Cloud & Anthropic Claude · 100% Gamificado', W - 58, H - 46);
+    }
+    function openMasterCardModal(certId = null) {
+      sfxClick();
+      const targetCid = certId || (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId] ? portal.selectedCertId : activeCertId);
+      const sel = document.getElementById('card-track-select');
+      if (sel) {
+        sel.innerHTML = CERT_LIST.filter(c => EXAM_PACKS[c.id]).map(c => `<option value="${escHtml(c.id)}">${escHtml(c.code)} · ${escHtml(c.title)}</option>`).join('');
+        sel.value = targetCid;
+      }
+      document.getElementById('btn-card-share')?.classList.toggle('hidden', !navigator.share);
+      document.getElementById('card-modal')?.classList.remove('hidden');
+      renderMasterCardCanvas(targetCid);
+    }
+    function downloadMasterCardPng() {
+      const canvas = document.getElementById('master-card-canvas');
+      if (!canvas) return;
+      const cid = document.getElementById('card-track-select')?.value || activeCertId;
+      const a = document.createElement('a');
+      a.download = `cartao-mestre-${cid}-jogodacertificacao.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('📸 Cartão PNG 1200×630 baixado! Pronto para postar no LinkedIn ou WhatsApp.');
+    }
+    function copyLinkedInPost() {
+      const cid = document.getElementById('card-track-select')?.value || activeCertId;
+      const data = computeExamReadiness(cid);
+      const certMeta = CERT_BY_ID[cid];
+      const txt = `🏆 Avançando na preparação para ${certMeta?.title || data?.pack?.certCode} (${data?.pack?.certCode}) no Jogo da Certificação!\n\n⚔️ Prontidão atual: ${data?.predictedScore || 750}/1000 · ${data?.totalSeen || 0}/${data?.totalQs || 60} cenários práticos treinados com o Mestre Orion!\n\nConheça e treine gratuitamente (Google Cloud & Anthropic Claude): https://jogodacertificacao.web.app\n\n#CloudComputing #GoogleCloud #Anthropic #Claude #Certificacao #IA`;
+      mpCopyText(txt, '📋 Texto pronto para o LinkedIn copiado! Anexe o PNG baixado e publique.');
+    }
+
+    function initExpansionSuite() {
+      initPwaSupport();
+
+      // Update Multiplayer Co-op Raid mode option labels
+      document.querySelectorAll('#mp-create-mode option[value="coop"], #mp-rival-mode option[value="coop"]').forEach(opt => {
+        opt.textContent = '🐉 Raid Co-op · Guilda vs Mega-Chefe';
+      });
+
+      // Podcast wiring
+      document.getElementById('btn-top-podcast')?.addEventListener('click', () => openPodcastModal(activeCertId));
+      document.getElementById('btn-portal-podcast')?.addEventListener('click', () => openPodcastModal());
+      document.getElementById('btn-trails-podcast')?.addEventListener('click', () => openPodcastModal());
+      document.getElementById('btn-close-podcast')?.addEventListener('click', closePodcastModal);
+      document.getElementById('pod-track-select')?.addEventListener('change', (e) => {
+        podState.certId = e.target.value;
+        podState.episodes = podBuildEpisodes(podState.certId);
+        podState.idx = -1;
+        podStopAudio();
+        podRenderPlaylist();
+      });
+      document.getElementById('pod-include-hints')?.addEventListener('change', (e) => {
+        podState.includeHints = e.target.checked;
+        podState.episodes = podBuildEpisodes(podState.certId);
+        podState.idx = -1;
+        podStopAudio();
+        podRenderPlaylist();
+      });
+      document.getElementById('pod-btn-play')?.addEventListener('click', () => podTogglePlay(null));
+      document.getElementById('pod-btn-prev')?.addEventListener('click', () => podStep(-1));
+      document.getElementById('pod-btn-next')?.addEventListener('click', () => podStep(1));
+      document.getElementById('pod-btn-rew')?.addEventListener('click', () => podSeekDelta(-15));
+      document.getElementById('pod-btn-fwd')?.addEventListener('click', () => podSeekDelta(15));
+      document.getElementById('pod-scrub-track')?.addEventListener('click', (e) => {
+        if (!podState.audio || !Number.isFinite(podState.audio.duration)) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        podState.audio.currentTime = ratio * podState.audio.duration;
+      });
+      document.querySelectorAll('[data-pod-spd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          podState.speed = Number(btn.getAttribute('data-pod-spd')) || 1.0;
+          if (podState.audio) podState.audio.playbackRate = podState.speed;
+          document.querySelectorAll('[data-pod-spd]').forEach(b => b.classList.toggle('rts-btn-active', b === btn));
+        });
+      });
+
+      // Daily Challenge wiring
+      document.getElementById('btn-portal-daily')?.addEventListener('click', openDailyModal);
+      document.getElementById('btn-trails-daily')?.addEventListener('click', openDailyModal);
+      document.getElementById('btn-close-daily')?.addEventListener('click', () => { sfxClick(); document.getElementById('daily-modal')?.classList.add('hidden'); });
+      document.getElementById('btn-daily-play-global')?.addEventListener('click', () => launchDailyChallenge(null));
+      document.getElementById('btn-daily-play-track')?.addEventListener('click', () => launchDailyChallenge(activeCertId));
+
+      // Readiness Radar & SRS wiring
+      document.getElementById('btn-top-radar')?.addEventListener('click', () => openRadarModal(activeCertId));
+      document.getElementById('btn-portal-radar')?.addEventListener('click', () => openRadarModal());
+      document.getElementById('btn-trails-radar')?.addEventListener('click', () => openRadarModal());
+      document.getElementById('btn-sum-radar')?.addEventListener('click', () => {
+        document.getElementById('summary-modal')?.classList.add('hidden');
+        openRadarModal(activeCertId);
+      });
+      document.getElementById('btn-close-radar')?.addEventListener('click', () => { sfxClick(); document.getElementById('radar-modal')?.classList.add('hidden'); });
+      document.getElementById('radar-track-select')?.addEventListener('change', (e) => renderRadarModal(e.target.value));
+      document.getElementById('btn-radar-surgical')?.addEventListener('click', () => launchSurgicalMission(document.getElementById('radar-track-select')?.value || activeCertId));
+      document.getElementById('btn-radar-srs')?.addEventListener('click', () => launchSrsDefense(document.getElementById('radar-track-select')?.value || activeCertId));
+      document.getElementById('btn-trails-srs')?.addEventListener('click', () => launchSrsDefense(portal.selectedCertId || activeCertId));
+
+      // Mestre Orion AI Tutor wiring
+      document.getElementById('btn-close-tutor')?.addEventListener('click', () => { sfxClick(); document.getElementById('tutor-modal')?.classList.add('hidden'); });
+      document.querySelectorAll('[data-tutor-chip]').forEach(chip => {
+        chip.addEventListener('click', () => askOrionTutor(chip.getAttribute('data-tutor-chip') || ''));
+      });
+      document.getElementById('tutor-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('tutor-input');
+        const msg = (inp?.value || '').trim();
+        if (!msg) return;
+        inp.value = '';
+        askOrionTutor(msg);
+      });
+
+      // Co-op Raid Ally Shield button wiring
+      document.getElementById('btn-mp-ally-shield')?.addEventListener('click', mpActivateAllyShield);
+
+      // LinkedIn Master Card wiring
+      document.getElementById('btn-trails-card')?.addEventListener('click', () => openMasterCardModal());
+      document.getElementById('btn-sum-linkedin-card')?.addEventListener('click', () => openMasterCardModal(activeCertId));
+      document.getElementById('btn-close-card')?.addEventListener('click', () => { sfxClick(); document.getElementById('card-modal')?.classList.add('hidden'); });
+      document.getElementById('card-track-select')?.addEventListener('change', (e) => renderMasterCardCanvas(e.target.value));
+      document.getElementById('btn-card-download')?.addEventListener('click', downloadMasterCardPng);
+      document.getElementById('btn-card-copy-post')?.addEventListener('click', copyLinkedInPost);
+      document.getElementById('btn-card-share')?.addEventListener('click', async () => {
+        const cid = document.getElementById('card-track-select')?.value || activeCertId;
+        const certMeta = CERT_BY_ID[cid];
+        try {
+          await navigator.share({
+            title: `Jogo da Certificação · ${certMeta?.code || ''}`,
+            text: `Treinando para ${certMeta?.title || 'Certificação'} no Jogo da Certificação!`,
+            url: 'https://jogodacertificacao.web.app',
+          });
+        } catch {}
+      });
+
+      // Reset raid shield flag whenever starting a fresh MP session
+      const origStartMode = startMode;
+      window._origStartModeRef = origStartMode;
+      refreshSrsAndDailyBadges();
+    }
+
     hydrateStaticArt();
     populateMultiplayerCertSelect();
     portalInit();
     mpInitFromUrl();
     fbInit();
+    initExpansionSuite();
     resizeCanvases();
     renderHud();
     requestAnimationFrame(renderWorld);

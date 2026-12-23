@@ -183,7 +183,7 @@ def build(
     # so Firebase Hosting serves them cached on-demand without bloating the main HTML bundle!
     master_urls_map: dict[str, str] = {}
     ext_audio_bytes = 0
-    for track_dir_name in ("ccao", "ccar_f", "ccar_p", "ccdv_f", "ccdv_p", "cdl", "ace", "pca", "pmle", "pde", "pcse"):
+    for track_dir_name in ("ccao", "ccar_f", "ccar_p", "ccdv_f", "ccdv_p", "cdl", "ace", "pca", "pmle", "pde", "pcse", "orion_fx"):
         src_dir = ROOT / "public" / "audio" / track_dir_name
         if not src_dir.is_dir():
             continue

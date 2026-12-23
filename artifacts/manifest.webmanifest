@@ -1,0 +1,27 @@
+{
+  "name": "Jogo da Certificação",
+  "short_name": "CertGame",
+  "description": "RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, 800 questões, Modo Podcast do Mestre Orion e Multiplayer Co-op/PvP — por Fabio Lasalvia.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0907",
+  "theme_color": "#1a140e",
+  "lang": "pt-BR",
+  "categories": ["education", "games", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
