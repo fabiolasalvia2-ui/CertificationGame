@@ -827,7 +827,7 @@ service cloud.firestore {
       allow update: if isAdmin() || (isOwner(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
         'plan', 'planCycle', 'planStatus', 'planExpiresAt', 'unlockedTracks', 'role', 'blocked', 'adminNote', 'couponCode'
       ])) || isValidSelfCouponUpgrade(uid);
-      allow delete: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
       match /campaigns/{certId} { allow read, write: if isOwner(uid) || isAdmin(); }
     }
     match /coupons/{code} {

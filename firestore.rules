@@ -104,7 +104,7 @@ service cloud.firestore {
         ])
       ) || isValidSelfCouponUpgrade(uid);
 
-      allow delete: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
 
       match /campaigns/{certId} {
         allow read, write: if isOwner(uid) || isAdmin();

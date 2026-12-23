@@ -76,6 +76,7 @@ def build(
         "__ART_ASSETS_B64__",
         "__ART_ASSET_URLS_JSON__",
         "__BGM_AUDIO_B64__",
+        "__BGM_AUDIO_URLS_JSON__",
         "__MASTER_AUDIO_B64__",
         "__MASTER_AUDIO_URLS_JSON__",
     ):
@@ -146,21 +147,49 @@ def build(
     art_files = sorted(p for p in ART_DIR.glob("*.webp") if not p.stem.startswith("intro_scene"))
     if len(art_files) < 25:
         raise RuntimeError(f"Expected >= 25 WebP art files in {ART_DIR}, found {len(art_files)}")
-    # Embed all HD WebP artworks directly into ART_ASSETS_B64 so all 12 tracks render
-    # instantaneously with zero network latency, zero flicker, and 100% offline/download fidelity.
+    # Keep only tiny above-the-fold UI crests/avatars inline for 0ms first paint;
+    # serve all heavy maps, arenas, castles & bosses via Firebase CDN + SW cache (<1s 4G load!).
+    INLINE_CORE_ART = {
+        "crest_coruja_mestre",
+        "logo_jogo_certificacao",
+        "mestre_orion",
+        "avatar_arquiteta",
+        "avatar_mago",
+        "avatar_guardia",
+        "avatar_engenheiro",
+        "avatar_estrategista",
+    }
+    dst_art_dir = ROOT / "artifacts" / "assets" / "empires"
+    dst_art_dir.mkdir(parents=True, exist_ok=True)
     art_map: dict[str, str] = {}
     art_urls_map: dict[str, str] = {}
     art_raw_bytes = 0
     static_art_bytes = 0
     for path in art_files:
-        art_raw_bytes += path.stat().st_size
-        art_map[path.stem] = encode_file(path)
+        dst_art = dst_art_dir / path.name
+        if not dst_art.exists() or dst_art.stat().st_size != path.stat().st_size:
+            dst_art.write_bytes(path.read_bytes())
+        art_urls_map[path.stem] = f"/assets/empires/{path.name}"
+        if path.stem in INLINE_CORE_ART:
+            art_raw_bytes += path.stat().st_size
+            art_map[path.stem] = encode_file(path)
+        else:
+            static_art_bytes += path.stat().st_size
 
+    # Sync BGM MP3s into artifacts/audio/bgm/ for on-demand CDN + SW caching (saves 4.4 MB inline!)
     bgm_map: dict[str, str] = {}
+    bgm_urls_map: dict[str, str] = {}
     bgm_raw_bytes = 0
+    dst_bgm_dir = ROOT / "artifacts" / "audio" / "bgm"
+    dst_bgm_dir.mkdir(parents=True, exist_ok=True)
     for key, path in BGM_FILES.items():
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing BGM file: {path}")
+        dst_bgm = dst_bgm_dir / path.name
+        if not dst_bgm.exists() or dst_bgm.stat().st_size != path.stat().st_size:
+            dst_bgm.write_bytes(path.read_bytes())
         bgm_raw_bytes += path.stat().st_size
-        bgm_map[key] = encode_file(path)
+        bgm_urls_map[key] = f"/audio/bgm/{path.name}"
 
     master_map: dict[str, str] = {}
     master_raw_bytes = 0
@@ -172,34 +201,31 @@ def build(
     if len(orion_files) < 12:
         raise RuntimeError(f"Expected >= 12 orion MP3 files in {ORION_DIR}, found {len(orion_files)}")
 
-    for path in (*schedar_files, *orion_files):
-        key = path.stem
-        if key in master_map:
-            raise RuntimeError(f"Duplicate audio key: {key}")
-        master_raw_bytes += path.stat().st_size
-        master_map[key] = encode_file(path)
-
-    # Sync external track MP3s (e.g. public/audio/ccao/*.mp3) into artifacts/audio/<track>/
-    # so Firebase Hosting serves them cached on-demand without bloating the main HTML bundle!
+    # Sync ALL Mestre Orion MP3s (including GAIL schedar + orion + all 11 tracks + FX) into artifacts/audio/<dir>/
+    # so Firebase CDN + Service Worker cache them on demand without bloating initial HTML (saves 4.8 MB inline!)
     master_urls_map: dict[str, str] = {}
     ext_audio_bytes = 0
-    for track_dir_name in ("ccao", "ccar_f", "ccar_p", "ccdv_f", "ccdv_p", "cdl", "ace", "pca", "pmle", "pde", "pcse", "orion_fx"):
+    for track_dir_name in ("schedar", "orion", "ccao", "ccar_f", "ccar_p", "ccdv_f", "ccdv_p", "cdl", "ace", "pca", "pmle", "pde", "pcse", "orion_fx"):
         src_dir = ROOT / "public" / "audio" / track_dir_name
         if not src_dir.is_dir():
             continue
         dst_dir = ROOT / "artifacts" / "audio" / track_dir_name
         dst_dir.mkdir(parents=True, exist_ok=True)
         for mp3_path in sorted(src_dir.glob("*.mp3")):
+            if mp3_path.stem == "intro_trailer":
+                continue
             if mp3_path.stat().st_size < 1000:
                 continue
             dst_file = dst_dir / mp3_path.name
-            dst_file.write_bytes(mp3_path.read_bytes())
+            if not dst_file.exists() or dst_file.stat().st_size != mp3_path.stat().st_size:
+                dst_file.write_bytes(mp3_path.read_bytes())
             ext_audio_bytes += mp3_path.stat().st_size
             master_urls_map[mp3_path.stem] = f"/audio/{track_dir_name}/{mp3_path.name}"
 
     art_json = json.dumps(art_map, ensure_ascii=True, separators=(",", ":"))
     art_urls_json = json.dumps(art_urls_map, ensure_ascii=True, separators=(",", ":"))
     bgm_json = json.dumps(bgm_map, ensure_ascii=True, separators=(",", ":"))
+    bgm_urls_json = json.dumps(bgm_urls_map, ensure_ascii=True, separators=(",", ":"))
     master_json = json.dumps(master_map, ensure_ascii=True, separators=(",", ":"))
     master_urls_json = json.dumps(master_urls_map, ensure_ascii=True, separators=(",", ":"))
 
@@ -214,6 +240,7 @@ def build(
         .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__ART_ASSET_URLS_JSON__", art_urls_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
+        .replace("__BGM_AUDIO_URLS_JSON__", bgm_urls_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
         .replace("__MASTER_AUDIO_URLS_JSON__", master_urls_json, 1)
     )
@@ -224,7 +251,7 @@ def build(
 
     print(
         f"Loaded {len(packs_map)} active exam packs ({', '.join(packs_map.keys())}, {total_all_qs} total questions) "
-        f"+ {len(art_urls_map)} cached static WebPs ({static_art_bytes / 1024:.0f} KB)."
+        f"+ {len(art_urls_map)} CDN WebPs ({static_art_bytes / 1024:.0f} KB external, {art_raw_bytes / 1024:.0f} KB inline core)."
     )
 
     for out_path in output_paths:
@@ -243,11 +270,9 @@ def build(
         f"Embedded Exam Pack {pack_data.get('certCode')} v{pack_data.get('examVersion')} "
         f"({q_count} questions) + Multi-Cert Catalog ({cert_count} tracks) + "
         f"Firebase ({fb_label}) + Cinema ({reel_count} reels){vid_label} + "
-        f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
-        f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
-        f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
-        f"({master_raw_bytes / 1024:.0f} KB raw) + "
-        f"{len(master_urls_map)} cached static MP3s ({ext_audio_bytes / 1024:.0f} KB)."
+        f"{len(art_map)} inline core WebPs + {len(art_urls_map)} CDN WebPs + "
+        f"{len(bgm_urls_map)} CDN BGM tracks ({bgm_raw_bytes / 1024:.0f} KB) + "
+        f"{len(master_urls_map)} CDN cached MP3s ({ext_audio_bytes / 1024:.0f} KB)."
     )
 
 

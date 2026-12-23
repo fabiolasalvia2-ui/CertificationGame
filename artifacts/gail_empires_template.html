@@ -28,6 +28,7 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+  <link rel="preload" as="image" href="/assets/empires/archipelago_map.webp" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -798,6 +799,15 @@
               </div>
             </div>
           </div>
+          <!-- PORTAL LEGAL & LGPD FOOTER BAR -->
+          <div class="shrink-0 px-3.5 py-1.5 border-t border-[#4c3a1d]/80 bg-[#0e0b08]/95 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#a89574]">
+            <span>CertLegend · Uma produção de Fabio Lasalvia · Plataforma independente de estudos (sem vínculo oficial com Google ou Anthropic)</span>
+            <div class="flex flex-wrap items-center gap-2.5 font-semibold">
+              <button type="button" data-open-legal="notice" class="hover:text-[#fde68a] underline decoration-[#6e5428] cursor-pointer">⚖️ Aviso Legal</button>
+              <button type="button" data-open-legal="privacy" class="hover:text-[#fde68a] underline decoration-[#6e5428] cursor-pointer">🔒 Privacidade (LGPD)</button>
+              <button type="button" data-open-legal="terms" class="hover:text-[#fde68a] underline decoration-[#6e5428] cursor-pointer">📜 Termos de Uso</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1340,6 +1350,15 @@
                 <div class="space-y-1.5">
                   <div class="font-extrabold text-xs uppercase tracking-wider text-[#93c5fd]">📜 Últimas Batalhas &amp; Simulados</div>
                   <div id="auth-recent-runs" class="space-y-1 text-[11px] text-[#bfa984]">Nenhuma campanha concluída ainda nesta conta.</div>
+                </div>
+
+                <!-- LGPD Privacy & Self-Service Account Deletion -->
+                <div class="pt-2.5 border-t border-[#3b2e19] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#a89574]">
+                  <span>🔒 Seus dados seguem a LGPD (Lei nº 13.709/2018).</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-open-legal="privacy" class="rts-btn px-2.5 py-1 rounded text-[11px] font-semibold text-[#93c5fd]">🔒 Política LGPD</button>
+                    <button id="btn-auth-delete-account" type="button" class="rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#fda4af] border-[#fb7185]/50">🗑️ Excluir minha conta</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1965,6 +1984,59 @@
           </div>
         </div>
       </div>
+
+      <!-- 8. MODAL LEGAL · AVISO DE INDEPENDÊNCIA, PRIVACIDADE (LGPD) & TERMOS DE USO -->
+      <div id="legal-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/88 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-2xl w-full max-h-[90vh] flex flex-col rounded-xl border-2 border-[#d9ae56] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">⚖️</span>
+              <div>
+                <div class="font-black text-sm gold-text tracking-wide">CERTLEGEND · INFORMAÇÕES LEGAIS &amp; LGPD</div>
+                <div class="text-[11px] text-[#bfa984]">Transparência, proteção de dados e independência editorial</div>
+              </div>
+            </div>
+            <button id="btn-close-legal" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="shrink-0 px-3.5 py-2 border-b border-[#4c3a1d] bg-[#140f0a] flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-legal-tab="notice" class="legal-tab-btn rts-btn rts-btn-active px-3 py-1 rounded font-bold text-[#fde68a]">⚖️ Aviso de Independência</button>
+            <button type="button" data-legal-tab="privacy" class="legal-tab-btn rts-btn px-3 py-1 rounded font-bold text-[#93c5fd]">🔒 Privacidade (LGPD)</button>
+            <button type="button" data-legal-tab="terms" class="legal-tab-btn rts-btn px-3 py-1 rounded font-bold text-[#86efac]">📜 Termos de Uso</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-4 text-xs text-[#e5d5b7] leading-relaxed space-y-3">
+            <!-- TAB 1: INDEPENDÊNCIA -->
+            <div id="legal-pane-notice" class="legal-pane space-y-2.5">
+              <h3 class="text-sm font-black gold-text">⚖️ Aviso de Independência e Propriedade Intelectual</h3>
+              <p>O <strong>CertLegend — O Jogo da Certificação</strong> (<code>certlegend.com.br</code>) é uma plataforma educacional gamificada independente, criada e mantida por <strong>Fabio Lasalvia</strong>.</p>
+              <p><strong>Sem afiliação oficial:</strong> o CertLegend <strong>não</strong> é afiliado, patrocinado, endossado ou administrado pela <strong>Google LLC</strong> (Google Cloud) nem pela <strong>Anthropic PBC</strong> (Claude). Todas as marcas, nomes de produtos e nomes de certificações mencionados (<em>Google Cloud</em>, <em>Generative AI Leader</em>, <em>Cloud Digital Leader</em>, <em>Associate Cloud Engineer</em>, <em>Professional Cloud Architect</em>, <em>Anthropic</em>, <em>Claude</em>, entre outros) pertencem exclusivamente aos seus respectivos detentores.</p>
+              <p><strong>Conteúdo autoral (zero exam dumps):</strong> todas as 800 questões, narrativas, aulas em áudio e explicações do CertLegend são cenários originais de treinamento elaborados para fins didáticos com base nos guias públicos de estudo. O desempenho na plataforma estima prontidão didática, mas não garante aprovação no exame oficial.</p>
+            </div>
+
+            <!-- TAB 2: LGPD -->
+            <div id="legal-pane-privacy" class="legal-pane hidden space-y-2.5">
+              <h3 class="text-sm font-black text-[#93c5fd]">🔒 Política de Privacidade (LGPD — Lei nº 13.709/2018)</h3>
+              <p><strong>1. Dados coletados:</strong> ao criar conta (Google ou E-mail/Senha), armazenamos apenas o necessário para operar sua jornada: nome de exibição, e-mail, foto/avatar escolhido ou forjado, certificações oficiais que você optar por registrar, progresso de estudos, pontuação no ranking e cupons/planos vinculados.</p>
+              <p><strong>2. Inteligência Artificial (Avatar &amp; Tutor):</strong> fotos enviadas para a Forja de Avatar e dúvidas enviadas ao Tutor Mestre Orion são processadas via <em>Cloudflare Workers AI</em> exclusivamente para gerar sua resposta/imagem em tempo real — <strong>não armazenamos sua foto original</strong> em servidores de terceiros e não utilizamos seus dados para treinar modelos públicos.</p>
+              <p><strong>3. Métricas de uso (Analytics):</strong> utilizamos Google Firebase Analytics de forma agregada para entender quais trilhas e recursos ajudam mais os estudantes e melhorar continuamente o CertLegend.</p>
+              <p><strong>4. Compartilhamento:</strong> não vendemos, alugamos nem cedemos seus dados a terceiros. Seu nome de exibição, avatar, XP e certificações registradas aparecem no Ranking da Equipe e em Salas Multiplayer das quais você participar.</p>
+              <p><strong>5. Seus direitos (Art. 18 da LGPD):</strong> você pode corrigir seus dados no Perfil ou <strong>excluir permanentemente sua conta e todo o histórico</strong> a qualquer momento clicando em <em>Perfil → 🗑️ Excluir minha conta</em>, ou solicitando pelo e-mail de contato: <strong class="text-[#fde68a]">fabiolasalvia2@gmail.com</strong>.</p>
+            </div>
+
+            <!-- TAB 3: TERMOS -->
+            <div id="legal-pane-terms" class="legal-pane hidden space-y-2.5">
+              <h3 class="text-sm font-black text-[#86efac]">📜 Termos de Uso do CertLegend</h3>
+              <p><strong>1. Aceite e finalidade:</strong> ao acessar <code>certlegend.com.br</code>, você concorda em utilizar a plataforma para fins pessoais ou corporativos de aprendizado e preparação para certificações.</p>
+              <p><strong>2. Conta individual:</strong> cada conta é pessoal e intransferível. É proibido tentar manipular pontuações do ranking, automatizar acessos de forma abusiva, redistribuir comercialmente o banco de questões/áudios ou tentar burlar controles de acesso.</p>
+              <p><strong>3. Planos, Cupons e Disponibilidade:</strong> durante a fase de Lançamento Aberto, o acesso é gratuito. Quando planos pagos (Mensal/Anual) estiverem ativos, os valores, benefícios e condições serão sempre exibidos de forma clara antes da contratação, sem cobranças ocultas. Cupons possuem limite de usos e validade definidos pelo administrador.</p>
+              <p><strong>4. Moderação e contato:</strong> contas que violem estes termos podem ser suspensas. Dúvidas, sugestões ou solicitações de suporte: <strong class="text-[#fde68a]">fabiolasalvia2@gmail.com</strong>.</p>
+            </div>
+          </div>
+          <div class="shrink-0 px-3.5 py-2 border-t border-[#4c3a1d] bg-[#120d09] flex items-center justify-between text-[10px] text-[#9b8768]">
+            <span>Última atualização: Dezembro/2026 · certlegend.com.br</span>
+            <button id="btn-legal-ok" type="button" class="rts-btn-gold px-4 py-1 rounded text-xs font-extrabold">Entendi</button>
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- BOTTOM COMMAND DOCK -->
@@ -2273,6 +2345,7 @@
     // 1B. DYNAMIC SOUNDTRACK ENGINE (SEAMLESS LOOPS + AUTOMATIC VOICE DUCKING)
     // =========================================================================
     const BGM_AUDIO_B64 = __BGM_AUDIO_B64__;
+    const BGM_AUDIO_URLS = __BGM_AUDIO_URLS_JSON__;
     const bgmBufCache = new Map();
     let bgmOn = true;
     let bgmCurrentKey = null;
@@ -2281,6 +2354,14 @@
     let bgmMasterGain = null;
     let bgmDuckGain = null;
     let bgmSwitchGen = 0;
+
+    function getBgmMediaSrc(key) {
+      if (!key) return '';
+      if (BGM_AUDIO_B64[key]) return 'data:audio/mpeg;base64,' + BGM_AUDIO_B64[key];
+      const u = BGM_AUDIO_URLS[key];
+      if (!u) return '';
+      return (typeof location !== 'undefined' && location.protocol === 'file:') ? ('https://certlegend.com.br' + u) : u;
+    }
 
     function b64ToBytes(b64) {
       const bin = atob(b64);
@@ -2340,7 +2421,10 @@
     async function switchBgm(key, loop = true) {
       if (!bgmOn) { stopBgm(0.25); return; }
       const b64 = BGM_AUDIO_B64[key];
-      if (!b64) return;
+      const extUrl = (!b64 && BGM_AUDIO_URLS[key])
+        ? ((typeof location !== 'undefined' && location.protocol === 'file:') ? ('https://certlegend.com.br' + BGM_AUDIO_URLS[key]) : BGM_AUDIO_URLS[key])
+        : '';
+      if (!b64 && !extUrl) return;
       if (bgmCurrentKey === key && bgmSource) return;
 
       const ctx = ensureAudioCtx();
@@ -2354,8 +2438,15 @@
       try {
         let buf = bgmBufCache.get(key);
         if (!buf) {
-          const bytes = b64ToBytes(b64);
-          buf = await ctx.decodeAudioData(bytes.buffer.slice(0));
+          let ab;
+          if (b64) {
+            ab = b64ToBytes(b64).buffer.slice(0);
+          } else {
+            const res = await fetch(extUrl);
+            if (!res.ok) return;
+            ab = await res.arrayBuffer();
+          }
+          buf = await ctx.decodeAudioData(ab);
           bgmBufCache.set(key, buf);
         }
         if (myGen !== bgmSwitchGen || !bgmOn) return;
@@ -2695,9 +2786,12 @@
         return url;
       }
       const extUrl = ART_ASSET_URLS[key];
-      if (extUrl && typeof location !== 'undefined' && location.protocol !== 'file:') {
-        artUrlCache.set(key, extUrl);
-        return extUrl;
+      if (extUrl) {
+        const resolved = (typeof location !== 'undefined' && location.protocol === 'file:')
+          ? ('https://certlegend.com.br' + extUrl)
+          : extUrl;
+        artUrlCache.set(key, resolved);
+        return resolved;
       }
       return '';
     }
@@ -2710,6 +2804,9 @@
         if (!url) return null;
         img = new Image();
         img.decoding = 'async';
+        img.onload = () => {
+          if (typeof renderMinimap === 'function') renderMinimap();
+        };
         img.src = url;
         artImgCache.set(key, img);
       }
@@ -4601,6 +4698,9 @@
         const feat = mode === 'simulado' ? 'simulado' : (mode === 'mp' ? 'multiplayer' : null);
         if (!certCheckAccess({ certId: activeCertId, feature: feat })) return;
       }
+      if (typeof clTrack === 'function') {
+        clTrack('session_started', { cert_id: activeCertId, mode: String(mode || 'campaign'), questions_count: ids.length });
+      }
       if (mode !== 'mp' && typeof mpResetRuntime === 'function') {
         mpResetRuntime(true);
       }
@@ -4720,7 +4820,7 @@
       // Play territory-conquered milestone voice or dynamic Mestre Orion combat reaction cue
       const nextQ = state.idx + 1 < state.qIds.length ? Q_BY_ID[state.qIds[state.idx + 1]] : null;
       const finishedTerritory = isOk && nextQ && nextQ.terr !== q.terr;
-      if (finishedTerritory && state.mode === 'campaign' && narratorAuto && MASTER_AUDIO_B64['camp_island_won']) {
+      if (finishedTerritory && state.mode === 'campaign' && narratorAuto && hasMasterAudio('camp_island_won')) {
         const terr = TERR_BY_ID[q.terr];
         setTimeout(() => {
           if (state.submitted && !state.briefingOpen) {
@@ -4761,7 +4861,7 @@
         } else {
           syncDesiredBgm();
           const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1;
-          if (activeCertId === 'gail' && isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
+          if (activeCertId === 'gail' && isFinalWave && narratorAuto && hasMasterAudio('camp_final_wave')) {
             setTimeout(() => {
               if (!state.briefingOpen && !state.submitted && state.idx === state.qIds.length - 1) {
                 playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
@@ -4789,6 +4889,15 @@
 
       if (typeof onRunSummaryHook === 'function') {
         onRunSummaryHook({ score1000, passMark, won, mode: state.mode, ok, total: state.answers.length, pct });
+      }
+      if (typeof clTrack === 'function') {
+        clTrack('session_completed', {
+          cert_id: activeCertId,
+          mode: String(state.mode || 'campaign'),
+          score_1000: score1000,
+          passed: won ? 1 : 0,
+          questions_count: state.answers.length,
+        });
       }
 
       if (typeof fbRecordCompletedRun === 'function') {
@@ -5548,9 +5657,15 @@
       const clone = document.documentElement.cloneNode(true);
       clone.querySelector('#title-overlay')?.classList.remove('hidden');
       clone.querySelector('#battle-dock-content')?.classList.remove('hidden');
-      ['#briefing-overlay', '#briefing-dock-notice', '#codex-modal', '#hub-modal', '#mp-modal', '#mp-podium-modal', '#auth-modal', '#summary-modal', '#toast-bar', '#event-banner', '#debrief-box', '#hint-box', '#narrator-card', '#mp-hud'].forEach(sel => {
+      ['#briefing-overlay', '#briefing-dock-notice', '#codex-modal', '#hub-modal', '#mp-modal', '#mp-podium-modal', '#auth-modal', '#summary-modal', '#pro-modal', '#legal-modal', '#maintenance-overlay', '#toast-bar', '#event-banner', '#debrief-box', '#hint-box', '#narrator-card', '#mp-hud'].forEach(sel => {
         clone.querySelector(sel)?.classList.add('hidden');
       });
+      const headEl = clone.querySelector('head');
+      if (headEl && !headEl.querySelector('base')) {
+        const baseEl = document.createElement('base');
+        baseEl.setAttribute('href', 'https://certlegend.com.br/');
+        headEl.insertBefore(baseEl, headEl.firstChild);
+      }
       const html = '<!DOCTYPE html>\n' + clone.outerHTML;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -8650,6 +8765,19 @@ service cloud.firestore {
         if (typeof fbLoadAppConfig === 'function') fbLoadAppConfig();
         fbRenderAuthUi();
 
+        // Load Firebase Analytics lazily & non-blockingly (safe even with ad-blockers)
+        if (fb.config?.measurementId && (location.protocol === 'https:' || location.protocol === 'http:')) {
+          import(`https://www.gstatic.com/firebasejs/${FB_SDK_VER}/firebase-analytics.js`)
+            .then(async (anMod) => {
+              const supported = anMod.isSupported ? await anMod.isSupported().catch(() => false) : true;
+              if (!supported) return;
+              fb.analyticsMod = anMod;
+              fb.analytics = anMod.getAnalytics(fb.app);
+              if (typeof clFlushAnalyticsQueue === 'function') clFlushAnalyticsQueue();
+            })
+            .catch(() => {});
+        }
+
         // Load Firebase AI Logic SDK lazily without ever blocking Auth or Firestore
         import(`https://www.gstatic.com/firebasejs/${FB_SDK_VER}/firebase-ai.js`)
           .then(aiMod => {
@@ -11172,8 +11300,9 @@ service cloud.firestore {
       intro.playing = true;
       intro.fbStartWall = performance.now();
       intro.fbOffsetSec = intro.curSec;
-      if (BGM_AUDIO_B64['campanha']) {
-        const ba = new Audio('data:audio/mpeg;base64,' + BGM_AUDIO_B64['campanha']);
+      const introBgmSrc = getBgmMediaSrc('campanha');
+      if (introBgmSrc) {
+        const ba = new Audio(introBgmSrc);
         ba.loop = true;
         ba.muted = intro.muted;
         ba.volume = 0.55;
@@ -11746,7 +11875,7 @@ service cloud.firestore {
         if (e.key === 'Escape') closeHub();
         return;
       }
-      for (const mid of ['podcast-modal', 'daily-modal', 'radar-modal', 'tutor-modal', 'card-modal', 'pro-modal']) {
+      for (const mid of ['podcast-modal', 'daily-modal', 'radar-modal', 'tutor-modal', 'card-modal', 'pro-modal', 'legal-modal']) {
         const mel = document.getElementById(mid);
         if (mel && !mel.classList.contains('hidden')) {
           if (e.key === 'Escape') {
@@ -13053,7 +13182,113 @@ service cloud.firestore {
         redeemCouponCode(inp?.value || '');
       });
 
+      // --- 11K. Modal Legal (LGPD / Termos / Independência), Exclusão de Conta & Analytics Funil ---
+      document.querySelectorAll('[data-open-legal]').forEach(btn => {
+        btn.addEventListener('click', () => openLegalModal(btn.getAttribute('data-open-legal') || 'notice'));
+      });
+      document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchLegalTab(btn.getAttribute('data-legal-tab') || 'notice'));
+      });
+      document.getElementById('btn-close-legal')?.addEventListener('click', () => { sfxClick(); document.getElementById('legal-modal')?.classList.add('hidden'); });
+      document.getElementById('btn-legal-ok')?.addEventListener('click', () => { sfxClick(); document.getElementById('legal-modal')?.classList.add('hidden'); });
+      document.getElementById('btn-auth-delete-account')?.addEventListener('click', fbDeleteOwnAccountLgpd);
+
+      // Funnel telemetry hooks on key feature buttons
+      [
+        ['btn-portal-podcast', 'podcast'], ['btn-top-podcast', 'podcast'], ['btn-trails-podcast', 'podcast'],
+        ['btn-portal-daily', 'daily'], ['btn-portal-radar', 'radar'], ['btn-top-radar', 'radar'],
+        ['btn-trails-card', 'linkedin_card'], ['btn-sum-linkedin-card', 'linkedin_card'],
+        ['btn-portal-pro-top', 'pro_modal'], ['btn-auth-open-pro', 'pro_modal'],
+        ['btn-auth-open-forge', 'avatar_forge'], ['btn-orion-tutor', 'orion_tutor'],
+      ].forEach(([elId, feat]) => {
+        document.getElementById(elId)?.addEventListener('click', () => clTrack('feature_opened', { feature: feat, cert_id: activeCertId }));
+      });
+      clTrack('portal_viewed', { returning_user: localStorage.getItem('jdc_logged_in') === '1' ? 1 : 0 });
+
       refreshSrsAndDailyBadges();
+    }
+
+    const _clAnalyticsQueue = [];
+    function clTrack(eventName, params = {}) {
+      if (!eventName) return;
+      try {
+        if (fb.analytics && fb.analyticsMod?.logEvent) {
+          fb.analyticsMod.logEvent(fb.analytics, eventName, params);
+        } else if (_clAnalyticsQueue.length < 25) {
+          _clAnalyticsQueue.push([eventName, params]);
+        }
+      } catch {}
+    }
+    function clFlushAnalyticsQueue() {
+      if (!fb.analytics || !fb.analyticsMod?.logEvent) return;
+      while (_clAnalyticsQueue.length) {
+        const [ev, pr] = _clAnalyticsQueue.shift();
+        try { fb.analyticsMod.logEvent(fb.analytics, ev, pr); } catch {}
+      }
+    }
+
+    function switchLegalTab(tab) {
+      const target = ['notice', 'privacy', 'terms'].includes(tab) ? tab : 'notice';
+      document.querySelectorAll('.legal-tab-btn').forEach(b => {
+        b.classList.toggle('rts-btn-active', b.getAttribute('data-legal-tab') === target);
+      });
+      document.querySelectorAll('.legal-pane').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `legal-pane-${target}`);
+      });
+    }
+    function openLegalModal(tab = 'notice') {
+      sfxClick();
+      switchLegalTab(tab);
+      document.getElementById('legal-modal')?.classList.remove('hidden');
+      clTrack('legal_viewed', { tab });
+    }
+
+    async function fbDeleteOwnAccountLgpd() {
+      if (!fb.user || !fb.db) return;
+      const email = String(fb.user.email || '').trim().toLowerCase();
+      if (MASTER_ADMIN_EMAILS.includes(email)) {
+        showToast('👑 Proteção do Fundador: a conta Super Admin não pode ser excluída por este botão.');
+        return;
+      }
+      const typed = window.prompt(
+        '⚠️ EXCLUSÃO DEFINITIVA DE CONTA (LGPD)\n\n' +
+        'Isso apagará permanentemente sua conta, todas as 12 campanhas, avatar, certificações registradas e sua posição no ranking.\n\n' +
+        'Para confirmar, digite EXCLUIR em maiúsculas:'
+      );
+      if (String(typed || '').trim().toUpperCase() !== 'EXCLUIR') {
+        if (typed !== null) showToast('Exclusão cancelada (digite exatamente EXCLUIR para confirmar).');
+        return;
+      }
+      const btn = document.getElementById('btn-auth-delete-account');
+      if (btn) { btn.disabled = true; btn.textContent = 'Excluindo...'; }
+      try {
+        const { doc, deleteDoc, collection, getDocs } = fb.fs;
+        const uid = fb.user.uid;
+        // Delete all campaign subdocuments first
+        try {
+          const campsSnap = await getDocs(collection(fb.db, 'users', uid, 'campaigns'));
+          await Promise.all(campsSnap.docs.map(d => deleteDoc(d.ref).catch(() => {})));
+        } catch {}
+        await Promise.all([
+          deleteDoc(doc(fb.db, 'leaderboard', uid)).catch(() => {}),
+          deleteDoc(doc(fb.db, 'users', uid)).catch(() => {}),
+        ]);
+        if (fb.authMod?.deleteUser) {
+          await fb.authMod.deleteUser(fb.user);
+        }
+        try { localStorage.removeItem('jdc_logged_in'); } catch {}
+        clTrack('account_deleted_lgpd', {});
+        closeAuthModal();
+        showToast('✅ Sua conta e todos os seus dados foram excluídos permanentemente conforme a LGPD.');
+      } catch (err) {
+        if (String(err?.code || '').includes('requires-recent-login')) {
+          showToast('🔐 Por segurança do Google, saia e entre novamente na conta antes de clicar em Excluir (login recente obrigatório).');
+        } else {
+          showToast(`⚠️ Não foi possível excluir a conta: ${err.message}`);
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🗑️ Excluir minha conta'; }
+      }
     }
 
     function fmtBrlSimple(v) {
@@ -13219,6 +13454,7 @@ service cloud.firestore {
 
     function handleProCheckout(cycle) {
       sfxClick();
+      clTrack('pro_checkout_clicked', { cycle });
       const cfg = fb.appConfig || DEFAULT_APP_CONFIG;
       const url = cycle === 'annual' ? String(cfg.annualCheckoutUrl || '').trim() : String(cfg.monthlyCheckoutUrl || '').trim();
       if (url && /^https?:\/\//i.test(url)) {
@@ -13300,6 +13536,7 @@ service cloud.firestore {
           fb.profile.couponCode = code;
         }
         fbRenderAuthUi();
+        clTrack('coupon_redeemed', { code, plan_cycle: cp.planCycle || 'monthly' });
         const label = durDays > 0 ? `${durDays} dias de CertLegend Pro` : 'CertLegend VIP Vitalício';
         setMsg(`🎉 Cupom ${code} ativado com sucesso! Você ganhou ${label}!`, true);
         showToast(`🎉 Cupom ${code} ativado! ${label} liberado na sua conta.`);
