@@ -2068,6 +2068,7 @@
     // 1C. MESTRE ORION VOICE ENGINE (ELEVENLABS MARCELO + AUTO BGM DUCKING)
     // =========================================================================
     const MASTER_AUDIO_B64 = __MASTER_AUDIO_B64__;
+    const MASTER_AUDIO_URLS = __MASTER_AUDIO_URLS_JSON__;
     const voiceBufCache = new Map();
     let narratorAuto = true;
     let voicePlaying = false;
@@ -2078,6 +2079,13 @@
     let voiceDuration = 1;
     let voiceGen = 0;
     let voiceSpeechActive = false;
+
+    function hasMasterAudio(audioId) {
+      if (!audioId) return false;
+      if (MASTER_AUDIO_B64[audioId]) return true;
+      if (MASTER_AUDIO_URLS[audioId] && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) return true;
+      return false;
+    }
 
     function stopMasterVoice() {
       voiceGen++;
@@ -2141,7 +2149,7 @@
         const terrId = state.briefingTerrId || (q ? q.terr : (TERRITORIES[0]?.id || 'fundamentos'));
         const brief = TERRITORY_BRIEFINGS[terrId] || Object.values(TERRITORY_BRIEFINGS)[0];
         const ls = brief?.lessons?.[state.briefingLessonIdx] || brief?.lessons?.[0];
-        const hasMp3 = Boolean(ls && MASTER_AUDIO_B64[ls.audioId]);
+        const hasMp3 = Boolean(ls && hasMasterAudio(ls.audioId));
         briefBtn.textContent = activeBrief ? '⏹️ Parar' : (hasMp3 ? '🎙️ Ouvir Orion' : '🔊 Ler Aula (PT)');
       }
       const briefAv = document.getElementById('brief-avatar');
@@ -2152,7 +2160,7 @@
       const replayHintBtn = document.getElementById('btn-replay-hint');
       if (replayHintBtn) {
         const hintId = q ? (TERRITORY_BRIEFINGS[q.terr]?.hintAudioId || ('hint_' + q.terr)) : null;
-        const hasHintMp3 = Boolean(hintId && MASTER_AUDIO_B64[hintId]);
+        const hasHintMp3 = Boolean(hintId && hasMasterAudio(hintId));
         const activeHint = Boolean(voicePlaying && (voiceCurrentId === hintId || voiceCurrentId === '__tts__'));
         replayHintBtn.textContent = activeHint ? '⏹️ Parar' : (hasHintMp3 ? '🎙️ Ouvir' : '🔊 Ler Dica');
       }
@@ -2179,7 +2187,10 @@
 
     async function playMasterVoice(audioId, title, speakerLabel = 'Mestre Orion', forcePlay = false, opts = {}) {
       const b64 = MASTER_AUDIO_B64[audioId];
-      if (!b64) {
+      const extUrl = (!b64 && (window.location.protocol === 'http:' || window.location.protocol === 'https:'))
+        ? (MASTER_AUDIO_URLS[audioId] || '')
+        : '';
+      if (!b64 && !extUrl) {
         if (typeof opts.onComplete === 'function') opts.onComplete();
         return;
       }
@@ -2218,15 +2229,22 @@
         if (cb) cb();
       };
 
-      // Primary path: Web Audio API decodeAudioData (CSP-safe & crisp!)
+      // Primary path: Web Audio API decodeAudioData (CSP-safe, cached & crisp!)
       try {
         const ctx = ensureAudioCtx();
         if (ctx) {
           if (ctx.state === 'suspended') await ctx.resume();
           let buf = voiceBufCache.get(audioId);
           if (!buf) {
-            const bytes = b64ToBytes(b64);
-            buf = await ctx.decodeAudioData(bytes.buffer.slice(0));
+            if (b64) {
+              const bytes = b64ToBytes(b64);
+              buf = await ctx.decodeAudioData(bytes.buffer.slice(0));
+            } else {
+              const res = await fetch(extUrl);
+              if (!res.ok) throw new Error('Audio HTTP ' + res.status);
+              const ab = await res.arrayBuffer();
+              buf = await ctx.decodeAudioData(ab);
+            }
             voiceBufCache.set(audioId, buf);
           }
           if (myGen !== voiceGen) return;
@@ -2249,16 +2267,21 @@
 
       if (myGen !== voiceGen) return;
       try {
-        const bytes = b64ToBytes(b64);
-        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-        const au = new Audio(url);
+        let srcUrl = extUrl;
+        let isBlob = false;
+        if (b64) {
+          const bytes = b64ToBytes(b64);
+          srcUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+          isBlob = true;
+        }
+        const au = new Audio(srcUrl);
         voiceHtmlAudio = au;
         au.onended = () => {
-          URL.revokeObjectURL(url);
+          if (isBlob) URL.revokeObjectURL(srcUrl);
           finishNaturally();
         };
         au.onerror = () => {
-          URL.revokeObjectURL(url);
+          if (isBlob) URL.revokeObjectURL(srcUrl);
           if (myGen === voiceGen) stopMasterVoice();
         };
         await au.play();
@@ -3882,14 +3905,14 @@
 
       const progWrap = document.getElementById('brief-progress-wrap');
       if (progWrap) {
-        const hasMp3 = Boolean(MASTER_AUDIO_B64[lesson.audioId]);
+        const hasMp3 = Boolean(hasMasterAudio(lesson.audioId));
         progWrap.classList.toggle('hidden', !hasMp3 && !voiceSpeechActive);
       }
 
       const tabsEl = document.getElementById('brief-tabs');
       if (tabsEl) {
         tabsEl.innerHTML = lessons.map((ls, i) => {
-          const icon = MASTER_AUDIO_B64[ls.audioId] ? '🎙️' : '📖';
+          const icon = hasMasterAudio(ls.audioId) ? '🎙️' : '📖';
           return `
             <button data-brief-tab="${i}" class="${i === lessonIdx ? 'rts-btn rts-btn-active' : 'rts-btn'} px-3 py-1.5 rounded text-xs font-bold">
               ${icon} ${escHtml(ls.tabLabel)}
@@ -3942,11 +3965,11 @@
       state.briefingLessonIdx = Math.max(0, Math.min(idx, lessons.length - 1));
       const lesson = lessons[state.briefingLessonIdx];
       const chip = document.getElementById('brief-status-chip');
-      if (chip) chip.textContent = MASTER_AUDIO_B64[lesson?.audioId] ? '🎙️ Conselho Pré-Batalha' : '📖 Guia Didático PT';
+      if (chip) chip.textContent = hasMasterAudio(lesson?.audioId) ? '🎙️ Conselho Pré-Batalha' : '📖 Guia Didático PT';
       renderBriefingOverlay();
       const scroller = document.getElementById('brief-panel-scroll');
       if (scroller) scroller.scrollTop = 0;
-      if (playNow && lesson && MASTER_AUDIO_B64[lesson.audioId]) {
+      if (playNow && lesson && hasMasterAudio(lesson.audioId)) {
         playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
       }
     }
@@ -3967,7 +3990,7 @@
       const chip = document.getElementById('brief-status-chip');
       const isGail = activeCertId === 'gail';
 
-      if (isGail && opts.playIntro && narratorAuto && MASTER_AUDIO_B64['camp_intro']) {
+      if (isGail && opts.playIntro && narratorAuto && hasMasterAudio('camp_intro')) {
         if (chip) chip.textContent = '🎙️ Abertura da Campanha';
         playMasterVoice('camp_intro', 'Abertura da Campanha', 'Mestre Orion', true, {
           onComplete: () => {
@@ -3977,7 +4000,7 @@
             }
           }
         });
-      } else if (opts.autoPlay !== false && narratorAuto && firstLesson && MASTER_AUDIO_B64[firstLesson.audioId]) {
+      } else if (opts.autoPlay !== false && narratorAuto && firstLesson && hasMasterAudio(firstLesson.audioId)) {
         if (chip) chip.textContent = '🎙️ Conselho Pré-Batalha';
         playMasterVoice(firstLesson.audioId, firstLesson.headline, 'Mestre Orion', true);
       } else {
@@ -3995,7 +4018,7 @@
       renderHud();
 
       const isFinalWave = state.mode === 'campaign' && state.idx === state.qIds.length - 1 && !state.submitted;
-      if (activeCertId === 'gail' && isFinalWave && narratorAuto && MASTER_AUDIO_B64['camp_final_wave']) {
+      if (activeCertId === 'gail' && isFinalWave && narratorAuto && hasMasterAudio('camp_final_wave')) {
         setTimeout(() => {
           if (!state.briefingOpen && !state.submitted && state.idx === state.qIds.length - 1) {
             playMasterVoice('camp_final_wave', 'Onda Final · Fortaleza SAIF', 'Mestre Orion', true);
@@ -4012,7 +4035,7 @@
       renderHud();
       const hintAudioId = TERRITORY_BRIEFINGS[q.terr]?.hintAudioId || ('hint_' + q.terr);
       const terr = TERR_BY_ID[q.terr];
-      if (activeCertId === 'gail' && MASTER_AUDIO_B64[hintAudioId]) {
+      if (hasMasterAudio(hintAudioId)) {
         playMasterVoice(
           hintAudioId,
           `Dica: ${terr ? terr.name : 'Conselho Tático'}`,
@@ -4286,7 +4309,7 @@
         if (!q) return '';
         const bossSrc = artDataUrl(q.bossKey || ('boss_' + q.id));
         const arenaSrc = artDataUrl('arena_' + q.terr);
-        const hasMp3 = Boolean(MASTER_AUDIO_B64[q.audioId]);
+        const hasMp3 = Boolean(hasMasterAudio(q.audioId));
         return `
           <div class="rts-scroll-box rounded px-2 py-1.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -4683,7 +4706,7 @@
           <div class="rts-scroll-box rounded-lg p-3 border border-[#6e5428] space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#4c3a1d]">
               <div class="font-extrabold text-sm text-[#fef3c7]">${escHtml(ls.tabLabel)} · ${escHtml(ls.headline)}</div>
-              ${MASTER_AUDIO_B64[ls.audioId]
+              ${hasMasterAudio(ls.audioId)
                 ? `<button data-guide-voice="${ls.audioId}" data-guide-vtitle="${escHtml(ls.headline)}" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#86efac]">🎙️ Ouvir Orion</button>`
                 : `<button data-guide-tts="${idx}" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd]">🔊 Ler em PT</button>`}
             </div>
@@ -4775,7 +4798,7 @@
           const t = TERR_BY_ID[b.terr] || TERRITORIES[0];
           const arenaUrl = artDataUrl('arena_' + b.terr);
           const bossUrl = artDataUrl(b.bossKey);
-          const hasMp3 = Boolean(MASTER_AUDIO_B64[b.audioId]);
+          const hasMp3 = Boolean(hasMasterAudio(b.audioId));
           return `
             <div class="relic-collector-card ${unlocked ? 'unlocked' : ''} rounded-md flex items-stretch gap-2.5 p-2">
               <div class="relic-thumb-stage w-[78px] shrink-0 rounded border ${unlocked ? 'border-[#e2b659]' : 'border-[#4a3a22]'} flex items-center justify-center p-1" style="background-image:url('${arenaUrl}')">
@@ -5005,7 +5028,7 @@
       if (voicePlaying) { stopMasterVoice(); return; }
       const hintAudioId = TERRITORY_BRIEFINGS[q.terr]?.hintAudioId || ('hint_' + q.terr);
       const terr = TERR_BY_ID[q.terr];
-      if (activeCertId === 'gail' && MASTER_AUDIO_B64[hintAudioId]) {
+      if (hasMasterAudio(hintAudioId)) {
         playMasterVoice(hintAudioId, `Dica: ${terr ? terr.name : 'Conselho Tático'}`, 'Mestre Orion · Ajuda', false);
       } else {
         speakLessonPt(q.hint, 'Dica do Mestre');
@@ -5030,7 +5053,7 @@
       const brief = TERRITORY_BRIEFINGS[terrId] || TERRITORY_BRIEFINGS[fallbackTerrId] || Object.values(TERRITORY_BRIEFINGS)[0];
       const lesson = brief?.lessons?.[state.briefingLessonIdx] || brief?.lessons?.[0];
       if (!lesson) return;
-      if (MASTER_AUDIO_B64[lesson.audioId]) {
+      if (hasMasterAudio(lesson.audioId)) {
         playMasterVoice(lesson.audioId, lesson.headline, 'Mestre Orion', true);
       } else {
         speakLessonPt(`${lesson.headline}. ${lesson.script}. ${lesson.examTrap || ''} ${lesson.rule}`, lesson.headline);

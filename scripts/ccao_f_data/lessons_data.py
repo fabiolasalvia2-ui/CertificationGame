@@ -244,7 +244,7 @@ BOSS_ROSTER = [
 BRIEFINGS = {
     "ccao_prompts": {
         "sectionBadge": "Domínio 1 · 15% da Prova · 3 Competências Oficiais",
-        "hintAudioId": "hint_prompts_workspace",
+        "hintAudioId": "hint_ccao_prompts",
         "lessons": [
             {
                 "audioId": "ccao_d1_1",
@@ -308,7 +308,7 @@ BRIEFINGS = {
     },
     "ccao_qualidade": {
         "sectionBadge": "Domínio 2 · 20% da Prova (MAIOR PESO!) · 4 Competências",
-        "hintAudioId": "hint_rag_embasamento",
+        "hintAudioId": "hint_ccao_qualidade",
         "lessons": [
             {
                 "audioId": "ccao_d2_1",
@@ -391,7 +391,7 @@ BRIEFINGS = {
     },
     "ccao_modelos": {
         "sectionBadge": "Domínio 3 · 15% da Prova · 3 Competências Oficiais",
-        "hintAudioId": "hint_modelos",
+        "hintAudioId": "hint_ccao_modelos",
         "lessons": [
             {
                 "audioId": "ccao_d3_1",
@@ -459,7 +459,7 @@ BRIEFINGS = {
     },
     "ccao_fluxos": {
         "sectionBadge": "Domínio 4 · 18% da Prova · 4 Competências Oficiais",
-        "hintAudioId": "hint_agentes",
+        "hintAudioId": "hint_ccao_fluxos",
         "lessons": [
             {
                 "audioId": "ccao_d4_1",
@@ -543,7 +543,7 @@ BRIEFINGS = {
     },
     "ccao_projetos": {
         "sectionBadge": "Domínio 5 · 15% da Prova · 4 Competências Oficiais",
-        "hintAudioId": "hint_cloud_mlops",
+        "hintAudioId": "hint_ccao_projetos",
         "lessons": [
             {
                 "audioId": "ccao_d5_1",
@@ -627,7 +627,7 @@ BRIEFINGS = {
     },
     "ccao_governanca": {
         "sectionBadge": "Domínio 6 · 17% da Prova · 3 Competências Oficiais",
-        "hintAudioId": "hint_etica_seguranca",
+        "hintAudioId": "hint_ccao_governanca",
         "lessons": [
             {
                 "audioId": "ccao_d6_1",

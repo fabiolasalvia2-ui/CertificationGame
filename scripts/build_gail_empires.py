@@ -76,6 +76,7 @@ def build(
         "__ART_ASSETS_B64__",
         "__BGM_AUDIO_B64__",
         "__MASTER_AUDIO_B64__",
+        "__MASTER_AUDIO_URLS_JSON__",
     ):
         if placeholder not in template:
             raise ValueError(f"Expected placeholder {placeholder} not found in {template_path}")
@@ -173,9 +174,28 @@ def build(
         master_raw_bytes += path.stat().st_size
         master_map[key] = encode_file(path)
 
+    # Sync external track MP3s (e.g. public/audio/ccao/*.mp3) into artifacts/audio/<track>/
+    # so Firebase Hosting serves them cached on-demand without bloating the main HTML bundle!
+    master_urls_map: dict[str, str] = {}
+    ext_audio_bytes = 0
+    for track_dir_name in ("ccao",):
+        src_dir = ROOT / "public" / "audio" / track_dir_name
+        if not src_dir.is_dir():
+            continue
+        dst_dir = ROOT / "artifacts" / "audio" / track_dir_name
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for mp3_path in sorted(src_dir.glob("*.mp3")):
+            if mp3_path.stat().st_size < 1000:
+                continue
+            dst_file = dst_dir / mp3_path.name
+            dst_file.write_bytes(mp3_path.read_bytes())
+            ext_audio_bytes += mp3_path.stat().st_size
+            master_urls_map[mp3_path.stem] = f"/audio/{track_dir_name}/{mp3_path.name}"
+
     art_json = json.dumps(art_map, ensure_ascii=True, separators=(",", ":"))
     bgm_json = json.dumps(bgm_map, ensure_ascii=True, separators=(",", ":"))
     master_json = json.dumps(master_map, ensure_ascii=True, separators=(",", ":"))
+    master_urls_json = json.dumps(master_urls_map, ensure_ascii=True, separators=(",", ":"))
 
     html = (
         template.replace("__EXAM_PACK_JSON__", pack_json, 1)
@@ -188,6 +208,7 @@ def build(
         .replace("__ART_ASSETS_B64__", art_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
+        .replace("__MASTER_AUDIO_URLS_JSON__", master_urls_json, 1)
     )
 
     leftover = re.findall(r"__[A-Z0-9_]*(?:B64|JSON)__", html)
@@ -215,7 +236,8 @@ def build(
         f"{len(art_map)} HD WebP artworks ({art_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(bgm_map)} BGM tracks ({bgm_raw_bytes / 1024:.0f} KB raw) + "
         f"{len(schedar_files)} briefing lessons + {len(orion_files)} Orion cues "
-        f"({master_raw_bytes / 1024:.0f} KB raw)."
+        f"({master_raw_bytes / 1024:.0f} KB raw) + "
+        f"{len(master_urls_map)} cached static MP3s ({ext_audio_bytes / 1024:.0f} KB)."
     )
 
 
