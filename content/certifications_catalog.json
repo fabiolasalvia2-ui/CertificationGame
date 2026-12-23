@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.3",
+  "catalogVersion": "2026.4",
   "updatedAt": "2026-12-23",
   "providers": [
     {
@@ -15,6 +15,20 @@
       "shortLabel": "Anthropic",
       "accentHex": "#D97757",
       "tagline": "Programa Claude Certification da Anthropic (Associate, Architect e Developer — guias oficiais Dez/2026)"
+    },
+    {
+      "id": "aws",
+      "label": "Amazon Web Services (AWS)",
+      "shortLabel": "AWS",
+      "accentHex": "#FF9900",
+      "tagline": "Certificações campeãs de busca da AWS (Cloud Practitioner, AI Practitioner e Solutions Architect)"
+    },
+    {
+      "id": "azure",
+      "label": "Microsoft Azure",
+      "shortLabel": "Azure",
+      "accentHex": "#0078D4",
+      "tagline": "Certificações oficiais Microsoft Azure Fundamentals (AZ-900 e AI-900 com Azure AI Foundry & OpenAI)"
     }
   ],
   "certifications": [
@@ -1327,6 +1341,315 @@
           "focus": "Seção 5 (14%): Organization Policy Service (guardrails preventivos e custom CEL)..."
         }
       ]
+    },
+    {
+      "id": "aws_clf",
+      "provider": "aws",
+      "providerLabel": "AWS",
+      "code": "CLF-C02",
+      "title": "AWS Certified Cloud Practitioner",
+      "shortTitle": "Cloud Practitioner",
+      "tier": "Foundational",
+      "status": "active",
+      "masterTitle": "Mestre AWS CLF-C02",
+      "accentHex": "#FF9900",
+      "badgeBgClass": "from-amber-500 to-orange-600",
+      "packFile": "content/packs/aws_clf-pack.json",
+      "officialUrl": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+      "examFormatLabel": "65 questões · 90 min · Nota 700/1000 · US$ 100 · Prova em Inglês/PT",
+      "examGuideVersion": "Guia Oficial CLF-C02 (4 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 4,
+      "tagline": "Trilha Campeã de Busca AWS · 4 Domínios (24/30/34/12%) · Well-Architected, IAM, S3/EC2/RDS & FinOps",
+      "description": "A certificação de entrada mais procurada da Amazon Web Services (CLF-C02). Domine Conceitos de Nuvem & Well-Architected (24%), Segurança & Responsabilidade Compartilhada (30%), Tecnologia e Serviços AWS (34%) e Billing/Pricing/Suporte (12%) com 12 aulas explicativas PT + 60 questões bilíngues EN/PT.",
+      "domains": [
+        {
+          "sectionNumber": 1,
+          "title": "Conceitos de Nuvem AWS",
+          "weightLabel": "24% da Prova",
+          "topics": [
+            "Valor de negócio, CapEx vs OpEx, Well-Architected (6 Pilares)",
+            "AWS CAF (6 Perspectivas) e Estratégias de Migração (7 Rs)"
+          ]
+        },
+        {
+          "sectionNumber": 2,
+          "title": "Segurança e Conformidade",
+          "weightLabel": "30% da Prova",
+          "topics": [
+            "Modelo de Responsabilidade Compartilhada, IAM, MFA, Organizations & SCP",
+            "GuardDuty, Inspector, Macie, Shield, WAF, KMS, CloudTrail e Artifact"
+          ]
+        },
+        {
+          "sectionNumber": 3,
+          "title": "Tecnologia e Serviços em Nuvem",
+          "weightLabel": "34% da Prova",
+          "topics": [
+            "Regiões, AZs, Edge Locations, EC2, Lambda, ECS/Fargate, S3/EBS/EFS",
+            "RDS, Aurora, DynamoDB, VPC, Route 53, CloudFront, SQS/SNS e CloudWatch"
+          ]
+        },
+        {
+          "sectionNumber": 4,
+          "title": "Faturamento, Preços e Suporte",
+          "weightLabel": "12% da Prova",
+          "topics": [
+            "On-Demand, Savings Plans, Reserved, Spot, Free Tier e Consolidated Billing",
+            "Cost Explorer, Budgets, Pricing Calculator e Planos de Suporte AWS"
+          ]
+        }
+      ],
+      "plannedIslands": []
+    },
+    {
+      "id": "aws_aif",
+      "provider": "aws",
+      "providerLabel": "AWS",
+      "code": "AIF-C01",
+      "title": "AWS Certified AI Practitioner",
+      "shortTitle": "AI Practitioner",
+      "tier": "Foundational",
+      "status": "active",
+      "masterTitle": "Mestre AWS AIF-C01",
+      "accentHex": "#F59E0B",
+      "badgeBgClass": "from-yellow-400 to-amber-600",
+      "packFile": "content/packs/aws_aif-pack.json",
+      "officialUrl": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "examFormatLabel": "65 questões · 90 min · Nota 700/1000 · US$ 100 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial AIF-C01 (5 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 5,
+      "tagline": "Certificação de IA Generativa da AWS · 5 Domínios · Amazon Bedrock, RAG, Agents, SageMaker & Guardrails",
+      "description": "Domine IA Generativa e Machine Learning na AWS para o exame AIF-C01: Fundamentos de ML & SageMaker (20%), Fundamentos de GenAI & Amazon Q (24%), Aplicações de Foundation Models com Bedrock, Knowledge Bases/RAG e Agents (28%), IA Responsável & Guardrails (14%) e Segurança/Governança de IA (14%).",
+      "domains": [
+        {
+          "sectionNumber": 1,
+          "title": "Fundamentos de IA e ML",
+          "weightLabel": "20% da Prova",
+          "topics": [
+            "Supervisionado/Não Supervisionado/RL, Métricas (F1/AUC/RMSE)",
+            "SageMaker AI (Canvas, Autopilot, Clarify) e Serviços AI (Textract, Rekognition, Comprehend)"
+          ]
+        },
+        {
+          "sectionNumber": 2,
+          "title": "Fundamentos de IA Generativa",
+          "weightLabel": "24% da Prova",
+          "topics": [
+            "Tokens, Embeddings, Transformers, Temperature/Top-P e Alucinações",
+            "Amazon Bedrock, JumpStart, Amazon Q Business/Developer e Trainium/Inferentia"
+          ]
+        },
+        {
+          "sectionNumber": 3,
+          "title": "Aplicações de Foundation Models",
+          "weightLabel": "28% da Prova",
+          "topics": [
+            "Prompt Engineering (Few-Shot, CoT), RAG com Bedrock Knowledge Bases & Agents",
+            "Fine-Tuning vs Continued Pre-training, Provisioned Throughput e Avaliação (ROUGE/BLEU)"
+          ]
+        },
+        {
+          "sectionNumber": 4,
+          "title": "Diretrizes de IA Responsável",
+          "weightLabel": "14% da Prova",
+          "topics": [
+            "Justiça, Viés, Explicabilidade (SHAP/Clarify) e AWS AI Service Cards",
+            "Amazon Bedrock Guardrails, Grounding Check e Amazon A2I (HITL)"
+          ]
+        },
+        {
+          "sectionNumber": 5,
+          "title": "Segurança, Compliance e Governança de IA",
+          "weightLabel": "14% da Prova",
+          "topics": [
+            "PrivateLink/VPC Endpoints para Bedrock, KMS, IAM e Macie para PII",
+            "Defesa contra Prompt Injection/Jailbreak, CloudTrail e Model Registry"
+          ]
+        }
+      ],
+      "plannedIslands": []
+    },
+    {
+      "id": "aws_saa",
+      "provider": "aws",
+      "providerLabel": "AWS",
+      "code": "SAA-C03",
+      "title": "AWS Certified Solutions Architect - Associate",
+      "shortTitle": "Solutions Architect",
+      "tier": "Associate",
+      "status": "active",
+      "masterTitle": "Mestre AWS SAA-C03",
+      "accentHex": "#EA580C",
+      "badgeBgClass": "from-orange-500 to-red-600",
+      "packFile": "content/packs/aws_saa-pack.json",
+      "officialUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+      "examFormatLabel": "65 questões · 130 min · Nota 720/1000 · US$ 150 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial SAA-C03 (4 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 4,
+      "tagline": "A Certificação Cloud Mais Valorizada do Mercado · 4 Domínios (30/26/24/20%) · Multi-AZ, VPC, DR & FinOps",
+      "description": "Projete arquiteturas reais de alta escala na AWS para o exame SAA-C03: Arquiteturas Seguras com IAM/KMS/PrivateLink/WAF (30%), Resilientes com Multi-AZ/SQS/Route 53/DR (26%), Alta Performance com CloudFront/OAC/EFS/FSx/ElastiCache (24%) e Otimização de Custos com Spot/Savings Plans/S3 Tiering/Gateway Endpoints (20%).",
+      "domains": [
+        {
+          "sectionNumber": 1,
+          "title": "Projetar Arquiteturas Seguras",
+          "weightLabel": "30% da Prova",
+          "topics": [
+            "IAM Roles/STS, SCPs, Security Groups vs NACLs, PrivateLink vs Gateway Endpoints",
+            "KMS Envelope Encryption, Secrets Manager, WAF/Shield e S3 Object Lock"
+          ]
+        },
+        {
+          "sectionNumber": 2,
+          "title": "Projetar Arquiteturas Resilientes",
+          "weightLabel": "26% da Prova",
+          "topics": [
+            "ALB/NLB + Auto Scaling, Desacoplamento SQS/SNS/EventBridge/Step Functions",
+            "Route 53 Failover, Estratégias de DR (Pilot Light/Warm Standby), Aurora Global & DynamoDB Global"
+          ]
+        },
+        {
+          "sectionNumber": 3,
+          "title": "Projetar Arquiteturas de Alta Performance",
+          "weightLabel": "24% da Prova",
+          "topics": [
+            "EBS (gp3/io2), EFS vs FSx, CloudFront OAC vs Global Accelerator",
+            "ElastiCache Redis/DAX, DynamoDB Keys/GSI, ECS/Fargate e Kinesis/Athena"
+          ]
+        },
+        {
+          "sectionNumber": 4,
+          "title": "Projetar Arquiteturas Otimizadas em Custo",
+          "weightLabel": "20% da Prova",
+          "topics": [
+            "S3 Intelligent-Tiering & Glacier Lifecycle, Spot vs Savings Plans vs RI",
+            "Graviton, Compute Optimizer, Gateway Endpoint vs NAT Gateway e Serverless"
+          ]
+        }
+      ],
+      "plannedIslands": []
+    },
+    {
+      "id": "az_900",
+      "provider": "azure",
+      "providerLabel": "Microsoft Azure",
+      "code": "AZ-900",
+      "title": "Microsoft Azure Fundamentals",
+      "shortTitle": "Azure Fundamentals",
+      "tier": "Foundational",
+      "status": "active",
+      "masterTitle": "Mestre Azure AZ-900",
+      "accentHex": "#0078D4",
+      "badgeBgClass": "from-sky-500 to-blue-700",
+      "packFile": "content/packs/az_900-pack.json",
+      "officialUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+      "examFormatLabel": "40–60 questões · 45 min · Nota 700/1000 · US$ 99 · Prova em Inglês/PT",
+      "examGuideVersion": "Guia Oficial AZ-900 (2026 · 3 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 4,
+      "tagline": "Trilha Oficial Microsoft Azure · 3 Domínios (28/39/33%) · Entra ID, VNets, Storage Tiers, Policy & Bicep",
+      "description": "Certificação de entrada oficial da Microsoft para nuvem (AZ-900, atualizada com Microsoft Entra ID e Cold Tier). Domine Conceitos de Nuvem (28%), Arquitetura, Compute, Redes, Storage e Identidade (39%) e Gestão, Custos, Azure Policy, Locks, Arc, Bicep e Monitor (33%) em 12 aulas PT + 60 questões EN/PT.",
+      "domains": [
+        {
+          "sectionNumber": 1,
+          "title": "Descrever Conceitos de Nuvem",
+          "weightLabel": "28% da Prova",
+          "topics": [
+            "Responsabilidade Compartilhada, Pública/Privada/Híbrida e CapEx vs OpEx",
+            "Alta Disponibilidade, Escalabilidade, Confiabilidade, IaaS/PaaS/SaaS e Serverless"
+          ]
+        },
+        {
+          "sectionNumber": 2,
+          "title": "Arquitetura e Serviços do Azure",
+          "weightLabel": "39% da Prova",
+          "topics": [
+            "Regiões, AZs, Management Groups, VMs, AKS, Functions, VNets e ExpressRoute",
+            "Redundância LRS/ZRS/GRS, Blob Tiers (Hot/Cool/Cold/Archive), Microsoft Entra ID, RBAC e Zero Trust"
+          ]
+        },
+        {
+          "sectionNumber": 3,
+          "title": "Gerenciamento e Governança do Azure",
+          "weightLabel": "33% da Prova",
+          "topics": [
+            "Cost Management, Pricing vs TCO Calculator, Tags, Azure Policy e Resource Locks",
+            "Azure Arc, ARM/Bicep (IaC), Azure Advisor, Service Health e Azure Monitor"
+          ]
+        }
+      ],
+      "plannedIslands": []
+    },
+    {
+      "id": "ai_900",
+      "provider": "azure",
+      "providerLabel": "Microsoft Azure",
+      "code": "AI-900",
+      "title": "Microsoft Azure AI Fundamentals",
+      "shortTitle": "Azure AI Fundamentals",
+      "tier": "Foundational",
+      "status": "active",
+      "masterTitle": "Mestre Azure AI-900",
+      "accentHex": "#06B6D4",
+      "badgeBgClass": "from-cyan-400 to-blue-600",
+      "packFile": "content/packs/ai_900-pack.json",
+      "officialUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+      "examFormatLabel": "40–60 questões · 45 min · Nota 700/1000 · US$ 99 · Prova em Inglês/PT",
+      "examGuideVersion": "Guia Oficial AI-900 (2026 · 5 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 5,
+      "tagline": "IA & IA Generativa Microsoft · 5 Domínios · Azure OpenAI, AI Foundry, Document Intelligence & Content Safety",
+      "description": "Certificação oficial de IA e IA Generativa da Microsoft (AI-900, atualizada com Azure AI Foundry e Prompt Shields). Domine Workloads & 6 Princípios de IA Responsável (18%), Machine Learning no Azure ML (18%), Visão Computacional & Document Intelligence (18%), NLP & AI Search (18%) e IA Generativa com Azure OpenAI (28%).",
+      "domains": [
+        {
+          "sectionNumber": 1,
+          "title": "Cargas de Trabalho de IA e IA Responsável",
+          "weightLabel": "18% da Prova",
+          "topics": [
+            "Previsão, Anomalia, Visão, NLP, Mineração de Conhecimento e IA Generativa",
+            "6 Princípios de IA Responsável da Microsoft (Fairness, Safety, Privacy, Inclusiveness, Transparency, Accountability)"
+          ]
+        },
+        {
+          "sectionNumber": 2,
+          "title": "Princípios de Machine Learning no Azure",
+          "weightLabel": "18% da Prova",
+          "topics": [
+            "Regressão (RMSE/R²), Classificação (Matriz Confusão/AUC) e Clustering (K-Means)",
+            "Azure Machine Learning: AutoML, Designer, Compute Instances vs Clusters e Endpoints"
+          ]
+        },
+        {
+          "sectionNumber": 3,
+          "title": "Visão Computacional no Azure",
+          "weightLabel": "18% da Prova",
+          "topics": [
+            "Classificação de Imagem, Detecção de Objetos, OCR e Azure AI Face (Limited Access)",
+            "Azure AI Vision 4.0, Custom Vision e Azure AI Document Intelligence"
+          ]
+        },
+        {
+          "sectionNumber": 4,
+          "title": "Processamento de Linguagem Natural (NLP)",
+          "weightLabel": "18% da Prova",
+          "topics": [
+            "Sentimento, Frases-Chave, NER/PII, Azure AI Language (CLU e Q&A)",
+            "Azure AI Translator, Azure AI Speech (STT/TTS) e Azure AI Search"
+          ]
+        },
+        {
+          "sectionNumber": 5,
+          "title": "IA Generativa no Azure (OpenAI & Foundry)",
+          "weightLabel": "28% da Prova",
+          "topics": [
+            "Transformers, GPT-4o, Phi-4, DALL-E, Azure OpenAI Service e Azure AI Foundry",
+            "RAG (On Your Data + AI Search), Prompt Engineering e Content Safety (Prompt Shields)"
+          ]
+        }
+      ],
+      "plannedIslands": []
     }
   ]
 }

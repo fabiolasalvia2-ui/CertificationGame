@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://certlegend.com.br/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url><loc>https://certlegend.com.br/?track=gail</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://certlegend.com.br/?track=aws_clf</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://certlegend.com.br/?track=aws_aif</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://certlegend.com.br/?track=aws_saa</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://certlegend.com.br/?track=az_900</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ai_900</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://certlegend.com.br/?track=cdl</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ace</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://certlegend.com.br/?track=pca</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://certlegend.com.br/?track=pmle</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://certlegend.com.br/?track=pde</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://certlegend.com.br/?track=pcse</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ccao_f</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ccar_f</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ccar_p</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ccdv_f</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://certlegend.com.br/?track=ccdv_p</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+</urlset>

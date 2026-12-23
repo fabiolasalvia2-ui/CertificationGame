@@ -7,28 +7,43 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CertLegend" />
-  <title>CertLegend · O Jogo da Certificação</title>
-  <meta name="description" content="CertLegend: RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, 800 cenários de prova, Modo Podcast do Mestre Orion e Multiplayer Co-op/PvP — por Fabio Lasalvia." />
+  <title>CertLegend · Simulados Gamificados AWS, Azure, Google Cloud e Anthropic Claude</title>
+  <meta name="description" content="CertLegend: RPG estratégico de certificações AWS (CLF-C02, AIF-C01, SAA-C03), Microsoft Azure (AZ-900, AI-900), Google Cloud (GAIL, CDL, ACE, PCA, PMLE, PDE, PCSE) e Anthropic Claude com 17 trilhas, 1.100+ cenários bilíngues EN/PT, Modo Prova Real, Plano de Estudos, Caderno de Erros e Tutor IA — por Fabio Lasalvia." />
+  <meta name="keywords" content="simulado aws cloud practitioner, simulado aws ai practitioner, simulado aws solutions architect, simulado az-900, simulado ai-900, simulado google cloud gail, simulado claude certified architect, jogo de certificação, certlegend" />
   <link rel="canonical" href="https://certlegend.com.br/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CertLegend" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://certlegend.com.br/" />
-  <meta property="og:title" content="CertLegend · Forje o seu Título de Mestre" />
-  <meta property="og:description" content="Domine 12 certificações Google Cloud & Anthropic Claude jogando: 800 cenários reais, aulas em áudio no Modo Podcast com Mestre Orion, Radar de Prontidão e Raids em Equipe." />
+  <meta property="og:title" content="CertLegend · Forje o seu Título de Mestre (AWS, Azure, GCP &amp; Claude)" />
+  <meta property="og:description" content="Domine 17 certificações AWS, Microsoft Azure, Google Cloud e Anthropic Claude jogando: 1.100+ questões reais EN/PT, Modo Prova Real, Tutor IA Mestre Orion, Duelos por Link e Plano de Estudos." />
   <meta property="og:image" content="https://certlegend.com.br/og-certlegend.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="CertLegend — Brasão da Coruja da Sabedoria · 12 Trilhas Google Cloud & Anthropic Claude" />
+  <meta property="og:image:alt" content="CertLegend — Brasão da Coruja da Sabedoria · 17 Trilhas AWS, Azure, Google Cloud e Anthropic Claude" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CertLegend · O Jogo da Certificação" />
-  <meta name="twitter:description" content="RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, Modo Podcast do Mestre Orion e Raids Co-op." />
+  <meta name="twitter:title" content="CertLegend · O Jogo da Certificação (17 Trilhas Cloud &amp; IA)" />
+  <meta name="twitter:description" content="Simulados gamificados bilíngues EN/PT para AWS, Azure, Google Cloud e Anthropic Claude com Modo Prova Real, Tutor IA e Duelos." />
   <meta name="twitter:image" content="https://certlegend.com.br/og-certlegend.jpg" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
   <link rel="preload" as="image" href="/assets/empires/archipelago_map.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CertLegend — O Jogo da Certificação",
+    "url": "https://certlegend.com.br/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "inLanguage": "pt-BR",
+    "author": { "@type": "Person", "name": "Fabio Lasalvia" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "description": "Plataforma educacional gamificada para preparação em 17 certificações de Nuvem e Inteligência Artificial: AWS (CLF-C02, AIF-C01, SAA-C03), Microsoft Azure (AZ-900, AI-900), Google Cloud (GAIL, CDL, ACE, PCA, PMLE, PDE, PCSE) e Anthropic Claude."
+  }
+  </script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -391,7 +406,7 @@
         <button id="btn-codex" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Salão das Relíquias">📜 Relíquias</button>
         <button id="btn-top-podcast" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#86efac]" title="Modo Podcast do Mestre Orion — ouça todas as aulas em sequência (funciona com tela bloqueada)">🎧 Podcast</button>
         <button id="btn-top-radar" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Ritmo de Prova e Missão Cirúrgica)">📊 Radar</button>
-        <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Portal de Certificações: Google Cloud e Anthropic Claude">🌍 Reinos (12)</button>
+        <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Portal de Certificações: AWS, Microsoft Azure, Google Cloud e Anthropic Claude">🌍 Reinos (17)</button>
         <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multijogador: PvP, Raid Cooperativa em Guilda e Rival IA">⚔️ Multijogador</button>
         <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail e Senha para salvar sua campanha na nuvem e entrar na Classificação da Equipe">🔑 Entrar</button>
         <button id="btn-pwa-install-top" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar CertLegend como App">📲 App</button>
@@ -436,8 +451,17 @@
         </div>
       </div>
 
+      <!-- Real Exam Mode (Pearson VUE / Kryterion) Top Control Strip -->
+      <div id="exam-real-bar" class="hidden absolute top-11 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#38bdf8] bg-[#0b1522]/94 backdrop-blur-sm shadow-2xl text-xs max-w-[96%]">
+        <span class="px-1.5 py-0.5 rounded bg-[#0e2a45] text-[#7dd3fc] font-extrabold text-[10px] tracking-wide">🎓 PROVA REAL</span>
+        <span id="exam-timer-pill" class="px-2 py-0.5 rounded bg-[#140e09] border border-[#f59e0b]/70 font-mono font-black text-[#fde68a] tabular-nums">⏱️ 90:00</span>
+        <button id="btn-exam-flag" type="button" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#fde047]" title="Marcar questão para revisar antes de entregar a prova">🚩 Marcar Revisão</button>
+        <button id="btn-exam-grid" type="button" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd]" title="Abrir grade navegável de todas as questões">🗂️ Mapa (0/45)</button>
+        <button id="btn-exam-finish" type="button" class="rts-btn-gold px-2.5 py-0.5 rounded text-[11px] font-extrabold" title="Encerrar e corrigir toda a prova agora">✅ Entregar Prova</button>
+      </div>
+
       <!-- Floating Dramatic Era / Victory / Combat Banner -->
-      <div id="event-banner" class="pointer-events-none hidden absolute top-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
+      <div id="event-banner" class="pointer-events-none hidden absolute top-[86px] left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded border border-[#f5c762] bg-[#1c1309]/92 text-xs sm:text-sm font-extrabold tracking-wide text-[#fef08a] shadow-2xl whitespace-nowrap"></div>
 
       <!-- Floating Bottom-Center Live Multiplayer Scoreboard & Co-op Raid Boss HUD -->
       <aside id="mp-hud" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-[332px] rts-panel rounded-md border border-[#a78bfa] px-2.5 py-1.5 space-y-1 text-[11px] shadow-2xl">
@@ -689,7 +713,7 @@
                     </div>
 
                     <button id="btn-portal-go-trails" type="button" class="rts-btn-gold w-full py-2.5 rounded-md text-sm font-extrabold tracking-wide shadow-xl">
-                      🗺️ ESCOLHER MINHA TRILHA (12 REINOS) →
+                      🗺️ ESCOLHER MINHA TRILHA (17 REINOS) →
                     </button>
                   </div>
 
@@ -717,24 +741,26 @@
                       <span id="trails-user-rank" class="px-2 py-0.5 rounded-full bg-[#2a1d0f] border border-[#b98a35] text-[10px] font-bold text-[#fde68a]">🌱 Aprendiz</span>
                       <span id="trails-earned-badges" class="inline-flex flex-wrap items-center gap-1"></span>
                     </div>
-                    <div id="trails-user-stats" class="text-[11px] text-[#bfa984] truncate">Selecione abaixo a certificação Google Cloud ou Anthropic Claude para iniciar sua campanha.</div>
+                    <div id="trails-user-stats" class="text-[11px] text-[#bfa984] truncate">Selecione abaixo sua certificação AWS, Microsoft Azure, Google Cloud ou Anthropic Claude.</div>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button id="btn-trails-open-forge" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Subir foto própria e visualizar a evolução do avatar">📸 Meu Avatar</button>
-                  <button id="btn-trails-open-certs" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]" title="Registrar certificações oficiais conquistadas (CDL, GAIL, etc.)">🏅 Certificações</button>
-                  <button id="trails-filter-all" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (12)</button>
+                  <button id="btn-trails-open-certs" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]" title="Registrar certificações oficiais conquistadas (CDL, GAIL, AWS, Azure, etc.)">🏅 Certificações</button>
+                  <button id="trails-filter-all" type="button" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (17)</button>
                   <button id="trails-filter-google" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🟦 Google Cloud (7)</button>
-                  <button id="trails-filter-anthropic" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🟧 Anthropic Claude (5)</button>
+                  <button id="trails-filter-anthropic" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">🟧 Anthropic (5)</button>
+                  <button id="trails-filter-aws" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">🟠 AWS (3)</button>
+                  <button id="trails-filter-azure" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#38bdf8]">🔷 Azure (2)</button>
                 </div>
               </div>
 
-              <!-- 12 Certification Realms Grid -->
+              <!-- 17 Certification Realms Grid -->
               <div id="trails-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
 
               <!-- Selected Trail Launch / Blueprint Panel -->
               <div id="trails-launch-panel" class="rts-scroll-box rounded-lg p-3.5 border-2 border-[#d9ae56] space-y-3 text-xs">
-                <!-- Active Playable Track Launch Card (supports GAIL, CCAO-F, and future active packs!) -->
+                <!-- Active Playable Track Launch Card (supports all 17 active packs!) -->
                 <div id="trails-active-gail" class="space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -757,23 +783,32 @@
                     <button id="btn-start-campaign" type="button" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm font-extrabold tracking-wide shadow-xl">
                       ⚔️ INICIAR CAMPANHA GAIL (14 ONDAS)
                     </button>
-                    <button id="btn-start-simulado" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="Questões proporcionais aos pesos oficiais da prova">
+                    <button id="btn-start-simulado" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde68a]" title="Questões proporcionais aos pesos oficiais com feedback imediato">
                       🎓 Simulado Oficial (45)
+                    </button>
+                    <button id="btn-start-exam-real" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-extrabold text-[#7dd3fc] border-[#38bdf8]/80" title="Modo Centro de Provas (Pearson VUE / Kryterion): cronômetro regressivo, marcar para revisão, mapa de questões e nota só ao entregar!">
+                      ⏱️ Prova Real
                     </button>
                     <button id="btn-trails-guide" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#93c5fd]" title="Estudar todos os módulos, tabelas de decisão e pegadinhas em português">
                       📖 Guia de Estudo (PT)
                     </button>
+                    <button id="btn-trails-errors" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fda4af]" title="Abrir Caderno de Erros Inteligente com revisão espaçada (SRS) e explicador IA">
+                      📓 Caderno de Erros
+                    </button>
                     <button id="btn-trails-podcast" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]" title="Ouvir todas as aulas desta trilha no Modo Podcast do Mestre Orion (funciona no carro/celular)">
                       🎧 Modo Podcast
                     </button>
-                    <button id="btn-trails-radar" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#38bdf8]" title="Ver Nota Prevista (0–1000), Ritmo de Prova e lançar Missão Cirúrgica de 15 min">
-                      📊 Radar &amp; Prontidão
+                    <button id="btn-trails-radar" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#38bdf8]" title="Ver Nota Prevista (0–1000), Plano de Estudos até a Prova e Missão Cirúrgica">
+                      📊 Radar &amp; Plano
                     </button>
-                    <button id="btn-trails-daily" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fb923c]" title="Enfrentar o Chefe Diário Global e manter sua ofensiva acesa">
-                      🔥 Desafio do Dia
+                    <button id="btn-trails-daily" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#fb923c]" title="Chefe Diário Global, Ofensiva e Missões Semanais">
+                      🔥 Diário &amp; Missões
                     </button>
                     <button id="btn-title-mp" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#c4b5fd]">
                       🐉 Raid / Multi
+                    </button>
+                    <button id="btn-trails-duel-link" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#f9a8d4]" title="Copiar link de Duelo relâmpago (5 questões) desta trilha para desafiar amigos no WhatsApp/LinkedIn">
+                      🔗 Desafiar Amigo
                     </button>
                     <button id="btn-trails-codex" type="button" class="rts-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold text-[#86efac]">
                       📜 Bestiário &amp; Raio-X
@@ -896,16 +931,17 @@
         </div>
       </div>
 
-      <!-- CODEX / RELICS, STUDY GUIDE & EXAM READINESS X-RAY MODAL -->
+      <!-- CODEX / RELICS, STUDY GUIDE, ERROR NOTEBOOK & EXAM READINESS X-RAY MODAL -->
       <div id="codex-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/82 backdrop-blur-[2px] p-4">
         <div class="rts-panel max-w-5xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#d4a84f] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">📜 GRIMÓRIO · GUIA DE ESTUDO, RELÍQUIAS &amp; RAIO-X</span>
+              <span class="font-extrabold text-sm gold-text tracking-wide">📜 GRIMÓRIO · GUIA, CADERNO DE ERROS &amp; RAIO-X</span>
               <span id="codex-pack-meta" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#86efac]"></span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="tab-codex-guide" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">📖 Guia PT</button>
+              <button id="tab-codex-errors" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]">📓 Caderno de Erros</button>
               <button id="tab-codex-bestiary" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">👹 Bestiário</button>
               <button id="tab-codex-xray" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">📊 Raio-X</button>
               <button id="btn-export-flags" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fda4af]" title="Baixar JSON com questões sinalizadas como desatualizadas">🚩 Flags</button>
@@ -914,24 +950,27 @@
           </div>
           <div id="codex-scroll-body" class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3">
             <div id="codex-guide" class="hidden space-y-3 text-xs"></div>
+            <div id="codex-errors" class="hidden space-y-2.5 text-xs"></div>
             <div id="codex-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
             <div id="codex-xray" class="hidden space-y-2.5 text-xs"></div>
           </div>
         </div>
       </div>
 
-      <!-- MULTI-VENDOR CERTIFICATION HUB MODAL (GOOGLE CLOUD + ANTHROPIC CLAUDE) -->
+      <!-- MULTI-VENDOR CERTIFICATION HUB MODAL (GOOGLE CLOUD + ANTHROPIC + AWS + AZURE) -->
       <div id="hub-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-4">
         <div class="rts-panel max-w-5xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#d97757] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">🌍 HUB DE REINOS · GOOGLE CLOUD &amp; ANTHROPIC CLAUDE</span>
-              <span id="hub-meta" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#fdba74]">12 trilhas</span>
+              <span class="font-extrabold text-sm gold-text tracking-wide">🌍 HUB DE REINOS · AWS, AZURE, GOOGLE CLOUD &amp; CLAUDE</span>
+              <span id="hub-meta" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#fdba74]">17 trilhas</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="hub-filter-all" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (12)</button>
-              <button id="hub-filter-google" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">Google Cloud (7)</button>
-              <button id="hub-filter-anthropic" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">Anthropic Claude (5)</button>
+              <button id="hub-filter-all" class="rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold">Todas (17)</button>
+              <button id="hub-filter-google" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">Google Cloud (7)</button>
+              <button id="hub-filter-anthropic" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fdba74]">Anthropic (5)</button>
+              <button id="hub-filter-aws" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fbbf24]">AWS (3)</button>
+              <button id="hub-filter-azure" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#38bdf8]">Azure (2)</button>
               <button id="btn-close-hub" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
             </div>
           </div>
@@ -1657,6 +1696,7 @@
       <!-- CAMPAIGN VICTORY / AUDIT MODAL -->
       <div id="summary-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/82 backdrop-blur-[2px] p-4">
         <div class="rts-panel era-glow max-w-2xl w-full max-h-[92vh] overflow-y-auto rts-scroll rounded-lg border-2 border-[#e2b659] p-4 sm:p-5 space-y-3">
+          <div id="sum-duel-verdict" class="hidden rounded-lg p-3 border-2 border-[#f472b6] bg-gradient-to-r from-[#2c1221] via-[#1c130c] to-[#112031] text-center space-y-1"></div>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
             <div class="relative h-20 w-20 shrink-0 rounded-lg border-2 border-[#e2b659] bg-gradient-to-b from-[#2c2115] to-[#130d09] p-1 flex items-center justify-center shadow-xl">
               <img id="sum-castle-img" alt="Cidadela Evoluída" class="w-full h-full object-contain drop-shadow-lg" />
@@ -1673,8 +1713,10 @@
           <div class="flex flex-wrap justify-center gap-2 pt-1">
             <button id="btn-replay-all" class="rts-btn-gold px-5 py-2 rounded text-xs sm:text-sm">⚔️ Nova Campanha Adaptativa</button>
             <button id="btn-replay-missed" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm hidden">🛡️ Contra-Atacar Erros</button>
+            <button id="btn-sum-duel-link" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-extrabold text-[#f9a8d4] border-[#ec4899]/70" title="Gerar link com estas mesmas questões e sua nota para desafiar amigos no WhatsApp ou LinkedIn">⚔️ Desafiar Amigo (Link)</button>
             <button id="btn-sum-linkedin-card" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#fde047]">📸 Cartão LinkedIn</button>
-            <button id="btn-sum-radar" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#38bdf8]">📊 Radar &amp; Missão</button>
+            <button id="btn-sum-radar" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#38bdf8]">📊 Radar &amp; Plano</button>
+            <button id="btn-sum-back-portal" type="button" class="rts-btn px-4 py-2 rounded text-xs sm:text-sm font-bold text-[#e5d5b7]">⬅️ Voltar ao Portal</button>
           </div>
         </div>
       </div>
@@ -1785,19 +1827,27 @@
               <button id="btn-daily-play-global" type="button" class="rts-btn-gold flex-1 py-2.5 rounded text-xs sm:text-sm font-black">⚔️ ENFRENTAR CHEFE GLOBAL DE HOJE</button>
               <button id="btn-daily-play-track" type="button" class="rts-btn px-3.5 py-2.5 rounded text-xs font-bold text-[#93c5fd]">🎯 Desafio da Trilha Ativa</button>
             </div>
+            <!-- Weekly Missions (Resets Monday BRT · Grants Ice Freezes + Bonus XP) -->
+            <div class="rts-scroll-box rounded-lg p-3 border border-[#a855f7]/60 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-[#e9d5ff]">🏆 MISSÕES DA SEMANA</span>
+                <span id="weekly-missions-badge" class="text-[10px] font-mono text-[#c4b5fd]">Renova toda segunda-feira</span>
+              </div>
+              <div id="daily-weekly-missions" class="space-y-2"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. RADAR DE PRONTIDÃO PARA A PROVA + REVISÃO ESPAÇADA (SRS) + MISSÃO CIRÚRGICA -->
+      <!-- 3. RADAR DE PRONTIDÃO PARA A PROVA + PLANO POR DATA + REVISÃO ESPAÇADA (SRS) + MISSÃO CIRÚRGICA -->
       <div id="radar-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[3px] p-2.5 sm:p-4">
         <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#38bdf8] overflow-hidden shadow-2xl">
           <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-lg">📊</span>
               <div class="min-w-0">
-                <div class="font-black text-sm gold-text truncate">RADAR DE PRONTIDÃO · PREDITOR DE NOTA (0–1000)</div>
-                <div class="text-[11px] text-[#93c5fd] truncate">Ponderado pelos pesos oficiais da prova + Ritmo de Relógio + Memória SRS</div>
+                <div class="font-black text-sm gold-text truncate">RADAR DE PRONTIDÃO · PLANO DE ESTUDOS &amp; NOTA (0–1000)</div>
+                <div class="text-[11px] text-[#93c5fd] truncate">Pesos oficiais + Cronograma até a Data da Prova + Memória SRS</div>
               </div>
             </div>
             <button id="btn-close-radar" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
@@ -1813,6 +1863,22 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
               <div id="radar-gauge-box" class="md:col-span-5 rts-scroll-box rounded-lg p-3 border border-[#6e5428] flex flex-col items-center justify-center text-center gap-2"></div>
               <div id="radar-kpis-box" class="md:col-span-7 space-y-2"></div>
+            </div>
+            <!-- Study Plan by Target Exam Date -->
+            <div id="radar-study-plan-box" class="rts-scroll-box rounded-lg p-3 border border-[#fbbf24]/70 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-[#fde047]">📅 PLANO DE ESTUDOS ATÉ A DATA DA PROVA</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <input id="radar-exam-date" type="date" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-[11px] font-mono text-[#fef3c7]" title="Data prevista do seu exame oficial" />
+                  <select id="radar-daily-mins" class="rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-[11px] font-bold text-[#fef3c7]" title="Tempo disponível por dia">
+                    <option value="15">15 min/dia</option>
+                    <option value="30" selected>30 min/dia</option>
+                    <option value="45">45 min/dia</option>
+                    <option value="60">60 min/dia</option>
+                  </select>
+                </div>
+              </div>
+              <div id="radar-study-plan-body" class="space-y-2 text-[11px] text-[#e5d5b7]"></div>
             </div>
             <div class="rts-scroll-box rounded-lg p-3 border border-[#6e5428] space-y-2">
               <div class="flex items-center justify-between">
@@ -2008,8 +2074,8 @@
             <div id="legal-pane-notice" class="legal-pane space-y-2.5">
               <h3 class="text-sm font-black gold-text">⚖️ Aviso de Independência e Propriedade Intelectual</h3>
               <p>O <strong>CertLegend — O Jogo da Certificação</strong> (<code>certlegend.com.br</code>) é uma plataforma educacional gamificada independente, criada e mantida por <strong>Fabio Lasalvia</strong>.</p>
-              <p><strong>Sem afiliação oficial:</strong> o CertLegend <strong>não</strong> é afiliado, patrocinado, endossado ou administrado pela <strong>Google LLC</strong> (Google Cloud) nem pela <strong>Anthropic PBC</strong> (Claude). Todas as marcas, nomes de produtos e nomes de certificações mencionados (<em>Google Cloud</em>, <em>Generative AI Leader</em>, <em>Cloud Digital Leader</em>, <em>Associate Cloud Engineer</em>, <em>Professional Cloud Architect</em>, <em>Anthropic</em>, <em>Claude</em>, entre outros) pertencem exclusivamente aos seus respectivos detentores.</p>
-              <p><strong>Conteúdo autoral (zero exam dumps):</strong> todas as 800 questões, narrativas, aulas em áudio e explicações do CertLegend são cenários originais de treinamento elaborados para fins didáticos com base nos guias públicos de estudo. O desempenho na plataforma estima prontidão didática, mas não garante aprovação no exame oficial.</p>
+              <p><strong>Sem afiliação oficial:</strong> o CertLegend <strong>não</strong> é afiliado, patrocinado, endossado ou administrado pela <strong>Google LLC</strong> (Google Cloud), <strong>Anthropic PBC</strong> (Claude), <strong>Amazon Web Services, Inc.</strong> (AWS) nem pela <strong>Microsoft Corporation</strong> (Azure). Todas as marcas, nomes de produtos e nomes de certificações mencionados (<em>Google Cloud</em>, <em>Anthropic Claude</em>, <em>AWS Cloud Practitioner / AI Practitioner / Solutions Architect</em>, <em>Microsoft Azure AZ-900 / AI-900</em>, entre outros) pertencem exclusivamente aos seus respectivos detentores.</p>
+              <p><strong>Conteúdo autoral (zero exam dumps):</strong> todas as mais de 1.100 questões, narrativas, aulas em áudio e explicações do CertLegend são cenários originais de treinamento elaborados para fins didáticos com base nos guias públicos de estudo. O desempenho na plataforma estima prontidão didática, mas não garante aprovação no exame oficial.</p>
             </div>
 
             <!-- TAB 2: LGPD -->
@@ -2037,6 +2103,50 @@
           </div>
         </div>
       </div>
+
+      <!-- REAL EXAM MODE: QUESTION NAVIGATOR GRID MODAL -->
+      <div id="exam-grid-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center bg-black/84 backdrop-blur-[2px] p-3">
+        <div class="rts-panel max-w-2xl w-full max-h-[88vh] flex flex-col rounded-xl border-2 border-[#38bdf8] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-sm gold-text">🗂️ MAPA DA PROVA REAL · REVISÃO DE QUESTÕES</div>
+              <div id="exam-grid-summary" class="text-[11px] text-[#93c5fd]">Clique em qualquer número para ir direto à questão</div>
+            </div>
+            <button id="btn-close-exam-grid" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-3.5 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#cbb896]">
+              <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded bg-[#065f46] border border-[#34d399]"></span> Respondida</span>
+              <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded bg-[#1e293b] border border-[#64748b]"></span> Em branco</span>
+              <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded bg-[#422006] border-2 border-[#facc15]"></span> 🚩 Marcada p/ Revisão</span>
+            </div>
+            <div id="exam-grid-cells" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+          </div>
+          <div class="shrink-0 px-3.5 py-2.5 border-t border-[#4c3a1d] bg-[#120d09] flex flex-wrap items-center justify-between gap-2">
+            <button id="btn-exam-grid-next-flagged" type="button" class="rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#fde047]">🚩 Ir p/ Próxima Marcada</button>
+            <button id="btn-exam-grid-submit" type="button" class="rts-btn-gold px-4 py-1.5 rounded text-xs font-extrabold">✅ Entregar e Corrigir Prova</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASYNC CHALLENGE / DUEL LINK INVITE MODAL (?duel=...) -->
+      <div id="duel-invite-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center bg-black/88 backdrop-blur-[3px] p-3">
+        <div class="rts-panel era-glow max-w-md w-full rounded-xl border-2 border-[#f472b6] overflow-hidden shadow-2xl">
+          <div class="rts-bar px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="font-black text-sm gold-text">⚔️ DESAFIO RECEBIDO · CERTLEGEND</div>
+            <button id="btn-close-duel-invite" type="button" class="rts-btn px-2 py-0.5 rounded text-xs font-bold">✕</button>
+          </div>
+          <div class="p-4 space-y-3 text-center text-xs">
+            <div class="text-3xl">⚔️🏆</div>
+            <div id="duel-invite-headline" class="text-base font-black text-[#fef3c7] leading-snug">Um Comandante desafiou você!</div>
+            <div id="duel-invite-details" class="rts-scroll-box rounded-lg p-3 border border-[#ec4899]/60 space-y-1 text-[#e5d5b7]"></div>
+            <div class="flex flex-col gap-2 pt-1">
+              <button id="btn-accept-duel-invite" type="button" class="rts-btn-gold w-full py-2.5 rounded-md text-sm font-black shadow-xl">⚔️ ACEITAR DUELO (MESMAS QUESTÕES)</button>
+              <button id="btn-dismiss-duel-invite" type="button" class="rts-btn w-full py-1.5 rounded text-xs font-bold text-[#bfa984]">Agora não — explorar o CertLegend</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- BOTTOM COMMAND DOCK -->
@@ -2054,7 +2164,7 @@
           <div class="flex items-center justify-between gap-1 text-xs">
             <button id="mode-campaign" class="rts-btn flex-1 py-1 rounded text-xs font-bold" title="14 ondas adaptativas (2 por ilha) priorizando questões inéditas e erros">Campanha</button>
             <button id="mode-siege" class="rts-btn flex-1 py-1 rounded text-xs font-bold" title="5 ondas rápidas focadas nos seus pontos fracos">Cerco 5x</button>
-            <button id="mode-simulado" class="rts-btn flex-1 py-1 rounded text-xs font-bold text-[#fde68a]" title="45 questões proporcionais aos pesos oficiais da prova">Simulado</button>
+            <button id="mode-simulado" class="rts-btn flex-1 py-1 rounded text-xs font-bold text-[#fde68a]" title="Questões proporcionais aos pesos oficiais da prova">Simulado</button>
           </div>
         </div>
 
@@ -2114,8 +2224,14 @@
                 <button id="btn-hint" class="rts-btn px-2.5 py-1.5 rounded text-xs font-semibold text-[#fde68a] whitespace-nowrap" title="Chamar o Mestre Orion para uma dica sem spoiler [H]">
                   🧙‍♂️ Ajuda do Mestre
                 </button>
+                <button id="btn-exam-prev" type="button" class="hidden rts-btn px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd] whitespace-nowrap">
+                  ← Anterior
+                </button>
               </div>
               <div class="flex items-center gap-1.5">
+                <button id="btn-exam-next-q" type="button" class="hidden rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm font-extrabold tracking-wide whitespace-nowrap">
+                  Próxima →
+                </button>
                 <button id="btn-fire" class="rts-btn-gold px-4 py-1.5 rounded text-xs sm:text-sm tracking-wide whitespace-nowrap" disabled>
                   ⚔️ EXECUTAR ORDEM
                 </button>
@@ -3446,6 +3562,12 @@
       briefedTerrs: new Set(),
       codexTab: 'bestiary',
       codexGuideTerrId: TERRITORIES[0]?.id || null,
+      examRealMode: false,
+      examSelections: {},
+      examFlagged: new Set(),
+      examSecondsLeft: 0,
+      examTimerHandle: null,
+      activeDuel: null,
     };
 
     function clamp(v, a = 0, b = 100) { return Math.max(a, Math.min(b, Math.round(v))); }
@@ -4357,6 +4479,10 @@
           state.selected = [...state.selected.slice(1), optId];
         }
       }
+      if (state.examRealMode) {
+        state.examSelections[q.id] = [...state.selected];
+        if (typeof renderExamRealBar === 'function') renderExamRealBar();
+      }
       renderHud();
     }
 
@@ -4689,17 +4815,21 @@
       }
     }
 
-    function startMode(mode, ids) {
+    function startMode(mode, ids, opts = {}) {
       if (!ids || !ids.length) {
         showToast('Nenhuma questão encontrada para este modo.');
         return;
       }
       if (typeof certCheckAccess === 'function') {
-        const feat = mode === 'simulado' ? 'simulado' : (mode === 'mp' ? 'multiplayer' : null);
+        const feat = (mode === 'simulado' || mode === 'exam_real') ? 'simulado' : (mode === 'mp' ? 'multiplayer' : null);
         if (!certCheckAccess({ certId: activeCertId, feature: feat })) return;
       }
       if (typeof clTrack === 'function') {
         clTrack('session_started', { cert_id: activeCertId, mode: String(mode || 'campaign'), questions_count: ids.length });
+      }
+      if (state.examTimerHandle) {
+        clearInterval(state.examTimerHandle);
+        state.examTimerHandle = null;
       }
       if (mode !== 'mp' && typeof mpResetRuntime === 'function') {
         mpResetRuntime(true);
@@ -4708,6 +4838,10 @@
       stopMasterVoice();
       state.started = true;
       state.mode = mode;
+      state.examRealMode = mode === 'exam_real';
+      state.examSelections = {};
+      state.examFlagged = new Set();
+      state.activeDuel = opts.duel || null;
       state.qIds = ids;
       state.idx = 0;
       state.xp = 0;
@@ -4725,21 +4859,35 @@
       document.getElementById('summary-modal').classList.add('hidden');
       document.getElementById('codex-modal').classList.add('hidden');
       document.getElementById('mp-podium-modal').classList.add('hidden');
+      document.getElementById('exam-grid-modal')?.classList.add('hidden');
       resetWaveVisuals();
       syncBriefingDom();
-      renderHud();
 
       const q0 = currentQ();
       const simCfg = getSimuladoConfig(EXAM_PACK);
+      if (state.examRealMode) {
+        state.examSecondsLeft = Math.max(60, Math.round((simCfg.durationMin || 90) * 60));
+        if (typeof startExamRealClock === 'function') startExamRealClock();
+      }
+      renderHud();
+
       if (mode === 'campaign' && q0) {
         showBanner(`⚔️ CAMPANHA ${EXAM_PACK.certCode} (${ids.length} ONDAS) · ESTUDE O MÓDULO ANTES DO COMBATE!`);
         openTerritoryBriefing(q0.terr, { playIntro: activeCertId === 'gail', autoPlay: true });
+      } else if (mode === 'exam_real') {
+        sfxWarHorn(true);
+        showBanner(`🎓 MODO PROVA REAL ${EXAM_PACK.certCode} (${ids.length} Qs · ${simCfg.durationMin || 90} MIN) · NOTA SÓ AO ENTREGAR!`);
+        syncDesiredBgm();
       } else if (mode === 'simulado') {
         sfxWarHorn(true);
         showBanner(`🎓 SIMULADO OFICIAL ${EXAM_PACK.certCode} (${ids.length} ONDAS · PESOS ${simCfg.weightsLabel})!`);
         syncDesiredBgm();
       } else if (mode === 'mp') {
         sfxWarHorn(true);
+        syncDesiredBgm();
+      } else if (state.activeDuel) {
+        sfxWarHorn(true);
+        showBanner(`⚔️ DUELO VS ${String(state.activeDuel.n || 'RIVAL').toUpperCase()} (${ids.length} QUESTÕES) · BATA ${state.activeDuel.s}%!`);
         syncDesiredBgm();
       } else {
         sfxWarHorn(mode === 'siege');
@@ -4914,16 +5062,48 @@
         });
       }
 
+      if (typeof recordWeeklyMissionProgress === 'function') {
+        recordWeeklyMissionProgress({
+          questionsDelta: state.answers.length,
+          won,
+          isHighPass: pct >= 75,
+          mode: state.mode,
+          isDuel: Boolean(state.activeDuel),
+        });
+      }
+
+      // Head-to-Head Duel Verdict (when completing an incoming ?duel=... invite)
+      const duelVerdictEl = document.getElementById('sum-duel-verdict');
+      if (duelVerdictEl) {
+        if (state.activeDuel) {
+          const oppName = String(state.activeDuel.n || 'Desafiante');
+          const oppPct = Number(state.activeDuel.s || 0);
+          const oppScore = Number(state.activeDuel.x || oppPct * 10);
+          const beat = pct > oppPct || (pct === oppPct && score1000 > oppScore);
+          const tie = pct === oppPct && score1000 === oppScore;
+          duelVerdictEl.innerHTML = `
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#f9a8d4]">⚔️ RESULTADO DO DUELO · ${escHtml(EXAM_PACK.certCode)}</div>
+            <div class="text-base sm:text-lg font-black ${beat ? 'text-[#86efac]' : tie ? 'text-[#fde047]' : 'text-[#fda4af]'}">
+              ${beat ? `🏆 VOCÊ VENCEU ${escHtml(oppName.toUpperCase())}!` : tie ? `🤝 EMPATE ÉPICO COM ${escHtml(oppName.toUpperCase())}!` : `🔥 ${escHtml(oppName.toUpperCase())} DEFENDEU A COROA!`}
+            </div>
+            <div class="text-xs text-[#e5d5b7]">Você: <strong class="text-[#fef3c7]">${pct}% (${score1000}/1000)</strong> · ${escHtml(oppName)}: <strong class="text-[#fde68a]">${oppPct}% (${oppScore}/1000)</strong> — clique em <em>⚔️ Desafiar Amigo (Link)</em> para devolver o desafio!</div>
+          `;
+          duelVerdictEl.classList.remove('hidden');
+        } else {
+          duelVerdictEl.classList.add('hidden');
+        }
+      }
+
       sfxEraAdvance();
       const sumCastle = document.getElementById('sum-castle-img');
       if (sumCastle) sumCastle.src = artDataUrl('castle_era' + state.age);
-      document.getElementById('sum-badge').textContent = won
-        ? `🏆 VITÓRIA IMPERIAL · ${AGES[state.age - 1].name.toUpperCase()}`
-        : `⚔️ CERCO ENCERRADO · META ${passMark}/1000`;
+      document.getElementById('sum-badge').textContent = state.mode === 'exam_real'
+        ? (won ? `🎓 APROVADO NA PROVA REAL · ${score1000}/1000` : `🎓 PROVA REAL ENCERRADA · META ${passMark}/1000`)
+        : (won ? `🏆 VITÓRIA IMPERIAL · ${AGES[state.age - 1].name.toUpperCase()}` : `⚔️ CERCO ENCERRADO · META ${passMark}/1000`);
       document.getElementById('sum-title').textContent = won
         ? `${getActiveTrailDisplayName()} Conquistado com Êxito!`
         : 'A Muralha Resistiu, mas Precisa de Reforço!';
-      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} ondas de ${EXAM_PACK.certCode} com ${pct}% de precisão (${score1000}/1000 · corte ${passMark}) · Domínio total do banco: ${getMasteredCount()}/${QUESTIONS.length} questões.`;
+      document.getElementById('sum-desc').textContent = `Você concluiu ${state.answers.length} questões de ${EXAM_PACK.certCode} com ${pct}% de precisão (${score1000}/1000 · corte ${passMark}) · Domínio total do banco: ${getMasteredCount()}/${QUESTIONS.length} questões.`;
 
       document.getElementById('sum-stats').innerHTML = [
         [`Nota ${EXAM_PACK.certCode}`, `${score1000}/1000`, won ? '#34d399' : '#fbbf24'],
@@ -4940,7 +5120,7 @@
       // Official Exam Section / Domain Breakdown
       const secEl = document.getElementById('sum-sections');
       if (secEl) {
-        const secPrefix = EXAM_PACK.provider === 'anthropic' ? 'Domínio' : 'Seção';
+        const secPrefix = (EXAM_PACK.provider === 'anthropic' || EXAM_PACK.provider === 'aws' || EXAM_PACK.provider === 'azure') ? 'Domínio' : 'Seção';
         secEl.innerHTML = OFFICIAL_SECTIONS.map(sec => {
           const runItems = state.answers.filter(a => Q_BY_ID[a.id]?.sectionNumber === sec.sectionNumber);
           const runOk = runItems.filter(a => a.ok).length;
@@ -4958,7 +5138,7 @@
                 <div class="h-full" style="width:${runPct || 0}%;background:${barCol}"></div>
               </div>
               <div class="flex items-center justify-between gap-1 text-[11px] text-[#bfa984]">
-                <span class="truncate">${sec.title.replace(/^(Seção|Domínio)\s*\d+:\s*/i, '')}</span>
+                <span class="truncate">${sec.title.replace(/^(Seção|Domínio)\s*\d+[:·]\s*/i, '')}</span>
                 ${runPct !== null && runPct < passPct
                   ? `<button data-sum-brief="${firstTerr}" class="rts-btn px-1.5 py-0.5 rounded text-[10px] text-[#86efac] shrink-0">📖 Revisar</button>`
                   : ''}
@@ -4987,11 +5167,12 @@
                 <img src="${bossSrc}" alt="${escHtml(q.enemy.name)}" class="relative z-10 max-h-full max-w-full object-contain drop-shadow" />
               </div>
               <div class="min-w-0">
-                <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Onda ${i + 1} (${q.id.toUpperCase()}):</span>
+                <span class="${a.ok ? 'text-[#34d399]' : 'text-[#fb7185]'} font-bold">${a.ok ? '✓' : '✕'} Q${i + 1} (${q.id.toUpperCase()}):</span>
                 <span class="text-[#f3e8d2] ml-1">${escHtml(q.relic)}</span>
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
+              <button data-sum-tutor="${q.id}" class="rts-btn px-2 py-0.5 rounded text-[#fde047] font-bold" title="Explicar esta questão com o Mestre Orion IA">🤖 IA</button>
               ${hasMp3 ? `<button data-voice="${q.audioId}" data-vtitle="${escHtml(q.audioTitle)}" class="rts-btn px-2 py-0.5 rounded text-[#86efac]" title="Ouvir Mestre Orion">🎙️</button>` : `<button data-sum-lesson="${q.terr}" class="rts-btn px-2 py-0.5 rounded text-[#93c5fd]" title="Abrir aula em português">📖</button>`}
               <button data-chime="${q.sig}" class="rts-btn px-2 py-0.5 rounded" title="Assinatura sonora">🔔</button>
             </div>
@@ -4999,6 +5180,12 @@
         `;
       }).join('');
 
+      document.querySelectorAll('#sum-review [data-sum-tutor]').forEach(b => {
+        b.addEventListener('click', () => {
+          const qObj = Q_BY_ID[b.getAttribute('data-sum-tutor')];
+          if (qObj && typeof openOrionTutor === 'function') openOrionTutor(qObj);
+        });
+      });
       document.querySelectorAll('#sum-review [data-voice]').forEach(b => {
         b.addEventListener('click', () => playMasterVoice(b.getAttribute('data-voice'), b.getAttribute('data-vtitle')));
       });
@@ -5113,13 +5300,23 @@
       }).join('');
 
       // Wave crest & minimap count
-      const modeTag = state.mode === 'mp'
+      const modeTag = state.examRealMode
+        ? 'PROVA REAL · '
+        : state.mode === 'mp'
         ? (typeof mp !== 'undefined' && mp.mode === 'coop' ? 'CO-OP · ' : 'ARENA MP · ')
         : state.mode === 'simulado' ? 'SIMULADO · ' : state.mode === 'review' ? 'REVISÃO · ' : '';
-      document.getElementById('wave-crest').textContent =
-        `⚔️ ${modeTag}ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
+      document.getElementById('wave-crest').textContent = state.examRealMode
+        ? `🎓 PROVA REAL ${EXAM_PACK.certCode} · QUESTÃO ${state.idx + 1}/${state.qIds.length}`
+        : `⚔️ ${modeTag}ILHA 0${terr.num} · ${terr.name.toUpperCase()} · ONDA ${state.idx + 1}/${state.qIds.length}`;
       const mc = document.getElementById('map-conquered-txt');
       if (mc) mc.textContent = `${state.conqueredTerrs.size}/${TERRITORIES.length} · ${getMasteredCount()}/${QUESTIONS.length}`;
+
+      // Real Exam Mode top strip sync
+      const examBar = document.getElementById('exam-real-bar');
+      if (examBar) {
+        examBar.classList.toggle('hidden', !state.examRealMode);
+        if (state.examRealMode && typeof renderExamRealBar === 'function') renderExamRealBar();
+      }
 
       // Center Command Panel (English exam prompt + 1-click Portuguese translation toggle!)
       document.getElementById('q-dept').textContent = q.dept;
@@ -5170,7 +5367,7 @@
 
       const hb = document.getElementById('hint-box');
       const ht = document.getElementById('hint-text');
-      if (state.usedHint) {
+      if (state.usedHint && !state.examRealMode) {
         hb.classList.remove('hidden');
         if (ht) ht.innerHTML = `<strong>Conselho do Mestre (PT):</strong> ${formatRichProseHtml(q.hint)}`;
       } else {
@@ -5182,7 +5379,7 @@
         const isPicked = state.selected.includes(o.id);
         let cls = 'rts-opt rounded px-2.5 py-1.5 flex items-start gap-2 text-xs';
         if (q.opts.length === 5 && i === 4) cls += ' sm:col-span-2';
-        if (state.submitted) {
+        if (state.submitted && !state.examRealMode) {
           if (o.ok) cls += ' correct';
           else if (isPicked) cls += ' wrong';
         } else if (isPicked) {
@@ -5190,7 +5387,7 @@
         }
         const optLabel = showPt ? (o.tPt || o.t) : o.t;
         return `
-          <button data-opt="${o.id}" class="${cls}" ${state.submitted ? 'disabled' : ''}>
+          <button data-opt="${o.id}" class="${cls}" ${state.submitted && !state.examRealMode ? 'disabled' : ''}>
             <span class="shrink-0 inline-flex h-5 w-5 items-center justify-center rounded border border-[#8e6d32] bg-[#140f0a] font-mono font-bold text-[#fbbf24]">${i + 1}</span>
             <span class="leading-snug">${formatRichProseHtml(optLabel)}</span>
           </button>
@@ -5201,9 +5398,9 @@
         btn.addEventListener('click', () => toggleOptionSelection(btn.getAttribute('data-opt')));
       });
 
-      // Debrief box (ALWAYS 100% Portuguese!) with skillRef, wrongReason explanations & quick lesson review
+      // Debrief box (ALWAYS 100% Portuguese!) with skillRef, wrongReason explanations & per-option IA chips
       const db = document.getElementById('debrief-box');
-      if (state.submitted) {
+      if (state.submitted && !state.examRealMode) {
         db.classList.remove('hidden');
         const tag = state.submitted.ok
           ? `<span class="text-[#34d399] font-extrabold">⚔️ VITÓRIA NA ONDA (+${state.submitted.pts} XP)!</span>`
@@ -5225,12 +5422,19 @@
               .join('')
           : '';
 
+        const altExplainChips = q.opts
+          .map((o, idx) => ({ o, idx }))
+          .filter(x => !x.o.ok)
+          .map(({ o, idx }) => `<button data-why-opt="${escHtml(o.id)}" class="rts-btn px-1.5 py-0.5 rounded text-[10px] font-bold text-[#fde68a]" title="Perguntar ao Mestre Orion IA por que a alternativa ${idx + 1} está incorreta">🤖 Por que #${idx + 1} errou?</button>`)
+          .join('');
+
         const isFlagged = Boolean(flagStore[q.id]);
         db.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 leading-snug space-y-1">
               <div>${tag} ${skillChip}<span class="text-[#e8d9bd]">${formatRichProseHtml(q.exp)}</span></div>
               ${wrongReasons}
+              ${altExplainChips ? `<div class="flex flex-wrap items-center gap-1 pt-1">${altExplainChips}</div>` : ''}
             </div>
             <div class="flex flex-col gap-1 shrink-0">
               <button id="btn-debrief-tutor" class="rts-btn-gold px-2 py-0.5 rounded text-[11px] font-extrabold whitespace-nowrap" title="Pedir ao Mestre Orion uma analogia prática e tirar dúvidas sobre esta questão">💬 Explica de outro jeito</button>
@@ -5244,53 +5448,86 @@
         document.getElementById('btn-debrief-tutor')?.addEventListener('click', () => {
           if (typeof openOrionTutor === 'function') openOrionTutor(q);
         });
+        db.querySelectorAll('[data-why-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const oid = btn.getAttribute('data-why-opt');
+            const optObj = (q.opts || []).find(o => o.id === oid);
+            if (optObj && typeof openOrionTutor === 'function') {
+              const label = optObj.tPt || optObj.t || oid;
+              openOrionTutor(q, `Explique de forma clara e direta por que a alternativa "${label}" está incorreta nesta questão e qual pegadinha ela representa na prova.`);
+            }
+          });
+        });
         document.getElementById('btn-flag-q')?.addEventListener('click', () => toggleFlagQuestion(q.id));
         document.getElementById('btn-debrief-lesson')?.addEventListener('click', () => openTerritoryBriefing(q.terr, { playIntro: false, autoPlay: false }));
       } else {
         db.classList.add('hidden');
       }
 
-      // Action buttons
+      // Action buttons (Real Exam Mode vs Classic RPG Combat)
       const btnOc = document.getElementById('btn-overclock');
-      btnOc.className = state.overclock
-        ? 'rts-btn-fire px-2.5 py-1.5 rounded text-xs font-extrabold whitespace-nowrap'
-        : 'rts-btn px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap';
-      btnOc.textContent = state.overclock ? '🔥 Imperial: 2x ATIVO' : '🔥 Ataque Imperial (2x)';
-      btnOc.disabled = Boolean(state.submitted);
-
       const btnHint = document.getElementById('btn-hint');
-      btnHint.disabled = Boolean(state.submitted);
-      btnHint.textContent = state.usedHint ? '🧙‍♂️ Repetir Ajuda' : '🧙‍♂️ Ajuda do Mestre';
-
       const btnFire = document.getElementById('btn-fire');
       const btnNext = document.getElementById('btn-next');
-      if (state.submitted) {
+      const btnExamPrev = document.getElementById('btn-exam-prev');
+      const btnExamNextQ = document.getElementById('btn-exam-next-q');
+
+      if (state.examRealMode) {
+        btnOc.classList.add('hidden');
+        btnHint.classList.add('hidden');
         btnFire.classList.add('hidden');
-        btnNext.classList.remove('hidden');
-        if (state.mode === 'mp' && typeof mp !== 'undefined' && mp.kind === 'online' && mp.room) {
-          const isHost = mp.room.hostId === mp.playerId;
-          const isLast = mp.room.currentWaveIdx + 1 >= mp.room.waveCount;
-          if (isHost) {
-            btnNext.disabled = false;
-            btnNext.textContent = mp.room.allAnswered
-              ? (isLast ? '🏆 REVELAR PÓDIO [Enter]' : '➡️ TODOS PRONTOS · PRÓXIMA ONDA [Enter]')
-              : `➡️ AVANÇAR (${mp.room.answeredThisWave}/${mp.room.totalPlayers} prontos)`;
-          } else {
-            btnNext.disabled = true;
-            btnNext.textContent = mp.room.allAnswered
-              ? '⏳ Aguardando Anfitrião avançar...'
-              : `⏳ Aguardando equipe (${mp.room.answeredThisWave}/${mp.room.totalPlayers})...`;
-          }
-        } else {
-          btnNext.disabled = false;
-          btnNext.textContent = state.idx + 1 < state.qIds.length
-            ? '➡️ PRÓXIMA ONDA [Enter]'
-            : (state.mode === 'mp' ? '🏆 VER PÓDIO DA ARENA [Enter]' : '🏆 VEREDICTO DO IMPÉRIO [Enter]');
+        btnNext.classList.add('hidden');
+        if (btnExamPrev) {
+          btnExamPrev.classList.remove('hidden');
+          btnExamPrev.disabled = state.idx <= 0;
+        }
+        if (btnExamNextQ) {
+          btnExamNextQ.classList.remove('hidden');
+          btnExamNextQ.textContent = state.idx + 1 < state.qIds.length ? 'Próxima →' : '🗂️ Revisar / Entregar';
         }
       } else {
-        btnFire.classList.remove('hidden');
-        btnNext.classList.add('hidden');
-        btnFire.disabled = state.selected.length !== req;
+        btnOc.classList.remove('hidden');
+        btnHint.classList.remove('hidden');
+        btnExamPrev?.classList.add('hidden');
+        btnExamNextQ?.classList.add('hidden');
+
+        btnOc.className = state.overclock
+          ? 'rts-btn-fire px-2.5 py-1.5 rounded text-xs font-extrabold whitespace-nowrap'
+          : 'rts-btn px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap';
+        btnOc.textContent = state.overclock ? '🔥 Imperial: 2x ATIVO' : '🔥 Ataque Imperial (2x)';
+        btnOc.disabled = Boolean(state.submitted);
+
+        btnHint.disabled = Boolean(state.submitted);
+        btnHint.textContent = state.usedHint ? '🧙‍♂️ Repetir Ajuda' : '🧙‍♂️ Ajuda do Mestre';
+
+        if (state.submitted) {
+          btnFire.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          if (state.mode === 'mp' && typeof mp !== 'undefined' && mp.kind === 'online' && mp.room) {
+            const isHost = mp.room.hostId === mp.playerId;
+            const isLast = mp.room.currentWaveIdx + 1 >= mp.room.waveCount;
+            if (isHost) {
+              btnNext.disabled = false;
+              btnNext.textContent = mp.room.allAnswered
+                ? (isLast ? '🏆 REVELAR PÓDIO [Enter]' : '➡️ TODOS PRONTOS · PRÓXIMA ONDA [Enter]')
+                : `➡️ AVANÇAR (${mp.room.answeredThisWave}/${mp.room.totalPlayers} prontos)`;
+            } else {
+              btnNext.disabled = true;
+              btnNext.textContent = mp.room.allAnswered
+                ? '⏳ Aguardando Anfitrião avançar...'
+                : `⏳ Aguardando equipe (${mp.room.answeredThisWave}/${mp.room.totalPlayers})...`;
+            }
+          } else {
+            btnNext.disabled = false;
+            btnNext.textContent = state.idx + 1 < state.qIds.length
+              ? '➡️ PRÓXIMA ONDA [Enter]'
+              : (state.mode === 'mp' ? '🏆 VER PÓDIO DA ARENA [Enter]' : '🏆 VEREDICTO DO IMPÉRIO [Enter]');
+          }
+        } else {
+          btnFire.classList.remove('hidden');
+          btnNext.classList.add('hidden');
+          btnFire.disabled = state.selected.length !== req;
+        }
       }
 
       // Right Epic Boss Portrait Card & Relic Panel
@@ -5346,16 +5583,23 @@
       }
 
       const totalLessons = TERRITORIES.reduce((s, t) => s + ((TERRITORY_BRIEFINGS[t.id]?.lessons || []).length), 0);
+      const errCount = typeof getErrorNotebookItems === 'function' ? getErrorNotebookItems(activeCertId).length : getWeakQuestionIds().length;
       const guideTab = document.getElementById('tab-codex-guide');
+      const errorsTab = document.getElementById('tab-codex-errors');
       const bestiaryTab = document.getElementById('tab-codex-bestiary');
       const xrayTab = document.getElementById('tab-codex-xray');
       const guideEl = document.getElementById('codex-guide');
+      const errorsEl = document.getElementById('codex-errors');
       const listEl = document.getElementById('codex-list');
       const xrayEl = document.getElementById('codex-xray');
 
       if (guideTab) {
         guideTab.textContent = `📖 Guia PT (${totalLessons})`;
         guideTab.className = state.codexTab === 'guide' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]';
+      }
+      if (errorsTab) {
+        errorsTab.textContent = `📓 Caderno de Erros (${errCount})`;
+        errorsTab.className = state.codexTab === 'errors' ? 'rts-btn rts-btn-active px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]' : 'rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fda4af]';
       }
       if (bestiaryTab) {
         bestiaryTab.textContent = `👹 Bestiário (${BOSS_ROSTER.length})`;
@@ -5368,6 +5612,7 @@
 
       if (state.codexTab === 'guide' && guideEl) {
         guideEl.classList.remove('hidden');
+        errorsEl?.classList.add('hidden');
         listEl.classList.add('hidden');
         xrayEl.classList.add('hidden');
 
@@ -5472,8 +5717,105 @@
         });
         document.getElementById('btn-guide-train-island')?.addEventListener('click', launchGuidePractice);
         document.getElementById('btn-guide-train-bottom')?.addEventListener('click', launchGuidePractice);
+      } else if (state.codexTab === 'errors' && errorsEl) {
+        guideEl?.classList.add('hidden');
+        errorsEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        xrayEl.classList.add('hidden');
+
+        const items = typeof getErrorNotebookItems === 'function' ? getErrorNotebookItems(activeCertId) : [];
+        const criticalCount = items.filter(x => x.level === 'critical').length;
+        const dueCount = items.filter(x => x.isDue).length;
+
+        if (!items.length) {
+          errorsEl.innerHTML = `
+            <div class="rts-scroll-box rounded-lg p-6 border border-[#34d399]/60 text-center space-y-2.5">
+              <div class="text-3xl">📓✨</div>
+              <div class="text-base font-black text-[#86efac]">Caderno de Erros Zerado em ${escHtml(EXAM_PACK.certCode)}!</div>
+              <p class="text-xs text-[#d6c29f] max-w-md mx-auto">
+                Todas as questões que você errar ou que entrarem na curva de esquecimento (Revisão Espaçada SRS: 1, 3 e 7 dias) aparecerão automaticamente aqui com diagnóstico de pegadinhas e explicação do Mestre Orion IA.
+              </p>
+              <button id="btn-err-start-camp" type="button" class="rts-btn-gold px-4 py-2 rounded text-xs font-extrabold">⚔️ Iniciar Campanha para Popular o Caderno</button>
+            </div>
+          `;
+          document.getElementById('btn-err-start-camp')?.addEventListener('click', () => {
+            document.getElementById('codex-modal').classList.add('hidden');
+            fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds()));
+          });
+        } else {
+          const cardsHtml = items.map(item => {
+            const q = item.q;
+            const terr = TERR_BY_ID[q.terr];
+            const badgeHtml = item.level === 'critical'
+              ? `<span class="px-1.5 py-0.5 rounded bg-[#4c0519] border border-[#fb7185] text-[10px] font-black text-[#fda4af]">🔴 Crítico (${item.misses} erro${item.misses > 1 ? 's' : ''})</span>`
+              : item.isDue
+              ? `<span class="px-1.5 py-0.5 rounded bg-[#422006] border border-[#f59e0b] text-[10px] font-black text-[#fde68a]">🟡 Revisão SRS Hoje</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd]">🟠 Revisar em ${item.daysLeft}d</span>`;
+            const correctTxt = (q.opts || []).filter(o => o.ok).map(o => o.tPt || o.t).join(' + ');
+            return `
+              <div class="rts-scroll-box rounded-lg p-3 border border-[#7c5f2d] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[10px] text-[#fbbf24]">${escHtml(q.id.toUpperCase())}</span>
+                    ${badgeHtml}
+                    <span class="text-[11px] text-[#cbb896] truncate">${escHtml(terr?.name || q.dept || '')}</span>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button data-err-tutor="${q.id}" type="button" class="rts-btn-gold px-2 py-0.5 rounded text-[11px] font-extrabold">🤖 Mestre Orion IA</button>
+                    <button data-err-lesson="${q.terr}" type="button" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd]">📖 Aula</button>
+                    <button data-err-practice="${q.id}" type="button" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#86efac]">⚔️ Treinar</button>
+                  </div>
+                </div>
+                <div class="text-xs font-semibold text-[#fef3c7] leading-snug">${escHtml(q.promptPt || q.prompt)}</div>
+                <div class="rounded bg-[#0d241b]/90 border border-[#34d399]/50 px-2.5 py-1.5 text-[11px] text-[#a7f3d0]">
+                  <strong>✅ Gabarito:</strong> ${formatRichProseHtml(correctTxt)}
+                </div>
+                <div class="text-[11px] text-[#e5d5b7] leading-relaxed">${formatRichProseHtml(q.exp)}</div>
+                <div class="rounded bg-[#130f0b] border border-[#d4a84f]/70 px-2.5 py-1 text-[11px] text-[#fde68a] font-bold">✨ Regra de Ouro: ${escHtml(q.relic)}</div>
+              </div>
+            `;
+          }).join('');
+
+          errorsEl.innerHTML = `
+            <div class="rts-scroll-box rounded-lg p-3 border border-[#fb7185]/70 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-sm gold-text">📓 Caderno de Erros Inteligente (SRS · ${escHtml(EXAM_PACK.certCode)})</div>
+                <div class="text-[11px] text-[#cbb896]">${items.length} questão(ões) no caderno · <strong class="text-[#fda4af]">${criticalCount} crítica(s)</strong> · <strong class="text-[#fde68a]">${dueCount} na fila SRS de hoje</strong></div>
+              </div>
+              <button id="btn-err-train-all" type="button" class="rts-btn-gold px-4 py-1.5 rounded text-xs font-extrabold whitespace-nowrap">
+                ⚔️ Treinar Meu Caderno (${Math.min(12, items.length)} Qs)
+              </button>
+            </div>
+            <div class="space-y-2.5">${cardsHtml}</div>
+          `;
+          document.getElementById('btn-err-train-all')?.addEventListener('click', () => {
+            const ids = items.slice(0, 12).map(x => x.q.id);
+            document.getElementById('codex-modal').classList.add('hidden');
+            fbRequireAccountOrDemo(() => startMode('review', ids));
+          });
+          errorsEl.querySelectorAll('[data-err-tutor]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const qObj = Q_BY_ID[btn.getAttribute('data-err-tutor')];
+              if (qObj && typeof openOrionTutor === 'function') openOrionTutor(qObj);
+            });
+          });
+          errorsEl.querySelectorAll('[data-err-lesson]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              document.getElementById('codex-modal').classList.add('hidden');
+              openTerritoryBriefing(btn.getAttribute('data-err-lesson'), { playIntro: false, autoPlay: false });
+            });
+          });
+          errorsEl.querySelectorAll('[data-err-practice]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const qid = btn.getAttribute('data-err-practice');
+              document.getElementById('codex-modal').classList.add('hidden');
+              fbRequireAccountOrDemo(() => startMode('review', [qid]));
+            });
+          });
+        }
       } else if (state.codexTab === 'bestiary') {
         guideEl?.classList.add('hidden');
+        errorsEl?.classList.add('hidden');
         listEl.classList.remove('hidden');
         xrayEl.classList.add('hidden');
 
@@ -5535,6 +5877,7 @@
         });
       } else {
         guideEl?.classList.add('hidden');
+        errorsEl?.classList.add('hidden');
         listEl.classList.add('hidden');
         xrayEl.classList.remove('hidden');
 
@@ -5691,6 +6034,10 @@
       ensureSelectedTrackActive();
       startMode('simulado', pickOfficialSimuladoIds());
     }));
+    document.getElementById('btn-start-exam-real')?.addEventListener('click', () => fbRequireAccountOrDemo(() => {
+      ensureSelectedTrackActive();
+      startMode('exam_real', pickOfficialSimuladoIds());
+    }));
     document.getElementById('btn-start-weak')?.addEventListener('click', () => fbRequireAccountOrDemo(() => {
       ensureSelectedTrackActive();
       const weak = getWeakQuestionIds();
@@ -5801,17 +6148,36 @@
       document.getElementById('hub-modal').classList.add('hidden');
     }
 
+    function providerChipClass(provider) {
+      if (provider === 'anthropic') return 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]';
+      if (provider === 'aws') return 'border-[#ff9900]/70 text-[#fde68a] bg-[#2c1a07]';
+      if (provider === 'azure') return 'border-[#0078d4]/80 text-[#7dd3fc] bg-[#091c30]';
+      return 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]';
+    }
+    function providerPillMeta(provider) {
+      if (provider === 'anthropic') return { icon: '🟧', label: 'ANTHROPIC CLAUDE', bg: 'bg-[#2a140d]', txt: 'text-[#fdba74]', prefix: 'REINO CLAUDE' };
+      if (provider === 'aws') return { icon: '🟠', label: 'AMAZON WEB SERVICES', bg: 'bg-[#2c1a07]', txt: 'text-[#fde68a]', prefix: 'IMPÉRIO AWS' };
+      if (provider === 'azure') return { icon: '🔷', label: 'MICROSOFT AZURE', bg: 'bg-[#091c30]', txt: 'text-[#7dd3fc]', prefix: 'IMPÉRIO AZURE' };
+      return { icon: '🟦', label: 'GOOGLE CLOUD', bg: 'bg-[#0e2033]', txt: 'text-[#bae6fd]', prefix: 'IMPÉRIO' };
+    }
+
     function renderHub() {
       const gCount = CERT_LIST.filter(c => c.provider === 'google_cloud').length;
       const aCount = CERT_LIST.filter(c => c.provider === 'anthropic').length;
+      const awsCount = CERT_LIST.filter(c => c.provider === 'aws').length;
+      const azCount = CERT_LIST.filter(c => c.provider === 'azure').length;
       const fAll = document.getElementById('hub-filter-all');
       const fG = document.getElementById('hub-filter-google');
       const fA = document.getElementById('hub-filter-anthropic');
+      const fAws = document.getElementById('hub-filter-aws');
+      const fAz = document.getElementById('hub-filter-azure');
       if (fAll) { fAll.textContent = `Todas (${CERT_LIST.length})`; fAll.classList.toggle('rts-btn-active', hubFilter === 'all'); }
       if (fG) { fG.textContent = `Google Cloud (${gCount})`; fG.classList.toggle('rts-btn-active', hubFilter === 'google_cloud'); }
-      if (fA) { fA.textContent = `Anthropic Claude (${aCount})`; fA.classList.toggle('rts-btn-active', hubFilter === 'anthropic'); }
+      if (fA) { fA.textContent = `Anthropic (${aCount})`; fA.classList.toggle('rts-btn-active', hubFilter === 'anthropic'); }
+      if (fAws) { fAws.textContent = `AWS (${awsCount})`; fAws.classList.toggle('rts-btn-active', hubFilter === 'aws'); }
+      if (fAz) { fAz.textContent = `Azure (${azCount})`; fAz.classList.toggle('rts-btn-active', hubFilter === 'azure'); }
       const meta = document.getElementById('hub-meta');
-      if (meta) meta.textContent = `${CERT_LIST.length} trilhas · ${gCount} Google + ${aCount} Anthropic`;
+      if (meta) meta.textContent = `${CERT_LIST.length} trilhas · Google ${gCount} · Claude ${aCount} · AWS ${awsCount} · Azure ${azCount}`;
 
       const filtered = CERT_LIST.filter(c => hubFilter === 'all' || c.provider === hubFilter);
       if (!filtered.some(c => c.id === hubSelectedId) && filtered.length) {
@@ -5824,7 +6190,6 @@
         const isSel = c.id === hubSelectedId;
         const cPack = getPackByCertId(c.id);
         const isActive = c.status === 'active' && Boolean(cPack);
-        const isAnth = c.provider === 'anthropic';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'text-left rounded-md p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
@@ -5834,7 +6199,7 @@
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1">
                 <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
-                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${providerChipClass(c.provider)}">${escHtml(c.providerLabel)}</span>
               </div>
               <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? (c.id === activeCertId ? 'ATIVA AGORA' : 'JOGÁVEL') : 'EM BREVE'}</span>
             </div>
@@ -5939,8 +6304,11 @@
     document.getElementById('hub-filter-all').addEventListener('click', () => { sfxClick(); hubFilter = 'all'; renderHub(); });
     document.getElementById('hub-filter-google').addEventListener('click', () => { sfxClick(); hubFilter = 'google_cloud'; renderHub(); });
     document.getElementById('hub-filter-anthropic').addEventListener('click', () => { sfxClick(); hubFilter = 'anthropic'; renderHub(); });
+    document.getElementById('hub-filter-aws')?.addEventListener('click', () => { sfxClick(); hubFilter = 'aws'; renderHub(); });
+    document.getElementById('hub-filter-azure')?.addEventListener('click', () => { sfxClick(); hubFilter = 'azure'; renderHub(); });
     document.getElementById('btn-close-hub').addEventListener('click', closeHub);
     document.getElementById('tab-codex-guide')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'guide'; renderCodexBody(); });
+    document.getElementById('tab-codex-errors')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'errors'; renderCodexBody(); });
     document.getElementById('tab-codex-bestiary')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'bestiary'; renderCodexBody(); });
     document.getElementById('tab-codex-xray')?.addEventListener('click', () => { sfxClick(); state.codexTab = 'xray'; renderCodexBody(); });
     document.getElementById('btn-export-flags')?.addEventListener('click', exportFlagsJson);
@@ -11452,13 +11820,23 @@ service cloud.firestore {
       if (!grid) return;
       const gCount = CERT_LIST.filter(c => c.provider === 'google_cloud').length;
       const aCount = CERT_LIST.filter(c => c.provider === 'anthropic').length;
+      const awsCount = CERT_LIST.filter(c => c.provider === 'aws').length;
+      const azCount = CERT_LIST.filter(c => c.provider === 'azure').length;
 
       const fAll = document.getElementById('trails-filter-all');
       const fG = document.getElementById('trails-filter-google');
       const fA = document.getElementById('trails-filter-anthropic');
+      const fAws = document.getElementById('trails-filter-aws');
+      const fAz = document.getElementById('trails-filter-azure');
       if (fAll) { fAll.textContent = `Todas (${CERT_LIST.length})`; fAll.classList.toggle('rts-btn-active', portal.trailsFilter === 'all'); }
       if (fG) { fG.textContent = `🟦 Google Cloud (${gCount})`; fG.classList.toggle('rts-btn-active', portal.trailsFilter === 'google_cloud'); }
-      if (fA) { fA.textContent = `🟧 Anthropic Claude (${aCount})`; fA.classList.toggle('rts-btn-active', portal.trailsFilter === 'anthropic'); }
+      if (fA) { fA.textContent = `🟧 Anthropic (${aCount})`; fA.classList.toggle('rts-btn-active', portal.trailsFilter === 'anthropic'); }
+      if (fAws) { fAws.textContent = `🟠 AWS (${awsCount})`; fAws.classList.toggle('rts-btn-active', portal.trailsFilter === 'aws'); }
+      if (fAz) { fAz.textContent = `🔷 Azure (${azCount})`; fAz.classList.toggle('rts-btn-active', portal.trailsFilter === 'azure'); }
+      const topHubBtn = document.getElementById('btn-hub');
+      if (topHubBtn) topHubBtn.textContent = `🌍 Reinos (${CERT_LIST.length})`;
+      const goTrailsBtn = document.getElementById('btn-portal-go-trails');
+      if (goTrailsBtn) goTrailsBtn.textContent = `🗺️ ESCOLHER MINHA TRILHA (${CERT_LIST.length} REINOS) →`;
 
       const filtered = CERT_LIST
         .filter(c => portal.trailsFilter === 'all' || c.provider === portal.trailsFilter)
@@ -11481,8 +11859,6 @@ service cloud.firestore {
       filtered.forEach(c => {
         const isSel = c.id === portal.selectedCertId;
         const isActive = c.status === 'active' && Boolean(EXAM_PACKS[c.id]);
-        const isAnth = c.provider === 'anthropic';
-        const isPmle = c.id === 'pmle';
         const cPack = isActive ? getPackByCertId(c.id) : null;
         const cTotal = isActive ? Math.max(1, (cPack?.questions || []).length) : 1;
         const cMastered = isActive ? getTrackMasteryCount(c.id) : 0;
@@ -11498,7 +11874,7 @@ service cloud.firestore {
               ? 'bg-[#1d180c]/95 border-[#eab308]/80 hover:border-[#fde047] shadow'
               : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]'));
         if (isSel) {
-          const selCol = c.accentHex || (isAnth ? '#d97757' : '#f5c762');
+          const selCol = c.accentHex || '#f5c762';
           btn.style.borderColor = selCol;
           btn.style.boxShadow = `0 0 0 1px ${selCol}cc, 0 8px 20px rgba(0,0,0,0.45)`;
         }
@@ -11513,7 +11889,7 @@ service cloud.firestore {
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1 flex-wrap">
                 <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-black text-[#120d08]" style="background:${escHtml(c.accentHex)}">${escHtml(c.code)}</span>
-                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${isAnth ? 'border-[#d97757]/60 text-[#fdba74] bg-[#2a140d]' : 'border-[#38bdf8]/50 text-[#bae6fd] bg-[#0e1e2b]'}">${escHtml(c.providerLabel)}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border ${providerChipClass(c.provider)}">${escHtml(c.providerLabel)}</span>
                 ${bilingualTag}
               </div>
               ${statusChip}
@@ -11559,13 +11935,15 @@ service cloud.firestore {
           switchActiveTrack(activeSel.id, { silent: true });
         }
         const selPack = getPackByCertId(activeSel?.id || activeCertId);
-        const isAnth = activeSel?.provider === 'anthropic' || selPack?.provider === 'anthropic';
+        const provKey = activeSel?.provider || selPack?.provider || 'google_cloud';
+        const pMeta = providerPillMeta(provKey);
+        const isDomainLabel = provKey === 'anthropic' || provKey === 'aws' || provKey === 'azure' || activeSel?.id === 'cdl';
         const simCfg = getSimuladoConfig(selPack);
         const selMastered = getTrackMasteryCount(activeSel?.id || activeCertId);
         const selTotal = (selPack?.questions || []).length || 1;
         const lessonCount = Object.values(selPack?.briefings || {}).reduce((acc, b) => acc + ((b?.lessons || []).length), 0);
         const domainCount = (selPack?.officialExamSections || []).length || (selPack?.territories || []).length;
-        const accentCol = activeSel?.accentHex || selPack?.accentHex || (isAnth ? '#d97757' : '#d9ae56');
+        const accentCol = activeSel?.accentHex || selPack?.accentHex || '#d9ae56';
 
         activeGailEl?.classList.remove('hidden');
         roadmapEl?.classList.add('hidden');
@@ -11576,15 +11954,9 @@ service cloud.firestore {
         const provPill = document.getElementById('active-trail-provider-pill');
         if (provPill) {
           const tierUp = String(activeSel?.tier || 'ATIVA').toUpperCase();
-          if (isAnth) {
-            provPill.textContent = `🟧 ANTHROPIC CLAUDE · ${tierUp}`;
-            provPill.className = 'px-2 py-0.5 rounded bg-[#2a140d] border text-[10px] font-extrabold text-[#fdba74]';
-            provPill.style.borderColor = accentCol;
-          } else {
-            provPill.textContent = `🟦 GOOGLE CLOUD · ${tierUp}`;
-            provPill.className = 'px-2 py-0.5 rounded bg-[#0e2033] border text-[10px] font-extrabold text-[#bae6fd]';
-            provPill.style.borderColor = accentCol;
-          }
+          provPill.textContent = `${pMeta.icon} ${pMeta.label} · ${tierUp}`;
+          provPill.className = `px-2 py-0.5 rounded ${pMeta.bg} border text-[10px] font-extrabold ${pMeta.txt}`;
+          provPill.style.borderColor = accentCol;
         }
         const packBadge = document.getElementById('title-pack-badge');
         if (packBadge) {
@@ -11602,8 +11974,10 @@ service cloud.firestore {
             titleEl.textContent = 'IMPÉRIO PMLE · Machine Learning Engineer';
           } else if (activeSel?.id === 'gail') {
             titleEl.textContent = 'IMPÉRIO GAIL · Líder em IA Generativa';
+          } else if (provKey === 'aws' || provKey === 'azure') {
+            titleEl.textContent = `${pMeta.prefix} · ${activeSel?.code || ''} (${activeSel?.shortTitle || activeSel?.title || ''})`;
           } else {
-            titleEl.textContent = `${isAnth ? 'REINO CLAUDE' : 'IMPÉRIO ' + (activeSel?.code || 'CLOUD')} · ${activeSel?.title || selPack?.certName || ''}`;
+            titleEl.textContent = `${provKey === 'anthropic' ? 'REINO CLAUDE' : 'IMPÉRIO ' + (activeSel?.code || 'CLOUD')} · ${activeSel?.title || selPack?.certName || ''}`;
           }
         }
         const descEl = document.getElementById('active-trail-desc');
@@ -11615,12 +11989,12 @@ service cloud.firestore {
           } else if (activeSel?.id === 'gail') {
             descEl.innerHTML = `Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.`;
           } else {
-            const unitLabel = isAnth ? 'domínios oficiais' : (activeSel?.id === 'cdl' ? 'domínios oficiais' : 'seções oficiais');
+            const unitLabel = isDomainLabel ? 'domínios oficiais' : 'seções oficiais';
             const hasCode = (selPack?.questions || []).some(q => Boolean(q.codeSnippet));
             const extras = hasCode
               ? 'exemplos práticos, tabelas de decisão e blocos de código'
               : 'exemplos práticos, tabelas de decisão, glossário EN→PT e pegadinhas';
-            descEl.innerHTML = `Domine ${isAnth || activeSel?.id === 'cdl' ? 'os' : 'as'} <strong>${domainCount} ${unitLabel}</strong> (<em>${escHtml(activeSel?.examGuideVersion || selPack?.examVersion || '2026')}</em>) com <strong>${lessonCount} aulas super-didáticas em português</strong> (${extras}), <strong>${selTotal} questões bilíngues EN/PT</strong> com tradução em 1 clique e Simulado Oficial de ${simCfg.total} questões.`;
+            descEl.innerHTML = `Domine ${isDomainLabel ? 'os' : 'as'} <strong>${domainCount} ${unitLabel}</strong> (<em>${escHtml(activeSel?.examGuideVersion || selPack?.examVersion || '2026')}</em>) com <strong>${lessonCount} aulas super-didáticas em português</strong> (${extras}), <strong>${selTotal} questões bilíngues EN/PT</strong> com tradução em 1 clique e Simulado / Prova Real de ${simCfg.total} questões.`;
           }
         }
         const btnCamp = document.getElementById('btn-start-campaign');
@@ -11633,9 +12007,18 @@ service cloud.firestore {
           btnSim.textContent = `🎓 Simulado Oficial (${simCfg.total})`;
           btnSim.title = `${simCfg.total} questões proporcionais aos pesos oficiais da prova ${activeSel?.code || ''}`;
         }
+        const btnExamReal = document.getElementById('btn-start-exam-real');
+        if (btnExamReal) {
+          btnExamReal.textContent = `⏱️ Prova Real (${simCfg.durationMin || 90}m)`;
+        }
         const btnGuide = document.getElementById('btn-trails-guide');
         if (btnGuide) {
           btnGuide.textContent = lessonCount ? `📖 Guia de Estudo (PT · ${lessonCount} aulas)` : '📖 Guia de Estudo (PT)';
+        }
+        const btnErr = document.getElementById('btn-trails-errors');
+        if (btnErr && typeof getErrorNotebookItems === 'function') {
+          const ec = getErrorNotebookItems(activeSel?.id || activeCertId).length;
+          btnErr.textContent = ec > 0 ? `📓 Caderno de Erros (${ec})` : '📓 Caderno de Erros';
         }
 
         const selEarned = activeSel ? findEarned(activeSel) : null;
@@ -11739,6 +12122,13 @@ service cloud.firestore {
       sfxClick();
       stopMasterVoice();
       if (typeof stopBgm === 'function') stopBgm(0.25);
+      if (state.examTimerHandle) {
+        clearInterval(state.examTimerHandle);
+        state.examTimerHandle = null;
+      }
+      state.examRealMode = false;
+      document.getElementById('exam-real-bar')?.classList.add('hidden');
+      document.getElementById('exam-grid-modal')?.classList.add('hidden');
       mpResetRuntime(true);
       state.started = false;
       state.briefingOpen = false;
@@ -11755,13 +12145,30 @@ service cloud.firestore {
       portalShowStage('welcome');
       renderTrailsHall();
       try {
-        const roomParam = new URLSearchParams(window.location.search).get('room');
+        const sp = new URLSearchParams(window.location.search);
+        const roomParam = sp.get('room');
+        const trackParam = (sp.get('track') || '').trim().toLowerCase();
+        const duelParam = (sp.get('duel') || '').trim();
         if (roomParam) introExitCinema('welcome');
+        if (trackParam && EXAM_PACKS[trackParam]) {
+          introExitCinema('trails');
+          portal.selectedCertId = trackParam;
+          portal.trailsFilter = 'all';
+          switchActiveTrack(trackParam, { silent: true });
+          renderTrailsHall();
+          const c = CERT_BY_ID[trackParam];
+          if (c) document.title = `${c.code} · ${c.title} | CertLegend`;
+        }
+        if (duelParam && typeof handleIncomingDuelParam === 'function') {
+          introExitCinema('trails');
+          handleIncomingDuelParam(duelParam);
+        }
       } catch {}
     }
 
     // Wire Portal & Full-Screen Cinema Intro Controls
     document.getElementById('btn-back-portal')?.addEventListener('click', portalReturnFromGame);
+    document.getElementById('btn-sum-back-portal')?.addEventListener('click', portalReturnFromGame);
     document.getElementById('btn-portal-rewatch-intro')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'long'); });
     document.getElementById('btn-portal-watch-trailer')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'trailer'); });
     document.getElementById('btn-portal-watch-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'long'); });
@@ -11805,11 +12212,16 @@ service cloud.firestore {
     document.getElementById('btn-portal-signed-mp')?.addEventListener('click', () => { introStop(); openMpModal(); });
     document.getElementById('btn-portal-signed-account')?.addEventListener('click', () => { introStop(); openAuthModal('account'); });
     document.getElementById('btn-trails-guide')?.addEventListener('click', () => { sfxClick(); ensureSelectedTrackActive(); openCodex('guide'); });
+    document.getElementById('btn-trails-errors')?.addEventListener('click', () => { sfxClick(); ensureSelectedTrackActive(); openCodex('errors'); });
+    document.getElementById('btn-trails-duel-link')?.addEventListener('click', () => { sfxClick(); ensureSelectedTrackActive(); if (typeof shareOrCopyDuelLink === 'function') shareOrCopyDuelLink({ quickTrack: true }); });
+    document.getElementById('btn-sum-duel-link')?.addEventListener('click', () => { sfxClick(); if (typeof shareOrCopyDuelLink === 'function') shareOrCopyDuelLink({ fromSummary: true }); });
     document.getElementById('btn-trails-codex')?.addEventListener('click', () => { sfxClick(); ensureSelectedTrackActive(); openCodex('bestiary'); });
 
     document.getElementById('trails-filter-all')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'all'; renderTrailsHall(); });
     document.getElementById('trails-filter-google')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'google_cloud'; renderTrailsHall(); });
     document.getElementById('trails-filter-anthropic')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'anthropic'; renderTrailsHall(); });
+    document.getElementById('trails-filter-aws')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'aws'; renderTrailsHall(); });
+    document.getElementById('trails-filter-azure')?.addEventListener('click', () => { sfxClick(); portal.trailsFilter = 'azure'; renderTrailsHall(); });
 
     document.getElementById('btn-intro-watch-full')?.addEventListener('click', () => {
       sfxClick();
@@ -12444,6 +12856,7 @@ service cloud.firestore {
       `;
       const btnTrack = document.getElementById('btn-daily-play-track');
       if (btnTrack) btnTrack.textContent = `🎯 Desafio ${activeCode}`;
+      if (typeof renderWeeklyMissions === 'function') renderWeeklyMissions();
       document.getElementById('daily-modal')?.classList.remove('hidden');
     }
     function launchDailyChallenge(forceCertId = null) {
@@ -12463,7 +12876,7 @@ service cloud.firestore {
       const pDaily = document.getElementById('btn-portal-daily');
       if (pDaily) pDaily.textContent = ds.streak > 0 ? `🔥 Diário (${ds.streak}d)` : '🔥 Diário';
       const tDaily = document.getElementById('btn-trails-daily');
-      if (tDaily) tDaily.textContent = ds.streak > 0 ? `🔥 Desafio (${ds.streak}d)` : '🔥 Desafio do Dia';
+      if (tDaily) tDaily.textContent = ds.streak > 0 ? `🔥 Diário (${ds.streak}d)` : '🔥 Diário & Missões';
 
       const targetCid = (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId]) ? portal.selectedCertId : activeCertId;
       const due = getSrsDueQuestions(targetCid);
@@ -12614,6 +13027,8 @@ service cloud.firestore {
           </div>
         </div>
       `).join('');
+
+      if (typeof renderRadarStudyPlan === 'function') renderRadarStudyPlan(certId, data);
     }
     function openRadarModal(certId = null) {
       sfxClick();
@@ -12650,6 +13065,16 @@ service cloud.firestore {
       const lesson = (brief?.lessons || []).find(l => l.audioId === q.audioId) || (brief?.lessons || [])[0];
       const correctOpts = (q.opts || []).filter(o => o.ok);
       const wrongOpts = (q.opts || []).filter(o => !o.ok);
+
+      // Check if user asked specifically about one wrong option
+      const specificOpt = wrongOpts.find(o => {
+        const pt = String(o.tPt || '').toLowerCase().slice(0, 28);
+        const en = String(o.t || '').toLowerCase().slice(0, 28);
+        return (pt && low.includes(pt)) || (en && low.includes(en));
+      });
+      if (specificOpt) {
+        return `**Por que esta alternativa está errada:**\n• ❌ **${specificOpt.tPt || specificOpt.t}**\n${specificOpt.why || 'Ela não atende à restrição principal do cenário da prova.'}\n\n**O que vence na prova:** ✅ ${correctOpts.map(o => o.tPt || o.t).join(' + ')}\n\n**Regra de ouro:** ${q.relic || lesson?.rule || ''}`;
+      }
 
       if (low.includes('pegadinha') || low.includes('outras')) {
         const bullets = wrongOpts.map(o => `• **${(o.tPt || o.t || '').slice(0, 75)}**: ${o.why || 'Foge do requisito principal do enunciado.'}`).join('\n');
@@ -12696,7 +13121,7 @@ service cloud.firestore {
       let badge = '📚 Síntese Pedagógica Orion';
       try {
         const ctrl = new AbortController();
-        const tm = setTimeout(() => ctrl.abort(), 7500);
+        const tm = setTimeout(() => ctrl.abort(), 9000);
         const resp = await fetch(tutorUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -12717,7 +13142,9 @@ service cloud.firestore {
           const data = await resp.json();
           if (data && data.ok && data.reply) {
             reply = data.reply;
-            badge = '⚡ Cloudflare AI · Llama 3.1 Ao Vivo';
+            const rawModel = String(data.model || '');
+            const prettyModel = rawModel.includes('3.3-70b') ? 'Llama 3.3 70B' : rawModel.includes('llama-4') ? 'Llama 4 Scout' : rawModel.includes('mistral') ? 'Mistral Small 24B' : 'IA Ao Vivo';
+            badge = `⚡ Cloudflare AI · ${prettyModel}`;
             tutorState.liveWorkerAvailable = true;
           }
         }
@@ -12732,7 +13159,7 @@ service cloud.firestore {
       if (modeBadge) modeBadge.textContent = badge;
       if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Enviar'; }
     }
-    function openOrionTutor(q) {
+    function openOrionTutor(q, initialPrompt = '') {
       if (!q) return;
       if (typeof certCheckAccess === 'function' && !certCheckAccess({ feature: 'tutor' })) return;
       sfxClick();
@@ -12747,7 +13174,7 @@ service cloud.firestore {
       const box = document.getElementById('tutor-messages');
       if (box) box.innerHTML = '';
       document.getElementById('tutor-modal')?.classList.remove('hidden');
-      askOrionTutor('');
+      askOrionTutor(initialPrompt || '');
     }
 
     // --- 11H. Co-op Raid Enhancements (Guild Forged Avatars + Escudo do Aliado) ---
@@ -13549,6 +13976,471 @@ service cloud.firestore {
         if (btn) { btn.disabled = false; btn.textContent = '✨ Ativar Cupom'; }
       }
     }
+
+    // =========================================================================
+    // 14. BLOCO 2 & 3 ENGINES: CADERNO DE ERROS SRS, PROVA REAL, MISSÕES SEMANAIS,
+    //     PLANO DE ESTUDOS POR DATA DA PROVA & DUELO ASSÍNCRONO POR LINK
+    // =========================================================================
+
+    // --- 14A. Caderno de Erros Inteligente (SRS + Histórico de Erros) ---
+    function getErrorNotebookItems(certId = activeCertId) {
+      const pack = getPackByCertId(certId);
+      if (!pack) return [];
+      const store = getTrackMasteryMap(certId);
+      const now = Date.now();
+      const out = [];
+      (pack.questions || []).forEach(q => {
+        const m = store[q.id];
+        if (!m || !m.seen) return;
+        const misses = Number(m.wrong || Math.max(0, (m.seen || 0) - (m.ok || 0)));
+        const isDue = m.lastOk === false || (m.nextReviewAt && m.nextReviewAt <= now);
+        if (misses <= 0 && !isDue) return;
+        const level = m.lastOk === false ? 'critical' : isDue ? 'due' : 'watch';
+        const daysLeft = m.nextReviewAt ? Math.max(0, Math.ceil((m.nextReviewAt - now) / 86400000)) : 0;
+        out.push({ q, m, misses, isDue, level, daysLeft });
+      });
+      const rank = { critical: 0, due: 1, watch: 2 };
+      return out.sort((a, b) => (rank[a.level] - rank[b.level]) || (b.misses - a.misses) || ((a.m.nextReviewAt || 0) - (b.m.nextReviewAt || 0)));
+    }
+
+    // --- 14B. Modo Prova Oficial Realista (Pearson VUE / Kryterion) ---
+    function fmtExamClock(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+    }
+    function renderExamRealBar() {
+      if (!state.examRealMode) return;
+      const q = currentQ();
+      const timerEl = document.getElementById('exam-timer-pill');
+      if (timerEl) {
+        timerEl.textContent = `⏱️ ${fmtExamClock(state.examSecondsLeft)}`;
+        timerEl.style.color = state.examSecondsLeft <= 300 ? '#fb7185' : '#fde68a';
+      }
+      const flagBtn = document.getElementById('btn-exam-flag');
+      if (flagBtn && q) {
+        const isFlagged = state.examFlagged.has(q.id);
+        flagBtn.textContent = isFlagged ? '🚩 Marcada p/ Revisão' : '🚩 Marcar Revisão';
+        flagBtn.classList.toggle('rts-btn-active', isFlagged);
+      }
+      const gridBtn = document.getElementById('btn-exam-grid');
+      if (gridBtn) {
+        const answered = state.qIds.filter(id => (state.examSelections[id] || []).length > 0).length;
+        const flagged = state.examFlagged.size;
+        gridBtn.textContent = `🗂️ Mapa (${answered}/${state.qIds.length}${flagged ? ` · 🚩${flagged}` : ''})`;
+      }
+    }
+    function startExamRealClock() {
+      if (state.examTimerHandle) clearInterval(state.examTimerHandle);
+      renderExamRealBar();
+      state.examTimerHandle = setInterval(() => {
+        if (!state.examRealMode || !state.started) {
+          clearInterval(state.examTimerHandle);
+          state.examTimerHandle = null;
+          return;
+        }
+        state.examSecondsLeft = Math.max(0, state.examSecondsLeft - 1);
+        renderExamRealBar();
+        if (state.examSecondsLeft === 300) {
+          showToast('⏰ Atenção: restam apenas 5 minutos no cronômetro da Prova Real!');
+        }
+        if (state.examSecondsLeft <= 0) {
+          clearInterval(state.examTimerHandle);
+          state.examTimerHandle = null;
+          submitRealExam(true);
+        }
+      }, 1000);
+    }
+    function examGoToIndex(newIdx) {
+      if (!state.examRealMode) return;
+      const clamped = Math.max(0, Math.min(state.qIds.length - 1, Number(newIdx) || 0));
+      state.idx = clamped;
+      resetWaveVisuals();
+      const q = currentQ();
+      state.selected = q && Array.isArray(state.examSelections[q.id]) ? [...state.examSelections[q.id]] : [];
+      sfxClick();
+      renderHud();
+    }
+    function toggleExamFlag() {
+      if (!state.examRealMode) return;
+      const q = currentQ();
+      if (!q) return;
+      sfxClick();
+      if (state.examFlagged.has(q.id)) state.examFlagged.delete(q.id);
+      else state.examFlagged.add(q.id);
+      renderExamRealBar();
+      if (!document.getElementById('exam-grid-modal')?.classList.contains('hidden')) {
+        renderExamGridCells();
+      }
+    }
+    function renderExamGridCells() {
+      const cells = document.getElementById('exam-grid-cells');
+      const sumEl = document.getElementById('exam-grid-summary');
+      if (!cells) return;
+      let answered = 0;
+      cells.innerHTML = state.qIds.map((qid, i) => {
+        const picked = state.examSelections[qid] || [];
+        const isAns = picked.length > 0;
+        if (isAns) answered += 1;
+        const isFlag = state.examFlagged.has(qid);
+        const isCur = i === state.idx;
+        const baseCls = isFlag
+          ? 'bg-[#422006] border-2 border-[#facc15] text-[#fef08a]'
+          : isAns
+          ? 'bg-[#065f46] border border-[#34d399] text-[#ecfdf5]'
+          : 'bg-[#1e293b] border border-[#64748b] text-[#cbd5e1]';
+        return `<button type="button" data-exam-jump="${i}" class="py-1.5 rounded font-mono font-bold text-xs cursor-pointer transition hover:brightness-125 ${baseCls} ${isCur ? 'ring-2 ring-white scale-105' : ''}">${i + 1}${isFlag ? '🚩' : ''}</button>`;
+      }).join('');
+      if (sumEl) {
+        const blank = state.qIds.length - answered;
+        sumEl.textContent = `${answered}/${state.qIds.length} respondidas · ${blank} em branco · ${state.examFlagged.size} marcada(s) p/ revisão · Tempo restante ${fmtExamClock(state.examSecondsLeft)}`;
+      }
+      cells.querySelectorAll('[data-exam-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('exam-grid-modal')?.classList.add('hidden');
+          examGoToIndex(Number(btn.getAttribute('data-exam-jump')));
+        });
+      });
+    }
+    function openExamGridModal() {
+      if (!state.examRealMode) return;
+      sfxClick();
+      renderExamGridCells();
+      document.getElementById('exam-grid-modal')?.classList.remove('hidden');
+    }
+    function submitRealExam(autoTimeUp = false) {
+      if (!state.examRealMode) return;
+      const answeredCount = state.qIds.filter(id => (state.examSelections[id] || []).length > 0).length;
+      const blankCount = state.qIds.length - answeredCount;
+      if (!autoTimeUp && blankCount > 0) {
+        const okConfirm = window.confirm(`Você ainda tem ${blankCount} questão(ões) em branco${state.examFlagged.size ? ` e ${state.examFlagged.size} marcada(s) para revisão` : ''}. Deseja entregar e corrigir a Prova Real agora?`);
+        if (!okConfirm) return;
+      }
+      if (state.examTimerHandle) {
+        clearInterval(state.examTimerHandle);
+        state.examTimerHandle = null;
+      }
+      document.getElementById('exam-grid-modal')?.classList.add('hidden');
+      document.getElementById('exam-real-bar')?.classList.add('hidden');
+
+      const simCfg = getSimuladoConfig(EXAM_PACK);
+      const totalAllowed = Math.max(60, Math.round((simCfg.durationMin || 90) * 60));
+      const avgSec = Math.max(5, Math.round((totalAllowed - state.examSecondsLeft) / Math.max(1, state.qIds.length)));
+
+      state.answers = [];
+      state.xp = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.qIds.forEach(qid => {
+        const q = Q_BY_ID[qid];
+        if (!q) return;
+        const sel = state.examSelections[qid] || [];
+        const correctIds = (q.opts || []).filter(o => o.ok).map(o => o.id);
+        const isOk = sel.length === correctIds.length && correctIds.every(id => sel.includes(id));
+        recordQuestionResult(q.id, isOk, false, avgSec);
+        if (isOk) {
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+          state.xp += 140;
+          state.conqueredTerrs.add(q.terr);
+          state.unlockedRelics.add(q.id);
+          state.missedIds = state.missedIds.filter(id => id !== q.id);
+        } else {
+          state.streak = 0;
+          if (!state.missedIds.includes(q.id)) state.missedIds.push(q.id);
+        }
+        state.answers.push({ id: q.id, ok: isOk, selected: [...sel], shielded: false, overclock: false });
+      });
+      state.age = computeAge();
+      state.examRealMode = false;
+      if (autoTimeUp) showToast('⏰ Tempo esgotado! Sua Prova Real foi corrigida automaticamente.');
+      openSummary();
+    }
+
+    document.getElementById('btn-exam-prev')?.addEventListener('click', () => examGoToIndex(state.idx - 1));
+    document.getElementById('btn-exam-next-q')?.addEventListener('click', () => {
+      if (state.idx + 1 < state.qIds.length) examGoToIndex(state.idx + 1);
+      else openExamGridModal();
+    });
+    document.getElementById('btn-exam-flag')?.addEventListener('click', toggleExamFlag);
+    document.getElementById('btn-exam-grid')?.addEventListener('click', openExamGridModal);
+    document.getElementById('btn-exam-finish')?.addEventListener('click', () => submitRealExam(false));
+    document.getElementById('btn-close-exam-grid')?.addEventListener('click', () => { sfxClick(); document.getElementById('exam-grid-modal')?.classList.add('hidden'); });
+    document.getElementById('btn-exam-grid-submit')?.addEventListener('click', () => submitRealExam(false));
+    document.getElementById('btn-exam-grid-next-flagged')?.addEventListener('click', () => {
+      const flagIdx = state.qIds.findIndex((qid, i) => i > state.idx && state.examFlagged.has(qid));
+      const anyIdx = flagIdx >= 0 ? flagIdx : state.qIds.findIndex(qid => state.examFlagged.has(qid));
+      if (anyIdx >= 0) {
+        document.getElementById('exam-grid-modal')?.classList.add('hidden');
+        examGoToIndex(anyIdx);
+      } else {
+        showToast('✅ Nenhuma questão marcada para revisão no momento!');
+      }
+    });
+
+    // --- 14C. Missões Semanais (Reseta Segunda-feira BRT · Recompensa Escudo de Gelo + XP) ---
+    const WEEKLY_STORAGE_KEY = 'certlegend_weekly_missions_v1';
+    function getWeeklyKeyBrt() {
+      const nowBrt = new Date(Date.now() - 3 * 3600000);
+      const day = nowBrt.getUTCDay();
+      const diffToMon = (day === 0 ? -6 : 1 - day);
+      nowBrt.setUTCDate(nowBrt.getUTCDate() + diffToMon);
+      return nowBrt.toISOString().slice(0, 10);
+    }
+    function loadWeeklyState() {
+      const wk = getWeeklyKeyBrt();
+      const def = { weekKey: wk, activeDays: [], questions: 0, highPasses: 0, socialRuns: 0, claimed: {} };
+      try {
+        const raw = JSON.parse(localStorage.getItem(WEEKLY_STORAGE_KEY) || 'null');
+        if (raw && raw.weekKey === wk) return { ...def, ...raw, claimed: raw.claimed || {}, activeDays: Array.isArray(raw.activeDays) ? raw.activeDays : [] };
+      } catch {}
+      return def;
+    }
+    function saveWeeklyState(ws) {
+      try { localStorage.setItem(WEEKLY_STORAGE_KEY, JSON.stringify(ws)); } catch {}
+    }
+    const WEEKLY_MISSIONS_DEF = [
+      { id: 'days3', icon: '🔥', title: 'Constância de Ferro', desc: 'Treinar em 3 dias diferentes esta semana', target: 3, getVal: w => w.activeDays.length, rewardText: '+1 🧊 Escudo de Gelo', rewardFreeze: 1 },
+      { id: 'qs20', icon: '⚔️', title: 'Caçador de Domínios', desc: 'Responder 20 questões esta semana', target: 20, getVal: w => w.questions, rewardText: '+300 XP Bônus', rewardXp: 300 },
+      { id: 'pass75', icon: '🎓', title: 'Mestre sem Falhas', desc: 'Concluir 1 sessão/simulado com ≥ 75%', target: 1, getVal: w => w.highPasses, rewardText: '🏅 Selo Semanal + 500 XP', rewardXp: 500 },
+      { id: 'social1', icon: '🔗', title: 'Desafiante Social', desc: 'Jogar o Desafio Diário ou criar/jogar 1 Duelo', target: 1, getVal: w => w.socialRuns, rewardText: '+1 🧊 Escudo + 250 XP', rewardFreeze: 1, rewardXp: 250 },
+    ];
+    function recordWeeklyMissionProgress({ questionsDelta = 0, isHighPass = false, mode = '', isDuel = false, socialAction = false } = {}) {
+      const ws = loadWeeklyState();
+      const today = getBrtDateKey(0);
+      if (!ws.activeDays.includes(today)) ws.activeDays.push(today);
+      if (questionsDelta > 0) ws.questions += Number(questionsDelta);
+      if (isHighPass) ws.highPasses += 1;
+      if (mode === 'daily' || isDuel || socialAction) ws.socialRuns += 1;
+
+      const newlyCompleted = [];
+      WEEKLY_MISSIONS_DEF.forEach(m => {
+        if (!ws.claimed[m.id] && m.getVal(ws) >= m.target) {
+          ws.claimed[m.id] = Date.now();
+          newlyCompleted.push(m);
+          if (m.rewardFreeze) {
+            const ds = loadDailyState();
+            ds.freezes = Math.min(5, Number(ds.freezes || 0) + m.rewardFreeze);
+            saveDailyState(ds);
+          }
+        }
+      });
+      saveWeeklyState(ws);
+      if (newlyCompleted.length) {
+        const names = newlyCompleted.map(m => `${m.icon} ${m.title} (${m.rewardText})`).join(' · ');
+        showToast(`🏆 Missão Semanal concluída: ${names}`);
+      }
+    }
+    function renderWeeklyMissions() {
+      const wrap = document.getElementById('daily-weekly-missions');
+      const badge = document.getElementById('weekly-missions-badge');
+      if (!wrap) return;
+      const ws = loadWeeklyState();
+      const doneCount = WEEKLY_MISSIONS_DEF.filter(m => m.getVal(ws) >= m.target).length;
+      if (badge) badge.textContent = `Semana ${ws.weekKey} · ${doneCount}/${WEEKLY_MISSIONS_DEF.length} concluídas`;
+      wrap.innerHTML = WEEKLY_MISSIONS_DEF.map(m => {
+        const val = Math.min(m.target, m.getVal(ws));
+        const pct = Math.round((val / m.target) * 100);
+        const done = val >= m.target;
+        return `
+          <div class="rounded-md p-2 border ${done ? 'bg-[#064e3b]/55 border-[#34d399]/80' : 'bg-[#120d08]/90 border-[#5a4321]'} space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-[#fef3c7]">${m.icon} ${escHtml(m.title)} <span class="text-[#bfa984] font-normal">· ${escHtml(m.desc)}</span></span>
+              <span class="font-mono font-extrabold shrink-0 ${done ? 'text-[#86efac]' : 'text-[#fde68a]'}">${done ? '✅ ' : ''}${val}/${m.target}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 h-1.5 rounded bg-[#0c0907] border border-[#4c3a1d] overflow-hidden">
+                <div class="h-full transition-all" style="width:${pct}%;background:${done ? '#34d399' : '#a855f7'}"></div>
+              </div>
+              <span class="text-[10px] font-mono text-[#e9d5ff] shrink-0">${escHtml(m.rewardText)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- 14D. Plano de Estudos até a Data da Prova (no Radar de Prontidão) ---
+    const STUDY_PLAN_KEY = 'certlegend_study_plans_v1';
+    function loadStudyPlans() {
+      try { return JSON.parse(localStorage.getItem(STUDY_PLAN_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    function saveStudyPlan(certId, entry) {
+      const all = loadStudyPlans();
+      all[certId] = entry;
+      try { localStorage.setItem(STUDY_PLAN_KEY, JSON.stringify(all)); } catch {}
+    }
+    function renderRadarStudyPlan(certId, data) {
+      const dateInp = document.getElementById('radar-exam-date');
+      const minsSel = document.getElementById('radar-daily-mins');
+      const body = document.getElementById('radar-study-plan-body');
+      if (!body || !data) return;
+      const plans = loadStudyPlans();
+      const saved = plans[certId] || {};
+      if (dateInp && document.activeElement !== dateInp) dateInp.value = saved.examDate || '';
+      if (minsSel && saved.dailyMins) minsSel.value = String(saved.dailyMins);
+
+      const examDateStr = saved.examDate || '';
+      const dailyMins = Number(saved.dailyMins || (minsSel ? minsSel.value : 30) || 30);
+      if (!examDateStr) {
+        body.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span>Escolha acima a <strong>data prevista da sua prova ${escHtml(data.pack.certCode)}</strong> para gerar automaticamente sua meta diária de questões, revisões SRS e fases até o dia do exame!</span>
+            <button id="btn-plan-quick-30d" type="button" class="rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#fde68a] shrink-0">⚡ Definir para 30 dias</button>
+          </div>
+        `;
+        document.getElementById('btn-plan-quick-30d')?.addEventListener('click', () => {
+          const dt = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+          saveStudyPlan(certId, { examDate: dt, dailyMins });
+          renderRadarModal(certId);
+        });
+        return;
+      }
+
+      const todayMs = new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00').getTime();
+      const targetMs = new Date(examDateStr + 'T00:00:00').getTime();
+      const daysLeft = Math.max(1, Math.ceil((targetMs - todayMs) / 86400000));
+      const remainingQs = Math.max(0, data.totalQs - data.totalSeen);
+      const qPerDay = Math.max(5, Math.min(25, Math.ceil((remainingQs + Math.max(10, data.srsDueCount * 2)) / daysLeft)));
+      const capacityPerDay = Math.max(5, Math.round(dailyMins / 2.2));
+      const paceBadge = qPerDay <= capacityPerDay
+        ? `<span class="px-2 py-0.5 rounded bg-[#064e3b] border border-[#34d399] text-[#86efac] font-extrabold">🟢 No Ritmo Ideal</span>`
+        : qPerDay <= capacityPerDay * 1.45
+        ? `<span class="px-2 py-0.5 rounded bg-[#422006] border border-[#f59e0b] text-[#fde68a] font-extrabold">🟡 Aperte o Passo</span>`
+        : `<span class="px-2 py-0.5 rounded bg-[#4c0519] border border-[#fb7185] text-[#fda4af] font-extrabold">🔴 Sprint Intensivo</span>`;
+      const phaseTxt = daysLeft > 14
+        ? `Fase 1 (Base): domine os domínios de maior peso (${data.topWeak.map(d => d.title.split('·').pop().trim()).join(' + ')}) lendo o Guia PT.`
+        : daysLeft > 5
+        ? `Fase 2 (Consolidação): zere o Caderno de Erros (${data.srsDueCount} SRS) e fixe pegadinhas em inglês.`
+        : `Fase 3 (Reta Final): faça 1 Prova Real completa cronometrada hoje visando ≥ ${data.passMark}/1000!`;
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono font-black text-sm text-[#fde047]">⏳ ${daysLeft} dia${daysLeft > 1 ? 's' : ''} para a prova</span>
+            ${paceBadge}
+          </div>
+          <button id="btn-plan-start-today" type="button" class="rts-btn-gold px-3 py-1 rounded text-[11px] font-black">🚀 Iniciar Meta de Hoje (${Math.min(12, qPerDay)} Qs)</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 text-center font-mono">
+          <div class="rounded bg-[#120d08] border border-[#5a4321] p-1.5"><div class="text-[9px] text-[#bfa984]">META DIÁRIA</div><div class="text-xs font-black text-[#fef3c7]">${qPerDay} Qs/dia</div></div>
+          <div class="rounded bg-[#120d08] border border-[#5a4321] p-1.5"><div class="text-[9px] text-[#bfa984]">INÉDITAS REST.</div><div class="text-xs font-black text-[#93c5fd]">${remainingQs} Qs</div></div>
+          <div class="rounded bg-[#120d08] border border-[#5a4321] p-1.5"><div class="text-[9px] text-[#bfa984]">TEMPO/DIA</div><div class="text-xs font-black text-[#86efac]">${dailyMins} min</div></div>
+        </div>
+        <div class="text-[11px] text-[#e5d5b7]"><strong>📌 Foco atual:</strong> ${escHtml(phaseTxt)}</div>
+      `;
+      document.getElementById('btn-plan-start-today')?.addEventListener('click', () => {
+        if (certId !== activeCertId) switchActiveTrack(certId, { silent: true });
+        if (typeof portal !== 'undefined') portal.selectedCertId = certId;
+        const picked = pickTopAdaptive(QUESTIONS, Math.min(12, qPerDay)).map(q => q.id);
+        document.getElementById('radar-modal')?.classList.add('hidden');
+        fbRequireAccountOrDemo(() => {
+          startMode('siege', picked);
+          showBanner(`📅 META DO DIA ${EXAM_PACK.certCode} (${picked.length} QUESTÕES · FALTAM ${daysLeft} DIAS)!`);
+        });
+      });
+    }
+    const onStudyPlanInput = () => {
+      const cid = document.getElementById('radar-track-select')?.value || activeCertId;
+      const dt = document.getElementById('radar-exam-date')?.value || '';
+      const mins = Number(document.getElementById('radar-daily-mins')?.value || 30);
+      saveStudyPlan(cid, { examDate: dt, dailyMins: mins });
+      renderRadarModal(cid);
+    };
+    document.getElementById('radar-exam-date')?.addEventListener('change', onStudyPlanInput);
+    document.getElementById('radar-daily-mins')?.addEventListener('change', onStudyPlanInput);
+
+    // --- 14E. Duelo / Desafio Assíncrono por Link (WhatsApp & LinkedIn · Zero Servidor) ---
+    let pendingIncomingDuel = null;
+    function encodeDuelPayload(obj) {
+      const json = JSON.stringify(obj);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decodeDuelPayload(code) {
+      const norm = String(code || '').replace(/-/g, '+').replace(/_/g, '/');
+      const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+      const json = decodeURIComponent(escape(atob(pad)));
+      return JSON.parse(json);
+    }
+    async function shareOrCopyDuelLink({ fromSummary = false, quickTrack = false } = {}) {
+      const pack = EXAM_PACK;
+      if (!pack) return;
+      const playerName = (fb.profile?.displayName || fb.user?.displayName || 'Comandante').trim().slice(0, 28);
+      let qIds = [];
+      let pct = 80;
+      let score1000 = 800;
+      if (fromSummary && state.answers.length) {
+        qIds = state.answers.slice(0, 10).map(a => a.id);
+        const ok = state.answers.filter(a => a.ok).length;
+        pct = Math.round((ok / Math.max(1, state.answers.length)) * 100);
+        score1000 = Math.round(pct * 10);
+      } else {
+        qIds = pickAdaptiveSiegeIds(5);
+        const rd = computeExamReadiness(activeCertId);
+        score1000 = rd && rd.predictedScore ? rd.predictedScore : 750;
+        pct = Math.round(score1000 / 10);
+      }
+      const token = encodeDuelPayload({ c: activeCertId, n: playerName, s: pct, x: score1000, q: qIds });
+      const baseOrigin = (location.protocol === 'https:' && location.hostname.includes('certlegend')) ? 'https://certlegend.com.br' : (location.origin && location.origin !== 'null' ? location.origin : 'https://certlegend.com.br');
+      const duelUrl = `${baseOrigin}/?duel=${token}`;
+      const shareText = fromSummary
+        ? `⚔️ Fiz ${pct}% (${score1000}/1000) em ${pack.certCode} (${pack.certName}) no CertLegend! Topa bater minha nota nas mesmas ${qIds.length} questões?\n👉 ${duelUrl}`
+        : `⚔️ Te desafio em ${pack.certCode} (${pack.certName}) no CertLegend! Consegue fazer mais de ${pct}% nessas ${qIds.length} questões reais?\n👉 ${duelUrl}`;
+
+      recordWeeklyMissionProgress({ socialAction: true });
+      clTrack('feature_opened', { feature: 'duel_link_created', cert_id: activeCertId });
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `Duelo CertLegend · ${pack.certCode}`, text: shareText, url: duelUrl });
+          showToast('⚔️ Convite de Duelo compartilhado!');
+          return;
+        } catch {}
+      }
+      if (typeof mpCopyText === 'function') {
+        mpCopyText(shareText, `🔗 Link de Duelo ${pack.certCode} copiado! Cole no WhatsApp ou LinkedIn para desafiar amigos.`);
+      } else {
+        try { await navigator.clipboard.writeText(shareText); } catch {}
+        showToast(`🔗 Link de Duelo ${pack.certCode} copiado!`);
+      }
+    }
+    function handleIncomingDuelParam(rawCode) {
+      try {
+        const data = decodeDuelPayload(rawCode);
+        if (!data || !data.c || !EXAM_PACKS[data.c]) return;
+        const pack = EXAM_PACKS[data.c];
+        const validIds = (Array.isArray(data.q) ? data.q : []).filter(id => (pack.questions || []).some(q => q.id === id));
+        if (!validIds.length) return;
+        pendingIncomingDuel = { c: data.c, n: String(data.n || 'Comandante').slice(0, 32), s: Number(data.s || 80), x: Number(data.x || 800), q: validIds };
+        const head = document.getElementById('duel-invite-headline');
+        const det = document.getElementById('duel-invite-details');
+        if (head) head.textContent = `${pendingIncomingDuel.n} desafiou você em ${pack.certCode}!`;
+        if (det) {
+          det.innerHTML = `
+            <div class="font-extrabold text-sm gold-text">${escHtml(pack.certName)}</div>
+            <div>Meta a bater: <strong class="text-[#86efac]">${pendingIncomingDuel.s}% (${pendingIncomingDuel.x}/1000)</strong></div>
+            <div class="text-[11px] text-[#bfa984]">Mesmas <strong>${validIds.length} questões oficiais</strong> · Resultado cara a cara no final!</div>
+          `;
+        }
+        document.getElementById('duel-invite-modal')?.classList.remove('hidden');
+      } catch {}
+    }
+    document.getElementById('btn-accept-duel-invite')?.addEventListener('click', () => {
+      if (!pendingIncomingDuel) return;
+      sfxClick();
+      const d = pendingIncomingDuel;
+      pendingIncomingDuel = null;
+      document.getElementById('duel-invite-modal')?.classList.add('hidden');
+      switchActiveTrack(d.c, { silent: true });
+      if (typeof portal !== 'undefined') portal.selectedCertId = d.c;
+      fbRequireAccountOrDemo(() => startMode('siege', d.q, { duel: d }));
+    });
+    const closeDuelInvite = () => { sfxClick(); document.getElementById('duel-invite-modal')?.classList.add('hidden'); };
+    document.getElementById('btn-close-duel-invite')?.addEventListener('click', closeDuelInvite);
+    document.getElementById('btn-dismiss-duel-invite')?.addEventListener('click', closeDuelInvite);
 
     hydrateStaticArt();
     populateMultiplayerCertSelect();
