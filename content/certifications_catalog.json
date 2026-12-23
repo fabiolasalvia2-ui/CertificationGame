@@ -922,74 +922,110 @@
       "title": "Professional Machine Learning Engineer",
       "shortTitle": "ML Engineer",
       "tier": "Professional",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre PMLE",
       "accentHex": "#EC4899",
       "badgeBgClass": "from-pink-400 to-rose-600",
       "packFile": "content/packs/pmle-pack.json",
       "officialUrl": "https://cloud.google.com/learn/certification/machine-learning-engineer",
-      "examFormatLabel": "50–60 questões · 120 min · US$ 200",
-      "examGuideVersion": "Guia Oficial Google Cloud",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 3,
-      "tagline": "Ambiente Preparado · Aguardando Alimentação do Banco de Questões",
-      "description": "Cenário de engenharia profunda de Machine Learning: Feature Engineering, treinamento distribuído em TPUs, Agent Platform Pipelines (antigo Vertex AI Pipelines), monitoramento de drift e MLOps.",
+      "examFormatLabel": "50–60 questões · 120 min · Nota ~700/1000 · US$ 200 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial Jun/2026",
+      "questionCountLabel": "84 questões EN/PT · 18 aulas PT",
+      "islandsCount": 6,
+      "tagline": "Trilha Ativa Jun/2026 · 6 Ilhas · Código SQL/Python · Agent Platform ⇄ Vertex AI · EN/PT",
+      "description": "Certificação Google Cloud Professional Machine Learning Engineer atualizada para o Guia Oficial de Junho/2026 (Gemini Enterprise Agent Platform ⇄ Vertex AI, Model Armor, Ray on Agent Platform, Managed Service for Apache Airflow e LLM-as-a-judge). Inclui 18 aulas super-didáticas em português com blocos de código SQL/Python/KFP v2, tabelas de decisão e glossário + 84 questões bilíngues EN/PT com botão de tradução em 1 clique e Simulado Oficial de 60 questões.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Arquitetura de Soluções de ML de Baixo Código a Personalizadas",
-          "weightLabel": "Domínio 1",
+          "title": "Arquitetura de IA Low-Code",
+          "weightLabel": "~13% da Prova",
           "topics": [
-            "BigQuery ML, AutoML vs. Custom Training",
-            "APIs pré-treinadas e modelos de fundação"
+            "BigQuery ML (TRANSFORM, ARIMA_PLUS, Remote Gemini Models, Model Registry)",
+            "Agent Platform AutoML (incl. Edge/LiteRT), Document AI e Model Garden (Context Caching / Provisioned Throughput)"
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Engenharia de Dados e Feature Store",
-          "weightLabel": "Domínio 2",
+          "title": "Dados, Features & Colaboração",
+          "weightLabel": "~16% da Prova",
           "topics": [
-            "Agent Platform Feature Store, Dataflow e TFRecords",
-            "Tratamento de dados desbalanceados e data leakage"
+            "Dataflow (Batch+Streaming) vs Dataproc Serverless, Cloud DLP (CryptoDeterministic) e Data Leakage",
+            "Agent Platform Feature Store (Point-in-Time & Optimized Online), Workbench/Colab Enterprise, ML Metadata e LLM-as-a-judge"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Desenvolvimento, Treinamento e Avaliação de Modelos",
-          "weightLabel": "Domínio 3",
+          "title": "Escalando Protótipos para ML",
+          "weightLabel": "~21% da Prova (Maior Peso)",
           "topics": [
-            "Treinamento distribuído (GPUs/TPUs) e hiperparâmetros",
-            "Métricas ROC-AUC, PR-AUC, F1 e overfitting"
+            "GBDT vs DNN, tf.data AUTOTUNE, shards TFRecord, Custom Containers, GKE + Kueue e Vizier (Bayesian)",
+            "PEFT/LoRA, Gradient Clipping, bf16 + Gradient Accumulation, Cloud TPUs, Mirrored/MultiWorker/ParameterServer/FSDP e Spot VMs"
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Automação de Pipelines MLOps e Monitoramento",
-          "weightLabel": "Domínios 4 & 5",
+          "title": "Serving & Escala de Modelos",
+          "weightLabel": "~20% da Prova (2º Maior Peso)",
           "topics": [
-            "Pipelines MLOps, Model Registry e Endpoints",
-            "Detecção de Training-Serving Skew e Feature Drift"
+            "Batch vs Online, Cloud Run (scale-to-zero), Custom Prediction Routines (CPR), vLLM/Triton e Multi-Model Serving",
+            "Model Registry Aliases, Canary Traffic Splitting, Shadow vs A/B Sticky, Private Service Connect, Quantização INT8 e Edge LiteRT"
+          ]
+        },
+        {
+          "sectionNumber": 5,
+          "title": "Pipelines & Orquestração MLOps",
+          "weightLabel": "~18% da Prova",
+          "topics": [
+            "Agent Platform Pipelines (KFP v2 / TFX), Managed Service for Apache Airflow e Ray on Agent Platform",
+            "Data Validation (TFDV), TensorFlow Transform (TFT), dsl.If Blessing por Fatias, Retreino Event-Driven e CI/CD Nível 2 (Cloud Build + Artifact Registry)"
+          ]
+        },
+        {
+          "sectionNumber": 6,
+          "title": "Monitoramento & Segurança de IA",
+          "weightLabel": "~13% da Prova",
+          "topics": [
+            "Model Armor (Prompt Injection, Jailbreak, PII/SDP, URLs maliciosas), VPC-SC, Least Privilege IAM e CMEK",
+            "Explainable AI (Sampled Shapley vs Integrated Gradients vs XRAI), Equidade/Proxies, Model Cards e Skew vs Data/Concept/Attribution Drift"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Laboratório de Feature Store & BigQuery ML",
-          "bossName": "Quimera do Data Leakage",
-          "focus": "Engenharia de atributos, prevenção de vazamento de dados e BigQuery ML"
+          "name": "Forja do SQL & AutoML",
+          "bossName": "Golem do SQL & AutoML",
+          "focus": "Seção 1 (~13%): BigQuery ML, TRANSFORM, AutoML, APIs pré-treinadas e Model Garden"
         },
         {
           "islandNumber": 2,
-          "name": "Núcleo de Treinamento Distribuído & TPUs",
-          "bossName": "Titã do Overfitting",
-          "focus": "Otimização de hiperparâmetros, TPUs e estratégias de distribuição"
+          "name": "Laboratório de Feature Store",
+          "bossName": "Quimera do Data Leakage",
+          "focus": "Seção 2 (~16%): Dataflow/Dataproc, Cloud DLP, Feature Store, Workbench/Colab e LLM-as-a-judge"
         },
         {
           "islandNumber": 3,
-          "name": "Cidadela de Pipelines MLOps & Drift",
-          "bossName": "Espectro do Training-Serving Skew",
-          "focus": "CI/CD para ML, Model Monitoring, Skew e Retreinamento Contínuo"
+          "name": "Núcleo de Tensores & TPU",
+          "bossName": "Titã do Overfitting & TPU",
+          "focus": "Seção 3 (~21%): tf.data, Vizier, PEFT/LoRA, debug de gradientes, TPUs e treino distribuído"
+        },
+        {
+          "islandNumber": 4,
+          "name": "Fortaleza de Serving & Escala",
+          "bossName": "Colosso da Latência",
+          "focus": "Seção 4 (~20%): Batch vs Online, CPR, vLLM, Canary/Shadow/A-B, PSC e quantização/Edge"
+        },
+        {
+          "islandNumber": 5,
+          "name": "Cidadela de Pipelines MLOps",
+          "bossName": "Hidra das Pipelines Quebradas",
+          "focus": "Seção 5 (~18%): KFP v2, Managed Airflow, Ray on Agent Platform, TFDV/TFT e CI/CD/CT Nível 2"
+        },
+        {
+          "islandNumber": 6,
+          "name": "Torre de Model Armor & Drift",
+          "bossName": "Espectro do Skew & Drift",
+          "focus": "Seção 6 (~13%): Model Armor, VPC-SC, Explainable AI, Model Cards e Skew/Drift/Attribution Drift"
         }
       ]
     },

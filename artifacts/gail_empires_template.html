@@ -774,7 +774,10 @@
                 </div>
               </div>
 
-              <!-- Optional Practical Workplace Example (CCAO-F super-explanatory blocks) -->
+              <!-- Optional Stylized SQL/Python/YAML Code Block (PMLE & technical tracks) -->
+              <div id="brief-code" class="hidden rounded-md overflow-hidden border border-[#38bdf8]/45 bg-[#090d14]"></div>
+
+              <!-- Optional Practical Workplace Example (CCAO-F / PMLE super-explanatory blocks) -->
               <div id="brief-example" class="hidden rounded-md bg-[#0f1722]/90 border border-[#38bdf8]/45 px-3 py-2 text-xs text-[#e0f2fe] leading-relaxed whitespace-pre-line"></div>
 
               <!-- Optional Exam Decision Table ("If the exam says X -> Pick Y, NOT Z") -->
@@ -952,6 +955,7 @@
                       <select id="mp-create-cert" class="w-full rounded bg-[#0d0a07] border border-[#7c5f2d] px-2 py-1 text-xs text-[#fef3c7]">
                         <option value="gail">GAIL v2026.2 (96 Qs · PT)</option>
                         <option value="ccao_f">CCAO-F v1.1 (80 Qs · EN/PT)</option>
+                        <option value="pmle">PMLE Jun/2026 (84 Qs · EN/PT)</option>
                       </select>
                     </div>
                   </div>
@@ -1585,7 +1589,7 @@
     </main>
 
     <!-- BOTTOM COMMAND DOCK -->
-    <section class="rts-dock shrink-0 px-2.5 py-2 z-20 max-h-[48vh] lg:max-h-none overflow-y-auto lg:overflow-visible rts-scroll">
+    <section class="rts-dock shrink-0 px-2.5 py-1.5 z-20 max-h-[58vh] overflow-y-auto rts-scroll">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
         <!-- LEFT PANEL: HAND-PAINTED ARCHIPELAGO MINIMAP -->
         <div class="hidden lg:flex lg:col-span-3 rts-panel rounded p-2 flex-col justify-between gap-1.5">
@@ -1593,7 +1597,7 @@
             <span class="font-bold gold-text tracking-wide">🗺️ MAPA DO IMPÉRIO</span>
             <span id="map-conquered-txt" class="font-mono text-[#a3e635] font-bold">0/7</span>
           </div>
-          <div class="relative flex-1 min-h-[120px] max-h-[155px] rounded overflow-hidden border border-[#8e6d32] bg-[#0a1822] shadow-inner">
+          <div class="relative w-full h-[142px] rounded overflow-hidden border border-[#8e6d32] bg-[#0a1822] shadow-inner shrink-0">
             <canvas id="minimap-canvas" class="block w-full h-full cursor-pointer"></canvas>
           </div>
           <div class="flex items-center justify-between gap-1 text-xs">
@@ -1604,7 +1608,7 @@
         </div>
 
         <!-- CENTER PANEL: TACTICAL COMMAND SCROLL & 4-5 COMMAND BUTTONS -->
-        <div class="lg:col-span-6 rts-panel rounded p-2.5 flex flex-col justify-between gap-2">
+        <div class="lg:col-span-6 rts-panel rounded p-2 flex flex-col justify-between gap-1.5">
           <!-- Anti-Spoiler Waiting Notice while Pre-Battle Briefing is open -->
           <div id="briefing-dock-notice" class="hidden flex-1 flex flex-col items-center justify-center text-center p-4 rts-scroll-box rounded space-y-1.5">
             <div class="text-sm font-bold gold-text">🧙‍♂️ Conselho de Guerra com o Mestre Orion</div>
@@ -1614,21 +1618,24 @@
           </div>
 
           <!-- Active Combat Prompt & Options -->
-          <div id="battle-dock-content" class="flex flex-col justify-between gap-2 flex-1">
+          <div id="battle-dock-content" class="flex flex-col justify-between gap-1.5 flex-1">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-1">
-                  <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                    <span id="q-dept" class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[#fbbf24]"></span>
-                    <span id="q-island-tag" class="text-[#c5b08c] font-semibold"></span>
-                    <span id="q-req-badge" class="hidden px-1.5 py-0.5 rounded bg-[#3b1f47] border border-[#d946ef] text-[11px] font-bold text-[#f5d0fe]">Selecione 2 opções</span>
-                    <span id="q-lang-badge" class="hidden px-1.5 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/70 text-[10px] font-extrabold text-[#93c5fd]">🇺🇸 EN · Prova Real</span>
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] mb-1">
+                  <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+                    <span id="q-dept" class="px-1.5 py-0.5 rounded bg-[#2d2112] border border-[#8e6d32] font-mono font-bold text-[#fbbf24] text-[10px] truncate max-w-[55%]"></span>
+                    <span id="q-island-tag" class="text-[#c5b08c] font-semibold text-[11px] truncate"></span>
+                    <span id="q-req-badge" class="hidden px-1.5 py-0.5 rounded bg-[#3b1f47] border border-[#d946ef] text-[10px] font-bold text-[#f5d0fe] whitespace-nowrap shrink-0">Selecione 2</span>
                   </div>
-                  <button id="btn-toggle-translate" type="button" class="hidden rts-btn px-2.5 py-0.5 rounded text-[11px] font-extrabold text-[#fde68a] border-[#d97757] whitespace-nowrap shrink-0 cursor-pointer" title="Alternar pergunta e alternativas entre Inglês (prova real) e Português [Tecla T]">
-                    🌐 Traduzir PT [T]
-                  </button>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span id="q-lang-badge" class="hidden px-1.5 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/70 text-[10px] font-extrabold text-[#93c5fd] whitespace-nowrap">🇺🇸 EN</span>
+                    <button id="btn-toggle-translate" type="button" class="hidden rts-btn px-2 py-0.5 rounded text-[10px] font-extrabold text-[#fde68a] border-[#d97757] whitespace-nowrap cursor-pointer" title="Alternar pergunta e alternativas entre Inglês (prova real) e Português [Tecla T]">
+                      🌐 Traduzir PT [T]
+                    </button>
+                  </div>
                 </div>
                 <p id="q-prompt" class="text-xs sm:text-[13px] leading-snug text-[#f7ebd4] font-medium"></p>
+                <div id="q-code-block" class="hidden mt-1 rounded-md overflow-hidden border border-[#38bdf8]/45 bg-[#090d14]"></div>
               </div>
             </div>
 
@@ -3031,7 +3038,9 @@
     function getCitadelPos() {
       const q = currentQ();
       const terr = q ? TERR_BY_ID[q.terr] : TERRITORIES[0];
-      const p = arenaToScreen(terr ? terr.cx : 0.17, terr ? terr.cy : 0.56);
+      const cx = Number.isFinite(terr?.cx) ? terr.cx : 0.17;
+      const cy = Number.isFinite(terr?.cy) ? terr.cy : 0.56;
+      const p = arenaToScreen(cx, cy);
       const spriteH = Math.max(118, Math.min(world.h * 0.56, 232));
       return { x: Math.max(world.w * 0.14, Math.min(world.w * 0.25, p.x)), y: Math.max(world.h * 0.52, Math.min(world.h * 0.72, p.y)), h: spriteH };
     }
@@ -3186,7 +3195,9 @@
     function getEnemyPos() {
       const q = currentQ();
       const terr = q ? TERR_BY_ID[q.terr] : TERRITORIES[0];
-      const base = arenaToScreen(terr ? terr.ex : 0.80, terr ? terr.ey : 0.56);
+      const ex = Number.isFinite(terr?.ex) ? terr.ex : 0.80;
+      const ey = Number.isFinite(terr?.ey) ? terr.ey : 0.56;
+      const base = arenaToScreen(ex, ey);
       const slide = (world.enemyX - 0.77) * world.w;
       const lunge = -Math.sin(world.enemyAttackT * Math.PI) * 52;
       const spriteH = Math.max(104, Math.min(world.h * 0.47, 198));
@@ -3422,8 +3433,9 @@
     // 6. MAIN 60 FPS RENDER LOOP (2.5D PAINTERLY WORLD + ARCHIPELAGO MINIMAP)
     // =========================================================================
     function renderWorld() {
-      world.t += 0.016;
-      const w = world.w, h = world.h;
+      try {
+        world.t += 0.016;
+        const w = world.w, h = world.h;
 
       // Track territory arena crossfade
       const qCur = currentQ();
@@ -3617,6 +3629,9 @@
 
       renderMinimap();
       updateVoiceProgress();
+      } catch (err) {
+        console.error('[renderWorld]', err);
+      }
       requestAnimationFrame(renderWorld);
     }
 
@@ -3625,6 +3640,13 @@
       const r = miniCanvas.parentElement.getBoundingClientRect();
       const mw = r.width, mh = r.height;
       if (mw < 20 || mh < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const tw = Math.round(mw * dpr), th = Math.round(mh * dpr);
+      if (miniCanvas.width !== tw || miniCanvas.height !== th) {
+        miniCanvas.width = tw;
+        miniCanvas.height = th;
+      }
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       mctx.clearRect(0, 0, mw, mh);
       const mapImg = artImg(EXAM_PACK.mapArtKey || 'archipelago_map') || artImg('archipelago_map');
@@ -3833,6 +3855,52 @@
       `;
     }
 
+    function formatRichProseHtml(str) {
+      if (!str) return '';
+      return escHtml(String(str))
+        .replace(/\*\*([^*\n]+?)\*\*/g, '<strong class="text-[#fef3c7] font-bold">$1</strong>')
+        .replace(/`([^`\n]+?)`/g, '<code class="px-1 py-0.2 rounded bg-[#0c1420] border border-[#38bdf8]/35 font-mono text-[0.92em] text-[#7dd3fc]">$1</code>');
+    }
+
+    function buildCodeSnippetHtml(code, lang, compact = false) {
+      if (!code) return '';
+      const escaped = escHtml(String(code).trim());
+      const highlighted = escaped.replace(
+        /(#[^\n]*|--[^\n]*)|('(?:\\.|[^'\\])*'|&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;)|(@[A-Za-z_][\w.]*)|\b(CREATE|OR|REPLACE|MODEL|TRANSFORM|OVER|OPTIONS|SELECT|FROM|WHERE|REMOTE|WITH|CONNECTION|STRUCT|AS|TRUE|FALSE|def|class|import|from|with|return|for|in|if|else|steps|name|entrypoint|args)\b/g,
+        (match, comment, str, decorator, kw) => {
+          if (comment) return `<span class="text-[#94a3b8] italic">${comment}</span>`;
+          if (str) return `<span class="text-[#86efac]">${str}</span>`;
+          if (decorator) return `<span class="text-[#f0abfc] font-bold">${decorator}</span>`;
+          if (kw) return `<span class="text-[#7dd3fc] font-bold">${kw}</span>`;
+          return match;
+        }
+      );
+      const label = lang ? escHtml(lang) : 'CODE · SQL / Python';
+      const padCls = compact ? 'px-2 py-1 text-[10.5px] leading-snug max-h-[78px]' : 'px-3 py-2 text-[11px] sm:text-xs leading-relaxed max-h-[240px]';
+      const rightAction = compact
+        ? `<button type="button" data-code-expand class="px-1.5 py-0.2 rounded bg-[#1e293b] border border-[#38bdf8]/40 font-mono text-[9px] font-bold text-[#93c5fd] hover:text-white cursor-pointer">⤢ Expandir</button>`
+        : `<span class="font-mono text-[9px] text-[#94a3b8]">Trecho prático da prova</span>`;
+      return `
+        <div class="flex items-center justify-between gap-2 px-2 py-0.5 bg-[#111927] border-b border-[#38bdf8]/30">
+          <span class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#7dd3fc] truncate">💻 ${label}</span>
+          ${rightAction}
+        </div>
+        <pre data-code-pre class="font-mono ${padCls} text-[#e2e8f0] overflow-x-auto overflow-y-auto rts-scroll whitespace-pre m-0"><code>${highlighted}</code></pre>
+      `;
+    }
+
+    function wireCodeExpandButtons(containerEl) {
+      if (!containerEl) return;
+      const btn = containerEl.querySelector('[data-code-expand]');
+      const pre = containerEl.querySelector('[data-code-pre]');
+      if (!btn || !pre) return;
+      btn.addEventListener('click', () => {
+        const expanded = pre.classList.toggle('max-h-[240px]');
+        pre.classList.toggle('max-h-[78px]', !expanded);
+        btn.textContent = expanded ? '⤡ Recolher' : '⤢ Expandir';
+      });
+    }
+
     function renderBriefingOverlay() {
       const fallbackTerrId = TERRITORIES[0]?.id || 'fundamentos';
       const terrId = state.briefingTerrId || (currentQ() ? currentQ().terr : fallbackTerrId);
@@ -3853,8 +3921,8 @@
         `🗺️ ILHA 0${terr.num} · ${terr.name.toUpperCase()}`;
       document.getElementById('brief-section-badge').textContent = brief.sectionBadge;
       document.getElementById('brief-headline').textContent = lesson.headline;
-      document.getElementById('brief-script').textContent = lesson.script;
-      document.getElementById('brief-rule').textContent = lesson.rule;
+      document.getElementById('brief-script').innerHTML = formatRichProseHtml(lesson.script);
+      document.getElementById('brief-rule').innerHTML = formatRichProseHtml(lesson.rule);
 
       const spkLbl = document.getElementById('brief-speaker-label');
       if (spkLbl) {
@@ -3863,10 +3931,21 @@
           : 'Mestre Orion · Conselho da Ilha';
       }
 
+      const codeEl = document.getElementById('brief-code');
+      if (codeEl) {
+        if (lesson.codeSnippet) {
+          codeEl.innerHTML = buildCodeSnippetHtml(lesson.codeSnippet, lesson.codeLang, false);
+          codeEl.classList.remove('hidden');
+        } else {
+          codeEl.innerHTML = '';
+          codeEl.classList.add('hidden');
+        }
+      }
+
       const exEl = document.getElementById('brief-example');
       if (exEl) {
         if (lesson.realExample) {
-          exEl.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] mb-1">💼 Na Prática (Errado vs. Certo)</div><div>${escHtml(lesson.realExample)}</div>`;
+          exEl.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] mb-1">💼 Na Prática (Errado vs. Certo)</div><div>${formatRichProseHtml(lesson.realExample)}</div>`;
           exEl.classList.remove('hidden');
         } else {
           exEl.classList.add('hidden');
@@ -3896,7 +3975,7 @@
       const trapEl = document.getElementById('brief-trap');
       if (trapEl) {
         if (lesson.examTrap) {
-          trapEl.textContent = lesson.examTrap;
+          trapEl.innerHTML = formatRichProseHtml(lesson.examTrap);
           trapEl.classList.remove('hidden');
         } else {
           trapEl.classList.add('hidden');
@@ -4270,14 +4349,14 @@
       // Official Exam Section / Domain Breakdown
       const secEl = document.getElementById('sum-sections');
       if (secEl) {
-        const secPrefix = activeCertId === 'gail' ? 'Seção' : 'Domínio';
+        const secPrefix = (activeCertId === 'gail' || activeCertId === 'pmle') ? 'Seção' : 'Domínio';
         secEl.innerHTML = OFFICIAL_SECTIONS.map(sec => {
           const runItems = state.answers.filter(a => Q_BY_ID[a.id]?.sectionNumber === sec.sectionNumber);
           const runOk = runItems.filter(a => a.ok).length;
           const runPct = runItems.length ? Math.round((runOk / runItems.length) * 100) : null;
           const passPct = Math.round(passMark / 10);
           const barCol = runPct === null ? '#64748b' : runPct >= passPct ? '#34d399' : runPct >= 50 ? '#fbbf24' : '#fb7185';
-          const firstTerr = sec.categoryIds[0] || TERRITORIES[0]?.id || 'fundamentos';
+          const firstTerr = (sec.categoryIds && sec.categoryIds[0]) || TERRITORIES.find(t => t.sectionNumber === sec.sectionNumber)?.id || TERRITORIES[0]?.id || 'fundamentos';
           return `
             <div class="rts-scroll-box rounded p-2 space-y-1">
               <div class="flex items-center justify-between gap-1.5">
@@ -4486,12 +4565,23 @@
         }
       }
       document.getElementById('q-prompt').textContent = showPt ? (q.promptPt || q.prompt) : q.prompt;
+      const qCodeEl = document.getElementById('q-code-block');
+      if (qCodeEl) {
+        if (q.codeSnippet) {
+          qCodeEl.innerHTML = buildCodeSnippetHtml(q.codeSnippet, q.codeLang, true);
+          wireCodeExpandButtons(qCodeEl);
+          qCodeEl.classList.remove('hidden');
+        } else {
+          qCodeEl.innerHTML = '';
+          qCodeEl.classList.add('hidden');
+        }
+      }
 
       const hb = document.getElementById('hint-box');
       const ht = document.getElementById('hint-text');
       if (state.usedHint) {
         hb.classList.remove('hidden');
-        if (ht) ht.textContent = `Conselho do Mestre (PT): ${q.hint}`;
+        if (ht) ht.innerHTML = `<strong>Conselho do Mestre (PT):</strong> ${formatRichProseHtml(q.hint)}`;
       } else {
         hb.classList.add('hidden');
       }
@@ -4511,7 +4601,7 @@
         return `
           <button data-opt="${o.id}" class="${cls}" ${state.submitted ? 'disabled' : ''}>
             <span class="shrink-0 inline-flex h-5 w-5 items-center justify-center rounded border border-[#8e6d32] bg-[#140f0a] font-mono font-bold text-[#fbbf24]">${i + 1}</span>
-            <span class="leading-snug">${escHtml(optLabel)}</span>
+            <span class="leading-snug">${formatRichProseHtml(optLabel)}</span>
           </button>
         `;
       }).join('');
@@ -4539,7 +4629,7 @@
               .filter(o => state.selected.includes(o.id) && !o.ok && o.why)
               .map(o => {
                 const txt = (o.tPt || o.t || '');
-                return `<div class="text-[#fda4af] mt-1 leading-snug"><strong>Por que "${escHtml(txt.slice(0, 56))}${txt.length > 56 ? '...' : ''}" errou:</strong> ${escHtml(o.why)}</div>`;
+                return `<div class="text-[#fda4af] mt-1 leading-snug"><strong>Por que "${escHtml(txt.slice(0, 56))}${txt.length > 56 ? '...' : ''}" errou:</strong> ${formatRichProseHtml(o.why)}</div>`;
               })
               .join('')
           : '';
@@ -4548,7 +4638,7 @@
         db.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 leading-snug space-y-1">
-              <div>${tag} ${skillChip}<span class="text-[#e8d9bd]">${escHtml(q.exp)}</span></div>
+              <div>${tag} ${skillChip}<span class="text-[#e8d9bd]">${formatRichProseHtml(q.exp)}</span></div>
               ${wrongReasons}
             </div>
             <div class="flex flex-col gap-1 shrink-0">
@@ -4710,12 +4800,13 @@
                 ? `<button data-guide-voice="${ls.audioId}" data-guide-vtitle="${escHtml(ls.headline)}" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#86efac]">🎙️ Ouvir Orion</button>`
                 : `<button data-guide-tts="${idx}" class="rts-btn px-2 py-0.5 rounded text-[11px] font-bold text-[#93c5fd]">🔊 Ler em PT</button>`}
             </div>
-            <p class="text-xs sm:text-[13px] leading-relaxed text-[#ece0c8] whitespace-pre-line">${escHtml(ls.script)}</p>
-            ${ls.realExample ? `<div class="rounded-md bg-[#0f1722]/90 border border-[#38bdf8]/45 px-3 py-2 text-xs text-[#e0f2fe] leading-relaxed whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] mb-1">💼 Na Prática (Errado vs. Certo)</div>${escHtml(ls.realExample)}</div>` : ''}
+            <p class="text-xs sm:text-[13px] leading-relaxed text-[#ece0c8] whitespace-pre-line">${formatRichProseHtml(ls.script)}</p>
+            ${ls.codeSnippet ? `<div class="rounded-md overflow-hidden border border-[#38bdf8]/45 bg-[#090d14]">${buildCodeSnippetHtml(ls.codeSnippet, ls.codeLang, false)}</div>` : ''}
+            ${ls.realExample ? `<div class="rounded-md bg-[#0f1722]/90 border border-[#38bdf8]/45 px-3 py-2 text-xs text-[#e0f2fe] leading-relaxed whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase tracking-wider text-[#7dd3fc] mb-1">💼 Na Prática (Errado vs. Certo)</div>${formatRichProseHtml(ls.realExample)}</div>` : ''}
             ${ls.decisionTable && ls.decisionTable.length ? `<div class="rounded-md bg-[#120e0a] border border-[#7c5f2d] overflow-hidden">${buildDecisionTableHtml(ls.decisionTable)}</div>` : ''}
             ${ls.glossaryEn && ls.glossaryEn.length ? `<div class="rounded-md bg-[#14100b] border border-[#d97757]/55 p-2.5 space-y-1.5">${buildGlossaryHtml(ls.glossaryEn)}</div>` : ''}
-            ${ls.examTrap ? `<div class="rounded-md bg-[#2a1215]/90 border border-[#fb7185]/60 px-3 py-2 text-xs text-[#fecdd3] font-medium">${escHtml(ls.examTrap)}</div>` : ''}
-            <div class="rounded bg-[#130f0b] border border-[#d4a84f]/80 px-3 py-1.5 text-xs text-[#fde68a] font-bold">${escHtml(ls.rule)}</div>
+            ${ls.examTrap ? `<div class="rounded-md bg-[#2a1215]/90 border border-[#fb7185]/60 px-3 py-2 text-xs text-[#fecdd3] font-medium">${formatRichProseHtml(ls.examTrap)}</div>` : ''}
+            <div class="rounded bg-[#130f0b] border border-[#d4a84f]/80 px-3 py-1.5 text-xs text-[#fde68a] font-bold">${formatRichProseHtml(ls.rule)}</div>
           </div>
         `).join('');
 
@@ -4862,13 +4953,16 @@
           const accPct = totalAttempts > 0 ? Math.round((totalOk / totalAttempts) * 100) : null;
           const mastPct = Math.round((mastered / Math.max(1, secQs.length)) * 100);
           const statusCol = accPct === null ? '#94a3b8' : accPct >= 75 ? '#34d399' : accPct >= 55 ? '#fbbf24' : '#fb7185';
-          const terrButtons = sec.categoryIds.map(cid => {
+          const catIds = Array.isArray(sec.categoryIds) ? sec.categoryIds : TERRITORIES.filter(t => t.sectionNumber === sec.sectionNumber).map(t => t.id);
+          const terrButtons = catIds.map(cid => {
             const t = TERR_BY_ID[cid];
             return t ? `<button data-xray-brief="${cid}" class="rts-btn px-2 py-0.5 rounded text-[11px] text-[#86efac]">📖 ${escHtml(t.name)}</button>` : '';
           }).join('');
+          const secAccent = sec.accentHex || '#f59e0b';
+          const secSummary = sec.summary || sec.focus || '';
 
           return `
-            <div class="rts-scroll-box rounded-md p-3 space-y-2 border-l-4" style="border-left-color:${sec.accentHex}">
+            <div class="rts-scroll-box rounded-md p-3 space-y-2 border-l-4" style="border-left-color:${secAccent}">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="font-extrabold gold-text text-xs sm:text-sm">${escHtml(sec.title)}</div>
@@ -4880,10 +4974,10 @@
                 </div>
               </div>
               <div class="h-2 w-full rounded bg-[#0c0907] border border-[#5a4321] overflow-hidden">
-                <div class="h-full transition-all" style="width:${mastPct}%;background:${sec.accentHex}"></div>
+                <div class="h-full transition-all" style="width:${mastPct}%;background:${secAccent}"></div>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                <span class="text-[11px] text-[#d6c29f] flex-1 min-w-[200px]">${escHtml(sec.summary)}</span>
+                <span class="text-[11px] text-[#d6c29f] flex-1 min-w-[200px]">${escHtml(secSummary)}</span>
                 <div class="flex flex-wrap items-center gap-1 shrink-0">${terrButtons}</div>
               </div>
             </div>
@@ -10693,7 +10787,13 @@ service cloud.firestore {
       if (fG) { fG.textContent = `🟦 Google Cloud (${gCount})`; fG.classList.toggle('rts-btn-active', portal.trailsFilter === 'google_cloud'); }
       if (fA) { fA.textContent = `🟧 Anthropic Claude (${aCount})`; fA.classList.toggle('rts-btn-active', portal.trailsFilter === 'anthropic'); }
 
-      const filtered = CERT_LIST.filter(c => portal.trailsFilter === 'all' || c.provider === portal.trailsFilter);
+      const filtered = CERT_LIST
+        .filter(c => portal.trailsFilter === 'all' || c.provider === portal.trailsFilter)
+        .sort((a, b) => {
+          const aAct = (a.status === 'active' && Boolean(EXAM_PACKS[a.id])) ? 1 : 0;
+          const bAct = (b.status === 'active' && Boolean(EXAM_PACKS[b.id])) ? 1 : 0;
+          return bAct - aAct;
+        });
       if (!filtered.some(c => c.id === portal.selectedCertId) && filtered.length) {
         portal.selectedCertId = filtered[0].id;
       }
@@ -10709,6 +10809,7 @@ service cloud.firestore {
         const isSel = c.id === portal.selectedCertId;
         const isActive = c.status === 'active' && Boolean(EXAM_PACKS[c.id]);
         const isAnth = c.provider === 'anthropic';
+        const isPmle = c.id === 'pmle';
         const cPack = isActive ? getPackByCertId(c.id) : null;
         const cTotal = isActive ? Math.max(1, (cPack?.questions || []).length) : 1;
         const cMastered = isActive ? getTrackMasteryCount(c.id) : 0;
@@ -10719,7 +10820,11 @@ service cloud.firestore {
         btn.setAttribute('data-trail-card', c.id);
         btn.className = 'text-left rounded-lg p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
           (isSel
-            ? (isAnth ? 'bg-[#2a1711] border-[#d97757] ring-1 ring-[#d97757]/80 shadow-lg' : 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg')
+            ? (isAnth
+              ? 'bg-[#2a1711] border-[#d97757] ring-1 ring-[#d97757]/80 shadow-lg'
+              : (isPmle
+                ? 'bg-[#281222] border-[#ec4899] ring-1 ring-[#ec4899]/80 shadow-lg'
+                : 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg'))
             : (earnedRec
               ? 'bg-[#1d180c]/95 border-[#eab308]/80 hover:border-[#fde047] shadow'
               : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]'));
@@ -10781,6 +10886,7 @@ service cloud.firestore {
         }
         const selPack = getPackByCertId(activeSel?.id || activeCertId);
         const isAnth = activeSel?.provider === 'anthropic' || selPack?.provider === 'anthropic';
+        const isPmle = activeSel?.id === 'pmle';
         const simCfg = getSimuladoConfig(selPack);
         const selMastered = getTrackMasteryCount(activeSel?.id || activeCertId);
         const selTotal = (selPack?.questions || []).length || 1;
@@ -10789,7 +10895,7 @@ service cloud.firestore {
         activeGailEl?.classList.remove('hidden');
         roadmapEl?.classList.add('hidden');
         if (launchPanel) {
-          launchPanel.style.borderColor = isAnth ? '#d97757' : '#d9ae56';
+          launchPanel.style.borderColor = isAnth ? '#d97757' : (isPmle ? '#ec4899' : '#d9ae56');
         }
 
         const provPill = document.getElementById('active-trail-provider-pill');
@@ -10797,6 +10903,9 @@ service cloud.firestore {
           if (isAnth) {
             provPill.textContent = '🟧 ANTHROPIC CLAUDE · TRILHA ATIVA';
             provPill.className = 'px-2 py-0.5 rounded bg-[#2a140d] border border-[#d97757]/80 text-[10px] font-extrabold text-[#fdba74]';
+          } else if (isPmle) {
+            provPill.textContent = '🟦 GOOGLE CLOUD · PROFESSIONAL ML (JUN/2026)';
+            provPill.className = 'px-2 py-0.5 rounded bg-[#2a1122] border border-[#ec4899]/80 text-[10px] font-extrabold text-[#f9a8d4]';
           } else {
             provPill.textContent = '🟦 GOOGLE CLOUD · TRILHA ATIVA';
             provPill.className = 'px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]';
@@ -10814,6 +10923,8 @@ service cloud.firestore {
         if (titleEl) {
           if (activeSel?.id === 'ccao_f') {
             titleEl.textContent = 'REINO CLAUDE · CCAO-F (Associate Foundations)';
+          } else if (activeSel?.id === 'pmle') {
+            titleEl.textContent = 'IMPÉRIO PMLE · Machine Learning Engineer';
           } else if (activeSel?.id === 'gail') {
             titleEl.textContent = 'IMPÉRIO GAIL · Líder em IA Generativa';
           } else {
@@ -10824,6 +10935,8 @@ service cloud.firestore {
         if (descEl) {
           if (activeSel?.id === 'ccao_f') {
             descEl.innerHTML = `Domine os <strong>6 domínios oficiais</strong> (v1.1 · dez/2026) com <strong>${lessonCount} aulas didáticas em português</strong> (tabelas de decisão, glossário EN→PT e pegadinhas), <strong>${selTotal} questões em inglês</strong> com tradução em 1 clique e Simulado Oficial de ${simCfg.total} questões.`;
+          } else if (activeSel?.id === 'pmle') {
+            descEl.innerHTML = `Domine as <strong>6 seções oficiais de Junho/2026</strong> (<em>Agent Platform ⇄ Vertex AI</em>, Model Armor, Ray, Managed Airflow e LLM-as-a-judge) com <strong>${lessonCount} aulas em português + blocos de código SQL/Python/KFP v2</strong>, <strong>${selTotal} questões em inglês</strong> com tradução em 1 clique e Simulado Oficial de ${simCfg.total} questões.`;
           } else if (activeSel?.id === 'gail') {
             descEl.innerHTML = `Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.`;
           } else {
