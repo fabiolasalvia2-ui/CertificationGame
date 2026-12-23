@@ -1,6 +1,6 @@
 {
-  "catalogVersion": "2026.2",
-  "updatedAt": "2026-12-21",
+  "catalogVersion": "2026.3",
+  "updatedAt": "2026-12-23",
   "providers": [
     {
       "id": "google_cloud",
@@ -201,26 +201,26 @@
       "title": "Claude Certified Architect - Foundations",
       "shortTitle": "Claude Architect (F)",
       "tier": "Foundational",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre CCAR-F",
       "accentHex": "#E06C43",
       "badgeBgClass": "from-orange-500 to-rose-600",
       "packFile": "content/packs/ccar_f-pack.json",
       "officialUrl": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
-      "examFormatLabel": "60 questões · 120 min · Nota 720/1000 · US$ 125",
-      "examGuideVersion": "Guia Oficial v1.1/v1.2 (2026)",
-      "questionCountLabel": "Em Construção",
+      "examFormatLabel": "60 questões · 120 min · Nota 720/1000 · US$ 125 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial v1.2 (Dez/2026)",
+      "questionCountLabel": "60 questões EN/PT · 15 aulas PT",
       "islandsCount": 5,
-      "tagline": "Arquitetura Agêntica, MCP, Claude Code e Confiabilidade · 5 Domínios Oficiais",
-      "description": "Certificação oficial da Anthropic para arquitetos de soluções e engenheiros que projetam e implementam sistemas agênticos em produção com Claude API, Model Context Protocol (MCP) e Claude Code.",
+      "tagline": "Trilha Ativa v1.2 · 5 Domínios · Agent SDK, MCP, Claude Code, JSON Estruturado & Contexto · EN/PT",
+      "description": "Certificação oficial Anthropic Claude Certified Architect – Foundations (Guia v1.2 Dez/2026). Domine loops agênticos, subagentes e hooks do Agent SDK, design de servidores MCP, configuração CLAUDE.md/CI do Claude Code, saídas JSON estritas com tool_choice e gestão de contexto/Batches API com 15 aulas PT com código real + 60 questões bilíngues EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
           "title": "Arquitetura Agêntica e Orquestração",
           "weightLabel": "27% da Prova",
           "topics": [
-            "Loops agênticos, subagentes, roteamento, handoffs e controle de estado",
-            "Orquestração multiagente, idempotência e recuperação de falhas"
+            "Loop agêntico controlado por stop_reason ('tool_use' vs 'end_turn'), arquitetura hub-and-spoke coordenador-subagentes com contexto isolado, Task tool + allowedTools",
+            "AgentDefinition, execução paralela de subagentes, hooks determinísticos (PreToolUse/PostToolUse) vs prompts probabilísticos, prompt chaining vs decomposição dinâmica e gestão de sessões (--resume / fork_session)"
           ]
         },
         {
@@ -228,8 +228,8 @@
           "title": "Design de Ferramentas e Integração MCP",
           "weightLabel": "18% da Prova",
           "topics": [
-            "Model Context Protocol (MCP): servidores, recursos, ferramentas e segurança",
-            "Contratos de schema claros, granularidade de tools e tratamento de erros"
+            "Descrições de ferramentas como mecanismo primário de seleção, divisão de tools genéricas, flag MCP isError com metadados estruturados (errorCategory, isRetryable)",
+            "escopo enxuto de tools (4–5 em vez de 18), tool_choice (auto / any / forced), .mcp.json com ${ENV_VAR} vs ~/.claude.json, MCP resources para catálogos read-only e ferramentas nativas (Grep vs Glob, Edit vs Read+Write)"
           ]
         },
         {
@@ -237,8 +237,8 @@
           "title": "Configuração e Fluxos do Claude Code",
           "weightLabel": "20% da Prova",
           "topics": [
-            "CLAUDE.md, hooks, comandos customizados, permissões e automação CI/CD",
-            "Fluxos de engenharia assistida, revisão segura e isolamento de execução"
+            "Hierarquia de CLAUDE.md (user ~/.claude/CLAUDE.md vs project .claude/CLAUDE.md vs subdiretório), @import, .claude/rules/ com YAML frontmatter paths: globs, diagnóstico com /memory, .claude/commands/ vs ~/.claude/commands/, .claude/skills/ (SKILL.md com context: fork, allowed-tools, argument-hint)",
+            "Plan Mode vs Execução Direta, subagente Explore, refinamento iterativo e CI/CD headless (-p, --output-format json, --json-schema, --max-turns, --max-budget-usd, --append-system-prompt, REVIEW.md)"
           ]
         },
         {
@@ -246,8 +246,8 @@
           "title": "Engenharia de Prompts e Saída Estruturada",
           "weightLabel": "20% da Prova",
           "topics": [
-            "Schemas JSON estritos, tool use forçado, XML tags e system prompts",
-            "Extended thinking, cadeia de verificação e consistência de formato"
+            "Critérios explícitos de revisão vs instruções vagas ('seja conservador'), desativação de categorias ruidosas de alto falso positivo, 2–4 exemplos few-shot cirúrgicos, tool_use + JSON Schema (elimina erros sintáticos, NÃO semânticos)",
+            "campos nullable/opcionais e enums 'unclear'/'other'+detail, loops de validação-retry com feedback de erro (e quando o retry falha por ausência de dados), Message Batches API (50% off, 24h, custom_id, sem multi-turn tools) e revisão multi-instância / multi-pass"
           ]
         },
         {
@@ -255,8 +255,8 @@
           "title": "Gestão de Contexto e Confiabilidade",
           "weightLabel": "15% da Prova",
           "topics": [
-            "Prompt caching, compactação de contexto, chunking e citas verificáveis",
-            "Estratégias contra degradação em contextos longos e limites de taxa"
+            "Riscos da sumarização progressiva, bloco persistente de 'case facts', mitigação de lost-in-the-middle, trimming de saídas verbosas de tools",
+            "gatilhos reais de escalonamento (pedido humano explícito imediato e lacunas de política — NUNCA sentimento ou autoconfiança do modelo), propagação estruturada de erros (falha de acesso vs resultado vazio válido), scratchpads + /compact + manifestos de recovery, amostragem estratificada + calibração por campo, proveniência claim-source e datas/conflitos estatísticos"
           ]
         }
       ],
@@ -265,31 +265,31 @@
           "islandNumber": 1,
           "name": "Cidadela da Orquestração Agêntica",
           "bossName": "Arconte do Loop Infinito",
-          "focus": "Arquitetura multiagente, roteamento, subagentes e controle de parada (27%)"
+          "focus": "Domínio 1 (27%): Loop agêntico controlado por stop_reason ('tool_use' vs 'end_turn')..."
         },
         {
           "islandNumber": 2,
           "name": "Forja do Protocolo MCP",
           "bossName": "Titã das Ferramentas Ambíguas",
-          "focus": "Design de schemas de tools, servidores MCP e isolamento de permissões (18%)"
+          "focus": "Domínio 2 (18%): Descrições de ferramentas como mecanismo primário de seleção, divisão de tools genéricas..."
         },
         {
           "islandNumber": 3,
           "name": "Bastião do Claude Code",
           "bossName": "Sabotador do CLAUDE.md",
-          "focus": "Hooks determinísticos, permissões, subagentes e integração no SDLC (20%)"
+          "focus": "Domínio 3 (20%): Hierarquia de CLAUDE.md (user ~/.claude/CLAUDE.md vs project .claude/CLAUDE.md vs subdiretório), @import..."
         },
         {
           "islandNumber": 4,
           "name": "Templo das Saídas Estruturadas",
           "bossName": "Quimera do JSON Quebrado",
-          "focus": "Schemas validados, tool choice, system prompts e raciocínio confiável (20%)"
+          "focus": "Domínio 4 (20%): Critérios explícitos de revisão vs instruções vagas ('seja conservador')..."
         },
         {
           "islandNumber": 5,
-          "name": "Torre do Contexto & Prompt Caching",
+          "name": "Torre do Contexto & Confiabilidade",
           "bossName": "Colosso da Janela Poluída",
-          "focus": "Cache breakpoints, compactação, confiabilidade e controle de latência (15%)"
+          "focus": "Domínio 5 (15%): Riscos da sumarização progressiva, bloco persistente de 'case facts', mitigação de lost-in-the-middle..."
         }
       ]
     },
@@ -301,113 +301,125 @@
       "title": "Claude Certified Architect - Professional",
       "shortTitle": "Claude Architect (Pro)",
       "tier": "Professional",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre CCAR-P",
-      "accentHex": "#B84A39",
+      "accentHex": "#C2410C",
       "badgeBgClass": "from-rose-500 to-red-700",
       "packFile": "content/packs/ccar_p-pack.json",
       "officialUrl": "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification",
-      "examFormatLabel": "70 questões (60 pontuadas) · 120 min · Nota 720/1000 · US$ 175",
-      "examGuideVersion": "Guia Oficial v1.1 (7/Dez/2026)",
-      "questionCountLabel": "Em Construção",
+      "examFormatLabel": "63–70 questões · 120 min · Nota 720/1000 · US$ 175 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 (7 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 14 aulas PT",
       "islandsCount": 7,
-      "tagline": "Arquitetura Enterprise Ponta a Ponta, Avaliação e Governança · 7 Domínios Oficiais",
-      "description": "Nível sênior da trilha de Arquitetura da Anthropic: liderança técnica da descoberta à produção corporativa, integração enterprise, suítes de avaliação, governança de riscos, produtividade de times e alinhamento executivo.",
+      "tagline": "Trilha Ativa Pro · 7 Domínios · Arquitetura Enterprise, Bedrock/Vertex, Evals, Governança & ROI · EN/PT",
+      "description": "Certificação sênior Anthropic Claude Certified Architect – Professional (7 Domínios 2026). Lidere decisões arquiteturais de ponta a ponta: workflow vs. agente, roteamento entre modelos + Prompt Caching, integração MCP/RAG corporativa (API/Bedrock/Vertex), suítes de evals calibradas, defesa em profundidade, alinhamento executivo e adoção do Claude Code em escala.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Integração Corporativa",
-          "weightLabel": "21% da Prova",
+          "title": "Design e Arquitetura de Soluções",
+          "weightLabel": "17% da Prova",
           "topics": [
-            "Integração com sistemas legados, nuvens (Bedrock/Vertex/API) e MCP enterprise",
-            "Identidade, federação, pipelines de dados e padrões assíncronos"
+            "Traduzir problemas de negócio em arquiteturas Claude ponta a ponta (input→processing→output→feedback), escolher entre código determinístico",
+            "workflows e agentes, orquestrar multiagentes com limites e mapear pilares de valor e SLAs"
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Design e Arquitetura de Soluções",
-          "weightLabel": "18% da Prova",
+          "title": "Modelos Claude, Prompts e Engenharia de Contexto",
+          "weightLabel": "13% da Prova",
           "topics": [
-            "Trade-offs arquiteturais, padrões multiagente vs workflows determinísticos",
-            "Resiliência, alta disponibilidade, escalabilidade e controle de custos"
+            "Trade-offs entre Opus, Sonnet e Haiku, roteamento em camadas",
+            "system prompts estruturados em XML, few-shot/CoT/Extended Thinking, higiene e compactação de contexto, Prompt Caching (prefixo estático antes do dinâmico!) e Skills reutilizáveis"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Avaliação, Testes e Otimização",
-          "weightLabel": "17% da Prova",
+          "title": "Integração Corporativa",
+          "weightLabel": "19% da Prova",
           "topics": [
-            "Golden datasets, LLM-as-a-Judge calibrado e regressão contínua",
-            "Otimização de latência, throughput, Batch API e Prompt Caching"
+            "MAIOR DOMÍNIO DA PROVA (19%)! Combater capability bloat com menor privilégio em ferramentas, fechar brechas de authN/authZ (OAuth delegado), equilibrar acurácia vs. latência, casar chunking/RAG ao formato dos dados, escolher MCP vs.",
+            "API/CLI vs. A2A, descoberta progressiva e observabilidade em escala."
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Governança, Segurança e Gestão de Riscos",
+          "title": "Avaliação, Testes e Otimização",
           "weightLabel": "16% da Prova",
           "topics": [
-            "Defesa contra prompt injection, exfiltração, privacidade e auditoria",
-            "Controles de conformidade, revisão humana e políticas de segurança"
+            "Métricas multidimensionais (acurácia, latência, custo, segurança), datasets de eval de metodologia mista (determinístico + LLM-as-a-Judge calibrado + humano), testes A/B e canary, diagnóstico isolado de falhas de retrieval RAG vs.",
+            "geração/prompt e otimização de custo-performance."
           ]
         },
         {
           "sectionNumber": 5,
-          "title": "Modelos Claude, Prompts e Engenharia de Contexto",
-          "weightLabel": "13% da Prova",
+          "title": "Governança, Segurança e Gestão de Riscos",
+          "weightLabel": "14% da Prova",
           "topics": [
-            "Roteamento entre modelos Claude por custo/qualidade e memória longa",
-            "Estratégias avançadas de contexto, grounding e raciocínio estendido"
+            "Guardrails em camadas (defesa em profundidade), modos de falha de LLMs (prompt injection indireto, alucinação, bajulação), Human-in-the-Loop (HITL) calibrado",
+            "compliance regulatório (GDPR, HIPAA, FedRAMP, ZDR, Bedrock/Vertex residency) e IA ética (viés, equidade e transparência)"
           ]
         },
         {
           "sectionNumber": 6,
-          "title": "Produtividade de Desenvolvedores e Habilitação Operacional",
-          "weightLabel": "8% da Prova",
+          "title": "Comunicação com Stakeholders e Ciclo de Vida",
+          "weightLabel": "14% da Prova",
           "topics": [
-            "Adoção em escala do Claude Code, padrões compartilhados e playbooks",
-            "Habilitação de times de engenharia e governança de ferramentas"
+            "Discovery estruturado antes de escolher arquitetura, comunicação de trade-offs via ADRs/RFCs",
+            "alinhamento de expectativas probabilísticas e SLAs, documentação e handoff operacional (runbooks/RACI), ciclos de feedback e gestão do ciclo de vida completo"
           ]
         },
         {
           "sectionNumber": 7,
-          "title": "Comunicação com Stakeholders e Ciclo de Vida",
+          "title": "Produtividade de Desenvolvedores e Habilitação Operacional",
           "weightLabel": "7% da Prova",
           "topics": [
-            "Business case, ROI, gestão de expectativas executivas e rollout",
-            "Operação pós-lançamento, governança de mudanças e evolução contínua"
+            "Configuração corporativa do Claude Code (CLAUDE.md, settings.json gerenciado",
+            "hooks determinísticos, .mcp.json e modo headless CI/CD), fluxos assistidos por IA disciplinados (explorar→planejar→implementar→verificar) e debugging/resolução segura de incidentes operacionais"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Ponte das Integrações Enterprise",
-          "bossName": "Leviatã dos Sistemas Legados",
-          "focus": "Integração corporativa, Bedrock/Vertex/API direta, IAM e MCP em escala (21%)"
+          "name": "Santuário da Arquitetura E2E",
+          "bossName": "Colosso da Over-Engineering",
+          "focus": "Domínio 1 (17%): Traduzir problemas de negócio em arquiteturas Claude ponta a ponta (input→processing→output→feedback)..."
         },
         {
           "islandNumber": 2,
-          "name": "Santuário do Design Arquitetural",
-          "bossName": "Colosso da Complexidade Excessiva",
-          "focus": "Decisão workflow vs agente, resiliência, DR e custo-benefício (18%)"
+          "name": "Observatório de Modelos & Cache",
+          "bossName": "Oráculo do Contexto Inflado",
+          "focus": "Domínio 2 (13%): Trade-offs entre Opus, Sonnet e Haiku, roteamento em camadas, system prompts estruturados em XML..."
         },
         {
           "islandNumber": 3,
-          "name": "Arena das Evals & Otimização",
-          "bossName": "Juiz Descalibrado",
-          "focus": "Suites de avaliação automatizada, métricas de negócio e otimização (17%)"
+          "name": "Ponte MCP, RAG & Protocolos",
+          "bossName": "Hidra das Ferramentas Expostas",
+          "focus": "Domínio 3 (19%): MAIOR DOMÍNIO DA PROVA (19%)! Combater capability bloat com menor privilégio em ferramentas..."
         },
         {
           "islandNumber": 4,
-          "name": "Fortaleza de Governança & Risco",
-          "bossName": "Infiltrador de Compliance",
-          "focus": "Segurança enterprise, proteção contra prompt injection e auditoria (16%)"
+          "name": "Tribunal de Evals & Telemetria",
+          "bossName": "Quimera do Juiz Enviesado",
+          "focus": "Domínio 4 (16%): Métricas multidimensionais (acurácia, latência, custo, segurança)..."
         },
         {
           "islandNumber": 5,
-          "name": "Conselho dos Modelos & Stakeholders",
-          "bossName": "Espectro do Escopo Sem ROI",
-          "focus": "Roteamento de modelos, enablement de devs e alinhamento executivo (28%)"
+          "name": "Fortaleza de Guardrails & Compliance",
+          "bossName": "Arconte do Prompt Injection",
+          "focus": "Domínio 5 (14%): Guardrails em camadas (defesa em profundidade), modos de falha de LLMs (prompt injection indireto, alucinação..."
+        },
+        {
+          "islandNumber": 6,
+          "name": "Conselho de ADRs & Ciclo de Vida",
+          "bossName": "Espectro do Escopo Sem SLA",
+          "focus": "Domínio 6 (14%): Discovery estruturado antes de escolher arquitetura, comunicação de trade-offs via ADRs/RFCs..."
+        },
+        {
+          "islandNumber": 7,
+          "name": "Oficina do Claude Code & Ops",
+          "bossName": "Golem do Legado Sem Runbook",
+          "focus": "Domínio 7 (7%): Configuração corporativa do Claude Code (CLAUDE.md, settings.json gerenciado, hooks determinísticos..."
         }
       ]
     },
@@ -419,122 +431,140 @@
       "title": "Claude Certified Developer - Foundations",
       "shortTitle": "Claude Developer (F)",
       "tier": "Foundational",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre CCDV-F",
       "accentHex": "#F97316",
       "badgeBgClass": "from-amber-500 to-orange-600",
       "packFile": "content/packs/ccdv_f-pack.json",
       "officialUrl": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
-      "examFormatLabel": "70 questões (60 pontuadas) · 120 min · Nota 720/1000 · US$ 125",
-      "examGuideVersion": "Guia Oficial v1.1 (7/Dez/2026)",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 6,
-      "tagline": "Engenharia Prática com Claude API, Streaming, Agents, MCP e Evals · 8 Domínios",
-      "description": "Certificação oficial mão-na-massa para desenvolvedores Python/TypeScript que constroem aplicações e agentes em produção com Claude: Messages API, streaming, Batch/Files API, prompt caching, Claude Managed Agents, MCP, Claude Code e evals.",
+      "examFormatLabel": "53–70 questões · 120 min · Nota 720/1000 · US$ 125 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 (8 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 16 aulas PT",
+      "islandsCount": 8,
+      "tagline": "Trilha Ativa Dev · 8 Domínios · Messages API, Streaming SSE, Caching, Agentes, MCP & Evals · EN/PT",
+      "description": "Certificação mão-na-massa Anthropic Claude Certified Developer – Foundations (8 Domínios 2026). Domine Python/TypeScript com Messages API, streaming SSE, stop_reason, Prompt Caching, Batches API, Adaptive Thinking, tool-use loops, servidores MCP, hooks do Claude Code e evals com 16 aulas PT com código real + 60 questões bilíngues EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Aplicações e Integração",
-          "weightLabel": "20% da Prova",
+          "title": "Agentes e Workflows",
+          "weightLabel": "15% da Prova",
           "topics": [
-            "Messages API, streaming SSE, stop_reason, tratamento de erros e retries",
-            "Batch API, Files API, integração SDLC e pinagem de versões de modelo"
+            "Decisão workflow determinístico vs. agente autônomo, hierarquias manager/supervisor, Claude Agent SDK vs.",
+            "custom loops vs. Managed Agents, hooks determinísticos, loops de tool-use, isolamento de contexto/memória e frameworks (LangGraph/Strands/PydanticAI)."
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Agentes e Workflows",
-          "weightLabel": "17% da Prova",
+          "title": "Aplicações e Integração",
+          "weightLabel": "33% da Prova",
           "topics": [
-            "Tool-use loops, Claude Managed Agents, subagentes e orquestração",
-            "Controle de iterações, estado, paralelismo e aprovação humana"
+            "MAIOR PESO DA PROVA (33%)! Mecânica da Messages API (messages, tools, SSE streaming, Vision/PDF, extended/adaptive thinking, caching, Bedrock/Vertex)",
+            "Message Batches API (50% off, 24h), Files API, retries/backoff, SDLC, CLAUDE.md, settings.json e pinagem de versões"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Engenharia de Prompts e Contexto",
-          "weightLabel": "15% da Prova",
+          "title": "Claude Code",
+          "weightLabel": "4% da Prova",
           "topics": [
-            "Grounding com citações, posicionamento de breakpoints de Prompt Caching",
-            "Estruturação de contexto, redução de ruído e saídas estruturadas"
+            "Rules (.claude/rules com globs paths), Skills (SKILL.md), Commands, Subagentes customizados",
+            "Agent Memory, modo headless (-p), streaming JSON, auto-mode, hierarquia CLAUDE.md e settings.json"
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Seleção e Otimização de Modelos",
-          "weightLabel": "12% da Prova",
+          "title": "Evals, Testes e Debugging",
+          "weightLabel": "4% da Prova",
           "topics": [
-            "Escolha entre Opus, Sonnet e Haiku por latência, custo e raciocínio",
-            "Extended thinking, budgets de tokens e otimização de custos"
+            "Classificação de erros HTTP (4xx vs. 429 vs.",
+            "5xx/529 overloaded), estratégia de recuperação, análise de traces (request-id, stop_reason, tool payloads), isolamento de falhas de integração vs. saída do modelo e golden sets em CI."
           ]
         },
         {
           "sectionNumber": 5,
-          "title": "Avaliação, Testes e Depuração",
-          "weightLabel": "10% da Prova",
+          "title": "Seleção e Otimização de Modelos",
+          "weightLabel": "16% da Prova",
           "topics": [
-            "LLM-as-a-Judge calibrado com rótulos humanos e golden sets",
-            "Testes determinísticos, diagnóstico de falhas de tool calls e logs"
+            "Fundamentos de LLMs (tokens, janelas de contexto, sampling, não-determinismo), Fast mode, Extended/Adaptive Thinking, níveis de effort, trade-offs Opus vs.",
+            "Sonnet vs. Haiku, breaking changes entre releases, orçamento de tokens e Prompt Caching com checkpoints."
           ]
         },
         {
           "sectionNumber": 6,
-          "title": "Ferramentas e MCP",
+          "title": "Engenharia de Prompts e Contexto",
           "weightLabel": "10% da Prova",
           "topics": [
-            "Design de schemas de ferramentas, servidores/clientes MCP e validações",
-            "Tratamento de respostas de erro de tools e conteúdo não confiável"
+            "Prevenção de context drift e bloat (poda de tool outputs, compactação, isolamento em subagentes), separação system vs.",
+            "user, few-shot examples, sanitização de entrada, saídas estruturadas nativas, parsing defensivo e ceticismo diante de respostas confiantes."
           ]
         },
         {
           "sectionNumber": 7,
-          "title": "Claude Code",
+          "title": "Segurança e Safety",
           "weightLabel": "8% da Prova",
           "topics": [
-            "CLAUDE.md, settings.json, modos de permissão, hooks e extensões",
-            "Automação de desenvolvimento, testes e fluxos assistidos por CLI"
+            "Defesa contra indirect prompt injection (separar dados não confiáveis de instruções confiáveis), defesa contra jailbreak, prevenção de vazamento de PII e cross-tenant",
+            "privilégio mínimo, guardrails em camadas, Claude Hooks bloqueando ações destrutivas e gestão segura de API keys"
           ]
         },
         {
           "sectionNumber": 8,
-          "title": "Segurança e Proteção",
-          "weightLabel": "8% da Prova",
+          "title": "Ferramentas e MCPs",
+          "weightLabel": "10% da Prova",
           "topics": [
-            "Prevenção de prompt injection indireta, validação de entradas e hooks",
-            "Menor privilégio em ferramentas e proteção de segredos/PII"
+            "Schemas JSON e descrições claras de tools, ferramentas client-side vs.",
+            "server-side, padrões de aprovação humana, criação de servidores MCP (Resources, Tools, Prompts; transporte stdio vs. Streamable HTTP) e trade-offs entre Built-in Tools, Custom Tools, Skills e MCP Servers."
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Estaleiro da Messages API & Streaming",
-          "bossName": "Golem do Rate Limit 429",
-          "focus": "stop_reason, SSE streaming, Batch/Files API e tratamento de erros (20%)"
+          "name": "Cidadela dos Agentes & Loops",
+          "bossName": "Arconte do Loop Infinito",
+          "focus": "Domínio 1 (15%): Decisão workflow determinístico vs. agente autônomo, hierarquias manager/supervisor..."
         },
         {
           "islandNumber": 2,
-          "name": "Arena dos Agentes & Managed Agents",
-          "bossName": "Arconte das Chamadas Recursivas",
-          "focus": "Loops agênticos, subagentes, paralelismo e aprovação humana (17%)"
+          "name": "Forja da Messages API & Batches",
+          "bossName": "Hidra dos Payloads Quebrados",
+          "focus": "Domínio 2 (33%): MAIOR PESO DA PROVA (33%)! Mecânica da Messages API (messages, tools, SSE streaming, Vision/PDF..."
         },
         {
           "islandNumber": 3,
-          "name": "Forja de Cache, Contexto & Modelos",
-          "bossName": "Titã do Token Desperdiçado",
-          "focus": "Prompt caching breakpoints, citações e escolha Haiku/Sonnet/Opus (27%)"
+          "name": "Bastião do Claude Code",
+          "bossName": "Sabotador do CLAUDE.md",
+          "focus": "Domínio 3 (4%): Rules (.claude/rules com globs paths), Skills (SKILL.md), Commands, Subagentes customizados, Agent Memory..."
         },
         {
           "islandNumber": 4,
-          "name": "Laboratório de Evals & MCP",
-          "bossName": "Espectro da Regressão Silenciosa",
-          "focus": "LLM-as-a-Judge calibrado, golden sets e servidores MCP seguros (20%)"
+          "name": "Arena de Evals & Traces",
+          "bossName": "Miragem do Erro Mascarado",
+          "focus": "Domínio 4 (4%): Classificação de erros HTTP (4xx vs. 429 vs. 5xx/529 overloaded), estratégia de recuperação..."
         },
         {
           "islandNumber": 5,
-          "name": "Forte Claude Code & Guardrails",
-          "bossName": "Injetor de Comandos Indiretos",
-          "focus": "CLAUDE.md, hooks bloqueadores, permissões e segurança de tools (16%)"
+          "name": "Observatório de Modelos & Cache",
+          "bossName": "Oráculo do Cache Inválido",
+          "focus": "Domínio 5 (16%): Fundamentos de LLMs (tokens, janelas de contexto, sampling, não-determinismo), Fast mode, Extended/Adaptive Thinking..."
+        },
+        {
+          "islandNumber": 6,
+          "name": "Templo do Contexto & JSON",
+          "bossName": "Esfinge do JSON Alucinado",
+          "focus": "Domínio 6 (10%): Prevenção de context drift e bloat (poda de tool outputs, compactação, isolamento em subagentes)..."
+        },
+        {
+          "islandNumber": 7,
+          "name": "Fortaleza de Hooks & Segurança",
+          "bossName": "Infiltrador de Prompt Injection",
+          "focus": "Domínio 7 (8%): Defesa contra indirect prompt injection (separar dados não confiáveis de instruções confiáveis)..."
+        },
+        {
+          "islandNumber": 8,
+          "name": "Porto dos Servidores MCP",
+          "bossName": "Titã do Stdout Corrompido",
+          "focus": "Domínio 8 (10%): Schemas JSON e descrições claras de tools, ferramentas client-side vs. server-side, padrões de aprovação humana..."
         }
       ]
     },
@@ -546,122 +576,140 @@
       "title": "Claude Certified Developer - Professional",
       "shortTitle": "Claude Developer (Pro)",
       "tier": "Professional",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre CCDV-P",
       "accentHex": "#DC2626",
       "badgeBgClass": "from-red-500 to-rose-700",
       "packFile": "content/packs/ccdv_p-pack.json",
       "officialUrl": "https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification",
-      "examFormatLabel": "70 questões (60 pontuadas) · 120 min · Nota 720/1000 · US$ 175",
-      "examGuideVersion": "Guia Oficial v1.0 (Nov/2026)",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 6,
-      "tagline": "Operação de Sistemas & Frotas de Agentes Claude em Produção · 8 Domínios Oficiais",
-      "description": "Certificação avançada da Anthropic para engenheiros que operam aplicações e frotas de agentes Claude em larga escala: confiabilidade em produção, observabilidade, resposta a incidentes, avaliação de releases, guardrails em runtime e FinOps.",
+      "examFormatLabel": "70 questões (60 pontuadas) · 120 min · Nota 720/1000 · US$ 175 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial v1.0 (Nov/Dez 2026)",
+      "questionCountLabel": "60 questões EN/PT · 16 aulas PT",
+      "islandsCount": 8,
+      "tagline": "Trilha Ativa Pro · 8 Domínios · Produção, Confiabilidade, OTel, CI Evals, Incidentes & Frotas · EN/PT",
+      "description": "Certificação avançada Anthropic Claude Certified Developer – Professional (v1.0, 8 Domínios). Opere aplicações e frotas de agentes Claude em produção: circuit breakers e fallbacks, orquestração durável (Saga), observabilidade OpenTelemetry, CI eval gates, guardrails em runtime/DLP, replay de incidentes, frotas em git worktrees e FinOps em escala.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Integração em Produção, Confiabilidade e Grounding",
+          "title": "Integração em Produção, Resiliência & Grounding",
           "weightLabel": "20% da Prova",
           "topics": [
-            "Circuit breakers, fallbacks, idempotência e pipelines de grounding resilientes",
-            "Contratos de API de alta disponibilidade e consistência sob carga"
+            "Circuit breakers, fallback multi-região/provedor (Anthropic API ↔ Bedrock/Vertex)",
+            "chaves de idempotência em tool calls com efeitos colaterais, RAG resiliente, verificação de citações e degradação graciosa sob carga 429/529"
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Arquitetura Avançada de Agentes e Orquestração",
+          "title": "Arquitetura Avançada & Orquestração de Agentes",
           "weightLabel": "17% da Prova",
           "topics": [
-            "Sistemas multiagente resilientes, checkpoints, retentativas e compensação",
-            "Isolamento de contexto, roteamento dinâmico e governança de estado"
+            "Máquinas de estado multi-agente resilientes, checkpoints duráveis e retomada determinística",
+            "padrão Saga/compensação para falhas em ferramentas com escrita, isolamento de contexto, roteamento dinâmico e controle de concorrência"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Observabilidade e Monitoramento em Produção",
+          "title": "Observabilidade & Monitoramento em Produção",
           "weightLabel": "12% da Prova",
           "topics": [
-            "Tracing distribuído de turnos/tool calls, SLOs, telemetria e alertas",
-            "Detecção precoce de degradação de qualidade, drift e falhas de tools"
+            "Tracing distribuído OpenTelemetry entre turnos, subagentes e tool calls",
+            "SLOs de TTFT/p95/p99 e error budget, telemetria de tokens e cache-hit, detecção de drift silencioso de qualidade/ferramentas e redação PII-safe de traces"
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Engenharia de Avaliação e Garantia de Qualidade",
+          "title": "Engenharia de Avaliações & Garantia de Qualidade",
           "weightLabel": "12% da Prova",
           "topics": [
-            "Gates de release em CI/CD, avaliações online/offline e shadow testing",
-            "Benchmarking estatístico contra regressões em atualizações de modelos"
+            "Portões de release em CI/CD, golden sets offline + shadow testing online + canary rollouts, testes estatísticos de regressão em upgrades do Claude, pass@k vs.",
+            "pass^k para confiabilidade e calibração de juízes LLM com kappa de Cohen."
           ]
         },
         {
           "sectionNumber": 5,
-          "title": "Guardrails em Runtime e Segurança em Produção",
+          "title": "Guardrails de Runtime & Segurança em Produção",
           "weightLabel": "11% da Prova",
           "topics": [
-            "Sandboxing, defesa em profundidade contra ataques adversariais e DLP",
-            "Auditoria de ações autônomas, aprovações de risco e revogação rápida"
+            "Sandboxing em containers/E2B para execução de código, defesa em profundidade contra prompt injection indireto e tool poisoning (MCP rug pulls)",
+            "DLP/filtragem de egress, trilhas de auditoria imutáveis, aprovações humanas e kill-switches"
           ]
         },
         {
           "sectionNumber": 6,
-          "title": "Depuração Avançada e Resposta a Incidentes",
+          "title": "Debugging Avançado & Resposta a Incidentes",
           "weightLabel": "10% da Prova",
           "topics": [
-            "Análise de causa raiz em falhas não determinísticas e replay de traces",
-            "Runbooks de contenção, rollback de prompts/modelos e post-mortems"
+            "Análise de causa raiz em falhas não-determinísticas, replay determinístico de traces",
+            "runbooks de contenção imediata, rollback instantâneo de prompt/modelo/feature flag e post-mortems sem culpa convertendo incidentes em evals permanentes"
           ]
         },
         {
           "sectionNumber": 7,
-          "title": "Operações de Frota de Agentes para Entrega de Software",
+          "title": "Operações de Frota de Agentes para Software Delivery",
           "weightLabel": "10% da Prova",
           "topics": [
-            "Orquestração de múltiplos agentes de código em repositórios e pipelines",
-            "Revisão automatizada, isolamento de workspaces e controle de qualidade"
+            "Orquestração de frotas de agentes Claude Code em múltiplos repositórios e pipelines CI, git worktrees e sandboxes isolados",
+            "portões automatizados de verificação de PR, merge queues e limites de blast radius/orçamento (--max-budget-usd, --max-turns)"
           ]
         },
         {
           "sectionNumber": 8,
-          "title": "Otimização de Custo e Latência em Escala",
+          "title": "Otimização de Custo & Latência em Escala",
           "weightLabel": "8% da Prova",
           "topics": [
-            "Arquitetura de cache multi-camada, Batch API, roteamento por complexidade",
-            "Orçamentos de tokens, controle de tail latency (p95/p99) e FinOps"
+            "Prompt caching multicamadas (TTL 5m vs.",
+            "1h, roteamento cache-aware), caching semântico/de resposta, Message Batches API, cascata de modelos por complexidade (Haiku→Sonnet→Opus), hedging de latência de cauda p99 e chargebacks FinOps."
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Cidadela da Confiabilidade & Grounding",
-          "bossName": "Colosso da Queda em Cascata",
-          "focus": "Resiliência de produção, fallbacks, idempotência e grounding sob escala (20%)"
+          "name": "Bastião de Produção & Grounding",
+          "bossName": "Colosso do 529 & Efeito Colateral",
+          "focus": "Domínio 1 (20%): Circuit breakers, fallback multi-região/provedor (Anthropic API ↔ Bedrock/Vertex)..."
         },
         {
           "islandNumber": 2,
-          "name": "Núcleo da Orquestração Avançada",
-          "bossName": "Hidra Multiagente Fora de Controle",
-          "focus": "Checkpoints, compensação transacional e isolamento de agentes (17%)"
+          "name": "Cidadela Multi-Agente & Sagas",
+          "bossName": "Hidra do Estado Quebrado",
+          "focus": "Domínio 2 (17%): Máquinas de estado multi-agente resilientes, checkpoints duráveis e retomada determinística..."
         },
         {
           "islandNumber": 3,
-          "name": "Torre de Observabilidade & Incidentes",
-          "bossName": "Espectro do Bug Não-Determinístico",
-          "focus": "Tracing de tool calls, SLOs, replay de falhas e runbooks (22%)"
+          "name": "Observatório OTel & SLOs",
+          "bossName": "Espectro da Caixa-Preta",
+          "focus": "Domínio 3 (12%): Tracing distribuído OpenTelemetry entre turnos, subagentes e tool calls, SLOs de TTFT/p95/p99 e error budget..."
         },
         {
           "islandNumber": 4,
-          "name": "Arena de Evals de Release & Guardrails",
-          "bossName": "Sabotador de Runtime",
-          "focus": "Gates de CI/CD, shadow evals, sandboxing e proteção em tempo real (23%)"
+          "name": "Tribunal de Evals & CI Gates",
+          "bossName": "Quimera da Regressão Silenciosa",
+          "focus": "Domínio 4 (12%): Portões de release em CI/CD, golden sets offline + shadow testing online + canary rollouts..."
         },
         {
           "islandNumber": 5,
-          "name": "Porto das Frotas de Agentes & FinOps",
-          "bossName": "Titã da Fatura Explosiva",
-          "focus": "Frotas de agentes de software, p99 latency e otimização de custo (18%)"
+          "name": "Fortaleza Zero-Trust & Guardrails",
+          "bossName": "Arconte da Injeção Indireta",
+          "focus": "Domínio 5 (11%): Sandboxing em containers/E2B para execução de código..."
+        },
+        {
+          "islandNumber": 6,
+          "name": "Sala de Guerra & Replay RCA",
+          "bossName": "Titã do Bug Não-Determinístico",
+          "focus": "Domínio 6 (10%): Análise de causa raiz em falhas não-determinísticas, replay determinístico de traces, runbooks de contenção imediata..."
+        },
+        {
+          "islandNumber": 7,
+          "name": "Estaleiro de Frotas Claude Code",
+          "bossName": "Golem da Frota Desgovernada",
+          "focus": "Domínio 7 (10%): Orquestração de frotas de agentes Claude Code em múltiplos repositórios e pipelines CI..."
+        },
+        {
+          "islandNumber": 8,
+          "name": "Cofre de Cache & FinOps p99",
+          "bossName": "Esfinge do Token Desperdiçado",
+          "focus": "Domínio 8 (8%): Prompt caching multicamadas (TTL 5m vs. 1h, roteamento cache-aware), caching semântico/de resposta..."
         }
       ]
     },
@@ -673,80 +721,110 @@
       "title": "Cloud Digital Leader",
       "shortTitle": "Cloud Digital Leader",
       "tier": "Foundational",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre CDL",
       "accentHex": "#38BDF8",
       "badgeBgClass": "from-sky-400 to-blue-600",
       "packFile": "content/packs/cdl-pack.json",
       "officialUrl": "https://cloud.google.com/learn/certification/cloud-digital-leader",
-      "examFormatLabel": "50–60 questões · 90 min · US$ 99",
-      "examGuideVersion": "Guia Oficial Google Cloud",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 4,
-      "tagline": "Ambiente Preparado · Aguardando Alimentação do Banco de Questões",
-      "description": "Cenário dedicado à transformação digital com Google Cloud, modernização de infraestrutura, segurança em nuvem, FinOps e inovação com dados.",
+      "examFormatLabel": "50–60 questões · 90 min · Nota ~700/1000 · US$ 99 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 (6 Domínios)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 6,
+      "tagline": "Trilha Ativa 2026 · 6 Domínios · Transformação Digital, Dados, IA, Modernização, Segurança & FinOps · EN/PT",
+      "description": "Certificação Google Cloud Digital Leader atualizada para os 6 domínios oficiais de 2026. Domine transformação digital, TCO/CapEx vs. OpEx, dados e BigQuery, IA Generativa e Agent Platform, modernização com GKE/Cloud Run/Apigee, responsabilidade compartilhada/Zero Trust e FinOps/SRE com 12 aulas didáticas PT + 60 questões executivas bilíngues EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Transformação Digital com o Google Cloud",
-          "weightLabel": "Seção 1 Oficial",
+          "title": "Transformação Digital com Google Cloud",
+          "weightLabel": "17% da Prova",
           "topics": [
-            "Nuvem pública, híbrida e multicloud",
-            "TCO, CapEx vs. OpEx e responsabilidade compartilhada"
+            "CapEx vs.",
+            "OpEx, TCO, nuvem pública/privada/híbrida/multicloud, código aberto sem vendor lock-in, IaaS/PaaS/SaaS, Modelo de Responsabilidade Compartilhada e sustentabilidade livre de carbono."
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Inovação com Dados e Google Cloud",
-          "weightLabel": "Seção 2 Oficial",
+          "title": "Transformação com Dados no Google Cloud",
+          "weightLabel": "16% da Prova",
           "topics": [
-            "BigQuery, Cloud Storage, Cloud SQL e Spanner",
-            "Looker, Pub/Sub e pipelines analíticos"
+            "Dados estruturados, semiestruturados e não estruturados; classes do Cloud Storage (Standard/Nearline/Coldline/Archive); Cloud SQL, Spanner",
+            "Firestore e Bigtable; BigQuery, Looker, Pub/Sub e Dataflow"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Modernização de Infraestrutura e Aplicativos",
-          "weightLabel": "Seção 3 Oficial",
+          "title": "Inovando com IA no Google Cloud",
+          "weightLabel": "16% da Prova",
           "topics": [
-            "Compute Engine, GKE, Cloud Run e App Engine",
-            "APIs com Apigee e microsserviços"
+            "Valor de negócio de IA, ML e GenAI; estratégia Buy (Gemini Enterprise e APIs pré-treinadas: Vision, Translation, Document AI) vs.",
+            "Configure (AutoML, BigQuery ML, Model Garden) vs. Build (Vertex AI / Agent Platform); IA Responsável e Grounding."
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Segurança e Operações no Google Cloud",
-          "weightLabel": "Seção 4 Oficial",
+          "title": "Modernizando Infraestrutura e Aplicações",
+          "weightLabel": "17% da Prova",
           "topics": [
-            "IAM, Zero Trust, Cloud Armor e KMS",
-            "Cloud Monitoring, SRE e controle de custos"
+            "Rehost (Lift & Shift) vs.",
+            "Replatform vs. Refactor; Compute Engine (VMs), GKE (Containers), Cloud Run e Cloud Run Functions (Serverless); gestão de APIs com Apigee; VMware Engine, Bare Metal Solution e GKE Enterprise (Anthos)."
+          ]
+        },
+        {
+          "sectionNumber": 5,
+          "title": "Confiança e Segurança no Google Cloud",
+          "weightLabel": "17% da Prova",
+          "topics": [
+            "Tríade CIA, Zero Trust / BeyondCorp, IAM e Princípio do Menor Privilégio, criptografia em repouso/trânsito/uso (Confidential Computing), Cloud Armor (DDoS/WAF)",
+            "Security Command Center, Google SecOps (Chronicle) e compliance (GDPR, HIPAA, ISO 27001, PCI-DSS)"
+          ]
+        },
+        {
+          "sectionNumber": 6,
+          "title": "Escalando com Operações no Google Cloud",
+          "weightLabel": "17% da Prova",
+          "topics": [
+            "Cloud FinOps (Budgets & Alerts, Labels, CUDs, SUDs, Recommender)",
+            "SRE (SLI/SLO/SLA, Error Budgets, Blameless Postmortems), Cloud Monitoring & Cloud Logging, DevOps e CI/CD, planos Google Cloud Support e ferramenta Carbon Footprint"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Baía da Transformação Digital",
-          "bossName": "Titã Legado On-Premises",
-          "focus": "CapEx vs. OpEx, Modelo de Responsabilidade Compartilhada e Nuvem Híbrida"
+          "name": "Ágora da Transformação Digital",
+          "bossName": "Titã do Legado On-Premises",
+          "focus": "Seção 1 (17%): CapEx vs. OpEx, TCO, nuvem pública/privada/híbrida/multicloud, código aberto sem vendor lock-in, IaaS/PaaS/SaaS..."
         },
         {
           "islandNumber": 2,
-          "name": "Arquipélago dos Dados & BigQuery",
+          "name": "Estuário de Dados & BigQuery",
           "bossName": "Leviatã dos Silos de Dados",
-          "focus": "Cloud Storage, Cloud SQL, Spanner, Bigtable e BigQuery Serverless"
+          "focus": "Seção 2 (16%): Dados estruturados..."
         },
         {
           "islandNumber": 3,
-          "name": "Cidadela dos Contêineres & Cloud Run",
-          "bossName": "Colosso Monolítico",
-          "focus": "VMs, Kubernetes (GKE), Serverless Cloud Run e Gestão de APIs com Apigee"
+          "name": "Observatório de IA & Gemini",
+          "bossName": "Oráculo da Caixa-Preta",
+          "focus": "Seção 3 (16%): Valor de negócio de IA, ML e GenAI; estratégia Buy (Gemini Enterprise e APIs pré-treinadas: Vision, Translation..."
         },
         {
           "islandNumber": 4,
-          "name": "Bastião Zero Trust & FinOps",
-          "bossName": "Espectro da Sobrecarga de Custos",
-          "focus": "IAM, Defesa em Profundidade, SRE e Otimização de Custos na Nuvem"
+          "name": "Forja de Infra & Aplicações",
+          "bossName": "Colosso do Monólito Rígido",
+          "focus": "Seção 4 (17%): Rehost (Lift & Shift) vs. Replatform vs. Refactor; Compute Engine (VMs), GKE (Containers)..."
+        },
+        {
+          "islandNumber": 5,
+          "name": "Bastião Zero Trust & Compliance",
+          "bossName": "Espectro do Perímetro Rompido",
+          "focus": "Seção 5 (17%): Tríade CIA, Zero Trust / BeyondCorp, IAM e Princípio do Menor Privilégio..."
+        },
+        {
+          "islandNumber": 6,
+          "name": "Cidadela FinOps & SRE",
+          "bossName": "Golem da Fatura Descontrolada",
+          "focus": "Seção 6 (17%): Cloud FinOps (Budgets & Alerts, Labels, CUDs, SUDs, Recommender), SRE (SLI/SLO/SLA, Error Budgets..."
         }
       ]
     },
@@ -758,80 +836,80 @@
       "title": "Associate Cloud Engineer",
       "shortTitle": "Associate Cloud Engineer",
       "tier": "Associate",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre ACE",
       "accentHex": "#10B981",
       "badgeBgClass": "from-emerald-400 to-teal-600",
       "packFile": "content/packs/ace-pack.json",
       "officialUrl": "https://cloud.google.com/learn/certification/cloud-engineer",
-      "examFormatLabel": "50–60 questões · 120 min · US$ 125",
-      "examGuideVersion": "Guia Oficial Google Cloud",
-      "questionCountLabel": "Em Construção",
+      "examFormatLabel": "50–60 questões · 120 min · Nota ~700/1000 · US$ 125 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 (4 Seções)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
       "islandsCount": 4,
-      "tagline": "Ambiente Preparado · Aguardando Alimentação do Banco de Questões",
-      "description": "Cenário tático focado em implantação prática de soluções, linha de comando gcloud, GKE, redes VPC, políticas IAM e monitoramento no Google Cloud.",
+      "tagline": "Trilha Ativa Hands-On · 4 Seções · gcloud, kubectl, Terraform, GKE, VPC, IAM & Cloud Ops · EN/PT",
+      "description": "Certificação prática Google Cloud Associate Cloud Engineer (4 Seções oficiais 2026). Treine cenários reais de linha de comando com 26 snippets de gcloud, kubectl, gcloud storage e Terraform: hierarquia de projetos/billing, Compute/GKE/Cloud Run, redes VPC e Load Balancers, IAM/Service Accounts e Cloud Monitoring/Logging com 12 aulas PT + 60 questões EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Configuração de Ambiente de Solução em Nuvem",
-          "weightLabel": "Domínio 1",
+          "title": "Configurando o Ambiente em Nuvem",
+          "weightLabel": "20% da Prova",
           "topics": [
-            "Hierarquia de recursos (Organização, Pastas, Projetos)",
-            "Faturamento, cotas e Cloud SDK (gcloud)"
+            "Hierarquia de recursos (Organização, Pastas, Projetos), Cloud Identity & Grupos, habilitação de APIs (gcloud services enable)",
+            "Billing Accounts, Budgets & Alerts, Billing Export no BigQuery, gcloud config configurations, Cloud Shell e Gemini Cloud Assist / Gemini CLI"
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Planejamento e Configuração de Soluções",
-          "weightLabel": "Domínio 2",
+          "title": "Planejando e Implementando Soluções",
+          "weightLabel": "30% da Prova",
           "topics": [
-            "Escolha de computação (GCE, GKE, Cloud Run)",
-            "Opções de armazenamento e bancos de dados"
+            "Seleção e deploy de Compute (GCE MIGs/Spot VMs/Templates vs GKE Autopilot/Standard vs Cloud Run vs Cloud Run Functions), Storage/Bancos (GCS classes/Lifecycle/Autoclass, PD/Hyperdisk, Filestore, Cloud SQL, Spanner, Firestore",
+            "Bigtable, BigQuery), VPC (subnets custom, secondary ranges, Cloud NAT, Load Balancers, HA VPN) e IaC (Terraform & Infrastructure Manager)"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Implantação e Implementação de Soluções",
-          "weightLabel": "Domínio 3",
+          "title": "Operação Bem-Sucedida em Produção",
+          "weightLabel": "30% da Prova",
           "topics": [
-            "Managed Instance Groups, Load Balancers e VPCs",
-            "Deploy no GKE (kubectl) e Terraform/Cloud Build"
+            "Operação de GCE (OS Login, IAP tunneling, snapshots, resize de discos, live migration, startup scripts), GKE (kubectl get/describe/logs/rollout, HPA/VPA/Cluster Autoscaler",
+            "Artifact Registry, Workload Identity), Cloud Run revisions & traffic split, Cloud Logging (Log Router Sinks & Exclusions), Cloud Monitoring (Ops Agent, Uptime Checks, Alertas, Metrics Scope), Cloud Trace e Error Reporting"
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Operação e Configuração de Acesso e Segurança",
-          "weightLabel": "Domínios 4 & 5",
+          "title": "Configurando Acesso e Segurança",
+          "weightLabel": "20% da Prova",
           "topics": [
-            "Service Accounts, Roles IAM e Audit Logs",
-            "Cloud Logging, Cloud Monitoring e alertas"
+            "Herança de políticas IAM, papéis Basic vs Predefined vs Custom, IAM Conditions",
+            "Service Accounts (impersonation via serviceAccountTokenCreator sem chaves JSON!), Workload Identity Federation, Cloud Audit Logs (Admin Activity vs Data Access vs System Event) e regras de VPC Firewall (prioridade, desempate DENY e Service Accounts vs Network Tags)"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Forte da Hierarquia & CLI gcloud",
-          "bossName": "Guardião dos Projetos e Cotas",
-          "focus": "Organização, Pastas, Projetos, Billing Alerts e comandos gcloud"
+          "name": "Forte da Hierarquia & CLI",
+          "bossName": "Guardião da Hierarquia & CLI",
+          "focus": "Seção 1 (20%): Hierarquia de recursos (Organização, Pastas, Projetos), Cloud Identity & Grupos..."
         },
         {
           "islandNumber": 2,
-          "name": "Forja de Compute & Kubernetes (GKE)",
-          "bossName": "Arconte dos Pods e Clusters",
-          "focus": "Instance Templates, MIGs, Autopilot GKE e Cloud Run"
+          "name": "Cidadela de Compute & Redes",
+          "bossName": "Arquiteto de Compute & VPC",
+          "focus": "Seção 2 (30%): Seleção e deploy de Compute (GCE MIGs/Spot VMs/Templates vs GKE Autopilot/Standard vs Cloud Run vs Cloud Run Function..."
         },
         {
           "islandNumber": 3,
-          "name": "Labirinto de Redes VPC & Load Balancing",
-          "bossName": "Sentinela das Sub-redes e Firewalls",
-          "focus": "VPC Peering, Cloud NAT, Cloud DNS e Load Balancers Globais"
+          "name": "Torre de Operações & GKE",
+          "bossName": "Colosso das Operações & GKE",
+          "focus": "Seção 3 (30%): Operação de GCE (OS Login, IAP tunneling, snapshots, resize de discos, live migration, startup scripts)..."
         },
         {
           "islandNumber": 4,
-          "name": "Torre de IAM & Cloud Operations",
-          "bossName": "Inquisidor do Menor Privilégio",
-          "focus": "Service Accounts, Custom Roles, Cloud Audit Logs e Monitoramento"
+          "name": "Fortaleza de IAM & Firewall",
+          "bossName": "Sentinela do Menor Privilégio",
+          "focus": "Seção 4 (20%): Herança de políticas IAM, papéis Basic vs Predefined vs Custom, IAM Conditions..."
         }
       ]
     },
@@ -843,74 +921,110 @@
       "title": "Professional Cloud Architect",
       "shortTitle": "Cloud Architect",
       "tier": "Professional",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre PCA",
       "accentHex": "#A855F7",
       "badgeBgClass": "from-purple-400 to-indigo-600",
       "packFile": "content/packs/pca-pack.json",
       "officialUrl": "https://cloud.google.com/learn/certification/cloud-architect",
-      "examFormatLabel": "50–60 questões · 120 min · US$ 200",
-      "examGuideVersion": "Guia Oficial Google Cloud",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 3,
-      "tagline": "Ambiente Preparado · Aguardando Alimentação do Banco de Questões",
-      "description": "Cenário avançado para arquitetos de nuvem: design de sistemas distribuídos de alta disponibilidade, recuperação de desastres (DR), migrações corporativas e estudos de caso.",
+      "examFormatLabel": "50–60 questões · 120 min · Nota ~700/1000 · US$ 200 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 + 4 Case Studies",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 6,
+      "tagline": "Trilha Ativa 2026 · 6 Seções + 4 Estudos de Caso Oficiais (EHR, Altostrat, Cymbal, KnightMotives) · EN/PT",
+      "description": "Certificação Google Cloud Professional Cloud Architect atualizada para 2026, incluindo 16 questões sobre os 4 Estudos de Caso oficiais (EHR Healthcare, Altostrat Media, Cymbal Retail e KnightMotives Automotive). Domine design multi-região/DR, Interconnect/PSC, VPC-SC/Zero Trust, FinOps, migração DMS/Fleet e SRE com 12 aulas PT + 60 questões EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Design e Planejamento de Arquitetura de Solução",
-          "weightLabel": "Domínio 1",
+          "title": "Design e Planejamento de Arquitetura",
+          "weightLabel": "25% da Prova",
           "topics": [
-            "Requisitos de negócios, KPIs, SLOs/SLIs/SLAs",
-            "Design multi-região e alta disponibilidade"
+            "Requisitos de negócio/técnicos, RTO/RPO, HA/DR multi-região (Active-Active vs Active-Passive), matriz Compute/Storage/Database (Spanner, AlloyDB",
+            "Cloud SQL, Bigtable, Firestore), desacoplamento event-driven, migração (Rehost/Replatform/Refactor/Strangler Fig) e os 4 Case Studies 2026"
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Gerenciamento e Provisionamento de Infraestrutura",
-          "weightLabel": "Domínio 2",
+          "title": "Infraestrutura, Redes & IaC",
+          "weightLabel": "18% da Prova",
           "topics": [
-            "Redes híbridas (Cloud Interconnect, HA VPN)",
-            "Infraestrutura como código (Terraform)"
+            "Shared VPC vs VPC Network Peering vs Private Service Connect (PSC), conectividade híbrida (Dedicated/Partner Interconnect vs HA VPN + Cloud Router/BGP)",
+            "Global External Application Load Balancer, Cloud CDN/Media CDN, Cloud DNS e Terraform modular"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Design para Segurança e Conformidade",
-          "weightLabel": "Domínio 3",
+          "title": "Segurança e Conformidade",
+          "weightLabel": "17% da Prova",
           "topics": [
-            "VPC Service Controls, Organization Policies",
-            "Conformidade PCI-DSS, HIPAA e GDPR"
+            "Defesa em profundidade, Organization Policies, VPC Service Controls (VPC-SC), BeyondCorp Enterprise / IAP",
+            "Cloud Armor, criptografia CMEK/EKM/Cloud HSM, Assured Workloads, HIPAA/PCI-DSS/GDPR, Binary Authorization e Software Delivery Shield"
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Estudos de Caso Oficiais e Migração",
-          "weightLabel": "Domínios 4–6",
+          "title": "Otimização Técnica e FinOps",
+          "weightLabel": "15% da Prova",
           "topics": [
-            "Estratégias de migração (Lift & Shift vs. Refactor)",
-            "Otimização de resiliência e performance"
+            "FinOps (CUDs Spend vs Resource, Spot VMs, Cloud Storage Autoclass, right-sizing, BigQuery slots/reservations)",
+            "otimização SDLC/CI-CD (Cloud Build, Cloud Deploy Canary/Blue-Green), performance tuning e engenharia de resiliência (chaos testing, circuit breakers, graceful degradation)"
+          ]
+        },
+        {
+          "sectionNumber": 5,
+          "title": "Gestão da Implementação e Migração",
+          "weightLabel": "13% da Prova",
+          "topics": [
+            "Database Migration Service (DMS), Datastream CDC, Migrate to Virtual Machines",
+            "Storage Transfer Service vs Transfer Appliance, GKE Enterprise / Fleet Management, cutovers faseados e planos de rollback seguros"
+          ]
+        },
+        {
+          "sectionNumber": 6,
+          "title": "Confiabilidade & Operações SRE",
+          "weightLabel": "12% da Prova",
+          "topics": [
+            "SRE Golden Signals (latency, traffic, errors, saturation)",
+            "SLIs/SLOs/Error Budgets, Cloud Monitoring/Logging/Trace/Profiler, gestão de incidentes, postmortems blameless, simulações de DR (GameDays) e planejamento de capacidade"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Santuário da Alta Disponibilidade & DR",
-          "bossName": "Soberano do Tempo de Inatividade",
-          "focus": "RTO, RPO, Arquiteturas Multi-Região e Failover Automático"
+          "name": "Cidadela do Design & Multi-Região",
+          "bossName": "Soberano do Ponto Único de Falha",
+          "focus": "Seção 1 (25%): Requisitos de negócio/técnicos, RTO/RPO, HA/DR multi-região (Active-Active vs Active-Passive)..."
         },
         {
           "islandNumber": 2,
           "name": "Ponte Híbrida & Interconnect",
-          "bossName": "Colosso de Latência de Rede",
-          "focus": "Dedicated Interconnect, HA VPN, Shared VPC e Private Google Access"
+          "bossName": "Colosso da Latência & BGP",
+          "focus": "Seção 2 (18%): Shared VPC vs VPC Network Peering vs Private Service Connect (PSC)..."
         },
         {
           "islandNumber": 3,
-          "name": "Arena dos Estudos de Caso Corporativos",
-          "bossName": "Estrategista dos Casos Oficiais",
-          "focus": "Análise arquitetural para cenários de saúde, indústria, jogos e varejo"
+          "name": "Fortaleza Zero-Trust & Compliance",
+          "bossName": "Espectro da Exfiltração & Drift",
+          "focus": "Seção 3 (17%): Defesa em profundidade, Organization Policies, VPC Service Controls (VPC-SC), BeyondCorp Enterprise / IAP..."
+        },
+        {
+          "islandNumber": 4,
+          "name": "Forja FinOps & Resiliência",
+          "bossName": "Hidra da Fatura & Cascata",
+          "focus": "Seção 4 (15%): FinOps (CUDs Spend vs Resource, Spot VMs, Cloud Storage Autoclass, right-sizing, BigQuery slots/reservations)..."
+        },
+        {
+          "islandNumber": 5,
+          "name": "Estaleiro de Migração & Fleet",
+          "bossName": "Titã do Cutover Travado",
+          "focus": "Seção 5 (13%): Database Migration Service (DMS), Datastream CDC, Migrate to Virtual Machines..."
+        },
+        {
+          "islandNumber": 6,
+          "name": "Observatório SRE & Error Budget",
+          "bossName": "Oráculo do Alerta Cego",
+          "focus": "Seção 6 (12%): SRE Golden Signals (latency, traffic, errors, saturation), SLIs/SLOs/Error Budgets..."
         }
       ]
     },
@@ -1037,74 +1151,80 @@
       "title": "Professional Data Engineer",
       "shortTitle": "Data Engineer",
       "tier": "Professional",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre PDE",
       "accentHex": "#06B6D4",
       "badgeBgClass": "from-cyan-400 to-blue-600",
       "packFile": "content/packs/pde-pack.json",
       "officialUrl": "https://cloud.google.com/learn/certification/data-engineer",
-      "examFormatLabel": "50–60 questões · 120 min · US$ 200",
-      "examGuideVersion": "Guia Oficial Google Cloud",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 3,
-      "tagline": "Ambiente Preparado · Aguardando Alimentação do Banco de Questões",
-      "description": "Cenário de engenharia de dados em escala petabyte: pipelines streaming com Pub/Sub e Dataflow, otimização avançada de BigQuery, Spark, Bigtable e Knowledge Catalog (antigo Dataplex).",
+      "examFormatLabel": "50–60 questões · 120 min · Nota ~700/1000 · US$ 200 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 (4 Seções)",
+      "questionCountLabel": "60 questões EN/PT · 12 aulas PT",
+      "islandsCount": 4,
+      "tagline": "Trilha Ativa 2026 · 4 Seções · Lakehouse BigLake, Pub/Sub+Dataflow, BigQuery, Bigtable & Dataplex · EN/PT",
+      "description": "Certificação Google Cloud Professional Data Engineer (4 Seções oficiais 2026). Domine arquiteturas Batch/Streaming/CDC e Lakehouse BigLake/Iceberg, Apache Beam (janelas, watermarks e triggers), otimização BigQuery/Bigtable/Spanner, Dataform, Dataplex Universal Catalog, Cloud DLP e BQML/GenAI com 12 aulas PT com SQL/Python + 60 questões EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
           "title": "Design de Sistemas de Processamento de Dados",
-          "weightLabel": "Domínio 1",
+          "weightLabel": "22% da Prova",
           "topics": [
-            "Arquiteturas Batch e Streaming (Pub/Sub + Dataflow)",
-            "Modelagem dimensional e particionamento no BigQuery"
+            "Arquitetura Batch vs.",
+            "Streaming vs. CDC, Data Mesh & Medallion Lakehouse (Bronze/Silver/Gold com BigLake e Apache Iceberg), seleção entre Pub/Sub + Dataflow, Dataproc Serverless, BigQuery, Datastream e Data Fusion, confiabilidade (idempotência, DLQ, exactly-once), evolução de schema e FinOps."
           ]
         },
         {
           "sectionNumber": 2,
           "title": "Ingestão e Processamento de Dados",
-          "weightLabel": "Domínio 2",
+          "weightLabel": "26% da Prova",
           "topics": [
-            "Apache Beam (janelas, watermarks, triggers)",
-            "Managed Service for Apache Spark/Airflow e Cloud Data Fusion"
+            "Pub/Sub (subscriptions, ordering keys, dead-letter topics, BigQuery/GCS direct subscriptions, schema validation), Dataflow / Apache Beam (Fixed/Sliding/Session Windows, Watermarks, Allowed Lateness, Triggers, Side Inputs, Flex Templates, Shuffle/Streaming Engine), Dataproc (efêmero vs.",
+            "Serverless Spark, GCS em vez de HDFS, secondary workers), Managed Service for Apache Airflow (antigo Cloud Composer) e Dataform SQL ELT."
           ]
         },
         {
           "sectionNumber": 3,
           "title": "Armazenamento e Otimização de Consultas",
-          "weightLabel": "Domínio 3",
+          "weightLabel": "22% da Prova",
           "topics": [
-            "BigQuery Clustering/Partitioning, Bigtable row keys",
-            "Cloud Spanner, AlloyDB e Cloud Storage classes"
+            "BigQuery (Partitioning, Clustering até 4 colunas, Materialized Views, BI Engine, Storage Write API, on-demand vs. Editions autoscaling slots, evitar SELECT * e cross joins, STRUCT/ARRAY), Cloud Bigtable (row key design sem hotspots/salting, tall-narrow vs.",
+            "short-wide), Cloud Spanner (ACID global, interleaved tables, PK sem hotspot), AlloyDB vs. Cloud SQL e Cloud Storage + BigLake Iceberg."
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Segurança, Governança e Confiabilidade de Pipelines",
-          "weightLabel": "Domínio 4",
+          "title": "Preparação, Análise e Governança de Dados",
+          "weightLabel": "30% da Prova",
           "topics": [
-            "Knowledge Catalog (Dataplex), DLP / Sensitive Data Protection",
-            "Row/Column-level security no BigQuery"
+            "BigQuery ML & GenAI no BigQuery (ML.GENERATE_TEXT, vector search/embeddings), Looker / Looker Studio (camada semântica LookML), Dataplex Universal Catalog (linhagem, Auto Data Quality, descoberta)",
+            "Sensitive Data Protection (Cloud DLP), Authorized Views, Row-Level Access Policies, Column-Level Policy Tags & Dynamic Data Masking, VPC-SC, CMEK e observabilidade"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Torrente Streaming (Pub/Sub & Dataflow)",
-          "bossName": "Hidra dos Eventos Atrasados",
-          "focus": "Apache Beam, Windowing, Watermarks, Triggers e Exactly-Once Processing"
+          "name": "Arquipélago do Lakehouse & CDC",
+          "bossName": "Leviatã do Lakehouse & CDC",
+          "focus": "Seção 1 (22%): Arquitetura Batch vs. Streaming vs. CDC..."
         },
         {
           "islandNumber": 2,
-          "name": "Templo do BigQuery & Bigtable",
-          "bossName": "Colosso de Full Table Scan",
-          "focus": "Particionamento, Clustering, Materialized Views e design de Row Key no Bigtable"
+          "name": "Cataratas do Streaming & Beam",
+          "bossName": "Quimera das Janelas & Watermarks",
+          "focus": "Seção 2 (26%): Pub/Sub (subscriptions, ordering keys, dead-letter topics, BigQuery/GCS direct subscriptions, schema validation)..."
         },
         {
           "islandNumber": 3,
-          "name": "Fortaleza Governança & DLP",
-          "bossName": "Guardião dos Dados Sensíveis (PII)",
-          "focus": "Desidentificação com DLP, Knowledge Catalog e Segurança por Coluna"
+          "name": "Cofre do BigQuery & Bigtable",
+          "bossName": "Golem do Hotspot & Full Scan",
+          "focus": "Seção 3 (22%): BigQuery (Partitioning, Clustering até 4 colunas, Materialized Views, BI Engine, Storage Write API..."
+        },
+        {
+          "islandNumber": 4,
+          "name": "Cidadela do Dataplex & IA",
+          "bossName": "Guardião do Dataplex & Policy Tags",
+          "focus": "Seção 4 (30%): BigQuery ML & GenAI no BigQuery (ML.GENERATE_TEXT, vector search/embeddings)..."
         }
       ]
     },
@@ -1116,74 +1236,95 @@
       "title": "Professional Cloud Security Engineer",
       "shortTitle": "Security Engineer",
       "tier": "Professional",
-      "status": "under_construction",
+      "status": "active",
       "masterTitle": "Mestre PCSE",
       "accentHex": "#14B8A6",
       "badgeBgClass": "from-teal-400 to-emerald-600",
       "packFile": "content/packs/pcse-pack.json",
       "officialUrl": "https://cloud.google.com/learn/certification/cloud-security-engineer",
-      "examFormatLabel": "50–60 questões · 120 min · US$ 200",
-      "examGuideVersion": "Guia Oficial Google Cloud",
-      "questionCountLabel": "Em Construção",
-      "islandsCount": 3,
-      "tagline": "Ambiente Preparado · Aguardando Alimentação do Banco de Questões",
-      "description": "Cenário de segurança cibernética em nuvem: identidade federada, VPC Service Controls, criptografia CMEK/CSEK, Cloud Armor, Security Command Center e resposta a incidentes.",
+      "examFormatLabel": "50–60 questões · 120 min · Nota ~700/1000 · US$ 200 · Prova em Inglês",
+      "examGuideVersion": "Guia Oficial 2026 (5 Seções)",
+      "questionCountLabel": "60 questões EN/PT · 15 aulas PT",
+      "islandsCount": 5,
+      "tagline": "Trilha Ativa 2026 · 5 Seções · IAM/WIF, VPC-SC, Cloud Armor, KMS/DLP, SCC/SecOps & SAIF · EN/PT",
+      "description": "Certificação Google Cloud Professional Cloud Security Engineer (5 Seções oficiais 2026). Domine Workload Identity Federation, IAM Deny/PAB/PAM, BeyondCorp/IAP, VPC Service Controls, Cloud Armor WAF/DDoS, CMEK/EKM/Confidential VM, Cloud DLP, Security Command Center, Google SecOps (YARA-L), Binary Authorization e Assured Workloads com 15 aulas PT + 60 questões EN/PT.",
       "domains": [
         {
           "sectionNumber": 1,
-          "title": "Configuração de Acesso e Identidade (Cloud Identity & IAM)",
-          "weightLabel": "Domínio 1",
+          "title": "Configurando Acesso & Identidade",
+          "weightLabel": "24% da Prova",
           "topics": [
-            "Workforce/Workload Identity Federation",
-            "BeyondCorp Zero Trust e IAP (Identity-Aware Proxy)"
+            "Cloud Identity & GCDS, SSO SAML/OIDC, Workforce vs.",
+            "Workload Identity Federation (zero chaves JSON), IAM Hierarchy, Deny Policies, Principal Access Boundary (PAB), IAM Conditions, PAM (JIT), BeyondCorp Enterprise & IAP."
           ]
         },
         {
           "sectionNumber": 2,
-          "title": "Segurança de Perímetro e Rede",
-          "weightLabel": "Domínio 2",
+          "title": "Comunicações Seguras & Perímetros",
+          "weightLabel": "22% da Prova",
           "topics": [
-            "VPC Service Controls (perímetros contra exfiltração)",
-            "Cloud Armor (WAF/DDoS), Packet Mirroring e Cloud IDS"
+            "VPC Service Controls (Dry-Run, Access Context Manager, Ingress/Egress, restricted.googleapis.com), Cloud Armor (WAF OWASP, Adaptive Protection DDoS",
+            "Rate Limiting), Cloud NGFW & Cloud IDS, Packet Mirroring, Shared VPC, PSC, Cloud NAT e TLS/mTLS"
           ]
         },
         {
           "sectionNumber": 3,
-          "title": "Proteção de Dados e Criptografia",
-          "weightLabel": "Domínio 3",
+          "title": "Garantindo Proteção de Dados",
+          "weightLabel": "20% da Prova",
           "topics": [
-            "Cloud KMS (CMEK, CSEK, Cloud EKM e HSM)",
-            "Secret Manager e Confidential Computing"
+            "Hierarquia de criptografia (Google-managed, CMEK, CSEK, Cloud HSM, Cloud EKM), rotação KMS e separação de funções",
+            "Secret Manager, Sensitive Data Protection (Cloud DLP: Redaction, FPE, CryptoDeterministic), Confidential Computing, Shielded VMs e Bucket Lock"
           ]
         },
         {
           "sectionNumber": 4,
-          "title": "Monitoramento, Resposta a Incidentes e Conformidade",
-          "weightLabel": "Domínios 4 & 5",
+          "title": "Gerenciando Operações de Segurança",
+          "weightLabel": "20% da Prova",
           "topics": [
-            "Security Command Center (SCC Premium), Event Threat Detection",
-            "Binary Authorization e segurança de supply chain"
+            "Security Command Center (SHA, ETD, CTD, VMT, Web Security Scanner",
+            "Attack Path Simulation), Google SecOps (Chronicle SIEM/SOAR), Cloud Audit Logs (Admin/Data/System/Policy Denied) + Log Bucket Lock, Binary Authorization, Artifact Analysis e GKE Security"
+          ]
+        },
+        {
+          "sectionNumber": 5,
+          "title": "Requisitos de Conformidade & Governança",
+          "weightLabel": "14% da Prova",
+          "topics": [
+            "Organization Policy Service (guardrails preventivos e custom CEL), Assured Workloads (EU/US FedRAMP/HIPAA/Sovereign Controls)",
+            "Access Transparency & Access Approval, Model Armor & SAIF para GenAI, e mapeamento PCI-DSS / HIPAA / GDPR / LGPD"
           ]
         }
       ],
       "plannedIslands": [
         {
           "islandNumber": 1,
-          "name": "Muralha de Identidade & Zero Trust (IAP)",
+          "name": "Fortaleza de Identidade & Zero Trust",
           "bossName": "Infiltrador de Credenciais",
-          "focus": "Workload Identity Federation, BeyondCorp e Identity-Aware Proxy"
+          "focus": "Seção 1 (24%): Cloud Identity & GCDS, SSO SAML/OIDC, Workforce vs. Workload Identity Federation (zero chaves JSON), IAM Hierarchy..."
         },
         {
           "islandNumber": 2,
-          "name": "Domo VPC Service Controls & Cloud Armor",
-          "bossName": "Espectro da Exfiltração de Dados",
-          "focus": "Perímetros de serviço, proteção DDoS/WAF e isolamento de rede"
+          "name": "Cidadela de Perímetro & VPC-SC",
+          "bossName": "Espectro da Exfiltração",
+          "focus": "Seção 2 (22%): VPC Service Controls (Dry-Run, Access Context Manager, Ingress/Egress, restricted.googleapis.com)..."
         },
         {
           "islandNumber": 3,
-          "name": "Cofre Criptográfico KMS & SCC",
+          "name": "Cofre Criptográfico KMS & DLP",
+          "bossName": "Quimera da Chave Exposta",
+          "focus": "Seção 3 (20%): Hierarquia de criptografia (Google-managed, CMEK, CSEK, Cloud HSM, Cloud EKM), rotação KMS e separação de funções..."
+        },
+        {
+          "islandNumber": 4,
+          "name": "Torre de SCC, SecOps & Supply Chain",
           "bossName": "Arconte das Ameaças Persistentes",
-          "focus": "Chaves CMEK/EKM, Confidential VM e detecção no Security Command Center"
+          "focus": "Seção 4 (20%): Security Command Center (SHA, ETD, CTD, VMT, Web Security Scanner, Attack Path Simulation)..."
+        },
+        {
+          "islandNumber": 5,
+          "name": "Tribunal de Org Policy & Sovereign",
+          "bossName": "Colosso da Não-Conformidade",
+          "focus": "Seção 5 (14%): Organization Policy Service (guardrails preventivos e custom CEL)..."
         }
       ]
     }

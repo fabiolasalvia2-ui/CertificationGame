@@ -74,6 +74,7 @@ def build(
         "__INTRO_TIMELINE_JSON__",
         "__INTRO_VIDEOS_B64_JSON__",
         "__ART_ASSETS_B64__",
+        "__ART_ASSET_URLS_JSON__",
         "__BGM_AUDIO_B64__",
         "__MASTER_AUDIO_B64__",
         "__MASTER_AUDIO_URLS_JSON__",
@@ -145,8 +146,12 @@ def build(
     art_files = sorted(p for p in ART_DIR.glob("*.webp") if not p.stem.startswith("intro_scene"))
     if len(art_files) < 25:
         raise RuntimeError(f"Expected >= 25 WebP art files in {ART_DIR}, found {len(art_files)}")
+    # Embed all HD WebP artworks directly into ART_ASSETS_B64 so all 12 tracks render
+    # instantaneously with zero network latency, zero flicker, and 100% offline/download fidelity.
     art_map: dict[str, str] = {}
+    art_urls_map: dict[str, str] = {}
     art_raw_bytes = 0
+    static_art_bytes = 0
     for path in art_files:
         art_raw_bytes += path.stat().st_size
         art_map[path.stem] = encode_file(path)
@@ -178,7 +183,7 @@ def build(
     # so Firebase Hosting serves them cached on-demand without bloating the main HTML bundle!
     master_urls_map: dict[str, str] = {}
     ext_audio_bytes = 0
-    for track_dir_name in ("ccao", "pmle"):
+    for track_dir_name in ("ccao", "ccar_f", "ccar_p", "ccdv_f", "ccdv_p", "cdl", "ace", "pca", "pmle", "pde", "pcse"):
         src_dir = ROOT / "public" / "audio" / track_dir_name
         if not src_dir.is_dir():
             continue
@@ -193,6 +198,7 @@ def build(
             master_urls_map[mp3_path.stem] = f"/audio/{track_dir_name}/{mp3_path.name}"
 
     art_json = json.dumps(art_map, ensure_ascii=True, separators=(",", ":"))
+    art_urls_json = json.dumps(art_urls_map, ensure_ascii=True, separators=(",", ":"))
     bgm_json = json.dumps(bgm_map, ensure_ascii=True, separators=(",", ":"))
     master_json = json.dumps(master_map, ensure_ascii=True, separators=(",", ":"))
     master_urls_json = json.dumps(master_urls_map, ensure_ascii=True, separators=(",", ":"))
@@ -206,6 +212,7 @@ def build(
         .replace("__INTRO_TIMELINE_JSON__", timeline_json, 1)
         .replace("__INTRO_VIDEOS_B64_JSON__", intro_videos_json, 1)
         .replace("__ART_ASSETS_B64__", art_json, 1)
+        .replace("__ART_ASSET_URLS_JSON__", art_urls_json, 1)
         .replace("__BGM_AUDIO_B64__", bgm_json, 1)
         .replace("__MASTER_AUDIO_B64__", master_json, 1)
         .replace("__MASTER_AUDIO_URLS_JSON__", master_urls_json, 1)
@@ -215,7 +222,10 @@ def build(
     if leftover:
         raise RuntimeError(f"Unresolved template placeholders remain: {leftover}")
 
-    print(f"Loaded {len(packs_map)} active exam packs ({', '.join(packs_map.keys())}, {total_all_qs} total questions).")
+    print(
+        f"Loaded {len(packs_map)} active exam packs ({', '.join(packs_map.keys())}, {total_all_qs} total questions) "
+        f"+ {len(art_urls_map)} cached static WebPs ({static_art_bytes / 1024:.0f} KB)."
+    )
 
     for out_path in output_paths:
         out_path.parent.mkdir(parents=True, exist_ok=True)

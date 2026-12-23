@@ -1640,7 +1640,7 @@
             </div>
 
             <!-- On-Demand Master Help Box -->
-            <div id="hint-box" class="hidden rts-scroll-box rounded px-2.5 py-1.5 text-xs text-[#fde68a] border-l-2 border-l-[#f59e0b] flex items-center justify-between gap-2">
+            <div id="hint-box" class="hidden rts-scroll-box rounded px-2.5 py-1.5 text-xs text-[#fde68a] border-l-2 border-l-[#f59e0b] flex items-center justify-between gap-2 max-h-[76px] overflow-y-auto rts-scroll">
               <div class="flex items-center gap-2 min-w-0">
                 <img id="hint-orion-img" alt="Mestre Orion" class="h-6 w-6 rounded-full border border-[#f5c762] orion-portrait shrink-0" />
                 <span id="hint-text" class="leading-snug"></span>
@@ -1652,10 +1652,10 @@
             <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
 
             <!-- Post-Shot Concise Battle Debrief -->
-            <div id="debrief-box" class="hidden rts-scroll-box rounded p-2 text-xs space-y-1"></div>
+            <div id="debrief-box" class="hidden rts-scroll-box rounded p-2 text-xs space-y-1 max-h-[118px] overflow-y-auto rts-scroll"></div>
 
             <!-- Bottom Action Strip -->
-            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5 shrink-0">
               <div class="flex items-center gap-1.5">
                 <button id="btn-overclock" class="rts-btn px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap" title="Dobra o dano e o ganho de recursos, mas dobra o estrago na muralha se errar! [O]">
                   🔥 Ataque Imperial (2x)
@@ -2298,23 +2298,33 @@
     }
 
     // =========================================================================
-    // 1D. HD PAINTERLY ART ENGINE (25 EMBEDDED NANO BANANA WEBP ASSETS)
+    // 1D. HD PAINTERLY ART ENGINE (EMBEDDED + HYBRID CACHED STATIC WEBP ASSETS)
     // =========================================================================
     const ART_ASSETS_B64 = __ART_ASSETS_B64__;
+    const ART_ASSET_URLS = __ART_ASSET_URLS_JSON__;
     const artUrlCache = new Map();
     const artImgCache = new Map();
     const flashSpriteCache = new Map();
 
     function artDataUrl(key) {
+      if (!key) return '';
       if (artUrlCache.has(key)) return artUrlCache.get(key);
       const b64 = ART_ASSETS_B64[key];
-      if (!b64) return '';
-      const url = 'data:image/webp;base64,' + b64;
-      artUrlCache.set(key, url);
-      return url;
+      if (b64) {
+        const url = 'data:image/webp;base64,' + b64;
+        artUrlCache.set(key, url);
+        return url;
+      }
+      const extUrl = ART_ASSET_URLS[key];
+      if (extUrl && typeof location !== 'undefined' && location.protocol !== 'file:') {
+        artUrlCache.set(key, extUrl);
+        return extUrl;
+      }
+      return '';
     }
 
     function artImg(key) {
+      if (!key) return null;
       let img = artImgCache.get(key);
       if (!img) {
         const url = artDataUrl(key);
@@ -2327,6 +2337,18 @@
       return (img.complete && img.naturalWidth > 0) ? img : null;
     }
 
+    function getTerritoryArenaKey(terr) {
+      if (!terr) return 'arena_fundamentos';
+      return terr.arenaKey || ('arena_' + terr.id);
+    }
+
+    function preloadTrackArt(packObj) {
+      if (!packObj) return;
+      if (packObj.mapArtKey) artImg(packObj.mapArtKey);
+      (packObj.territories || []).forEach(t => artImg(getTerritoryArenaKey(t)));
+      (packObj.bossRoster || []).forEach(b => { if (b.bossKey) artImg(b.bossKey); });
+    }
+
     function getWhiteFlashCanvas(key) {
       if (flashSpriteCache.has(key)) return flashSpriteCache.get(key);
       const img = artImg(key);
@@ -2335,15 +2357,19 @@
       off.width = img.naturalWidth;
       off.height = img.naturalHeight;
       const octx = off.getContext('2d');
-      octx.drawImage(img, 0, 0);
-      octx.globalCompositeOperation = 'source-in';
-      octx.fillStyle = '#ffffff';
-      octx.fillRect(0, 0, off.width, off.height);
+      try {
+        octx.drawImage(img, 0, 0);
+        octx.globalCompositeOperation = 'source-in';
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, off.width, off.height);
+      } catch {
+        return null;
+      }
       flashSpriteCache.set(key, off);
       return off;
     }
 
-    // Preload all embedded WebP artworks immediately
+    // Preload all embedded core WebP artworks immediately
     Object.keys(ART_ASSETS_B64).forEach(k => artImg(k));
 
     const MASTER_CLASSES = [
@@ -2690,6 +2716,8 @@
 
       const headerName = document.getElementById('header-trail-name');
       if (headerName) headerName.textContent = getActiveTrailDisplayName(EXAM_PACK);
+      preloadTrackArt(EXAM_PACK);
+      populateMultiplayerCertSelect();
       const mpCertSel = document.getElementById('mp-create-cert');
       if (mpCertSel && Array.from(mpCertSel.options).some(o => o.value === certId)) {
         mpCertSel.value = certId;
@@ -2707,6 +2735,23 @@
         if (typeof fbRenderAuthUi === 'function') fbRenderAuthUi();
       }
       return true;
+    }
+
+    function populateMultiplayerCertSelect() {
+      const sel = document.getElementById('mp-create-cert');
+      if (!sel) return;
+      const curVal = sel.value || activeCertId || 'gail';
+      const activeCerts = CERT_LIST.filter(c => c.status === 'active' && EXAM_PACKS[c.id]);
+      if (!activeCerts.length) return;
+      sel.innerHTML = activeCerts.map(c => {
+        const p = EXAM_PACKS[c.id];
+        const qn = (p?.questions || []).length;
+        const lang = p?.bilingual ? 'EN/PT' : 'PT';
+        const ver = p?.examVersion || '';
+        return `<option value="${escHtml(c.id)}">${escHtml(c.code)} ${escHtml(ver)} (${qn} Qs · ${lang})</option>`;
+      }).join('');
+      if (Array.from(sel.options).some(o => o.value === curVal)) sel.value = curVal;
+      else if (Array.from(sel.options).some(o => o.value === activeCertId)) sel.value = activeCertId;
     }
 
     function recordQuestionResult(qId, ok, usedHint) {
@@ -3440,7 +3485,7 @@
       // Track territory arena crossfade
       const qCur = currentQ();
       const terrCur = qCur ? TERR_BY_ID[qCur.terr] : TERRITORIES[0];
-      const desiredArena = `arena_${terrCur ? terrCur.id : 'fundamentos'}`;
+      const desiredArena = getTerritoryArenaKey(terrCur);
       if (desiredArena !== world.curArenaKey) {
         world.prevArenaKey = world.curArenaKey;
         world.curArenaKey = desiredArena;
@@ -3914,7 +3959,7 @@
 
       const heroBanner = document.getElementById('brief-hero-banner');
       if (heroBanner) {
-        const arenaUrl = artDataUrl('arena_' + terrId) || artDataUrl('arena_fundamentos');
+        const arenaUrl = artDataUrl(getTerritoryArenaKey(terr)) || artDataUrl('arena_fundamentos');
         if (arenaUrl) heroBanner.style.backgroundImage = `url("${arenaUrl}")`;
       }
       document.getElementById('brief-island-badge').textContent =
@@ -4349,7 +4394,7 @@
       // Official Exam Section / Domain Breakdown
       const secEl = document.getElementById('sum-sections');
       if (secEl) {
-        const secPrefix = (activeCertId === 'gail' || activeCertId === 'pmle') ? 'Seção' : 'Domínio';
+        const secPrefix = EXAM_PACK.provider === 'anthropic' ? 'Domínio' : 'Seção';
         secEl.innerHTML = OFFICIAL_SECTIONS.map(sec => {
           const runItems = state.answers.filter(a => Q_BY_ID[a.id]?.sectionNumber === sec.sectionNumber);
           const runOk = runItems.filter(a => a.ok).length;
@@ -4387,7 +4432,7 @@
         const q = Q_BY_ID[a.id];
         if (!q) return '';
         const bossSrc = artDataUrl(q.bossKey || ('boss_' + q.id));
-        const arenaSrc = artDataUrl('arena_' + q.terr);
+        const arenaSrc = artDataUrl(getTerritoryArenaKey(TERR_BY_ID[q.terr]));
         const hasMp3 = Boolean(hasMasterAudio(q.audioId));
         return `
           <div class="rts-scroll-box rounded px-2 py-1.5 flex items-center justify-between gap-2">
@@ -4701,7 +4746,7 @@
       // Right Epic Boss Portrait Card & Relic Panel
       const bossStage = document.getElementById('boss-card-stage');
       if (bossStage) {
-        const arenaUrl = artDataUrl('arena_' + q.terr);
+        const arenaUrl = artDataUrl(getTerritoryArenaKey(TERR_BY_ID[q.terr]));
         if (arenaUrl) bossStage.style.backgroundImage = `url("${arenaUrl}")`;
         bossStage.style.borderColor = q.enemy.col + 'cc';
       }
@@ -4887,7 +4932,7 @@
           const bossWins = bossQs.filter(q => state.unlockedRelics.has(q.id) || isQuestionMastered(q.id)).length;
           const unlocked = bossWins > 0;
           const t = TERR_BY_ID[b.terr] || TERRITORIES[0];
-          const arenaUrl = artDataUrl('arena_' + b.terr);
+          const arenaUrl = artDataUrl(getTerritoryArenaKey(t));
           const bossUrl = artDataUrl(b.bossKey);
           const hasMp3 = Boolean(hasMasterAudio(b.audioId));
           return `
@@ -5306,20 +5351,26 @@
         </div>
         ${islandsHtml}
       `;
+      const targetCertId = sel.id;
       const playBtn = document.getElementById('btn-hub-play-active');
       if (playBtn) {
         playBtn.addEventListener('click', () => {
-          switchActiveTrack(sel.id);
-          if (typeof portal !== 'undefined') portal.selectedCertId = sel.id;
+          hubSelectedId = targetCertId;
+          if (typeof portal !== 'undefined') portal.selectedCertId = targetCertId;
+          switchActiveTrack(targetCertId, { silent: true });
           closeHub();
-          fbRequireAccountOrDemo(() => startMode('campaign', pickAdaptiveCampaignIds()));
+          fbRequireAccountOrDemo(() => {
+            if (activeCertId !== targetCertId) switchActiveTrack(targetCertId, { silent: true });
+            startMode('campaign', pickAdaptiveCampaignIds());
+          });
         });
       }
       const guideBtn = document.getElementById('btn-hub-guide-active');
       if (guideBtn) {
         guideBtn.addEventListener('click', () => {
-          switchActiveTrack(sel.id);
-          if (typeof portal !== 'undefined') portal.selectedCertId = sel.id;
+          hubSelectedId = targetCertId;
+          if (typeof portal !== 'undefined') portal.selectedCertId = targetCertId;
+          switchActiveTrack(targetCertId, { silent: true });
           closeHub();
           openCodex('guide');
         });
@@ -10820,14 +10871,15 @@ service cloud.firestore {
         btn.setAttribute('data-trail-card', c.id);
         btn.className = 'text-left rounded-lg p-2.5 transition-all flex flex-col justify-between gap-2 cursor-pointer border ' +
           (isSel
-            ? (isAnth
-              ? 'bg-[#2a1711] border-[#d97757] ring-1 ring-[#d97757]/80 shadow-lg'
-              : (isPmle
-                ? 'bg-[#281222] border-[#ec4899] ring-1 ring-[#ec4899]/80 shadow-lg'
-                : 'bg-[#2a1d11] border-[#f5c762] ring-1 ring-[#f5c762]/70 shadow-lg'))
+            ? 'bg-[#251a12] shadow-lg'
             : (earnedRec
               ? 'bg-[#1d180c]/95 border-[#eab308]/80 hover:border-[#fde047] shadow'
               : 'bg-[#140e09]/92 border-[#5a4321] hover:border-[#b98a35]'));
+        if (isSel) {
+          const selCol = c.accentHex || (isAnth ? '#d97757' : '#f5c762');
+          btn.style.borderColor = selCol;
+          btn.style.boxShadow = `0 0 0 1px ${selCol}cc, 0 8px 20px rgba(0,0,0,0.45)`;
+        }
         const statusChip = earnedRec
           ? `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-black bg-[#422006] text-[#fde047] border border-[#facc15]">🏅 CONQUISTADA</span>`
           : `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold ${isActive ? 'bg-[#064e3b] text-[#6ee7b7] border border-[#34d399]/60' : 'bg-[#2b1e0f] text-[#fcd34d] border border-[#a17830]/60'}">${isActive ? 'JOGÁVEL' : 'EM BREVE'}</span>`;
@@ -10886,29 +10938,30 @@ service cloud.firestore {
         }
         const selPack = getPackByCertId(activeSel?.id || activeCertId);
         const isAnth = activeSel?.provider === 'anthropic' || selPack?.provider === 'anthropic';
-        const isPmle = activeSel?.id === 'pmle';
         const simCfg = getSimuladoConfig(selPack);
         const selMastered = getTrackMasteryCount(activeSel?.id || activeCertId);
         const selTotal = (selPack?.questions || []).length || 1;
         const lessonCount = Object.values(selPack?.briefings || {}).reduce((acc, b) => acc + ((b?.lessons || []).length), 0);
+        const domainCount = (selPack?.officialExamSections || []).length || (selPack?.territories || []).length;
+        const accentCol = activeSel?.accentHex || selPack?.accentHex || (isAnth ? '#d97757' : '#d9ae56');
 
         activeGailEl?.classList.remove('hidden');
         roadmapEl?.classList.add('hidden');
         if (launchPanel) {
-          launchPanel.style.borderColor = isAnth ? '#d97757' : (isPmle ? '#ec4899' : '#d9ae56');
+          launchPanel.style.borderColor = accentCol;
         }
 
         const provPill = document.getElementById('active-trail-provider-pill');
         if (provPill) {
+          const tierUp = String(activeSel?.tier || 'ATIVA').toUpperCase();
           if (isAnth) {
-            provPill.textContent = '🟧 ANTHROPIC CLAUDE · TRILHA ATIVA';
-            provPill.className = 'px-2 py-0.5 rounded bg-[#2a140d] border border-[#d97757]/80 text-[10px] font-extrabold text-[#fdba74]';
-          } else if (isPmle) {
-            provPill.textContent = '🟦 GOOGLE CLOUD · PROFESSIONAL ML (JUN/2026)';
-            provPill.className = 'px-2 py-0.5 rounded bg-[#2a1122] border border-[#ec4899]/80 text-[10px] font-extrabold text-[#f9a8d4]';
+            provPill.textContent = `🟧 ANTHROPIC CLAUDE · ${tierUp}`;
+            provPill.className = 'px-2 py-0.5 rounded bg-[#2a140d] border text-[10px] font-extrabold text-[#fdba74]';
+            provPill.style.borderColor = accentCol;
           } else {
-            provPill.textContent = '🟦 GOOGLE CLOUD · TRILHA ATIVA';
-            provPill.className = 'px-2 py-0.5 rounded bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-extrabold text-[#93c5fd]';
+            provPill.textContent = `🟦 GOOGLE CLOUD · ${tierUp}`;
+            provPill.className = 'px-2 py-0.5 rounded bg-[#0e2033] border text-[10px] font-extrabold text-[#bae6fd]';
+            provPill.style.borderColor = accentCol;
           }
         }
         const packBadge = document.getElementById('title-pack-badge');
@@ -10928,7 +10981,7 @@ service cloud.firestore {
           } else if (activeSel?.id === 'gail') {
             titleEl.textContent = 'IMPÉRIO GAIL · Líder em IA Generativa';
           } else {
-            titleEl.textContent = `${activeSel?.code || 'CERT'} · ${activeSel?.title || ''}`;
+            titleEl.textContent = `${isAnth ? 'REINO CLAUDE' : 'IMPÉRIO ' + (activeSel?.code || 'CLOUD')} · ${activeSel?.title || selPack?.certName || ''}`;
           }
         }
         const descEl = document.getElementById('active-trail-desc');
@@ -10940,7 +10993,12 @@ service cloud.firestore {
           } else if (activeSel?.id === 'gail') {
             descEl.innerHTML = `Conquiste as 7 ilhas guiado pelo <strong>Mestre Orion</strong>, enfrente chefes baseados na prova oficial (30 / 35 / 20 / 15%) e evolua sua cidadela em 4 eras.`;
           } else {
-            descEl.textContent = activeSel?.description || '';
+            const unitLabel = isAnth ? 'domínios oficiais' : (activeSel?.id === 'cdl' ? 'domínios oficiais' : 'seções oficiais');
+            const hasCode = (selPack?.questions || []).some(q => Boolean(q.codeSnippet));
+            const extras = hasCode
+              ? 'exemplos práticos, tabelas de decisão e blocos de código'
+              : 'exemplos práticos, tabelas de decisão, glossário EN→PT e pegadinhas';
+            descEl.innerHTML = `Domine ${isAnth || activeSel?.id === 'cdl' ? 'os' : 'as'} <strong>${domainCount} ${unitLabel}</strong> (<em>${escHtml(activeSel?.examGuideVersion || selPack?.examVersion || '2026')}</em>) com <strong>${lessonCount} aulas super-didáticas em português</strong> (${extras}), <strong>${selTotal} questões bilíngues EN/PT</strong> com tradução em 1 clique e Simulado Oficial de ${simCfg.total} questões.`;
           }
         }
         const btnCamp = document.getElementById('btn-start-campaign');
@@ -11245,6 +11303,7 @@ service cloud.firestore {
     });
 
     hydrateStaticArt();
+    populateMultiplayerCertSelect();
     portalInit();
     mpInitFromUrl();
     fbInit();
