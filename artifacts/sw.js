@@ -1,11 +1,11 @@
-// Jogo da Certificacao — Service Worker (PWA + Offline Podcast Audio Cache)
-const CACHE_VERSION = 'certgame-v2026-4';
+// CertLegend — Service Worker (PWA + Offline Podcast Audio Cache)
+const CACHE_VERSION = 'certlegend-v2026-5';
 const AUDIO_CACHE = 'certgame-audio-v1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) =>
-      cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png']).catch(() => {})
+      cache.addAll(['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png']).catch(() => {})
     )
   );
   self.skipWaiting();

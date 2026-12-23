@@ -1,7 +1,7 @@
 {
-  "name": "Jogo da Certificação",
-  "short_name": "CertGame",
-  "description": "RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, 800 questões, Modo Podcast do Mestre Orion e Multiplayer Co-op/PvP — por Fabio Lasalvia.",
+  "name": "CertLegend · O Jogo da Certificação",
+  "short_name": "CertLegend",
+  "description": "CertLegend: RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, 800 cenários, Modo Podcast do Mestre Orion e Multiplayer Co-op/PvP — por Fabio Lasalvia.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,17 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><!-- Jogo da Certificacao · Fabio Lasalvia · Auto-Deploy Firebase Hosting -->
+<html lang="pt-BR"><!-- CertLegend · O Jogo da Certificacao · Fabio Lasalvia · Auto-Deploy Firebase Hosting -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1a140e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CertGame" />
-  <title>Jogo da Certificação · Portal das Certificações</title>
+  <meta name="apple-mobile-web-app-title" content="CertLegend" />
+  <title>CertLegend · O Jogo da Certificação</title>
+  <meta name="description" content="CertLegend: RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, 800 cenários de prova, Modo Podcast do Mestre Orion e Multiplayer Co-op/PvP — por Fabio Lasalvia." />
+  <link rel="canonical" href="https://certlegend.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CertLegend" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://certlegend.com.br/" />
+  <meta property="og:title" content="CertLegend · Forje o seu Título de Mestre" />
+  <meta property="og:description" content="Domine 12 certificações Google Cloud & Anthropic Claude jogando: 800 cenários reais, aulas em áudio no Modo Podcast com Mestre Orion, Radar de Prontidão e Raids em Equipe." />
+  <meta property="og:image" content="https://certlegend.com.br/og-certlegend.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CertLegend — Brasão da Coruja da Sabedoria · 12 Trilhas Google Cloud & Anthropic Claude" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CertLegend · O Jogo da Certificação" />
+  <meta name="twitter:description" content="RPG estratégico de certificações Google Cloud e Anthropic Claude com 12 trilhas, Modo Podcast do Mestre Orion e Raids Co-op." />
+  <meta name="twitter:image" content="https://certlegend.com.br/og-certlegend.jpg" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c140e'/%3E%3Cpath d='M14 50V24h8v6h6V18h8v12h6v-6h8v26H14z' fill='%23e2b659'/%3E%3Cpath d='M28 50V38a4 4 0 0 1 8 0v12h-8z' fill='%232c2117'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -352,9 +368,9 @@
     <!-- TOP RESOURCE BAR -->
     <header class="rts-bar shrink-0 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 z-20">
       <div class="flex items-center gap-2">
-        <button id="btn-back-portal" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Voltar ao Portal do Jogo da Certificação e trocar de trilha">⬅️ Portal</button>
+        <button id="btn-back-portal" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Voltar ao Portal do CertLegend e trocar de trilha">⬅️ Portal</button>
         <div class="flex items-center gap-1.5 pr-1">
-          <img id="hud-brand-crest" class="h-7 w-7 rounded border border-[#e6be6a] bg-[#1a120a] object-cover shadow" alt="Brasão Coruja da Sabedoria" />
+          <img id="hud-brand-crest" class="h-7 w-7 rounded border border-[#e6be6a] bg-[#1a120a] object-cover shadow" alt="Brasão CertLegend" />
           <div class="leading-tight">
             <div id="header-trail-name" class="font-bold text-xs tracking-wider gold-text">IMPÉRIO GAIL</div>
             <div id="era-label" class="text-[12px] text-[#c7b494] font-semibold">Era I · Dados Brutos</div>
@@ -377,7 +393,7 @@
         <button id="btn-hub" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fdba74]" title="Portal de Certificações: Google Cloud e Anthropic Claude">🌍 Reinos (12)</button>
         <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multijogador: PvP, Raid Cooperativa em Guilda e Rival IA">⚔️ Multijogador</button>
         <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail e Senha para salvar sua campanha na nuvem e entrar na Classificação da Equipe">🔑 Entrar</button>
-        <button id="btn-pwa-install-top" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar Jogo da Certificação como App">📲 App</button>
+        <button id="btn-pwa-install-top" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar CertLegend como App">📲 App</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
         <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
       </div>
@@ -505,20 +521,20 @@
         </div>
       </div>
 
-      <!-- JOGO DA CERTIFICAÇÃO · PORTAL PRINCIPAL (ETAPA 1: INÍCIO + LOGIN | ETAPA 2: SALÃO DOS REINOS) -->
+      <!-- CERTLEGEND · PORTAL PRINCIPAL (ETAPA 1: INÍCIO + LOGIN | ETAPA 2: SALÃO DOS REINOS) -->
       <div id="title-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-2.5 sm:p-4 bg-cover bg-center">
         <div class="absolute inset-0 bg-gradient-to-b from-[#080c12]/80 via-[#120d08]/84 to-[#080c12]/92 backdrop-blur-[3px]"></div>
         <div class="relative rts-panel era-glow max-w-6xl w-full max-h-[94vh] flex flex-col rounded-xl border-2 border-[#d9ae56] overflow-hidden shadow-2xl">
           <!-- PORTAL TOP HEADER BAR -->
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <img id="portal-brand-crest" class="h-9 w-9 rounded-md border border-[#f5c762] bg-[#1a120a] object-cover shadow-lg shrink-0" alt="Brasão Coruja da Sabedoria" />
+              <img id="portal-brand-crest" class="h-9 w-9 rounded-md border border-[#f5c762] bg-[#1a120a] object-cover shadow-lg shrink-0" alt="Brasão CertLegend" />
               <div class="leading-tight min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <h1 class="text-sm sm:text-base font-black tracking-wider gold-text leading-none">JOGO DA CERTIFICAÇÃO</h1>
+                  <h1 class="text-sm sm:text-base font-black tracking-widest gold-text leading-none">CERTLEGEND</h1>
                   <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#b99042]/70 bg-[#2a1d0f]/90 text-[10px] font-bold text-[#fde68a]">FORJE O SEU TÍTULO DE MESTRE</span>
                 </div>
-                <div class="text-[11px] text-[#c5b394] truncate">Uma produção de Fabio Lasalvia · Trilhas de Certificações · 100% na Nuvem</div>
+                <div class="text-[11px] text-[#c5b394] truncate">O Jogo da Certificação · Uma produção de Fabio Lasalvia · 100% na Nuvem</div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
@@ -531,7 +547,7 @@
               <button id="btn-portal-radar" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Ritmo e Missão Cirúrgica)">📊 Radar</button>
               <button id="btn-title-rank" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Ranking</button>
               <button id="btn-portal-top-mp" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multi/Raid</button>
-              <button id="btn-pwa-install-portal" type="button" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar Jogo da Certificação na tela inicial">📲 Instalar App</button>
+              <button id="btn-pwa-install-portal" type="button" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar CertLegend na tela inicial">📲 Instalar App</button>
               <button id="btn-title-auth" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar</button>
             </div>
           </div>
@@ -914,7 +930,7 @@
         <div class="rts-panel max-w-4xl w-full max-h-[92vh] flex flex-col rounded-lg border-2 border-[#a78bfa] overflow-hidden">
           <div class="rts-bar shrink-0 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm gold-text tracking-wide">⚔️ ARENA MULTIPLAYER · JOGO DA CERTIFICAÇÃO</span>
+              <span class="font-extrabold text-sm gold-text tracking-wide">⚔️ ARENA MULTIPLAYER · CERTLEGEND</span>
               <span id="mp-server-pill" class="px-2 py-0.5 rounded bg-[#15100c] border border-[#6e5428] text-[11px] font-mono text-[#cbd5e1]">⚪ Verificando servidor...</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
@@ -1173,7 +1189,7 @@
               <!-- LOGGED-OUT VIEW -->
               <div id="auth-guest-view" class="space-y-3">
                 <div id="auth-protocol-warn" class="hidden rounded-md p-2.5 bg-[#3b1f10]/85 border border-[#f59e0b] text-[#fde68a] leading-relaxed">
-                  ⚠️ Você abriu o arquivo direto do computador (<code>file://</code>). Por segurança do Google, o botão <strong>Entrar com Conta Google</strong> só funciona pela URL publicada (<code>https://jogodacertificacao.web.app</code>) ou <code>http://localhost:3000</code>.
+                  ⚠️ Você abriu o arquivo direto do computador (<code>file://</code>). Por segurança do Google, o botão <strong>Entrar com Conta Google</strong> só funciona pela URL publicada (<code>https://certlegend.com.br</code>) ou <code>http://localhost:3000</code>.
                 </div>
 
                 <div id="auth-gate-note" class="rts-scroll-box rounded-md p-3 border border-[#38bdf8]/50 text-[#e0f2fe] flex items-start gap-2.5">
@@ -5410,9 +5426,9 @@
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'gail-empires-aoe.html'; a.click();
+      a.href = url; a.download = 'certlegend.html'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast(`gail-empires-aoe.html baixado com ${QUESTIONS.length} questões, artes HD, Firebase, Multiplayer e dublagem do Mestre Orion!`);
+      showToast(`certlegend.html baixado com ${QUESTIONS.length} questões, artes HD, Firebase, Multiplayer e dublagem do Mestre Orion!`);
     }
 
     // =========================================================================
@@ -7357,7 +7373,7 @@ service cloud.firestore {
         'auth/too-many-requests': 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.',
         'auth/popup-closed-by-user': 'Janela do Google fechada antes de concluir o login.',
         'auth/popup-blocked': 'O navegador bloqueou o popup do Google. Libere popups para este site e tente novamente.',
-        'auth/unauthorized-domain': 'Domínio não autorizado no Firebase Auth. Abra em https://jogodacertificacao.web.app ou adicione este domínio em Firebase Console → Authentication → Settings → Authorized domains.',
+        'auth/unauthorized-domain': 'Domínio não autorizado no Firebase Auth. Abra em https://certlegend.com.br ou adicione este domínio em Firebase Console → Authentication → Settings → Authorized domains.',
         'auth/operation-not-allowed': 'Método de login desativado no Firebase Console (Authentication → Sign-in method).',
         'auth/network-request-failed': 'Sem conexão com a internet para conectar ao servidor de contas.',
       };
@@ -8316,7 +8332,7 @@ service cloud.firestore {
         return;
       }
       if (window.location.protocol === 'file:') {
-        fbSetFeedback('O login com Conta Google exige abrir via https://jogodacertificacao.web.app ou http://localhost:3000 (não funciona em file://).', 'error');
+        fbSetFeedback('O login com Conta Google exige abrir via https://certlegend.com.br ou http://localhost:3000 (não funciona em file://).', 'error');
         return;
       }
       fbSetFeedback('Abrindo janela da Conta Google...', 'info');
@@ -8432,7 +8448,7 @@ service cloud.firestore {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `jogo-certificacao-backup-${(fb.profile?.displayName || 'comandante').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+      a.download = `certlegend-backup-${(fb.profile?.displayName || 'comandante').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast('📥 Backup JSON exportado!');
@@ -10694,7 +10710,7 @@ service cloud.firestore {
         });
         ctx.restore();
       }
-      // ACT 5 (20.0 – 24.0s): GRAN FINALE — JOGO DA CERTIFICAÇÃO
+      // ACT 5 (20.0 – 24.0s): GRAN FINALE — CERTLEGEND
       else {
         const dt = t - 20.0;
         const actA = mgEaseOutCubic(dt / 0.65);
@@ -10707,19 +10723,17 @@ service cloud.firestore {
         }
         ctx.save(); ctx.globalAlpha = actA;
         const ys = (1 - mgEaseOutBack(mgClamp(dt / 0.85))) * 34;
-        mgDrawPill(ctx, '✦ PORTAL DAS CERTIFICAÇÕES EM IA & NUVEM ✦', W / 2, 186 + ys, 'rgba(28,19,10,0.92)', '#f5c762', '#fde68a', 17);
+        mgDrawPill(ctx, '✦ O JOGO DA CERTIFICAÇÃO · IA & NUVEM ✦', W / 2, 186 + ys, 'rgba(28,19,10,0.92)', '#f5c762', '#fde68a', 17);
         ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 16;
-        ctx.fillStyle = '#fef3c7'; ctx.font = '900 60px Georgia, serif';
-        ctx.fillText('JOGO DA', W / 2, 262 + ys);
-        ctx.fillStyle = '#fbbf24'; ctx.font = '900 72px Georgia, serif';
-        ctx.fillText('CERTIFICAÇÃO', W / 2, 340 + ys);
+        ctx.fillStyle = '#fbbf24'; ctx.font = '900 84px Georgia, serif';
+        ctx.fillText('CERTLEGEND', W / 2, 306 + ys);
         const lh = 285 * mgEaseOutCubic(mgClamp((dt - 0.35) / 0.7));
         ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(W / 2 - lh, 404); ctx.lineTo(W / 2 + lh, 404); ctx.stroke();
         const subA = mgEaseOutCubic(mgClamp((dt - 0.55) / 0.65));
         ctx.globalAlpha = actA * subA;
         ctx.fillStyle = '#fde68a'; ctx.font = '800 25px system-ui, sans-serif';
-        ctx.fillText('DE PROFISSIONAL A MESTRE CERTIFICADO', W / 2, 438);
+        ctx.fillText('FORJE O SEU TÍTULO DE MESTRE', W / 2, 438);
         const ctaA = mgEaseOutCubic(mgClamp((dt - 1.1) / 0.65));
         ctx.globalAlpha = actA * ctaA;
         mgDrawPill(ctx, '✦ ESCOLHA SUA TRILHA · CONQUISTE SUA CERTIFICAÇÃO ✦', W / 2, 506, 'rgba(122,82,22,0.95)', '#fef3c7', '#fffbeb', 18, 26, 12);
@@ -10862,7 +10876,7 @@ service cloud.firestore {
       }
       const a = document.createElement('a');
       a.href = href;
-      a.download = 'Jogo_da_Certificacao_Trailer_Oficial.mp4';
+      a.download = 'CertLegend_Trailer_Oficial.mp4';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -11714,7 +11728,7 @@ service cloud.firestore {
         try {
           pwaDeferredPrompt.prompt();
           const choice = await pwaDeferredPrompt.userChoice;
-          if (choice?.outcome === 'accepted') showToast('📲 Jogo da Certificação instalado na sua tela inicial!');
+          if (choice?.outcome === 'accepted') showToast('📲 CertLegend instalado na sua tela inicial!');
         } catch {}
         pwaDeferredPrompt = null;
         syncPwaButtons();
@@ -11723,7 +11737,7 @@ service cloud.firestore {
       if (isIosSafari()) {
         showToast('📲 No iPhone/iPad: toque no botão Compartilhar (⬆️) do Safari e escolha "Adicionar à Tela de Início"!');
       } else {
-        showToast('📲 Use o menu do navegador → "Instalar aplicativo" para fixar o Jogo da Certificação.');
+        showToast('📲 Use o menu do navegador → "Instalar aplicativo" para fixar o CertLegend.');
       }
     }
     function initPwaSupport() {
@@ -11813,8 +11827,8 @@ service cloud.firestore {
         const pack = getPackByCertId(podState.certId);
         navigator.mediaSession.metadata = new MediaMetadata({
           title: ep.title,
-          artist: 'Mestre Orion · Jogo da Certificação',
-          album: `${pack?.certCode || 'CertGame'} · Modo Podcast`,
+          artist: 'Mestre Orion · CertLegend',
+          album: `${pack?.certCode || 'CertLegend'} · Modo Podcast`,
           artwork: [{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
         });
         navigator.mediaSession.setActionHandler('play', () => podTogglePlay(true));
@@ -12555,12 +12569,12 @@ service cloud.firestore {
         ctx.drawImage(crest, 58, 52, 66, 66);
       }
       ctx.fillStyle = '#fde68a';
-      ctx.font = '900 28px Georgia, serif';
+      ctx.font = '900 30px Georgia, serif';
       ctx.textAlign = 'left';
-      ctx.fillText('JOGO DA CERTIFICAÇÃO', 140, 82);
+      ctx.fillText('CERTLEGEND', 140, 82);
       ctx.fillStyle = '#bfa984';
-      ctx.font = '600 15px system-ui, sans-serif';
-      ctx.fillText('FORJE O SEU TÍTULO DE MESTRE · UMA PRODUÇÃO DE FABIO LASALVIA', 140, 108);
+      ctx.font = '600 14.5px system-ui, sans-serif';
+      ctx.fillText('O JOGO DA CERTIFICAÇÃO · FORJE O SEU TÍTULO DE MESTRE · FABIO LASALVIA', 140, 108);
 
       // Track pill top-right
       ctx.fillStyle = accent;
@@ -12703,7 +12717,7 @@ service cloud.firestore {
       ctx.fillStyle = '#fde68a';
       ctx.font = '800 18px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('🌐 https://jogodacertificacao.web.app', 58, H - 46);
+      ctx.fillText('🌐 https://certlegend.com.br', 58, H - 46);
       ctx.fillStyle = '#86efac';
       ctx.textAlign = 'right';
       ctx.font = '700 16px system-ui, sans-serif';
@@ -12726,7 +12740,7 @@ service cloud.firestore {
       if (!canvas) return;
       const cid = document.getElementById('card-track-select')?.value || activeCertId;
       const a = document.createElement('a');
-      a.download = `cartao-mestre-${cid}-jogodacertificacao.png`;
+      a.download = `cartao-mestre-${cid}-certlegend.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
       showToast('📸 Cartão PNG 1200×630 baixado! Pronto para postar no LinkedIn ou WhatsApp.');
@@ -12735,7 +12749,7 @@ service cloud.firestore {
       const cid = document.getElementById('card-track-select')?.value || activeCertId;
       const data = computeExamReadiness(cid);
       const certMeta = CERT_BY_ID[cid];
-      const txt = `🏆 Avançando na preparação para ${certMeta?.title || data?.pack?.certCode} (${data?.pack?.certCode}) no Jogo da Certificação!\n\n⚔️ Prontidão atual: ${data?.predictedScore || 750}/1000 · ${data?.totalSeen || 0}/${data?.totalQs || 60} cenários práticos treinados com o Mestre Orion!\n\nConheça e treine gratuitamente (Google Cloud & Anthropic Claude): https://jogodacertificacao.web.app\n\n#CloudComputing #GoogleCloud #Anthropic #Claude #Certificacao #IA`;
+      const txt = `🏆 Avançando na preparação para ${certMeta?.title || data?.pack?.certCode} (${data?.pack?.certCode}) no CertLegend!\n\n⚔️ Prontidão atual: ${data?.predictedScore || 750}/1000 · ${data?.totalSeen || 0}/${data?.totalQs || 60} cenários práticos treinados com o Mestre Orion!\n\nConheça e treine gratuitamente (Google Cloud & Anthropic Claude): https://certlegend.com.br\n\n#CertLegend #CloudComputing #GoogleCloud #Anthropic #Claude #Certificacao #IA`;
       mpCopyText(txt, '📋 Texto pronto para o LinkedIn copiado! Anexe o PNG baixado e publique.');
     }
 
@@ -12835,9 +12849,9 @@ service cloud.firestore {
         const certMeta = CERT_BY_ID[cid];
         try {
           await navigator.share({
-            title: `Jogo da Certificação · ${certMeta?.code || ''}`,
-            text: `Treinando para ${certMeta?.title || 'Certificação'} no Jogo da Certificação!`,
-            url: 'https://jogodacertificacao.web.app',
+            title: `CertLegend · ${certMeta?.code || ''}`,
+            text: `Treinando para ${certMeta?.title || 'Certificação'} no CertLegend!`,
+            url: 'https://certlegend.com.br',
           });
         } catch {}
       });

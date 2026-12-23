@@ -1,6 +1,6 @@
 {
   "version": "4.2-fabio-lasalvia-forja-vibrante",
-  "title": "JOGO DA CERTIFICAÇÃO",
+  "title": "CERTLEGEND",
   "subtitle": "FORJE O SEU TÍTULO DE MESTRE",
   "defaultFirstVisit": "long",
   "defaultReturnVisit": "short",
@@ -25,7 +25,7 @@
         {
           "id": "l1",
           "tag": "LOGO OFICIAL",
-          "headline": "JOGO DA CERTIFICAÇÃO · CORUJA DA SABEDORIA",
+          "headline": "CERTLEGEND · CORUJA DA SABEDORIA",
           "startSec": 5.0,
           "endSec": 8.2
         },
@@ -78,7 +78,7 @@
         },
         {
           "id": "s2",
-          "tag": "JOGO DA CERTIFICAÇÃO",
+          "tag": "CERTLEGEND",
           "headline": "FORJE O SEU TÍTULO DE MESTRE.",
           "startSec": 1.95,
           "endSec": 6.5
@@ -125,7 +125,7 @@
         },
         {
           "id": "t5",
-          "tag": "JOGO DA CERTIFICAÇÃO",
+          "tag": "CERTLEGEND",
           "headline": "FORJE O SEU TÍTULO DE MESTRE",
           "startSec": 39.4,
           "endSec": 43.2
@@ -146,7 +146,7 @@
     {
       "id": "l1",
       "tag": "LOGO OFICIAL",
-      "headline": "JOGO DA CERTIFICAÇÃO · CORUJA DA SABEDORIA",
+      "headline": "CERTLEGEND · CORUJA DA SABEDORIA",
       "startSec": 5.0,
       "endSec": 8.2
     },

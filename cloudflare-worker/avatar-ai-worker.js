@@ -1,5 +1,5 @@
 /**
- * Jogo da Certificacao — Free AI Worker v2 (Cloudflare Workers AI)
+ * CertLegend — Free AI Worker v2.1 (Cloudflare Workers AI)
  *   1) POST /         -> AI Avatar Forge (FLUX.2 Klein 4B image-to-image & text-to-image)
  *   2) POST /tutor    -> Mestre Orion Ao Vivo (Llama 3.1 8B Instruct PT-BR doubt tutor)
  *   3) GET  /health   -> Live health & capabilities check
@@ -11,6 +11,7 @@
  */
 
 const ALLOWED_ORIGIN_PATTERNS = [
+  /^https:\/\/(www\.)?certlegend\.com\.br$/i,
   /^https:\/\/jogodacertificacao\.web\.app$/i,
   /^https:\/\/jogodacertificacao\.firebaseapp\.com$/i,
   /^http:\/\/localhost(:\d+)?$/i,
@@ -29,7 +30,7 @@ function getCorsHeaders(request) {
   const origin = request.headers.get('Origin') || '';
   const allowed = ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(origin));
   return {
-    'Access-Control-Allow-Origin': allowed ? origin : 'https://jogodacertificacao.web.app',
+    'Access-Control-Allow-Origin': allowed ? origin : 'https://certlegend.com.br',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
@@ -81,7 +82,7 @@ async function handleTutor(env, body, cors) {
   }
 
   const systemPrompt = [
-    'Você é o Mestre Orion, mentor sábio e didático do "Jogo da Certificação" (criado por Fabio Lasalvia).',
+    'Você é o Mestre Orion, mentor sábio e didático do "CertLegend — O Jogo da Certificação" (criado por Fabio Lasalvia).',
     'Responda SEMPRE em português do Brasil claro, direto, encorajador e memorável (máximo 170 palavras).',
     'Sua missão quando um estudante erra ou pede ajuda é:',
     '1) Usar uma analogia simples do dia a dia ou empresa real;',
@@ -143,8 +144,8 @@ export default {
       return jsonResponse(
         {
           ok: true,
-          version: '2.0',
-          service: 'jogo-certificacao-avatar-ai',
+          version: '2.1',
+          service: 'certlegend-ai-worker',
           aiBindingReady: Boolean(env && env.AI),
           tutorReady: Boolean(env && env.AI),
           defaultModel: '@cf/black-forest-labs/flux-2-klein-4b',
@@ -190,7 +191,7 @@ export default {
 
     // Route 1: AI Avatar Forge (requires Firebase auth token to protect daily image quota)
     if (!hasValidFirebaseTokenShape(request.headers.get('Authorization') || '')) {
-      return jsonResponse({ ok: false, error: 'Faça login no Jogo da Certificação para gerar avatares com IA.' }, 401, cors);
+      return jsonResponse({ ok: false, error: 'Faça login no CertLegend para gerar avatares com IA.' }, 401, cors);
     }
 
     const prompt = String(body?.prompt || '').trim().slice(0, 1200);
