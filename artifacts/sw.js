@@ -1,5 +1,5 @@
 // CertLegend — Service Worker (PWA + Offline Podcast Audio Cache)
-const CACHE_VERSION = 'certlegend-v2026-5';
+const CACHE_VERSION = 'certlegend-v2026-6';
 const AUDIO_CACHE = 'certgame-audio-v1';
 
 self.addEventListener('install', (event) => {
@@ -29,6 +29,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname === '/admin.html') return;
 
   // Cache-first for Mestre Orion MP3 audio & icons so Podcast Mode works offline after first listen!
   if (url.pathname.startsWith('/audio/') || url.pathname.startsWith('/icons/')) {

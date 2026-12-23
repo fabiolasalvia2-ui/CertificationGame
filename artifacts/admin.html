@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Central Admin · CertLegend</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 0%, #1a1510 0%, #0b0f16 55%, #070a0f 100%);
+      color: #f3e8d2;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #fff6d6 0%, #f5c762 54%, #c68d2d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(28, 22, 16, 0.94) 0%, rgba(16, 13, 10, 0.96) 100%);
+      border: 1px solid rgba(185, 144, 66, 0.42);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .btn-dark {
+      background: linear-gradient(180deg, #2a2118 0%, #19130d 100%);
+      border: 1px solid rgba(185, 144, 66, 0.55);
+      color: #f3e8d2;
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-dark:hover { border-color: #f5c762; background: linear-gradient(180deg, #3a2d1f 0%, #231a11 100%); }
+    .btn-dark.active {
+      border-color: #fde047;
+      background: linear-gradient(180deg, #4b3617 0%, #2b1d0c 100%);
+      color: #fef3c7;
+      box-shadow: 0 0 14px rgba(245, 199, 98, 0.28);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #f7d277 0%, #d99f38 58%, #aa741e 100%);
+      border: 1px solid #fef3c7;
+      color: #161009;
+      font-weight: 800;
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .inp {
+      background: #0d0a07;
+      border: 1px solid rgba(145, 112, 54, 0.65);
+      color: #fef3c7;
+      border-radius: 0.45rem;
+      padding: 0.48rem 0.7rem;
+      font-size: 0.82rem;
+    }
+    .inp:focus { outline: none; border-color: #f5c762; box-shadow: 0 0 0 2px rgba(245, 199, 98, 0.2); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tab-pane.hidden { display: none; }
+    .scroll-thin::-webkit-scrollbar { width: 7px; height: 7px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: rgba(185, 144, 66, 0.45); border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-xl w-[92%] rounded-lg border border-[#f5c762] bg-[#2a1d0f]/95 px-4 py-2.5 text-xs font-semibold text-[#fef3c7] shadow-2xl flex items-center justify-between gap-3">
+    <span id="toast-text"></span>
+    <button id="toast-close" type="button" class="btn-dark px-2 py-0.5 rounded text-[11px]">OK</button>
+  </div>
+
+  <!-- AUTH GATE -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4">
+    <div class="panel rounded-2xl max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center gap-3.5">
+        <img src="/icons/icon-192.png" alt="CertLegend" class="w-14 h-14 rounded-xl border border-[#f5c762] shadow-lg" />
+        <div>
+          <div class="text-[11px] font-bold tracking-widest uppercase text-[#f5c762]">Central de Comando</div>
+          <h1 class="text-2xl font-black tracking-wider gold-text leading-tight">CERTLEGEND ADMIN</h1>
+          <div class="text-xs text-[#bfa984]">Gestão de Usuários, Planos, Cupons &amp; Equipe</div>
+        </div>
+      </div>
+
+      <div id="gate-loading" class="rounded-lg bg-[#120e0a] border border-[#5a4321] p-4 text-center text-xs text-[#d6c29f]">
+        🔄 Conectando ao Firebase...
+      </div>
+
+      <div id="gate-login" class="hidden space-y-4">
+        <p class="text-xs text-[#d6c29f] leading-relaxed">
+          Entre com sua conta de administrador autorizada (<code class="text-[#fde68a]">fabiolasalvia2@gmail.com</code> ou e-mail liberado na aba <strong>Administradores</strong>).
+        </p>
+        <button id="btn-google-login" type="button" class="btn-gold w-full py-2.5 rounded-lg text-sm flex items-center justify-center gap-2">
+          <span>🔑</span> Entrar com Conta Google
+        </button>
+
+        <div class="flex items-center gap-2 text-[11px] text-[#8d7b5e]">
+          <span class="flex-1 h-px bg-[#4a391e]"></span>
+          <span>ou e-mail e senha</span>
+          <span class="flex-1 h-px bg-[#4a391e]"></span>
+        </div>
+
+        <form id="email-login-form" class="space-y-2.5">
+          <input id="login-email" type="email" required placeholder="E-mail de administrador" class="inp w-full" />
+          <input id="login-pass" type="password" required minlength="6" placeholder="Senha" class="inp w-full" />
+          <button type="submit" class="btn-dark w-full py-2 rounded-lg text-xs font-bold text-[#fde68a]">Entrar com E-mail</button>
+        </form>
+        <div id="gate-error" class="hidden rounded-lg bg-[#3b1219] border border-[#fb7185] p-2.5 text-xs text-[#fecdd3]"></div>
+      </div>
+
+      <div id="gate-unverified" class="hidden space-y-3 rounded-lg bg-[#2f1d0d] border border-[#f59e0b] p-4 text-xs">
+        <div class="font-extrabold text-[#fde047]">📧 Verificação de e-mail obrigatória</div>
+        <p class="text-[#e7d6b7] leading-relaxed">
+          Por segurança do Firestore, administradores que entram com e-mail e senha precisam confirmar o e-mail antes de acessar a Central Admin (ou entrar usando o botão <strong>Conta Google</strong>).
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-send-verify" type="button" class="btn-gold px-3 py-1.5 rounded text-xs">📧 Enviar link de verificação</button>
+          <button id="btn-verify-reload" type="button" class="btn-dark px-3 py-1.5 rounded text-xs">🔄 Já confirmei</button>
+          <button id="btn-verify-logout" type="button" class="btn-dark px-3 py-1.5 rounded text-xs text-[#fda4af]">🚪 Sair</button>
+        </div>
+      </div>
+
+      <div id="gate-denied" class="hidden space-y-3 rounded-lg bg-[#331218] border border-[#fb7185]/70 p-4 text-xs">
+        <div class="font-extrabold text-[#fda4af]">🔒 Acesso Restrito</div>
+        <p class="text-[#f3d0d6] leading-relaxed">
+          A conta <strong id="denied-email" class="text-white"></strong> não está cadastrada como administradora do CertLegend.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <a href="/" class="btn-gold px-3 py-1.5 rounded text-xs inline-block">⚔️ Ir para o CertLegend</a>
+          <button id="btn-denied-logout" type="button" class="btn-dark px-3 py-1.5 rounded text-xs">Trocar conta</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-[#3b2e19] flex items-center justify-between text-[11px] text-[#9b8768]">
+        <a href="/" class="hover:text-[#fde68a]">⬅️ Voltar ao Jogo</a>
+        <span>certlegend.com.br</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN SHELL -->
+  <div id="admin-shell" class="hidden min-h-screen flex flex-col">
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-30 border-b border-[#8b6930]/70 bg-[#120e0a]/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="/icons/icon-192.png" alt="CertLegend" class="w-9 h-9 rounded-lg border border-[#f5c762]" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-black tracking-widest gold-text text-sm sm:text-base">CERTLEGEND</span>
+            <span class="pill bg-[#2a1d0f] border-[#f5c762]/70 text-[#fde047]">👑 CENTRAL ADMIN</span>
+            <span id="hdr-mode-pill" class="pill bg-[#0d261c] border-[#34d399]/70 text-[#86efac]">🟢 Aberto</span>
+          </div>
+          <div id="hdr-admin-meta" class="text-[11px] text-[#bfa984] truncate">Carregando...</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button id="btn-refresh-all" type="button" class="btn-dark px-3 py-1.5 rounded-lg font-bold text-[#93c5fd]">🔄 Atualizar</button>
+        <a href="/" class="btn-dark px-3 py-1.5 rounded-lg font-bold text-[#fde68a]">🎮 Abrir Jogo</a>
+        <button id="btn-admin-logout" type="button" class="btn-dark px-3 py-1.5 rounded-lg font-bold text-[#fda4af]">🚪 Sair</button>
+      </div>
+    </header>
+
+    <!-- RULES ALERT BANNER (auto-shown if Firestore rules haven't been published yet) -->
+    <div id="rules-warning-banner" class="hidden mx-4 mt-4 rounded-xl border-2 border-[#f59e0b] bg-[#2f1d0d]/95 p-4 text-xs space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-extrabold text-[#fde047] text-sm">⚠️ Publique as novas Regras do Firestore para liberar leitura/escrita da Central Admin</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-banner-copy-rules" type="button" class="btn-gold px-3 py-1.5 rounded text-xs">📋 Copiar firestore.rules</button>
+          <a href="https://console.firebase.google.com/project/jogodacertificacao/firestore/rules" target="_blank" rel="noopener noreferrer" class="btn-dark px-3 py-1.5 rounded text-xs font-bold text-[#93c5fd]">🔥 Abrir Regras no Firebase ↗</a>
+        </div>
+      </div>
+      <p class="text-[#e7d6b7]">
+        O banco ainda está com a versão antiga das regras. Clique em <strong>Copiar firestore.rules</strong>, cole lá no Firebase Console → Firestore Database → Regras, clique em <strong>Publicar</strong> e depois em <strong>🔄 Atualizar</strong> aqui!
+      </p>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="px-4 pt-3.5 pb-1 flex flex-wrap gap-2 border-b border-[#3a2c17]">
+      <button data-tab="dashboard" type="button" class="nav-tab btn-dark active px-3.5 py-2 rounded-t-lg text-xs font-extrabold">📊 Visão Geral</button>
+      <button data-tab="users" type="button" class="nav-tab btn-dark px-3.5 py-2 rounded-t-lg text-xs font-extrabold">👥 Usuários &amp; Planos</button>
+      <button data-tab="billing" type="button" class="nav-tab btn-dark px-3.5 py-2 rounded-t-lg text-xs font-extrabold">💳 Preços &amp; Paywall</button>
+      <button data-tab="coupons" type="button" class="nav-tab btn-dark px-3.5 py-2 rounded-t-lg text-xs font-extrabold">🎟️ Cupons &amp; B2B</button>
+      <button data-tab="admins" type="button" class="nav-tab btn-dark px-3.5 py-2 rounded-t-lg text-xs font-extrabold">👑 Administradores</button>
+      <button data-tab="ops" type="button" class="nav-tab btn-dark px-3.5 py-2 rounded-t-lg text-xs font-extrabold">📢 Avisos &amp; Curadoria</button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 space-y-5">
+
+      <!-- ================================================================ -->
+      <!-- TAB 1: DASHBOARD EXECUTIVO                                        -->
+      <!-- ================================================================ -->
+      <section id="tab-dashboard" class="tab-pane space-y-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="panel rounded-xl p-3.5">
+            <div class="text-[11px] text-[#bfa984] font-semibold">Total de Contas</div>
+            <div id="kpi-total-users" class="text-2xl font-black text-[#fef3c7] mt-1 tabular-nums">—</div>
+            <div id="kpi-new-7d" class="text-[11px] text-[#86efac] mt-0.5">+0 nos últimos 7d</div>
+          </div>
+          <div class="panel rounded-xl p-3.5">
+            <div class="text-[11px] text-[#bfa984] font-semibold">Ativos (7 dias)</div>
+            <div id="kpi-active-7d" class="text-2xl font-black text-[#38bdf8] mt-1 tabular-nums">—</div>
+            <div id="kpi-active-today" class="text-[11px] text-[#93c5fd] mt-0.5">0 hoje</div>
+          </div>
+          <div class="panel rounded-xl p-3.5">
+            <div class="text-[11px] text-[#bfa984] font-semibold">Assinantes Pro</div>
+            <div id="kpi-pro-users" class="text-2xl font-black text-[#fde047] mt-1 tabular-nums">—</div>
+            <div id="kpi-pro-split" class="text-[11px] text-[#f5c762] mt-0.5">0 mensal · 0 anual</div>
+          </div>
+          <div class="panel rounded-xl p-3.5">
+            <div class="text-[11px] text-[#bfa984] font-semibold">MRR Estimado</div>
+            <div id="kpi-mrr" class="text-2xl font-black text-[#34d399] mt-1 tabular-nums">R$ 0</div>
+            <div id="kpi-arr" class="text-[11px] text-[#86efac] mt-0.5">ARR R$ 0/ano</div>
+          </div>
+          <div class="panel rounded-xl p-3.5">
+            <div class="text-[11px] text-[#bfa984] font-semibold">Cupons Ativos</div>
+            <div id="kpi-coupons" class="text-2xl font-black text-[#c4b5fd] mt-1 tabular-nums">—</div>
+            <div id="kpi-redemptions" class="text-[11px] text-[#ddd6fe] mt-0.5">0 resgates</div>
+          </div>
+          <div class="panel rounded-xl p-3.5">
+            <div class="text-[11px] text-[#bfa984] font-semibold">Salas &amp; Reports</div>
+            <div id="kpi-rooms" class="text-2xl font-black text-[#fb923c] mt-1 tabular-nums">—</div>
+            <div id="kpi-reports" class="text-[11px] text-[#fda4af] mt-0.5">0 reports pendentes</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Monetization Quick Status -->
+          <div class="panel rounded-xl p-4 lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-sm gold-text">🎛️ Status Comercial Atual</h2>
+              <button type="button" onclick="switchTab('billing')" class="btn-dark px-2.5 py-1 rounded text-[11px] font-bold text-[#fde68a]">Configurar →</button>
+            </div>
+            <div id="dash-billing-summary" class="space-y-2 text-xs text-[#e5d5b7]"></div>
+            <div class="pt-2 border-t border-[#42321b] flex flex-wrap gap-2">
+              <button type="button" onclick="quickSetMode('open')" class="btn-dark px-2.5 py-1.5 rounded text-xs font-bold text-[#86efac]">🟢 Modo Aberto</button>
+              <button type="button" onclick="quickSetMode('freemium')" class="btn-dark px-2.5 py-1.5 rounded text-xs font-bold text-[#fde047]">🟡 Ativar Freemium</button>
+              <button type="button" onclick="quickSetMode('subscribers_only')" class="btn-dark px-2.5 py-1.5 rounded text-xs font-bold text-[#fda4af]">🔒 Beta Fechado</button>
+            </div>
+          </div>
+
+          <!-- Top Leaderboard Snapshot -->
+          <div class="panel rounded-xl p-4 lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-sm gold-text">🏆 Top Comandantes no Ranking</h2>
+              <span id="dash-lb-count" class="text-[11px] text-[#bfa984]"></span>
+            </div>
+            <div id="dash-leaderboard" class="space-y-1.5 text-xs max-h-60 overflow-y-auto scroll-thin"></div>
+          </div>
+        </div>
+
+        <!-- Recent Admin Audit Log -->
+        <div class="panel rounded-xl p-4 space-y-3">
+          <h2 class="font-extrabold text-sm gold-text">📜 Últimas Ações Administrativas (Auditoria)</h2>
+          <div id="dash-audit" class="space-y-1.5 text-xs max-h-56 overflow-y-auto scroll-thin"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 2: USUÁRIOS & ASSINATURAS (CRM)                              -->
+      <!-- ================================================================ -->
+      <section id="tab-users" class="tab-pane hidden space-y-4">
+        <div class="panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+            <input id="user-search" type="text" placeholder="🔍 Buscar por nome, e-mail, UID ou cupom..." class="inp flex-1 min-w-[210px]" />
+            <select id="user-filter" class="inp">
+              <option value="all">Todos os planos</option>
+              <option value="free">Grátis</option>
+              <option value="pro_monthly">Pro Mensal</option>
+              <option value="pro_annual">Pro Anual</option>
+              <option value="pro_lifetime">VIP Vitalício</option>
+              <option value="expiring">Expirando em 7 dias</option>
+              <option value="blocked">Bloqueados</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="users-count-badge" class="text-xs text-[#bfa984] font-mono">0 usuários</span>
+            <button id="btn-export-csv" type="button" class="btn-gold px-3 py-1.5 rounded-lg text-xs">📥 Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="panel rounded-xl overflow-hidden">
+          <div class="overflow-x-auto scroll-thin">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#1b140d] border-b border-[#5a4321] text-[11px] uppercase tracking-wider text-[#d6be93]">
+                <tr>
+                  <th class="px-3.5 py-2.5">Comandante</th>
+                  <th class="px-3.5 py-2.5">Plano &amp; Validade</th>
+                  <th class="px-3.5 py-2.5">XP / Certs</th>
+                  <th class="px-3.5 py-2.5">Cadastro / Último Acesso</th>
+                  <th class="px-3.5 py-2.5">Nota / Cupom</th>
+                  <th class="px-3.5 py-2.5 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-[#332614]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 3: PLANOS MENSAL / ANUAL & PAYWALL                           -->
+      <!-- ================================================================ -->
+      <section id="tab-billing" class="tab-pane hidden space-y-4">
+        <form id="billing-form" class="space-y-4">
+          <!-- Mode selector -->
+          <div class="panel rounded-xl p-4 space-y-3">
+            <h2 class="font-extrabold text-sm gold-text">🎛️ 1. Chave Geral de Acesso do Jogo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <label class="cursor-pointer rounded-xl border border-[#4f3c1e] bg-[#140f0a] p-3.5 flex items-start gap-2.5 hover:border-[#34d399]">
+                <input type="radio" name="accessMode" value="open" class="mt-1 accent-[#34d399]" />
+                <div>
+                  <div class="font-extrabold text-[#86efac]">🟢 Lançamento Aberto (100% Grátis)</div>
+                  <div class="text-[#bfa984] mt-0.5">Todas as 12 trilhas e recursos liberados gratuitamente. Ideal para ganhar usuários agora.</div>
+                </div>
+              </label>
+              <label class="cursor-pointer rounded-xl border border-[#4f3c1e] bg-[#140f0a] p-3.5 flex items-start gap-2.5 hover:border-[#fde047]">
+                <input type="radio" name="accessMode" value="freemium" class="mt-1 accent-[#f5c762]" />
+                <div>
+                  <div class="font-extrabold text-[#fde047]">🟡 Freemium (Degustação + Pro)</div>
+                  <div class="text-[#bfa984] mt-0.5">Libera trilhas grátis + amostra nas demais; exige assinatura <strong>Pro Mensal ou Anual</strong> para liberar tudo.</div>
+                </div>
+              </label>
+              <label class="cursor-pointer rounded-xl border border-[#4f3c1e] bg-[#140f0a] p-3.5 flex items-start gap-2.5 hover:border-[#fb7185]">
+                <input type="radio" name="accessMode" value="subscribers_only" class="mt-1 accent-[#fb7185]" />
+                <div>
+                  <div class="font-extrabold text-[#fda4af]">🔒 Beta Fechado / Só Assinantes</div>
+                  <div class="text-[#bfa984] mt-0.5">Apenas contas com Plano Pro ativo, Cupom VIP ou Administradores conseguem iniciar trilhas.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Monthly & Annual Plans -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="panel rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-[#93c5fd]">📅 Plano Pro Mensal</h3>
+                <span class="pill bg-[#0e2033] border-[#38bdf8]/60 text-[#93c5fd]">Recorrente 30 dias</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div>
+                  <label class="block text-[11px] text-[#bfa984] mb-1">Preço Mensal (R$)</label>
+                  <input id="cfg-monthly-price" type="number" step="0.01" min="0" class="inp w-full" placeholder="29.90" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#bfa984] mb-1">Nome de exibição</label>
+                  <input id="cfg-monthly-label" type="text" class="inp w-full" placeholder="CertLegend Pro Mensal" />
+                </div>
+              </div>
+              <div class="text-xs">
+                <label class="block text-[11px] text-[#bfa984] mb-1">Link de Pagamento Mensal (Stripe / Mercado Pago / Kiwify / Hotmart)</label>
+                <input id="cfg-monthly-url" type="url" class="inp w-full" placeholder="https://..." />
+              </div>
+            </div>
+
+            <div class="panel rounded-xl p-4 space-y-3 border-[#f5c762]/70">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm gold-text">👑 Plano Pro Anual (Destaque)</h3>
+                <span id="cfg-annual-discount-preview" class="pill bg-[#2a1d0f] border-[#fde047]/80 text-[#fde047]">Economia calculada</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div>
+                  <label class="block text-[11px] text-[#bfa984] mb-1">Preço Anual Total (R$)</label>
+                  <input id="cfg-annual-price" type="number" step="0.01" min="0" class="inp w-full" placeholder="239.00" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#bfa984] mb-1">Selo de destaque</label>
+                  <input id="cfg-annual-badge" type="text" class="inp w-full" placeholder="MAIS POPULAR · 33% OFF" />
+                </div>
+              </div>
+              <div class="text-xs">
+                <label class="block text-[11px] text-[#bfa984] mb-1">Link de Pagamento Anual (Stripe / Mercado Pago / Kiwify / Hotmart)</label>
+                <input id="cfg-annual-url" type="url" class="inp w-full" placeholder="https://..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Pix / WhatsApp Fallback + Freemium Rules -->
+          <div class="panel rounded-xl p-4 space-y-4">
+            <h2 class="font-extrabold text-sm gold-text">🎯 2. O que fica Grátis no Modo Freemium &amp; Contato Pix/WhatsApp</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-[11px] text-[#bfa984] mb-1">WhatsApp / Link para Pix ou Licenças Corporativas (opcional)</label>
+                <input id="cfg-support-url" type="text" class="inp w-full" placeholder="https://wa.me/5511999999999?text=Quero+CertLegend+Pro" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#bfa984] mb-1">Chave Pix (exibida no modal Pro se não houver link de checkout)</label>
+                <input id="cfg-pix-key" type="text" class="inp w-full" placeholder="fabiolasalvia2@gmail.com (ou chave aleatória)" />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#fde68a]">Trilhas 100% Grátis no Modo Freemium (as não marcadas exigem CertLegend Pro):</div>
+              <div id="cfg-free-tracks-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs"></div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-[#3b2e19]">
+              <div class="text-xs font-bold text-[#fde68a]">Recursos exclusivos do Plano Pro (quando Freemium estiver ativo):</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+                <label class="flex items-center gap-2 rounded-lg bg-[#140f0a] border border-[#4a391e] p-2.5 cursor-pointer">
+                  <input id="gate-podcast" type="checkbox" class="accent-[#f5c762]" />
+                  <span>🎧 Modo Podcast Completo</span>
+                </label>
+                <label class="flex items-center gap-2 rounded-lg bg-[#140f0a] border border-[#4a391e] p-2.5 cursor-pointer">
+                  <input id="gate-tutor" type="checkbox" class="accent-[#f5c762]" />
+                  <span>🦉 Tutor IA Mestre Orion</span>
+                </label>
+                <label class="flex items-center gap-2 rounded-lg bg-[#140f0a] border border-[#4a391e] p-2.5 cursor-pointer">
+                  <input id="gate-simulado" type="checkbox" class="accent-[#f5c762]" />
+                  <span>🎓 Simulado Oficial Completo</span>
+                </label>
+                <label class="flex items-center gap-2 rounded-lg bg-[#140f0a] border border-[#4a391e] p-2.5 cursor-pointer">
+                  <input id="gate-mp" type="checkbox" class="accent-[#f5c762]" />
+                  <span>⚔️ Criar Salas Multiplayer</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="text-[11px] text-[#bfa984]">Todas as alterações entram em vigor em tempo real para os jogadores (sem precisar fazer deploy!).</div>
+              <button type="submit" class="btn-gold px-5 py-2.5 rounded-lg text-xs">💾 Salvar Configurações de Planos</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 4: CUPONS & VOUCHERS B2B                                     -->
+      <!-- ================================================================ -->
+      <section id="tab-coupons" class="tab-pane hidden space-y-4">
+        <form id="coupon-form" class="panel rounded-xl p-4 space-y-3">
+          <h2 class="font-extrabold text-sm gold-text">🎟️ Criar Novo Cupom / Voucher Corporativo</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] text-[#bfa984] mb-1">Código do Cupom</label>
+              <div class="flex gap-1.5">
+                <input id="cp-code" type="text" required maxlength="28" placeholder="EX: MESTRE2026" class="inp flex-1 uppercase font-mono" />
+                <button id="btn-gen-code" type="button" class="btn-dark px-2.5 rounded text-xs" title="Gerar código aleatório">🎲</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#bfa984] mb-1">Benefício</label>
+              <select id="cp-preset" class="inp w-full">
+                <option value="trial_7">Trial Pro (7 dias)</option>
+                <option value="monthly_30" selected>Pro Mensal (30 dias)</option>
+                <option value="annual_365">Pro Anual (365 dias)</option>
+                <option value="lifetime_0">VIP Vitalício</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#bfa984] mb-1">Limite de Usos</label>
+              <input id="cp-max" type="number" min="1" max="10000" value="10" class="inp w-full" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#bfa984] mb-1">Validade do Cupom (opcional)</label>
+              <input id="cp-exp" type="date" class="inp w-full" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#bfa984] mb-1">Observação (ex.: Empresa X)</label>
+              <input id="cp-note" type="text" maxlength="60" placeholder="Lançamento / Equipe" class="inp w-full" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="btn-gold px-4 py-2 rounded-lg text-xs">➕ Criar Cupom</button>
+          </div>
+        </form>
+
+        <div class="panel rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[#42321b] flex items-center justify-between">
+            <h3 class="font-extrabold text-sm gold-text">Lista de Cupons</h3>
+            <span id="coupons-count" class="text-xs text-[#bfa984]">0 cupons</span>
+          </div>
+          <div class="overflow-x-auto scroll-thin">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#1b140d] border-b border-[#5a4321] text-[11px] uppercase text-[#d6be93]">
+                <tr>
+                  <th class="px-3.5 py-2.5">Código</th>
+                  <th class="px-3.5 py-2.5">Benefício</th>
+                  <th class="px-3.5 py-2.5">Usos</th>
+                  <th class="px-3.5 py-2.5">Validade</th>
+                  <th class="px-3.5 py-2.5">Nota</th>
+                  <th class="px-3.5 py-2.5">Status</th>
+                  <th class="px-3.5 py-2.5 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="coupons-tbody" class="divide-y divide-[#332614]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 5: ADMINISTRADORES (EQUIPE DINÂMICA)                         -->
+      <!-- ================================================================ -->
+      <section id="tab-admins" class="tab-pane hidden space-y-4">
+        <div class="panel rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-sm gold-text">👑 Fundador &amp; Equipe de Administradores</h2>
+              <p class="text-xs text-[#bfa984] mt-0.5">
+                Adicione ou remova futuros administradores aqui mesmo — o acesso à Central Admin e o botão <strong>👑 Central Admin</strong> dentro do jogo são liberados automaticamente para o e-mail cadastrado.
+              </p>
+            </div>
+            <span id="superadmin-pill" class="pill bg-[#2a1d0f] border-[#fde047] text-[#fde047]">Super Admin: fabiolasalvia2@gmail.com</span>
+          </div>
+
+          <form id="admin-add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-[#3b2e19] text-xs">
+            <div class="sm:col-span-5">
+              <label class="block text-[11px] text-[#bfa984] mb-1">E-mail do novo Administrador</label>
+              <input id="adm-email" type="email" required placeholder="colega@gmail.com" class="inp w-full" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-[#bfa984] mb-1">Nome</label>
+              <input id="adm-name" type="text" required maxlength="40" placeholder="Nome do admin" class="inp w-full" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-[#bfa984] mb-1">Perfil</label>
+              <select id="adm-role" class="inp w-full">
+                <option value="admin">Admin Geral</option>
+                <option value="support">Suporte / Curadoria</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button id="btn-adm-add" type="submit" class="btn-gold w-full py-2 rounded-lg text-xs">➕ Adicionar</button>
+            </div>
+          </form>
+          <div id="adm-only-founder-note" class="hidden text-[11px] text-[#fdba74]">
+            ℹ️ Apenas o Super Admin Fundador (<code>fabiolasalvia2@gmail.com</code>) pode adicionar ou revogar outros administradores.
+          </div>
+        </div>
+
+        <div class="panel rounded-xl overflow-hidden">
+          <div class="overflow-x-auto scroll-thin">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#1b140d] border-b border-[#5a4321] text-[11px] uppercase text-[#d6be93]">
+                <tr>
+                  <th class="px-3.5 py-2.5">Administrador</th>
+                  <th class="px-3.5 py-2.5">E-mail</th>
+                  <th class="px-3.5 py-2.5">Nível</th>
+                  <th class="px-3.5 py-2.5">Status</th>
+                  <th class="px-3.5 py-2.5 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admins-tbody" class="divide-y divide-[#332614]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TAB 6: AVISOS GLOBAIS, CURADORIA & INFRA                         -->
+      <!-- ================================================================ -->
+      <section id="tab-ops" class="tab-pane hidden space-y-4">
+        <form id="banner-form" class="panel rounded-xl p-4 space-y-3 text-xs">
+          <h2 class="font-extrabold text-sm gold-text">📢 Banner Global em Tempo Real &amp; Modo Manutenção</h2>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-2 flex items-center gap-2">
+              <input id="bn-active" type="checkbox" class="accent-[#f5c762] w-4 h-4" />
+              <label for="bn-active" class="font-bold text-[#fde68a] cursor-pointer">Exibir Banner</label>
+            </div>
+            <div class="md:col-span-3">
+              <select id="bn-tone" class="inp w-full">
+                <option value="gold">✨ Dourado (Novidade / Destaque)</option>
+                <option value="green">🟢 Verde (Promoção / Evento)</option>
+                <option value="amber">⚠️ Âmbar (Aviso Importante)</option>
+              </select>
+            </div>
+            <div class="md:col-span-7">
+              <input id="bn-text" type="text" maxlength="160" placeholder="Ex.: 🔥 Torneio CertLegend sexta-feira às 19h! Resgate o cupom LANCAMENTO30." class="inp w-full" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-[#3b2e19] items-center">
+            <div class="md:col-span-4 flex items-center gap-2">
+              <input id="mnt-active" type="checkbox" class="accent-[#fb7185] w-4 h-4" />
+              <label for="mnt-active" class="font-bold text-[#fda4af] cursor-pointer">🚧 Modo Manutenção (bloqueia jogadores comuns)</label>
+            </div>
+            <div class="md:col-span-6">
+              <input id="mnt-msg" type="text" maxlength="160" placeholder="Estamos atualizando as ilhas do CertLegend! Voltamos em alguns minutos." class="inp w-full" />
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="btn-gold w-full py-2 rounded-lg text-xs">💾 Aplicar</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Question Reports -->
+        <div class="panel rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[#42321b] flex items-center justify-between">
+            <h3 class="font-extrabold text-sm gold-text">🚩 Central de Questões Reportadas pelos Jogadores</h3>
+            <span id="reports-count" class="text-xs text-[#bfa984]">0 reports</span>
+          </div>
+          <div id="reports-list" class="p-4 space-y-2.5 text-xs"></div>
+        </div>
+
+        <!-- Founder Infra & Security Rules -->
+        <div class="panel rounded-xl p-4 space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm gold-text">🛡️ Segurança &amp; Infraestrutura (Firebase + Cloudflare AI)</h3>
+              <p class="text-[#bfa984] mt-0.5">Atalhos rápidos e regras antifraude do Firestore para copiar em 1 clique.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-test-worker" type="button" class="btn-dark px-3 py-1.5 rounded font-bold text-[#86efac]">⚡ Testar Worker IA</button>
+              <button id="btn-copy-rules" type="button" class="btn-gold px-3 py-1.5 rounded text-xs">📋 Copiar firestore.rules</button>
+              <a href="https://console.firebase.google.com/project/jogodacertificacao/firestore/rules" target="_blank" rel="noopener noreferrer" class="btn-dark px-3 py-1.5 rounded font-bold text-[#93c5fd]">🔥 Firestore Regras ↗</a>
+              <a href="https://console.firebase.google.com/project/jogodacertificacao/authentication/users" target="_blank" rel="noopener noreferrer" class="btn-dark px-3 py-1.5 rounded font-bold text-[#c4b5fd]">🔑 Auth Usuários ↗</a>
+            </div>
+          </div>
+          <div id="worker-test-out" class="hidden rounded-lg bg-[#0d0a07] border border-[#4a391e] p-2.5 font-mono text-[11px] text-[#86efac]"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- USER EDIT MODAL -->
+  <div id="user-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="panel rounded-2xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#4a391e] pb-3">
+        <div>
+          <h3 id="um-title" class="font-extrabold text-base gold-text">Gerenciar Comandante</h3>
+          <div id="um-sub" class="text-[11px] font-mono text-[#bfa984]"></div>
+        </div>
+        <button id="btn-close-um" type="button" class="btn-dark px-2.5 py-1 rounded text-xs">✕</button>
+      </div>
+
+      <form id="um-form" class="space-y-3 text-xs">
+        <input id="um-uid" type="hidden" />
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-[#bfa984] mb-1">Plano</label>
+            <select id="um-plan" class="inp w-full">
+              <option value="free">Grátis (Free)</option>
+              <option value="pro">CertLegend Pro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#bfa984] mb-1">Ciclo</label>
+            <select id="um-cycle" class="inp w-full">
+              <option value="none">— Nenhum —</option>
+              <option value="monthly">Mensal (30 dias)</option>
+              <option value="annual">Anual (365 dias)</option>
+              <option value="lifetime">VIP Vitalício</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="umQuickGrant('monthly', 30)" class="btn-dark px-2.5 py-1 rounded text-[11px] font-bold text-[#93c5fd]">⚡ +30 dias Mensal</button>
+          <button type="button" onclick="umQuickGrant('annual', 365)" class="btn-dark px-2.5 py-1 rounded text-[11px] font-bold text-[#fde047]">👑 +365 dias Anual</button>
+          <button type="button" onclick="umQuickGrant('lifetime', 0)" class="btn-dark px-2.5 py-1 rounded text-[11px] font-bold text-[#86efac]">♾️ VIP Vitalício</button>
+          <button type="button" onclick="umQuickGrant('free', 0)" class="btn-dark px-2.5 py-1 rounded text-[11px] font-bold text-[#fda4af]">↩️ Voltar p/ Grátis</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-[#bfa984] mb-1">Data de Expiração (vazio = Vitalício/Grátis)</label>
+            <input id="um-expires" type="date" class="inp w-full" />
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-[#fda4af]">
+              <input id="um-blocked" type="checkbox" class="accent-[#fb7185] w-4 h-4" />
+              <span>🚫 Suspender / Bloquear conta</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-[#bfa984] mb-1">Observação interna (só admins veem)</label>
+          <input id="um-note" type="text" maxlength="120" placeholder="Ex.: Pagou Pix 23/12 · Equipe Cloud" class="inp w-full" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-[#42321b]">
+          <button type="button" id="btn-cancel-um" class="btn-dark px-3.5 py-2 rounded-lg text-xs">Cancelar</button>
+          <button type="submit" class="btn-gold px-4 py-2 rounded-lg text-xs">💾 Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      addDoc,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      limit,
+    } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+    const SUPER_ADMIN_EMAIL = 'fabiolasalvia2@gmail.com';
+    const WORKER_URL = 'https://jogo-certificacao-avatar-ai.fabiolasalvia2.workers.dev';
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDMrapnzpNQZ_j9JTV2zXKWbyWfXFPJpLY",
+      authDomain: "jogodacertificacao.firebaseapp.com",
+      projectId: "jogodacertificacao",
+      storageBucket: "jogodacertificacao.firebasestorage.app",
+      messagingSenderId: "154195759239",
+      appId: "1:154195759239:web:3f53857d2886285716a822",
+      measurementId: "G-D897JXQXDT"
+    };
+
+    const ALL_TRACKS = [
+      { id: 'gail', code: 'GAIL', name: 'Generative AI Leader', vendor: 'Google' },
+      { id: 'cdl', code: 'CDL', name: 'Cloud Digital Leader', vendor: 'Google' },
+      { id: 'ace', code: 'ACE', name: 'Associate Cloud Engineer', vendor: 'Google' },
+      { id: 'pca', code: 'PCA', name: 'Cloud Architect', vendor: 'Google' },
+      { id: 'pmle', code: 'PMLE', name: 'ML Engineer', vendor: 'Google' },
+      { id: 'pde', code: 'PDE', name: 'Data Engineer', vendor: 'Google' },
+      { id: 'pcse', code: 'PCSE', name: 'Security Engineer', vendor: 'Google' },
+      { id: 'ccao_f', code: 'CCAO-F', name: 'Claude Associate', vendor: 'Anthropic' },
+      { id: 'ccar_f', code: 'CCAR-F', name: 'Claude Architect F.', vendor: 'Anthropic' },
+      { id: 'ccar_p', code: 'CCAR-P', name: 'Claude Architect P.', vendor: 'Anthropic' },
+      { id: 'ccdv_f', code: 'CCDV-F', name: 'Claude Developer F.', vendor: 'Anthropic' },
+      { id: 'ccdv_p', code: 'CCDV-P', name: 'Claude Developer P.', vendor: 'Anthropic' },
+    ];
+
+    const DEFAULT_APP_CONFIG = {
+      accessMode: 'open', // 'open' | 'freemium' | 'subscribers_only'
+      monthlyPriceBrl: 29.90,
+      monthlyLabel: 'CertLegend Pro Mensal',
+      monthlyCheckoutUrl: '',
+      annualPriceBrl: 239.00,
+      annualBadge: 'MAIS POPULAR · 33% OFF',
+      annualCheckoutUrl: '',
+      supportUrl: '',
+      pixKey: '',
+      freeTrackIds: ['gail', 'cdl', 'ccao_f'],
+      proGates: { podcast: true, tutor: true, simulado: false, multiplayer: false },
+      bannerActive: false,
+      bannerTone: 'gold',
+      bannerText: '',
+      maintenanceActive: false,
+      maintenanceMessage: 'Estamos atualizando as ilhas do CertLegend! Voltamos em alguns minutos.',
+    };
+
+    const FIRESTORE_RULES_V2 = `rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function hasVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email != null && request.auth.token.email_verified == true;
+    }
+    function userEmailLower() { return request.auth.token.email.lower(); }
+    function isSuperAdmin() { return hasVerifiedEmail() && userEmailLower() == 'fabiolasalvia2@gmail.com'; }
+    function isAdmin() {
+      return isSuperAdmin() || (
+        hasVerifiedEmail()
+        && exists(/databases/$(database)/documents/admins/$(userEmailLower()))
+        && get(/databases/$(database)/documents/admins/$(userEmailLower())).data.active == true
+      );
+    }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function couponDoc(code) { return get(/databases/$(database)/documents/coupons/$(code)); }
+    function isCouponCurrentlyValid(c) {
+      return c.data.active == true && c.data.usedCount < c.data.maxUses
+        && (c.data.expiresAt == 0 || request.time.toMillis() < c.data.expiresAt);
+    }
+    function isValidSelfCouponUpgrade(uid) {
+      let code = request.resource.data.couponCode;
+      let rid = uid + '_' + code;
+      let c = couponDoc(code);
+      let durDays = c.data.durationDays;
+      return isOwner(uid) && code is string && code.size() >= 3 && code.size() <= 32
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['plan', 'planCycle', 'planStatus', 'planExpiresAt', 'couponCode', 'updatedAt'])
+        && exists(/databases/$(database)/documents/coupons/$(code))
+        && isCouponCurrentlyValid(c)
+        && !exists(/databases/$(database)/documents/coupon_redemptions/$(rid))
+        && existsAfter(/databases/$(database)/documents/coupon_redemptions/$(rid))
+        && request.resource.data.plan == c.data.plan
+        && request.resource.data.planCycle == c.data.planCycle
+        && request.resource.data.planStatus == 'active'
+        && ((durDays == 0 && request.resource.data.planExpiresAt == 0)
+          || (durDays > 0 && request.resource.data.planExpiresAt is number
+            && request.resource.data.planExpiresAt > request.time.toMillis()
+            && request.resource.data.planExpiresAt <= request.time.toMillis() + durDays * 86400000 + 300000));
+    }
+
+    match /admins/{adminEmail} {
+      allow get: if isAdmin() || (isSignedIn() && request.auth.token.email != null && userEmailLower() == adminEmail);
+      allow list: if isAdmin();
+      allow create, update, delete: if isSuperAdmin();
+    }
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isAdmin() || (isOwner(uid) && !request.resource.data.keys().hasAny([
+        'plan', 'planCycle', 'planStatus', 'planExpiresAt', 'unlockedTracks', 'role', 'blocked', 'adminNote', 'couponCode'
+      ]));
+      allow update: if isAdmin() || (isOwner(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'plan', 'planCycle', 'planStatus', 'planExpiresAt', 'unlockedTracks', 'role', 'blocked', 'adminNote', 'couponCode'
+      ])) || isValidSelfCouponUpgrade(uid);
+      allow delete: if isAdmin();
+      match /campaigns/{certId} { allow read, write: if isOwner(uid) || isAdmin(); }
+    }
+    match /coupons/{code} {
+      allow get: if isSignedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn() && isCouponCurrentlyValid(resource)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount', 'lastUsedAt'])
+        && request.resource.data.usedCount == resource.data.usedCount + 1
+        && !exists(/databases/$(database)/documents/coupon_redemptions/$(request.auth.uid + '_' + code))
+        && existsAfter(/databases/$(database)/documents/coupon_redemptions/$(request.auth.uid + '_' + code))
+      );
+    }
+    match /coupon_redemptions/{rid} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.code is string && rid == (request.auth.uid + '_' + request.resource.data.code)
+        && exists(/databases/$(database)/documents/coupons/$(request.resource.data.code))
+        && isCouponCurrentlyValid(couponDoc(request.resource.data.code));
+      allow update, delete: if isAdmin();
+    }
+    match /question_reports/{reportId} {
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.certId is string && request.resource.data.questionId is string;
+      allow read, update, delete: if isAdmin();
+    }
+    match /admin_audit/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if isSuperAdmin();
+    }
+    match /leaderboard/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() || (isOwner(uid)
+        && request.resource.data.uid == uid && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 48 && request.resource.data.bestScore1000 is number
+        && request.resource.data.bestScore1000 >= 0 && request.resource.data.bestScore1000 <= 1000
+        && request.resource.data.totalXp is number && request.resource.data.totalXp >= 0);
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+    match /mp_rooms/{roomCode} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.hostId == request.auth.uid && request.resource.data.code == roomCode;
+      allow update: if isSignedIn() && request.resource.data.code == resource.data.code && request.resource.data.hostId == resource.data.hostId;
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.hostId == request.auth.uid);
+    }
+  }
+}`;
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const state = {
+      user: null,
+      isSuperAdmin: false,
+      adminRole: 'admin',
+      config: { ...DEFAULT_APP_CONFIG },
+      users: [],
+      leaderboard: [],
+      coupons: [],
+      admins: [],
+      reports: [],
+      rooms: [],
+      audit: [],
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const fmtDate = (ms) => {
+      if (!ms) return '—';
+      try { return new Date(Number(ms)).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' }); } catch { return '—'; }
+    };
+    const fmtDateTime = (ms) => {
+      if (!ms) return '—';
+      try { return new Date(Number(ms)).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return '—'; }
+    };
+    const fmtBrl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    let toastTimer = null;
+    function toast(msg) {
+      $('toast-text').textContent = msg;
+      $('toast').classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 4600);
+    }
+    $('toast-close').onclick = () => $('toast').classList.add('hidden');
+
+    async function copyText(txt, okMsg) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast(okMsg);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast(okMsg);
+      }
+    }
+
+    function isUserProActive(u) {
+      if (!u || u.blocked) return false;
+      if (u.plan !== 'pro') return false;
+      if (u.planCycle === 'lifetime' || !u.planExpiresAt || Number(u.planExpiresAt) === 0) return true;
+      return Number(u.planExpiresAt) > Date.now();
+    }
+
+    function planBadgeHtml(u) {
+      if (u.blocked) return '<span class="pill bg-[#3b1219] border-[#fb7185] text-[#fda4af]">🚫 Bloqueado</span>';
+      if (u.plan === 'pro') {
+        const active = isUserProActive(u);
+        if (!active) return `<span class="pill bg-[#2f1d0d] border-[#f59e0b]/70 text-[#fdba74]">⏰ Pro Expirado (${fmtDate(u.planExpiresAt)})</span>`;
+        if (u.planCycle === 'lifetime' || !u.planExpiresAt) return '<span class="pill bg-[#0d261c] border-[#34d399] text-[#86efac]">♾️ VIP Vitalício</span>';
+        const daysLeft = Math.max(0, Math.ceil((Number(u.planExpiresAt) - Date.now()) / 86400000));
+        if (u.planCycle === 'annual') return `<span class="pill bg-[#2a1d0f] border-[#fde047] text-[#fde047]">👑 Pro Anual · ${daysLeft}d</span>`;
+        return `<span class="pill bg-[#0e2033] border-[#38bdf8] text-[#93c5fd]">⚡ Pro Mensal · ${daysLeft}d</span>`;
+      }
+      return '<span class="pill bg-[#1a1612] border-[#5a4321] text-[#bfa984]">Grátis</span>';
+    }
+
+    window.switchTab = (tab) => {
+      document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+    };
+    document.querySelectorAll('.nav-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    async function writeAudit(action, detail) {
+      try {
+        await addDoc(collection(db, 'admin_audit'), {
+          action,
+          detail,
+          by: state.user?.email || SUPER_ADMIN_EMAIL,
+          at: Date.now(),
+        });
+      } catch {}
+    }
+
+    function renderFreeTracksGrid() {
+      const wrap = $('cfg-free-tracks-grid');
+      const freeSet = new Set(state.config.freeTrackIds || []);
+      wrap.innerHTML = ALL_TRACKS.map((t) => `
+        <label class="flex items-center gap-2 rounded-lg bg-[#140f0a] border border-[#4a391e] px-2.5 py-2 cursor-pointer hover:border-[#f5c762]">
+          <input type="checkbox" class="cfg-free-track accent-[#34d399]" value="${t.id}" ${freeSet.has(t.id) ? 'checked' : ''} />
+          <div class="leading-tight min-w-0">
+            <div class="font-extrabold text-[#fef3c7]">${t.code}</div>
+            <div class="text-[10px] text-[#bfa984] truncate">${t.vendor} · ${t.name}</div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function updateAnnualDiscountPreview() {
+      const m = Number($('cfg-monthly-price').value || 0);
+      const a = Number($('cfg-annual-price').value || 0);
+      const el = $('cfg-annual-discount-preview');
+      if (m > 0 && a > 0) {
+        const pct = Math.max(0, Math.round((1 - a / (m * 12)) * 100));
+        el.textContent = `${fmtBrl(a / 12)}/mês · ${pct}% OFF`;
+      } else {
+        el.textContent = 'Plano Anual';
+      }
+    }
+
+    function populateBillingForm() {
+      const c = state.config;
+      document.querySelectorAll('input[name="accessMode"]').forEach((r) => { r.checked = r.value === (c.accessMode || 'open'); });
+      $('cfg-monthly-price').value = c.monthlyPriceBrl ?? 29.90;
+      $('cfg-monthly-label').value = c.monthlyLabel || 'CertLegend Pro Mensal';
+      $('cfg-monthly-url').value = c.monthlyCheckoutUrl || '';
+      $('cfg-annual-price').value = c.annualPriceBrl ?? 239.00;
+      $('cfg-annual-badge').value = c.annualBadge || 'MAIS POPULAR · 33% OFF';
+      $('cfg-annual-url').value = c.annualCheckoutUrl || '';
+      $('cfg-support-url').value = c.supportUrl || '';
+      $('cfg-pix-key').value = c.pixKey || '';
+      $('gate-podcast').checked = Boolean(c.proGates?.podcast);
+      $('gate-tutor').checked = Boolean(c.proGates?.tutor);
+      $('gate-simulado').checked = Boolean(c.proGates?.simulado);
+      $('gate-mp').checked = Boolean(c.proGates?.multiplayer);
+      renderFreeTracksGrid();
+      updateAnnualDiscountPreview();
+
+      $('bn-active').checked = Boolean(c.bannerActive);
+      $('bn-tone').value = c.bannerTone || 'gold';
+      $('bn-text').value = c.bannerText || '';
+      $('mnt-active').checked = Boolean(c.maintenanceActive);
+      $('mnt-msg').value = c.maintenanceMessage || DEFAULT_APP_CONFIG.maintenanceMessage;
+
+      const modeMap = {
+        open: ['🟢 Aberto (Grátis)', 'pill bg-[#0d261c] border-[#34d399]/70 text-[#86efac]'],
+        freemium: ['🟡 Freemium (Pro)', 'pill bg-[#2a1d0f] border-[#fde047]/80 text-[#fde047]'],
+        subscribers_only: ['🔒 Beta Fechado', 'pill bg-[#3b1219] border-[#fb7185]/80 text-[#fda4af]'],
+      };
+      const [label, cls] = modeMap[c.accessMode || 'open'] || modeMap.open;
+      $('hdr-mode-pill').textContent = label;
+      $('hdr-mode-pill').className = cls;
+    }
+
+    function renderDashboard() {
+      const now = Date.now();
+      const d7 = now - 7 * 86400000;
+      const d1 = now - 86400000;
+      const total = state.users.length;
+      const new7d = state.users.filter((u) => Number(u.createdAt || 0) >= d7).length;
+      const active7d = state.users.filter((u) => Number(u.lastSeenAt || u.updatedAt || 0) >= d7).length;
+      const activeToday = state.users.filter((u) => Number(u.lastSeenAt || u.updatedAt || 0) >= d1).length;
+
+      const proMonthly = state.users.filter((u) => isUserProActive(u) && u.planCycle === 'monthly').length;
+      const proAnnual = state.users.filter((u) => isUserProActive(u) && u.planCycle === 'annual').length;
+      const proLifetime = state.users.filter((u) => isUserProActive(u) && (u.planCycle === 'lifetime' || !u.planExpiresAt)).length;
+      const proTotal = proMonthly + proAnnual + proLifetime;
+
+      const mPrice = Number(state.config.monthlyPriceBrl || 29.90);
+      const aPrice = Number(state.config.annualPriceBrl || 239.00);
+      const mrr = proMonthly * mPrice + proAnnual * (aPrice / 12);
+
+      $('kpi-total-users').textContent = total;
+      $('kpi-new-7d').textContent = `+${new7d} nos últimos 7d`;
+      $('kpi-active-7d').textContent = active7d;
+      $('kpi-active-today').textContent = `${activeToday} hoje`;
+      $('kpi-pro-users').textContent = proTotal;
+      $('kpi-pro-split').textContent = `${proMonthly} mensal · ${proAnnual} anual · ${proLifetime} VIP`;
+      $('kpi-mrr').textContent = fmtBrl(mrr);
+      $('kpi-arr').textContent = `ARR ${fmtBrl(mrr * 12)}/ano`;
+
+      const activeCoupons = state.coupons.filter((c) => c.active).length;
+      const totalUses = state.coupons.reduce((s, c) => s + Number(c.usedCount || 0), 0);
+      $('kpi-coupons').textContent = activeCoupons;
+      $('kpi-redemptions').textContent = `${totalUses} resgates totais`;
+
+      const pendingReports = state.reports.filter((r) => r.status !== 'resolved').length;
+      $('kpi-rooms').textContent = state.rooms.length;
+      $('kpi-reports').textContent = `${pendingReports} reports pendentes`;
+
+      const c = state.config;
+      const modeDesc = {
+        open: '🟢 <strong>Lançamento Aberto</strong> — todas as 12 trilhas grátis enquanto você cresce a base.',
+        freemium: `🟡 <strong>Freemium Ativo</strong> — ${(c.freeTrackIds || []).length} trilha(s) grátis; restante exige CertLegend Pro.`,
+        subscribers_only: '🔒 <strong>Beta Fechado</strong> — acesso restrito a assinantes Pro, cupons VIP e admins.',
+      }[c.accessMode || 'open'];
+
+      $('dash-billing-summary').innerHTML = `
+        <div class="rounded-lg bg-[#120e0a] border border-[#4a391e] p-3 leading-relaxed">${modeDesc}</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-lg bg-[#120e0a] border border-[#3a2c17] p-2.5">
+            <div class="text-[10px] uppercase text-[#93c5fd] font-bold">Mensal</div>
+            <div class="text-base font-black text-[#fef3c7]">${fmtBrl(c.monthlyPriceBrl)}<span class="text-[11px] font-normal text-[#bfa984]">/mês</span></div>
+            <div class="text-[10px] ${c.monthlyCheckoutUrl ? 'text-[#86efac]' : 'text-[#fdba74]'}">${c.monthlyCheckoutUrl ? '✓ Checkout configurado' : 'Sem link de checkout'}</div>
+          </div>
+          <div class="rounded-lg bg-[#120e0a] border border-[#6e5428] p-2.5">
+            <div class="text-[10px] uppercase text-[#fde047] font-bold">Anual</div>
+            <div class="text-base font-black text-[#fef3c7]">${fmtBrl(c.annualPriceBrl)}<span class="text-[11px] font-normal text-[#bfa984]">/ano</span></div>
+            <div class="text-[10px] ${c.annualCheckoutUrl ? 'text-[#86efac]' : 'text-[#fdba74]'}">${c.annualCheckoutUrl ? '✓ Checkout configurado' : 'Sem link de checkout'}</div>
+          </div>
+        </div>
+      `;
+
+      const lb = [...state.leaderboard].sort((a, b) => Number(b.totalXp || 0) - Number(a.totalXp || 0)).slice(0, 8);
+      $('dash-lb-count').textContent = `${state.leaderboard.length} no ranking`;
+      $('dash-leaderboard').innerHTML = lb.length
+        ? lb.map((row, idx) => `
+          <div class="flex items-center justify-between gap-2 rounded-lg bg-[#130f0b] border border-[#3a2c17] px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-black text-[#fde047] w-6">#${idx + 1}</span>
+              <span class="font-bold text-[#fef3c7] truncate">${esc(row.displayName || 'Comandante')}</span>
+              <span class="text-[10px] text-[#93c5fd] font-mono">${esc(row.certCode || '')}</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 font-mono text-[11px]">
+              <span class="text-[#86efac]">${Number(row.masteredCount || 0)} Qs</span>
+              <span class="text-[#fde68a] font-bold">${Number(row.totalXp || 0)} XP</span>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="text-[#9b8768] py-4 text-center">Nenhum comandante no ranking ainda.</div>';
+
+      $('dash-audit').innerHTML = state.audit.length
+        ? state.audit.map((a) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#130f0b] border border-[#332614] px-3 py-1.5">
+            <div><span class="font-bold text-[#fde68a]">${esc(a.action)}</span> · <span class="text-[#e5d5b7]">${esc(a.detail)}</span></div>
+            <div class="text-[10px] font-mono text-[#9b8768]">${esc(a.by)} · ${fmtDateTime(a.at)}</div>
+          </div>
+        `).join('')
+        : '<div class="text-[#9b8768] py-3 text-center">Nenhuma ação administrativa registrada ainda.</div>';
+    }
+
+    function renderUsersTable() {
+      const q = ($('user-search').value || '').trim().toLowerCase();
+      const flt = $('user-filter').value;
+      const now = Date.now();
+      const list = state.users.filter((u) => {
+        if (q) {
+          const hay = `${u.displayName || ''} ${u.email || ''} ${u.uid || ''} ${u.couponCode || ''} ${u.adminNote || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (flt === 'free') return !isUserProActive(u) && !u.blocked;
+        if (flt === 'pro_monthly') return isUserProActive(u) && u.planCycle === 'monthly';
+        if (flt === 'pro_annual') return isUserProActive(u) && u.planCycle === 'annual';
+        if (flt === 'pro_lifetime') return isUserProActive(u) && (u.planCycle === 'lifetime' || !u.planExpiresAt);
+        if (flt === 'expiring') return isUserProActive(u) && Number(u.planExpiresAt || 0) > now && Number(u.planExpiresAt) - now <= 7 * 86400000;
+        if (flt === 'blocked') return Boolean(u.blocked);
+        return true;
+      });
+
+      $('users-count-badge').textContent = `${list.length} de ${state.users.length} contas`;
+      $('users-tbody').innerHTML = list.length
+        ? list.map((u) => {
+          const certs = Array.isArray(u.earnedCertifications) ? u.earnedCertifications.length : 0;
+          return `
+            <tr class="hover:bg-[#1b140d]/80">
+              <td class="px-3.5 py-2.5">
+                <div class="font-bold text-[#fef3c7]">${esc(u.displayName || 'Comandante')}</div>
+                <div class="text-[11px] font-mono text-[#bfa984]">${esc(u.email || u.uid)}</div>
+              </td>
+              <td class="px-3.5 py-2.5">
+                ${planBadgeHtml(u)}
+                ${u.planExpiresAt ? `<div class="text-[10px] text-[#9b8768] mt-0.5">Até ${fmtDate(u.planExpiresAt)}</div>` : ''}
+              </td>
+              <td class="px-3.5 py-2.5 font-mono">
+                <div class="text-[#fde68a] font-bold">${Number(u.totalXp || 0)} XP</div>
+                <div class="text-[10px] text-[#86efac]">🏅 ${certs} oficial(is)</div>
+              </td>
+              <td class="px-3.5 py-2.5 font-mono text-[11px] text-[#cbb896]">
+                <div>Criado: ${fmtDate(u.createdAt)}</div>
+                <div class="text-[#93c5fd]">Visto: ${fmtDateTime(u.lastSeenAt || u.updatedAt)}</div>
+              </td>
+              <td class="px-3.5 py-2.5 text-[11px] text-[#d6c29f]">
+                ${u.couponCode ? `<div class="font-mono text-[#c4b5fd]">🎟️ ${esc(u.couponCode)}</div>` : ''}
+                ${u.adminNote ? `<div>${esc(u.adminNote)}</div>` : '<span class="text-[#6e5e46]">—</span>'}
+              </td>
+              <td class="px-3.5 py-2.5 text-right">
+                <button type="button" data-edit-uid="${esc(u.uid)}" class="btn-edit-user btn-dark px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">⚙️ Gerenciar</button>
+              </td>
+            </tr>
+          `;
+        }).join('')
+        : '<tr><td colspan="6" class="px-4 py-8 text-center text-[#9b8768]">Nenhum usuário encontrado com este filtro.</td></tr>';
+
+      document.querySelectorAll('.btn-edit-user').forEach((btn) => {
+        btn.addEventListener('click', () => openUserModal(btn.dataset.editUid));
+      });
+    }
+
+    function openUserModal(uid) {
+      const u = state.users.find((x) => x.uid === uid);
+      if (!u) return;
+      $('um-uid').value = uid;
+      $('um-title').textContent = u.displayName || 'Comandante';
+      $('um-sub').textContent = `${u.email || 'sem e-mail'} · UID ${uid}`;
+      $('um-plan').value = u.plan === 'pro' ? 'pro' : 'free';
+      $('um-cycle').value = u.plan === 'pro' ? (u.planCycle || 'monthly') : 'none';
+      $('um-expires').value = u.planExpiresAt ? new Date(Number(u.planExpiresAt)).toISOString().slice(0, 10) : '';
+      $('um-blocked').checked = Boolean(u.blocked);
+      $('um-note').value = u.adminNote || '';
+      $('user-modal').classList.remove('hidden');
+    }
+
+    window.umQuickGrant = (cycle, days) => {
+      if (cycle === 'free') {
+        $('um-plan').value = 'free';
+        $('um-cycle').value = 'none';
+        $('um-expires').value = '';
+        return;
+      }
+      $('um-plan').value = 'pro';
+      $('um-cycle').value = cycle;
+      if (days > 0) {
+        const dt = new Date(Date.now() + days * 86400000);
+        $('um-expires').value = dt.toISOString().slice(0, 10);
+      } else {
+        $('um-expires').value = '';
+      }
+    };
+
+    $('btn-close-um').onclick = $('btn-cancel-um').onclick = () => $('user-modal').classList.add('hidden');
+    $('um-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const uid = $('um-uid').value;
+      const u = state.users.find((x) => x.uid === uid);
+      const plan = $('um-plan').value;
+      const planCycle = plan === 'pro' ? ($('um-cycle').value === 'none' ? 'monthly' : $('um-cycle').value) : 'none';
+      const expStr = $('um-expires').value;
+      const planExpiresAt = (plan === 'pro' && planCycle !== 'lifetime' && expStr)
+        ? new Date(`${expStr}T23:59:59`).getTime()
+        : 0;
+      const blocked = $('um-blocked').checked;
+      const adminNote = $('um-note').value.trim();
+
+      try {
+        await updateDoc(doc(db, 'users', uid), {
+          plan,
+          planCycle,
+          planStatus: plan === 'pro' ? 'active' : 'free',
+          planExpiresAt,
+          blocked,
+          adminNote,
+          updatedAt: Date.now(),
+        });
+        await writeAudit('Plano atualizado', `${u?.email || uid} → ${plan.toUpperCase()} (${planCycle})${blocked ? ' [BLOQUEADO]' : ''}`);
+        $('user-modal').classList.add('hidden');
+        toast(`✅ Conta de ${u?.displayName || uid} atualizada com sucesso!`);
+        await loadAllData();
+      } catch (err) {
+        toast(`⚠️ Erro ao atualizar conta: ${err.message}`);
+      }
+    });
+
+    function renderCouponsTable() {
+      $('coupons-count').textContent = `${state.coupons.length} cupom(ns)`;
+      $('coupons-tbody').innerHTML = state.coupons.length
+        ? state.coupons.map((c) => {
+          const ben = c.planCycle === 'lifetime' ? '♾️ VIP Vitalício'
+            : `${c.planCycle === 'annual' ? '👑 Anual' : '⚡ Pro'} (${c.durationDays}d)`;
+          const exhausted = Number(c.usedCount || 0) >= Number(c.maxUses || 1);
+          const expired = Number(c.expiresAt || 0) > 0 && Date.now() > Number(c.expiresAt);
+          const st = !c.active ? '<span class="pill bg-[#2a2118] border-[#7c5f2d] text-[#bfa984]">Pausado</span>'
+            : (exhausted ? '<span class="pill bg-[#3b1219] border-[#fb7185] text-[#fda4af]">Esgotado</span>'
+            : (expired ? '<span class="pill bg-[#2f1d0d] border-[#f59e0b] text-[#fdba74]">Expirado</span>'
+            : '<span class="pill bg-[#0d261c] border-[#34d399] text-[#86efac]">Ativo</span>'));
+          return `
+            <tr class="hover:bg-[#1b140d]/80">
+              <td class="px-3.5 py-2.5 font-mono font-extrabold text-[#fde047]">${esc(c.code)}</td>
+              <td class="px-3.5 py-2.5 text-[#fef3c7]">${ben}</td>
+              <td class="px-3.5 py-2.5 font-mono">${Number(c.usedCount || 0)} / ${Number(c.maxUses || 1)}</td>
+              <td class="px-3.5 py-2.5 font-mono text-[11px]">${c.expiresAt ? fmtDate(c.expiresAt) : 'Sem limite'}</td>
+              <td class="px-3.5 py-2.5 text-[#cbb896]">${esc(c.note || '—')}</td>
+              <td class="px-3.5 py-2.5">${st}</td>
+              <td class="px-3.5 py-2.5 text-right space-x-1">
+                <button type="button" data-cp-copy="${esc(c.code)}" class="btn-cp-copy btn-dark px-2 py-1 rounded text-[11px]">📋</button>
+                <button type="button" data-cp-toggle="${esc(c.code)}" class="btn-cp-toggle btn-dark px-2 py-1 rounded text-[11px]">${c.active ? '⏸️' : '▶️'}</button>
+                <button type="button" data-cp-del="${esc(c.code)}" class="btn-cp-del btn-dark px-2 py-1 rounded text-[11px] text-[#fda4af]">🗑️</button>
+              </td>
+            </tr>
+          `;
+        }).join('')
+        : '<tr><td colspan="7" class="px-4 py-8 text-center text-[#9b8768]">Nenhum cupom criado ainda. Crie seu primeiro cupom acima!</td></tr>';
+
+      document.querySelectorAll('.btn-cp-copy').forEach((b) => b.onclick = () => copyText(b.dataset.cpCopy, `📋 Código ${b.dataset.cpCopy} copiado!`));
+      document.querySelectorAll('.btn-cp-toggle').forEach((b) => b.onclick = async () => {
+        const cp = state.coupons.find((x) => x.code === b.dataset.cpToggle);
+        if (!cp) return;
+        await updateDoc(doc(db, 'coupons', cp.code), { active: !cp.active });
+        await writeAudit('Cupom alterado', `${cp.code} → ${!cp.active ? 'ATIVO' : 'PAUSADO'}`);
+        toast(`Cupom ${cp.code} ${!cp.active ? 'reativado' : 'pausado'}.`);
+        await loadAllData();
+      });
+      document.querySelectorAll('.btn-cp-del').forEach((b) => b.onclick = async () => {
+        const code = b.dataset.cpDel;
+        if (!confirm(`Excluir permanentemente o cupom ${code}?`)) return;
+        await deleteDoc(doc(db, 'coupons', code));
+        await writeAudit('Cupom excluído', code);
+        toast(`🗑️ Cupom ${code} removido.`);
+        await loadAllData();
+      });
+    }
+
+    function renderAdminsTable() {
+      $('admin-add-form').classList.toggle('hidden', !state.isSuperAdmin);
+      $('adm-only-founder-note').classList.toggle('hidden', state.isSuperAdmin);
+
+      const rows = [
+        { email: SUPER_ADMIN_EMAIL, name: 'Fabio Lasalvia', role: 'superadmin', active: true, locked: true },
+        ...state.admins.filter((a) => a.email !== SUPER_ADMIN_EMAIL),
+      ];
+
+      $('admins-tbody').innerHTML = rows.map((a) => `
+        <tr class="hover:bg-[#1b140d]/80">
+          <td class="px-3.5 py-2.5 font-bold text-[#fef3c7]">${esc(a.name || 'Administrador')}</td>
+          <td class="px-3.5 py-2.5 font-mono text-[#fde68a]">${esc(a.email)}</td>
+          <td class="px-3.5 py-2.5">
+            ${a.locked
+              ? '<span class="pill bg-[#2a1d0f] border-[#fde047] text-[#fde047]">👑 Fundador · Super Admin</span>'
+              : (a.role === 'support'
+                ? '<span class="pill bg-[#0e2033] border-[#38bdf8] text-[#93c5fd]">🛡️ Suporte / Curadoria</span>'
+                : '<span class="pill bg-[#1f1633] border-[#a78bfa] text-[#c4b5fd]">⚡ Admin Geral</span>')}
+          </td>
+          <td class="px-3.5 py-2.5">
+            ${a.active
+              ? '<span class="pill bg-[#0d261c] border-[#34d399] text-[#86efac]">Ativo</span>'
+              : '<span class="pill bg-[#3b1219] border-[#fb7185] text-[#fda4af]">Pausado</span>'}
+          </td>
+          <td class="px-3.5 py-2.5 text-right space-x-1">
+            ${a.locked || !state.isSuperAdmin
+              ? '<span class="text-[11px] text-[#7a6950]">Protegido</span>'
+              : `<button type="button" data-adm-toggle="${esc(a.email)}" class="btn-adm-toggle btn-dark px-2.5 py-1 rounded text-[11px]">${a.active ? '⏸️ Pausar' : '▶️ Reativar'}</button>
+                 <button type="button" data-adm-del="${esc(a.email)}" class="btn-adm-del btn-dark px-2.5 py-1 rounded text-[11px] text-[#fda4af]">🗑️ Remover</button>`}
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.btn-adm-toggle').forEach((b) => b.onclick = async () => {
+        const em = b.dataset.admToggle;
+        const cur = state.admins.find((x) => x.email === em);
+        if (!cur) return;
+        await updateDoc(doc(db, 'admins', em), { active: !cur.active, updatedAt: Date.now() });
+        await writeAudit('Admin atualizado', `${em} → ${!cur.active ? 'ATIVO' : 'PAUSADO'}`);
+        toast(`Administrador ${em} ${!cur.active ? 'reativado' : 'pausado'}.`);
+        await loadAllData();
+      });
+      document.querySelectorAll('.btn-adm-del').forEach((b) => b.onclick = async () => {
+        const em = b.dataset.admDel;
+        if (!confirm(`Remover acesso de administrador de ${em}?`)) return;
+        await deleteDoc(doc(db, 'admins', em));
+        await writeAudit('Admin removido', em);
+        toast(`🗑️ ${em} removido da equipe admin.`);
+        await loadAllData();
+      });
+    }
+
+    function renderReports() {
+      const pending = state.reports.filter((r) => r.status !== 'resolved');
+      $('reports-count').textContent = `${pending.length} pendente(s) · ${state.reports.length} total`;
+      $('reports-list').innerHTML = state.reports.length
+        ? state.reports.map((r) => `
+          <div class="rounded-lg bg-[#130f0b] border ${r.status === 'resolved' ? 'border-[#2f4b3c] opacity-70' : 'border-[#7c5f2d]'} p-3 flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1 flex-1 min-w-[240px]">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="pill bg-[#2a1d0f] border-[#f5c762] text-[#fde68a]">${esc((r.certId || '').toUpperCase())}</span>
+                <span class="font-mono font-bold text-[#93c5fd]">Questão ${esc(r.questionId)}</span>
+                <span class="text-[11px] text-[#bfa984]">por ${esc(r.userEmail || r.userName || r.uid)} · ${fmtDateTime(r.createdAt)}</span>
+              </div>
+              <div class="text-[#fef3c7] font-semibold">${esc(r.reason || 'Revisão solicitada')}</div>
+              ${r.promptSnippet ? `<div class="text-[11px] text-[#bfa984] italic">"${esc(r.promptSnippet.slice(0, 180))}..."</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${r.status !== 'resolved'
+                ? `<button type="button" data-rep-ok="${esc(r.id)}" class="btn-rep-ok btn-dark px-2.5 py-1 rounded text-[11px] text-[#86efac] font-bold">✅ Resolvido</button>`
+                : '<span class="pill bg-[#0d261c] border-[#34d399] text-[#86efac]">✓ Resolvido</span>'}
+              <button type="button" data-rep-del="${esc(r.id)}" class="btn-rep-del btn-dark px-2 py-1 rounded text-[11px] text-[#fda4af]">🗑️</button>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="text-center text-[#9b8768] py-4">Nenhuma questão reportada pelos jogadores até o momento. 🎉</div>';
+
+      document.querySelectorAll('.btn-rep-ok').forEach((b) => b.onclick = async () => {
+        await updateDoc(doc(db, 'question_reports', b.dataset.repOk), { status: 'resolved', resolvedAt: Date.now(), resolvedBy: state.user?.email });
+        toast('✅ Report marcado como resolvido.');
+        await loadAllData();
+      });
+      document.querySelectorAll('.btn-rep-del').forEach((b) => b.onclick = async () => {
+        await deleteDoc(doc(db, 'question_reports', b.dataset.repDel));
+        toast('🗑️ Report removido.');
+        await loadAllData();
+      });
+    }
+
+    async function loadAllData() {
+      let rulesWarning = false;
+      const safeGetDocs = async (qRef) => {
+        try {
+          return await getDocs(qRef);
+        } catch (err) {
+          if (String(err?.code || err?.message || '').includes('permission')) rulesWarning = true;
+          return { docs: [] };
+        }
+      };
+
+      const [cfgSnap, usersSnap, lbSnap, cpSnap, admSnap, repSnap, roomsSnap, audSnap] = await Promise.all([
+        getDoc(doc(db, 'config', 'app')).catch(() => null),
+        safeGetDocs(collection(db, 'users')),
+        safeGetDocs(collection(db, 'leaderboard')),
+        safeGetDocs(collection(db, 'coupons')),
+        safeGetDocs(collection(db, 'admins')),
+        safeGetDocs(query(collection(db, 'question_reports'), orderBy('createdAt', 'desc'), limit(50))),
+        safeGetDocs(collection(db, 'mp_rooms')),
+        safeGetDocs(query(collection(db, 'admin_audit'), orderBy('at', 'desc'), limit(25))),
+      ]);
+
+      $('rules-warning-banner').classList.toggle('hidden', !rulesWarning);
+
+      state.config = {
+        ...DEFAULT_APP_CONFIG,
+        ...(cfgSnap && cfgSnap.exists() ? cfgSnap.data() : {}),
+        proGates: { ...DEFAULT_APP_CONFIG.proGates, ...(cfgSnap && cfgSnap.exists() ? cfgSnap.data().proGates : {}) },
+      };
+      state.users = usersSnap.docs.map((d) => ({ uid: d.id, ...d.data() }))
+        .sort((a, b) => Number(b.lastSeenAt || b.updatedAt || b.createdAt || 0) - Number(a.lastSeenAt || a.updatedAt || a.createdAt || 0));
+      state.leaderboard = lbSnap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+      state.coupons = cpSnap.docs.map((d) => ({ code: d.id, ...d.data() }))
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      state.admins = admSnap.docs.map((d) => ({ email: d.id, ...d.data() }));
+      state.reports = repSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      state.rooms = roomsSnap.docs.map((d) => ({ code: d.id, ...d.data() }));
+      state.audit = audSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+      populateBillingForm();
+      renderDashboard();
+      renderUsersTable();
+      renderCouponsTable();
+      renderAdminsTable();
+      renderReports();
+    }
+
+    window.quickSetMode = async (mode) => {
+      try {
+        await setDoc(doc(db, 'config', 'app'), { ...state.config, accessMode: mode, updatedAt: Date.now(), updatedBy: state.user?.email }, { merge: true });
+        await writeAudit('Modo alterado', `Chave geral → ${mode}`);
+        toast(`✅ Modo do jogo alterado para ${mode.toUpperCase()}!`);
+        await loadAllData();
+      } catch (err) {
+        toast(`⚠️ Erro: ${err.message} — publique as novas firestore.rules primeiro.`);
+      }
+    };
+
+    // Event bindings
+    $('user-search').addEventListener('input', renderUsersTable);
+    $('user-filter').addEventListener('change', renderUsersTable);
+    $('cfg-monthly-price').addEventListener('input', updateAnnualDiscountPreview);
+    $('cfg-annual-price').addEventListener('input', updateAnnualDiscountPreview);
+    $('btn-refresh-all').onclick = async () => { await loadAllData(); toast('🔄 Dados atualizados em tempo real.'); };
+
+    $('btn-export-csv').onclick = () => {
+      const headers = ['UID', 'Nome', 'Email', 'Plano', 'Ciclo', 'Validade', 'Bloqueado', 'XP', 'Cupom', 'Nota', 'CriadoEm'];
+      const rows = state.users.map((u) => [
+        u.uid, u.displayName || '', u.email || '', u.plan || 'free', u.planCycle || 'none',
+        u.planExpiresAt ? new Date(Number(u.planExpiresAt)).toISOString().slice(0, 10) : '',
+        u.blocked ? 'SIM' : 'NAO', Number(u.totalXp || 0), u.couponCode || '', u.adminNote || '',
+        u.createdAt ? new Date(Number(u.createdAt)).toISOString() : '',
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `certlegend-usuarios-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      toast('📥 Base de usuários exportada em CSV!');
+    };
+
+    $('billing-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const accessMode = document.querySelector('input[name="accessMode"]:checked')?.value || 'open';
+      const freeTrackIds = Array.from(document.querySelectorAll('.cfg-free-track:checked')).map((el) => el.value);
+      const nextCfg = {
+        ...state.config,
+        accessMode,
+        monthlyPriceBrl: Number($('cfg-monthly-price').value || 29.90),
+        monthlyLabel: $('cfg-monthly-label').value.trim() || 'CertLegend Pro Mensal',
+        monthlyCheckoutUrl: $('cfg-monthly-url').value.trim(),
+        annualPriceBrl: Number($('cfg-annual-price').value || 239.00),
+        annualBadge: $('cfg-annual-badge').value.trim() || 'MAIS POPULAR · 33% OFF',
+        annualCheckoutUrl: $('cfg-annual-url').value.trim(),
+        supportUrl: $('cfg-support-url').value.trim(),
+        pixKey: $('cfg-pix-key').value.trim(),
+        freeTrackIds,
+        proGates: {
+          podcast: $('gate-podcast').checked,
+          tutor: $('gate-tutor').checked,
+          simulado: $('gate-simulado').checked,
+          multiplayer: $('gate-mp').checked,
+        },
+        updatedAt: Date.now(),
+        updatedBy: state.user?.email || SUPER_ADMIN_EMAIL,
+      };
+      try {
+        await setDoc(doc(db, 'config', 'app'), nextCfg, { merge: true });
+        await writeAudit('Planos & Paywall', `Modo ${accessMode} · Mensal ${fmtBrl(nextCfg.monthlyPriceBrl)} · Anual ${fmtBrl(nextCfg.annualPriceBrl)}`);
+        toast('✅ Configurações de Planos & Paywall salvas no ar!');
+        await loadAllData();
+      } catch (err) {
+        toast(`⚠️ Erro ao salvar: ${err.message}`);
+      }
+    });
+
+    $('btn-gen-code').onclick = () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'LEGEND-';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      $('cp-code').value = out;
+    };
+
+    $('coupon-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = $('cp-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (code.length < 3) { toast('⚠️ Use pelo menos 3 letras/números no código.'); return; }
+      const preset = $('cp-preset').value;
+      const presetMap = {
+        trial_7: { plan: 'pro', planCycle: 'monthly', durationDays: 7 },
+        monthly_30: { plan: 'pro', planCycle: 'monthly', durationDays: 30 },
+        annual_365: { plan: 'pro', planCycle: 'annual', durationDays: 365 },
+        lifetime_0: { plan: 'pro', planCycle: 'lifetime', durationDays: 0 },
+      };
+      const p = presetMap[preset] || presetMap.monthly_30;
+      const maxUses = Math.max(1, Number($('cp-max').value || 10));
+      const expStr = $('cp-exp').value;
+      const expiresAt = expStr ? new Date(`${expStr}T23:59:59`).getTime() : 0;
+      const note = $('cp-note').value.trim();
+
+      try {
+        await setDoc(doc(db, 'coupons', code), {
+          code,
+          active: true,
+          plan: p.plan,
+          planCycle: p.planCycle,
+          durationDays: p.durationDays,
+          maxUses,
+          usedCount: 0,
+          expiresAt,
+          note,
+          createdAt: Date.now(),
+          createdBy: state.user?.email || SUPER_ADMIN_EMAIL,
+        });
+        await writeAudit('Cupom criado', `${code} (${p.planCycle}, ${p.durationDays || 'vitalício'}d, máx ${maxUses})`);
+        $('cp-code').value = '';
+        $('cp-note').value = '';
+        toast(`🎟️ Cupom ${code} criado e pronto para resgate no CertLegend!`);
+        await loadAllData();
+      } catch (err) {
+        toast(`⚠️ Erro ao criar cupom: ${err.message}`);
+      }
+    });
+
+    $('admin-add-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.isSuperAdmin) return;
+      const email = $('adm-email').value.trim().toLowerCase();
+      const name = $('adm-name').value.trim();
+      const role = $('adm-role').value;
+      if (!email.includes('@')) { toast('⚠️ Digite um e-mail válido.'); return; }
+      if (email === SUPER_ADMIN_EMAIL) { toast('👑 Este já é o e-mail do Fundador Super Admin.'); return; }
+      try {
+        await setDoc(doc(db, 'admins', email), {
+          email,
+          name,
+          role,
+          active: true,
+          addedBy: state.user?.email || SUPER_ADMIN_EMAIL,
+          addedAt: Date.now(),
+        });
+        await writeAudit('Admin adicionado', `${name} (${email}) como ${role}`);
+        $('adm-email').value = '';
+        $('adm-name').value = '';
+        toast(`👑 ${email} agora tem acesso à Central Admin!`);
+        await loadAllData();
+      } catch (err) {
+        toast(`⚠️ Erro ao adicionar admin: ${err.message}`);
+      }
+    });
+
+    $('banner-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await setDoc(doc(db, 'config', 'app'), {
+          bannerActive: $('bn-active').checked,
+          bannerTone: $('bn-tone').value,
+          bannerText: $('bn-text').value.trim(),
+          maintenanceActive: $('mnt-active').checked,
+          maintenanceMessage: $('mnt-msg').value.trim() || DEFAULT_APP_CONFIG.maintenanceMessage,
+          updatedAt: Date.now(),
+          updatedBy: state.user?.email,
+        }, { merge: true });
+        await writeAudit('Banner / Manutenção', `Banner=${$('bn-active').checked} · Manutenção=${$('mnt-active').checked}`);
+        toast('📢 Configurações de Banner e Manutenção aplicadas!');
+        await loadAllData();
+      } catch (err) {
+        toast(`⚠️ Erro: ${err.message}`);
+      }
+    });
+
+    $('btn-copy-rules').onclick = $('btn-banner-copy-rules').onclick = () => copyText(FIRESTORE_RULES_V2, '📋 Regras firestore.rules copiadas! Cole no Firebase Console → Firestore → Regras e clique em Publicar.');
+
+    $('btn-test-worker').onclick = async () => {
+      const out = $('worker-test-out');
+      out.classList.remove('hidden');
+      out.textContent = '⏳ Consultando Cloudflare Worker IA...';
+      try {
+        const res = await fetch(`${WORKER_URL}/health`);
+        const json = await res.json();
+        out.textContent = `✅ HTTP ${res.status} · v${json.version} · ${json.service} · Tutor: ${(json.tutorModels || [json.tutorModel]).join(', ')}`;
+      } catch (err) {
+        out.textContent = `⚠️ Falha ao consultar Worker: ${err.message}`;
+      }
+    };
+
+    // Auth flow
+    $('btn-google-login').onclick = async () => {
+      $('gate-error').classList.add('hidden');
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        $('gate-error').textContent = err.message;
+        $('gate-error').classList.remove('hidden');
+      }
+    };
+    $('email-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('gate-error').classList.add('hidden');
+      try {
+        await signInWithEmailAndPassword(auth, $('login-email').value.trim(), $('login-pass').value);
+      } catch (err) {
+        $('gate-error').textContent = err.message;
+        $('gate-error').classList.remove('hidden');
+      }
+    });
+    $('btn-send-verify').onclick = async () => {
+      if (!auth.currentUser) return;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        toast('📧 Link de verificação enviado! Verifique sua caixa de entrada e clique em "Já confirmei".');
+      } catch (err) {
+        toast(`⚠️ ${err.message}`);
+      }
+    };
+    $('btn-verify-reload').onclick = async () => {
+      if (auth.currentUser) {
+        await auth.currentUser.reload();
+        window.location.reload();
+      }
+    };
+    $('btn-admin-logout').onclick = $('btn-denied-logout').onclick = $('btn-verify-logout').onclick = () => signOut(auth);
+
+    function showGatePanel(which) {
+      $('auth-gate').classList.remove('hidden');
+      $('admin-shell').classList.add('hidden');
+      ['gate-loading', 'gate-login', 'gate-unverified', 'gate-denied'].forEach((id) => {
+        $(id).classList.toggle('hidden', id !== which);
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      if (!user) {
+        showGatePanel('gate-login');
+        return;
+      }
+      const email = String(user.email || '').trim().toLowerCase();
+      const isFounder = email === SUPER_ADMIN_EMAIL;
+      let isAddedAdmin = false;
+      let role = isFounder ? 'superadmin' : 'admin';
+
+      if (!isFounder) {
+        try {
+          const snap = await getDoc(doc(db, 'admins', email));
+          if (snap.exists() && snap.data().active === true) {
+            isAddedAdmin = true;
+            role = snap.data().role || 'admin';
+          }
+        } catch {}
+      }
+
+      if (!isFounder && !isAddedAdmin) {
+        $('denied-email').textContent = email || user.uid;
+        showGatePanel('gate-denied');
+        return;
+      }
+
+      if (!user.emailVerified) {
+        showGatePanel('gate-unverified');
+        return;
+      }
+
+      state.isSuperAdmin = isFounder;
+      state.adminRole = role;
+      $('auth-gate').classList.add('hidden');
+      $('admin-shell').classList.remove('hidden');
+      $('hdr-admin-meta').textContent = `${isFounder ? 'Fundador · Super Admin' : 'Administrador'} · ${email}`;
+      await loadAllData();
+    });
+  </script>
+</body>
+</html>

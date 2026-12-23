@@ -547,9 +547,16 @@
               <button id="btn-portal-radar" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Ritmo e Missão Cirúrgica)">📊 Radar</button>
               <button id="btn-title-rank" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Ranking</button>
               <button id="btn-portal-top-mp" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multi/Raid</button>
+              <button id="btn-portal-pro-top" type="button" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Assinar CertLegend Pro ou resgatar cupom">💎 Pro / Cupom</button>
+              <a id="btn-portal-admin-top" href="/admin" target="_blank" rel="noopener noreferrer" class="hidden rts-btn-gold px-2 py-1 rounded text-xs font-extrabold" title="Abrir Central Admin do CertLegend">👑 Admin</a>
               <button id="btn-pwa-install-portal" type="button" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar CertLegend na tela inicial">📲 Instalar App</button>
               <button id="btn-title-auth" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]">🔑 Entrar</button>
             </div>
+          </div>
+          <!-- REAL-TIME GLOBAL ANNOUNCEMENT BANNER (managed from /admin) -->
+          <div id="global-announcement-bar" class="hidden shrink-0 px-3.5 py-1.5 text-xs font-bold flex items-center justify-between gap-2 border-b border-[#b98a35]/60 bg-[#2a1d0f]/95 text-[#fef3c7]">
+            <span id="global-announcement-text" class="truncate"></span>
+            <button id="btn-dismiss-announcement" type="button" class="rts-btn px-2 py-0.5 rounded text-[10px] shrink-0">✕</button>
           </div>
 
           <!-- PORTAL SCROLLABLE STAGE BODY -->
@@ -1288,7 +1295,8 @@
                     <div class="min-w-0 space-y-0.5">
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span id="auth-user-provider" class="px-1.5 py-0.5 rounded bg-[#0d241b] border border-[#34d399]/60 text-[10px] font-bold text-[#86efac]">🔵 Google</span>
-                        <span id="auth-master-badge" class="hidden px-1.5 py-0.5 rounded bg-[#2a1d0f] border border-[#fde047]/80 text-[10px] font-extrabold text-[#fde047]">👑 Usuário Master</span>
+                        <span id="auth-master-badge" class="hidden px-1.5 py-0.5 rounded bg-[#2a1d0f] border border-[#fde047]/80 text-[10px] font-extrabold text-[#fde047]">👑 Administrador</span>
+                        <span id="auth-plan-badge" class="px-1.5 py-0.5 rounded bg-[#1d1711] border border-[#7c5f2d] text-[10px] font-bold text-[#fde68a]">✨ Acesso Livre</span>
                         <span id="auth-sync-status" class="hidden text-[11px] font-mono text-[#93c5fd]">☁️ Sincronizado</span>
                       </div>
                       <div id="auth-user-email" class="text-xs font-mono text-[#d6c29f] truncate"></div>
@@ -1296,6 +1304,8 @@
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
+                    <a id="btn-auth-open-admin" href="/admin" target="_blank" rel="noopener noreferrer" class="hidden rts-btn-gold px-2.5 py-1 rounded text-xs font-extrabold">👑 Central Admin ↗</a>
+                    <button id="btn-auth-open-pro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde047]">💎 Plano / Cupom</button>
                     <button id="btn-auth-open-forge" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#fde68a]">✨ Forjar Avatar</button>
                     <button id="btn-auth-open-certs" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#86efac]">🏅 Certificações</button>
                     <button id="btn-auth-sync-now" type="button" class="hidden rts-btn px-2.5 py-1 rounded text-xs font-bold text-[#93c5fd]">🔄 Sincronizar</button>
@@ -1851,6 +1861,107 @@
               <canvas id="master-card-canvas" width="1200" height="630" class="w-full h-auto block"></canvas>
             </div>
             <div class="text-[11px] text-[#bfa984] text-center">Dica: clique em <strong>Baixar PNG</strong> e em <strong>Copiar Post LinkedIn</strong> para publicar sua conquista em 10 segundos!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. CERTLEGEND PRO (ASSINATURA MENSAL / ANUAL + RESGATE DE CUPOM VIP) -->
+      <div id="pro-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/88 backdrop-blur-[3px] p-2.5 sm:p-4">
+        <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#f5c762] overflow-hidden shadow-2xl">
+          <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">💎</span>
+              <div>
+                <div class="font-black text-sm gold-text tracking-wide">CERTLEGEND PRO · ASSINATURA &amp; CUPONS</div>
+                <div id="pro-modal-subtitle" class="text-[11px] text-[#fde68a]">Desbloqueie todas as 12 trilhas Google Cloud &amp; Anthropic Claude, Podcast e Tutor IA</div>
+              </div>
+            </div>
+            <button id="btn-close-pro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
+          </div>
+
+          <div class="flex-1 min-h-0 overflow-y-auto rts-scroll p-4 space-y-4 text-xs">
+            <div id="pro-reason-banner" class="hidden rounded-lg bg-[#2a1d0f] border border-[#f5c762] px-3 py-2 text-[#fde68a] font-semibold"></div>
+            <div id="pro-current-status" class="rounded-lg bg-[#14100b] border border-[#5a4321] px-3 py-2 flex flex-wrap items-center justify-between gap-2"></div>
+
+            <!-- MONTHLY vs ANNUAL CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Monthly -->
+              <div class="rts-scroll-box rounded-xl p-4 border border-[#38bdf8]/60 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="pro-monthly-title" class="font-extrabold text-sm text-[#93c5fd]">CertLegend Pro Mensal</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd]">Flexível</span>
+                  </div>
+                  <div class="flex items-baseline gap-1">
+                    <span id="pro-monthly-price" class="text-2xl font-black text-[#fef3c7]">R$ 29,90</span>
+                    <span class="text-[#bfa984]">/ mês</span>
+                  </div>
+                  <ul class="space-y-1 text-[11px] text-[#e5d5b7]">
+                    <li>✅ Todas as 12 trilhas (800 cenários oficiais)</li>
+                    <li>✅ Modo Podcast Mestre Orion (256 áudios + offline)</li>
+                    <li>✅ Tutor IA Mestre Orion Ao Vivo (Llama 3.3 70B)</li>
+                    <li>✅ Radar de Prontidão + Raids Co-op + Cartão LinkedIn</li>
+                  </ul>
+                </div>
+                <button id="btn-pro-buy-monthly" type="button" class="rts-btn w-full py-2.5 rounded-lg text-xs font-extrabold text-[#93c5fd] border-[#38bdf8]">📅 Assinar Mensal</button>
+              </div>
+
+              <!-- Annual -->
+              <div class="rts-scroll-box rounded-xl p-4 border-2 border-[#fde047] bg-gradient-to-b from-[#24190d] to-[#140e09] flex flex-col justify-between gap-3 shadow-xl">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-extrabold text-sm gold-text">CertLegend Pro Anual</span>
+                    <span id="pro-annual-badge" class="px-2 py-0.5 rounded-full bg-[#3a260e] border border-[#fde047] text-[10px] font-black text-[#fde047]">MAIS POPULAR · 33% OFF</span>
+                  </div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span id="pro-annual-price" class="text-2xl font-black gold-text">R$ 239,00</span>
+                    <span class="text-[#bfa984]">/ ano</span>
+                  </div>
+                  <div id="pro-annual-equiv" class="text-[11px] font-bold text-[#86efac]">Equivale a R$ 19,92/mês</div>
+                  <ul class="space-y-1 text-[11px] text-[#fef3c7]">
+                    <li>👑 Tudo do Plano Mensal com desconto anual</li>
+                    <li>👑 Acesso garantido a novas trilhas futuras (AWS / Azure)</li>
+                    <li>👑 Selo dourado Pro Anual no perfil</li>
+                  </ul>
+                </div>
+                <button id="btn-pro-buy-annual" type="button" class="rts-btn-gold w-full py-2.5 rounded-lg text-xs font-black">👑 Assinar Anual (Melhor Valor)</button>
+              </div>
+            </div>
+
+            <!-- PIX / SUPPORT INFO (shown if configured) -->
+            <div id="pro-pix-box" class="hidden rounded-lg bg-[#0d241b]/70 border border-[#34d399]/60 p-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[#d1fae5]">
+                <span class="font-extrabold">💠 Pagamento via Pix / Equipes B2B:</span>
+                <span id="pro-pix-key-txt" class="font-mono text-[#fef3c7] ml-1"></span>
+              </div>
+              <div class="flex gap-1.5">
+                <button id="btn-pro-copy-pix" type="button" class="rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#86efac]">📋 Copiar Pix</button>
+                <a id="btn-pro-support-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#fde68a]">💬 Falar no WhatsApp ↗</a>
+              </div>
+            </div>
+
+            <!-- COUPON REDEMPTION -->
+            <div class="rts-scroll-box rounded-xl p-3.5 border border-[#a78bfa]/60 space-y-2">
+              <div class="font-extrabold text-[#c4b5fd]">🎟️ Tenho um Cupom ou Voucher VIP / Corporativo</div>
+              <form id="pro-coupon-form" class="flex flex-wrap gap-2">
+                <input id="pro-coupon-input" type="text" maxlength="32" placeholder="Digite o código (ex.: MESTRE2026)" class="flex-1 min-w-[180px] rounded bg-[#0d0a07] border border-[#7c5f2d] px-3 py-1.5 font-mono uppercase text-xs text-[#fef3c7] focus:outline-none focus:border-[#f5c762]" />
+                <button id="btn-pro-redeem" type="submit" class="rts-btn-gold px-4 py-1.5 rounded text-xs font-extrabold">✨ Ativar Cupom</button>
+              </form>
+              <div id="pro-coupon-feedback" class="hidden text-[11px] font-semibold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. OVERLAY DE MANUTENÇÃO GLOBAL (ATIVADO NA CENTRAL ADMIN) -->
+      <div id="maintenance-overlay" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-[#090c12]/96 backdrop-blur p-4">
+        <div class="rts-panel era-glow max-w-md w-full rounded-2xl border-2 border-[#f5c762] p-6 text-center space-y-3">
+          <div class="text-4xl">⚒️</div>
+          <h2 class="text-xl font-black gold-text">CERTLEGEND EM MANUTENÇÃO</h2>
+          <p id="maintenance-msg" class="text-xs text-[#e5d5b7] leading-relaxed">Estamos atualizando as ilhas do CertLegend! Voltamos em alguns minutos.</p>
+          <div class="pt-2 flex justify-center gap-2">
+            <button type="button" onclick="location.reload()" class="rts-btn-gold px-4 py-2 rounded text-xs font-extrabold">🔄 Tentar Novamente</button>
+            <a href="/admin" class="rts-btn px-3 py-2 rounded text-xs font-bold text-[#fde68a]">👑 Sou Admin</a>
           </div>
         </div>
       </div>
@@ -3093,7 +3204,21 @@
           packVersion: EXAM_PACK.examVersion,
           flaggedAt: new Date().toISOString(),
         };
-        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada e salva na nuvem! Exporte as flags no Grimório para atualizar o pack.`);
+        if (typeof fb !== 'undefined' && fb.db && fb.user && fb.fs?.addDoc && fb.fs?.collection) {
+          const qObj = QUESTIONS.find(x => x.id === qId);
+          fb.fs.addDoc(fb.fs.collection(fb.db, 'question_reports'), {
+            uid: fb.user.uid,
+            userEmail: fb.user.email || '',
+            userName: fb.profile?.displayName || fb.user.displayName || 'Comandante',
+            certId: activeCertId,
+            questionId: qId,
+            reason,
+            promptSnippet: String(qObj?.promptPt || qObj?.prompt || '').slice(0, 260),
+            status: 'pending',
+            createdAt: Date.now(),
+          }).catch(() => {});
+        }
+        showToast(`🚩 Questão ${qId.toUpperCase()} sinalizada e enviada para curadoria no CertLegend!`);
       }
       sessionStoresByCert[activeCertId] = { mastery: { ...masteryStore }, flags: { ...flagStore } };
       if (typeof fbScheduleCampaignSync === 'function') fbScheduleCampaignSync('flag');
@@ -4471,6 +4596,10 @@
       if (!ids || !ids.length) {
         showToast('Nenhuma questão encontrada para este modo.');
         return;
+      }
+      if (typeof certCheckAccess === 'function') {
+        const feat = mode === 'simulado' ? 'simulado' : (mode === 'mp' ? 'multiplayer' : null);
+        if (!certCheckAccess({ certId: activeCertId, feature: feat })) return;
       }
       if (mode !== 'mp' && typeof mpResetRuntime === 'function') {
         mpResetRuntime(true);
@@ -7219,42 +7348,36 @@
       'gemini-2.5-flash-image',
       'gemini-3-pro-image',
     ];
+    const DEFAULT_APP_CONFIG = {
+      accessMode: 'open',
+      monthlyPriceBrl: 29.90,
+      monthlyLabel: 'CertLegend Pro Mensal',
+      monthlyCheckoutUrl: '',
+      annualPriceBrl: 239.00,
+      annualBadge: 'MAIS POPULAR · 33% OFF',
+      annualCheckoutUrl: '',
+      supportUrl: '',
+      pixKey: '',
+      freeTrackIds: ['gail', 'cdl', 'ccao_f'],
+      proGates: { podcast: true, tutor: true, simulado: false, multiplayer: false },
+      bannerActive: false,
+      bannerTone: 'gold',
+      bannerText: '',
+      maintenanceActive: false,
+      maintenanceMessage: 'Estamos atualizando as ilhas do CertLegend! Voltamos em alguns minutos.',
+    };
+    const PROTECTED_USER_FIELDS = ['plan', 'planCycle', 'planStatus', 'planExpiresAt', 'unlockedTracks', 'role', 'blocked', 'adminNote', 'couponCode'];
     const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
     function isSignedIn() { return request.auth != null; }
+    function hasVerifiedEmail() { return isSignedIn() && request.auth.token.email != null && request.auth.token.email_verified == true; }
+    function userEmailLower() { return request.auth.token.email.lower(); }
+    function isSuperAdmin() { return hasVerifiedEmail() && userEmailLower() == 'fabiolasalvia2@gmail.com'; }
+    function isAdmin() { return isSuperAdmin() || (hasVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(userEmailLower())) && get(/databases/$(database)/documents/admins/$(userEmailLower())).data.active == true); }
     function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
-
-    match /users/{uid} {
-      allow read, write: if isOwner(uid);
-      match /campaigns/{certId} { allow read, write: if isOwner(uid); }
-    }
-
-    match /leaderboard/{uid} {
-      allow read: if isSignedIn();
-      allow create, update: if isOwner(uid)
-        && request.resource.data.uid == uid
-        && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() <= 48
-        && request.resource.data.bestScore1000 is number
-        && request.resource.data.bestScore1000 >= 0
-        && request.resource.data.bestScore1000 <= 1000
-        && request.resource.data.totalXp is number
-        && request.resource.data.totalXp >= 0;
-      allow delete: if isOwner(uid);
-    }
-
-    match /mp_rooms/{roomCode} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn()
-        && request.resource.data.hostId == request.auth.uid
-        && request.resource.data.code == roomCode;
-      allow update: if isSignedIn()
-        && request.resource.data.code == resource.data.code
-        && request.resource.data.hostId == resource.data.hostId;
-      allow delete: if isSignedIn() && resource.data.hostId == request.auth.uid;
-    }
+    // Arquivo completo em firestore.rules ou clique em Copiar firestore.rules em /admin
   }
 }`;
 
@@ -7289,6 +7412,8 @@ service cloud.firestore {
       fs: null,
       user: null,
       profile: null,
+      isDynamicAdmin: false,
+      appConfig: { ...DEFAULT_APP_CONFIG },
       campaign: null,
       campaignsByCert: {},
       demoMode: false,
@@ -7314,8 +7439,17 @@ service cloud.firestore {
     function isMasterUser() {
       const email = String(fb.user?.email || fb.profile?.email || '').trim().toLowerCase();
       if (email && MASTER_ADMIN_EMAILS.includes(email)) return true;
+      if (fb.isDynamicAdmin) return true;
       const role = String(fb.profile?.role || '').trim().toLowerCase();
       return role === 'master' || role === 'admin';
+    }
+
+    function isUserProActive(prof = fb.profile) {
+      if (isMasterUser()) return true;
+      if (!prof || prof.blocked) return false;
+      if (prof.plan !== 'pro') return false;
+      if (prof.planCycle === 'lifetime' || !prof.planExpiresAt || Number(prof.planExpiresAt) === 0) return true;
+      return Number(prof.planExpiresAt) > Date.now();
     }
 
     function fbHasValidConfig(cfg) {
@@ -7504,27 +7638,37 @@ service cloud.firestore {
         const { doc, getDoc, setDoc } = fb.fs;
         const uid = user.uid;
         const userRef = doc(fb.db, 'users', uid);
+        const normalizedEmail = String(user.email || '').trim().toLowerCase();
         const packEntries = Object.entries(EXAM_PACKS);
-        const [uSnap, ...campSnaps] = await Promise.all([
+        const [uSnap, adminSnap, ...campSnaps] = await Promise.all([
           getDoc(userRef),
+          normalizedEmail ? getDoc(doc(fb.db, 'admins', normalizedEmail)).catch(() => null) : Promise.resolve(null),
           ...packEntries.map(([, pack]) => getDoc(doc(fb.db, 'users', uid, 'campaigns', fbCertDocId(pack)))),
         ]);
 
         const providerId = (user.providerData && user.providerData[0]?.providerId) || 'password';
         const fallbackName = (user.displayName || (user.email ? user.email.split('@')[0] : 'Comandante')).trim().slice(0, 32);
 
-        const normalizedEmail = String(user.email || '').trim().toLowerCase();
         const isAllowlistedMaster = Boolean(normalizedEmail && MASTER_ADMIN_EMAILS.includes(normalizedEmail));
+        fb.isDynamicAdmin = Boolean(adminSnap && adminSnap.exists() && adminSnap.data().active === true);
+        const isEffectiveAdmin = isAllowlistedMaster || fb.isDynamicAdmin;
+
+        const buildSafeUserWrite = (src) => {
+          const out = { ...src };
+          if (!isEffectiveAdmin) {
+            PROTECTED_USER_FIELDS.forEach(k => { delete out[k]; });
+          }
+          return out;
+        };
 
         let profile;
-        let needsProfileWrite = false;
         if (uSnap.exists()) {
+          const rawData = uSnap.data() || {};
           profile = {
             uid,
             displayName: fallbackName,
             email: user.email || '',
             photoURL: user.photoURL || '',
-            role: isAllowlistedMaster ? 'master' : 'player',
             avatar: 'av:arquiteta',
             customAvatarDataUrl: '',
             avatarStyle: 'cinema',
@@ -7534,40 +7678,41 @@ service cloud.firestore {
             totalXp: 0,
             mpWins: 0,
             mpMatches: 0,
-            ...uSnap.data(),
+            ...rawData,
           };
-          if (isAllowlistedMaster && profile.role !== 'master') { profile.role = 'master'; needsProfileWrite = true; }
-          if (user.photoURL && !profile.photoURL) { profile.photoURL = user.photoURL; needsProfileWrite = true; }
+          const patch = { lastSeenAt: Date.now() };
+          if (isEffectiveAdmin && profile.role !== 'master') { profile.role = 'master'; patch.role = 'master'; }
+          if (user.photoURL && !profile.photoURL) { profile.photoURL = user.photoURL; patch.photoURL = user.photoURL; }
           if (!Array.isArray(profile.earnedCertifications)) profile.earnedCertifications = [];
-          // Carry over session-forged photo or certs if user created them before signing in
           if (!profile.customAvatarDataUrl && sessionCommanderDraft.customAvatarDataUrl) {
             profile.customAvatarDataUrl = sessionCommanderDraft.customAvatarDataUrl;
             profile.avatarStyle = sessionCommanderDraft.avatarStyle || 'cinema';
             profile.avatar = sessionCommanderDraft.avatar || profile.avatar;
-            needsProfileWrite = true;
+            patch.customAvatarDataUrl = profile.customAvatarDataUrl;
+            patch.avatarStyle = profile.avatarStyle;
+            patch.avatar = profile.avatar;
           }
           if (sessionCommanderDraft.earnedCertifications.length) {
             const seen = new Set(profile.earnedCertifications.map(c => (c.id || c.code || '').toLowerCase()));
+            let addedCert = false;
             sessionCommanderDraft.earnedCertifications.forEach(dc => {
               const key = (dc.id || dc.code || '').toLowerCase();
               if (key && !seen.has(key)) {
                 profile.earnedCertifications.push(dc);
                 seen.add(key);
-                needsProfileWrite = true;
+                addedCert = true;
               }
             });
+            if (addedCert) patch.earnedCertifications = profile.earnedCertifications;
           }
-          if (needsProfileWrite) {
-            profile.updatedAt = Date.now();
-            await setDoc(userRef, profile, { merge: true });
-          }
+          patch.updatedAt = Date.now();
+          await setDoc(userRef, buildSafeUserWrite(patch), { merge: true });
         } else {
           profile = {
             uid,
             displayName: fallbackName,
             email: user.email || '',
             photoURL: user.photoURL || '',
-            role: isAllowlistedMaster ? 'master' : 'player',
             avatar: sessionCommanderDraft.avatar || fb.regAvatar || 'av:arquiteta',
             customAvatarDataUrl: sessionCommanderDraft.customAvatarDataUrl || '',
             avatarStyle: sessionCommanderDraft.avatarStyle || 'cinema',
@@ -7579,8 +7724,10 @@ service cloud.firestore {
             mpMatches: 0,
             createdAt: Date.now(),
             updatedAt: Date.now(),
+            lastSeenAt: Date.now(),
           };
-          await setDoc(userRef, profile);
+          if (isEffectiveAdmin) profile.role = 'master';
+          await setDoc(userRef, buildSafeUserWrite(profile));
         }
 
         // Hydrate ALL active certification campaigns 100% from Cloud Firestore (zero cross-account bleed!)
@@ -8092,6 +8239,26 @@ service cloud.firestore {
       if (setupTab) setupTab.classList.toggle('hidden', !master);
       if (masterBadge) masterBadge.classList.toggle('hidden', !master);
       if (portalMasterBadge) portalMasterBadge.classList.toggle('hidden', !master);
+      document.getElementById('btn-portal-admin-top')?.classList.toggle('hidden', !master);
+      document.getElementById('btn-auth-open-admin')?.classList.toggle('hidden', !master);
+      const planBadge = document.getElementById('auth-plan-badge');
+      if (planBadge) {
+        const mode = fb.appConfig?.accessMode || 'open';
+        if (master) {
+          planBadge.textContent = '👑 Acesso Fundador / Admin';
+        } else if (fb.profile?.blocked) {
+          planBadge.textContent = '🚫 Conta Suspensa';
+        } else if (isUserProActive(fb.profile)) {
+          const cyc = fb.profile?.planCycle === 'lifetime' ? 'VIP Vitalício'
+            : (fb.profile?.planCycle === 'annual' ? 'Pro Anual' : 'Pro Mensal');
+          planBadge.textContent = `💎 ${cyc}`;
+        } else if (mode === 'open') {
+          planBadge.textContent = '🟢 Acesso Livre (Lançamento)';
+        } else {
+          planBadge.textContent = '✨ Plano Grátis';
+        }
+      }
+      if (typeof applyGlobalConfigUi === 'function') applyGlobalConfigUi();
       if (syncEl) syncEl.classList.toggle('hidden', !master);
       if (syncBtn) syncBtn.classList.toggle('hidden', !master);
       if (exportBtn) exportBtn.classList.toggle('hidden', !master);
@@ -8480,6 +8647,7 @@ service cloud.firestore {
         fb.fs = fsMod;
         fb.ready = true;
         fb.initError = null;
+        if (typeof fbLoadAppConfig === 'function') fbLoadAppConfig();
         fbRenderAuthUi();
 
         // Load Firebase AI Logic SDK lazily without ever blocking Auth or Firestore
@@ -8503,13 +8671,16 @@ service cloud.firestore {
           if (user) {
             try { localStorage.setItem('jdc_logged_in', '1'); } catch {}
             await fbLoadUserCloudData(user);
+            if (typeof applyGlobalConfigUi === 'function') applyGlobalConfigUi();
           } else {
             try { localStorage.removeItem('jdc_logged_in'); } catch {}
             resetCloudStoresInMemory();
             fb.profile = null;
+            fb.isDynamicAdmin = false;
             fb.campaign = null;
             fb.campaignsByCert = {};
             fbRenderAuthUi();
+            if (typeof applyGlobalConfigUi === 'function') applyGlobalConfigUi();
             updateTopControls();
             if (typeof renderTrailsHall === 'function') renderTrailsHall();
             renderHud();
@@ -11575,7 +11746,7 @@ service cloud.firestore {
         if (e.key === 'Escape') closeHub();
         return;
       }
-      for (const mid of ['podcast-modal', 'daily-modal', 'radar-modal', 'tutor-modal', 'card-modal']) {
+      for (const mid of ['podcast-modal', 'daily-modal', 'radar-modal', 'tutor-modal', 'card-modal', 'pro-modal']) {
         const mel = document.getElementById(mid);
         if (mel && !mel.classList.contains('hidden')) {
           if (e.key === 'Escape') {
@@ -11961,6 +12132,7 @@ service cloud.firestore {
       podState.audio.currentTime = Math.max(0, Math.min(podState.audio.duration, podState.audio.currentTime + sec));
     }
     function openPodcastModal(certId = null) {
+      if (typeof certCheckAccess === 'function' && !certCheckAccess({ feature: 'podcast' })) return;
       sfxClick();
       stopMasterVoice();
       const targetCid = certId || (typeof portal !== 'undefined' && portal.selectedCertId && EXAM_PACKS[portal.selectedCertId] ? portal.selectedCertId : activeCertId);
@@ -12433,6 +12605,7 @@ service cloud.firestore {
     }
     function openOrionTutor(q) {
       if (!q) return;
+      if (typeof certCheckAccess === 'function' && !certCheckAccess({ feature: 'tutor' })) return;
       sfxClick();
       tutorState.q = q;
       tutorState.history = [];
@@ -12859,7 +13032,285 @@ service cloud.firestore {
       // Reset raid shield flag whenever starting a fresh MP session
       const origStartMode = startMode;
       window._origStartModeRef = origStartMode;
+
+      // --- 11J. CertLegend Pro (Mensal/Anual), Banner Global, Manutenção & Resgate Seguro de Cupons ---
+      document.getElementById('btn-portal-pro-top')?.addEventListener('click', () => openProModal());
+      document.getElementById('btn-auth-open-pro')?.addEventListener('click', () => { closeAuthModal(); openProModal(); });
+      document.getElementById('btn-close-pro')?.addEventListener('click', () => { sfxClick(); document.getElementById('pro-modal')?.classList.add('hidden'); });
+      document.getElementById('btn-dismiss-announcement')?.addEventListener('click', () => {
+        document.getElementById('global-announcement-bar')?.classList.add('hidden');
+        try { sessionStorage.setItem('cl_banner_dismissed', fb.appConfig?.bannerText || '1'); } catch {}
+      });
+      document.getElementById('btn-pro-buy-monthly')?.addEventListener('click', () => handleProCheckout('monthly'));
+      document.getElementById('btn-pro-buy-annual')?.addEventListener('click', () => handleProCheckout('annual'));
+      document.getElementById('btn-pro-copy-pix')?.addEventListener('click', () => {
+        const key = String(fb.appConfig?.pixKey || '').trim();
+        if (key) mpCopyText(key, '💠 Chave Pix copiada! Após o pagamento, envie o comprovante para liberar seu acesso.');
+      });
+      document.getElementById('pro-coupon-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('pro-coupon-input');
+        redeemCouponCode(inp?.value || '');
+      });
+
       refreshSrsAndDailyBadges();
+    }
+
+    function fmtBrlSimple(v) {
+      return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    async function fbLoadAppConfig() {
+      if (!fb.db || !fb.fs?.doc || !fb.fs?.getDoc) return;
+      try {
+        const snap = await fb.fs.getDoc(fb.fs.doc(fb.db, 'config', 'app'));
+        if (snap && snap.exists()) {
+          const data = snap.data() || {};
+          fb.appConfig = {
+            ...DEFAULT_APP_CONFIG,
+            ...data,
+            proGates: { ...DEFAULT_APP_CONFIG.proGates, ...(data.proGates || {}) },
+          };
+        }
+      } catch {}
+      applyGlobalConfigUi();
+      if (typeof fbRenderAuthUi === 'function') fbRenderAuthUi();
+    }
+
+    function applyGlobalConfigUi() {
+      const cfg = fb.appConfig || DEFAULT_APP_CONFIG;
+      const admin = isMasterUser();
+
+      // 1. Maintenance overlay (Admins bypass automatically!)
+      const mntEl = document.getElementById('maintenance-overlay');
+      const mntMsg = document.getElementById('maintenance-msg');
+      if (mntEl) {
+        const showMnt = Boolean(cfg.maintenanceActive) && !admin;
+        mntEl.classList.toggle('hidden', !showMnt);
+        if (mntMsg && cfg.maintenanceMessage) mntMsg.textContent = cfg.maintenanceMessage;
+      }
+
+      // 2. Global Announcement Banner
+      const bnBar = document.getElementById('global-announcement-bar');
+      const bnTxt = document.getElementById('global-announcement-text');
+      if (bnBar && bnTxt) {
+        let dismissed = '';
+        try { dismissed = sessionStorage.getItem('cl_banner_dismissed') || ''; } catch {}
+        const showBn = Boolean(cfg.bannerActive && String(cfg.bannerText || '').trim()) && dismissed !== cfg.bannerText;
+        bnBar.classList.toggle('hidden', !showBn);
+        if (showBn) {
+          bnTxt.textContent = cfg.bannerText;
+          const toneMap = {
+            gold: 'border-[#b98a35]/70 bg-[#2a1d0f]/95 text-[#fef3c7]',
+            green: 'border-[#34d399]/70 bg-[#0d261c]/95 text-[#d1fae5]',
+            amber: 'border-[#f59e0b]/80 bg-[#3b1f0d]/95 text-[#fde68a]',
+          };
+          bnBar.className = `shrink-0 px-3.5 py-1.5 text-xs font-bold flex items-center justify-between gap-2 border-b ${toneMap[cfg.bannerTone] || toneMap.gold}`;
+        }
+      }
+
+      // 3. Portal Pro / Coupon shortcut visibility (always visible if not open mode, or for signed-in non-Pro users)
+      const proBtn = document.getElementById('btn-portal-pro-top');
+      if (proBtn) {
+        const showProBtn = (cfg.accessMode && cfg.accessMode !== 'open') || Boolean(fb.user && !isUserProActive(fb.profile));
+        proBtn.classList.toggle('hidden', !showProBtn);
+      }
+    }
+
+    function certCheckAccess({ certId = null, feature = null } = {}) {
+      if (isMasterUser()) return true;
+      if (fb.profile?.blocked) {
+        showToast('🚫 Sua conta está temporariamente suspensa. Entre em contato com o suporte.');
+        openProModal('🚫 Sua conta está temporariamente suspensa pelo administrador.');
+        return false;
+      }
+      const cfg = fb.appConfig || DEFAULT_APP_CONFIG;
+      const mode = cfg.accessMode || 'open';
+      if (mode === 'open') return true;
+      if (isUserProActive(fb.profile)) return true;
+
+      if (mode === 'subscribers_only') {
+        openProModal('🔒 O CertLegend está no modo Beta Fechado / Assinantes. Ative o CertLegend Pro ou resgate seu cupom de convite abaixo!');
+        return false;
+      }
+
+      // Freemium checks
+      if (certId) {
+        const freeTracks = Array.isArray(cfg.freeTrackIds) ? cfg.freeTrackIds : [];
+        const userUnlocked = Array.isArray(fb.profile?.unlockedTracks) ? fb.profile.unlockedTracks : [];
+        if (!freeTracks.includes(certId) && !userUnlocked.includes(certId)) {
+          const meta = CERT_BY_ID[certId];
+          openProModal(`💎 A trilha ${meta?.code || certId.toUpperCase()} (${meta?.title || 'Certificação'}) faz parte do CertLegend Pro. Assine Mensal/Anual ou ative um cupom!`);
+          return false;
+        }
+      }
+      if (feature && cfg.proGates && cfg.proGates[feature]) {
+        const labels = {
+          podcast: '🎧 O Modo Podcast do Mestre Orion',
+          tutor: '🦉 O Tutor IA Mestre Orion Ao Vivo',
+          simulado: '🎓 O Simulado Oficial Cronometrado',
+          multiplayer: '⚔️ A Arena Multiplayer / Raids',
+        };
+        openProModal(`${labels[feature] || 'Este recurso'} faz parte do CertLegend Pro. Assine Mensal ou Anual ou resgate um cupom VIP!`);
+        return false;
+      }
+      return true;
+    }
+
+    function openProModal(reasonText = '') {
+      sfxClick();
+      const cfg = fb.appConfig || DEFAULT_APP_CONFIG;
+      const mPrice = Number(cfg.monthlyPriceBrl ?? 29.90);
+      const aPrice = Number(cfg.annualPriceBrl ?? 239.00);
+
+      const reasonEl = document.getElementById('pro-reason-banner');
+      if (reasonEl) {
+        reasonEl.classList.toggle('hidden', !reasonText);
+        if (reasonText) reasonEl.textContent = reasonText;
+      }
+
+      const stEl = document.getElementById('pro-current-status');
+      if (stEl) {
+        if (isMasterUser()) {
+          stEl.innerHTML = '<span class="font-extrabold text-[#fde047]">👑 Conta Administrador — Acesso total ilimitado ativo</span><a href="/admin" target="_blank" rel="noopener noreferrer" class="rts-btn px-2.5 py-1 rounded text-[11px] font-bold text-[#fde68a]">⚙️ Abrir Central Admin ↗</a>';
+        } else if (isUserProActive(fb.profile)) {
+          const expTxt = fb.profile?.planCycle === 'lifetime' || !fb.profile?.planExpiresAt
+            ? 'Vitalício ♾️'
+            : `Válido até ${new Date(Number(fb.profile.planExpiresAt)).toLocaleDateString('pt-BR')}`;
+          stEl.innerHTML = `<span class="font-extrabold text-[#86efac]">✅ CertLegend Pro Ativo (${fb.profile?.planCycle === 'annual' ? 'Anual' : (fb.profile?.planCycle === 'lifetime' ? 'VIP' : 'Mensal')})</span><span class="font-mono text-[#fde68a]">${expTxt}</span>`;
+        } else if ((cfg.accessMode || 'open') === 'open') {
+          stEl.innerHTML = '<span class="font-bold text-[#86efac]">🟢 Modo Lançamento Aberto: todas as 12 trilhas estão 100% liberadas gratuitamente agora!</span><span class="text-[#bfa984]">Você também pode resgatar um cupom VIP abaixo.</span>';
+        } else {
+          stEl.innerHTML = '<span class="font-bold text-[#fde68a]">✨ Plano Atual: Grátis</span><span class="text-[#bfa984]">Escolha Mensal ou Anual abaixo para liberar todas as 12 trilhas!</span>';
+        }
+      }
+
+      const mt = document.getElementById('pro-monthly-title');
+      const mp = document.getElementById('pro-monthly-price');
+      const ap = document.getElementById('pro-annual-price');
+      const ab = document.getElementById('pro-annual-badge');
+      const ae = document.getElementById('pro-annual-equiv');
+      if (mt) mt.textContent = cfg.monthlyLabel || 'CertLegend Pro Mensal';
+      if (mp) mp.textContent = fmtBrlSimple(mPrice);
+      if (ap) ap.textContent = fmtBrlSimple(aPrice);
+      if (ab) ab.textContent = cfg.annualBadge || 'MAIS POPULAR · 33% OFF';
+      if (ae) {
+        const pct = mPrice > 0 ? Math.max(0, Math.round((1 - aPrice / (mPrice * 12)) * 100)) : 0;
+        ae.textContent = `Equivale a ${fmtBrlSimple(aPrice / 12)}/mês${pct > 0 ? ` · Economize ${pct}% no ano!` : ''}`;
+      }
+
+      const pixBox = document.getElementById('pro-pix-box');
+      const pixTxt = document.getElementById('pro-pix-key-txt');
+      const supLink = document.getElementById('btn-pro-support-link');
+      const hasPix = Boolean(String(cfg.pixKey || '').trim());
+      const hasSup = Boolean(String(cfg.supportUrl || '').trim());
+      if (pixBox) pixBox.classList.toggle('hidden', !hasPix && !hasSup);
+      if (pixTxt) pixTxt.textContent = hasPix ? cfg.pixKey : 'Fale conosco para Pix ou pacotes corporativos';
+      document.getElementById('btn-pro-copy-pix')?.classList.toggle('hidden', !hasPix);
+      if (supLink) {
+        supLink.classList.toggle('hidden', !hasSup);
+        if (hasSup) supLink.href = cfg.supportUrl;
+      }
+
+      const fbBox = document.getElementById('pro-coupon-feedback');
+      if (fbBox) fbBox.classList.add('hidden');
+      document.getElementById('pro-modal')?.classList.remove('hidden');
+    }
+
+    function handleProCheckout(cycle) {
+      sfxClick();
+      const cfg = fb.appConfig || DEFAULT_APP_CONFIG;
+      const url = cycle === 'annual' ? String(cfg.annualCheckoutUrl || '').trim() : String(cfg.monthlyCheckoutUrl || '').trim();
+      if (url && /^https?:\/\//i.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const sup = String(cfg.supportUrl || '').trim();
+      if (sup && /^https?:\/\//i.test(sup)) {
+        window.open(sup, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (String(cfg.pixKey || '').trim()) {
+        mpCopyText(cfg.pixKey, '💠 Chave Pix copiada! Após o pagamento, avise o administrador para liberar seu Plano Pro.');
+        return;
+      }
+      showToast('🚀 Assinaturas online serão ativadas em breve! Por enquanto, aproveite o acesso de lançamento ou ative um cupom VIP.');
+    }
+
+    async function redeemCouponCode(rawCode) {
+      const fbEl = document.getElementById('pro-coupon-feedback');
+      const setMsg = (txt, ok) => {
+        if (!fbEl) return;
+        fbEl.textContent = txt;
+        fbEl.className = `text-[11px] font-bold ${ok ? 'text-[#86efac]' : 'text-[#fda4af]'}`;
+        fbEl.classList.remove('hidden');
+      };
+      const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (code.length < 3) { setMsg('⚠️ Digite um código de cupom válido.', false); return; }
+      if (!fb.user || !fb.db) {
+        setMsg('🔑 Faça login primeiro para vincular o cupom à sua conta!', false);
+        openAuthModal('account');
+        return;
+      }
+      const btn = document.getElementById('btn-pro-redeem');
+      if (btn) { btn.disabled = true; btn.textContent = 'Validando...'; }
+      try {
+        const { doc, getDoc, writeBatch } = fb.fs;
+        const cpRef = doc(fb.db, 'coupons', code);
+        const cpSnap = await getDoc(cpRef);
+        if (!cpSnap.exists()) { setMsg('❌ Cupom não encontrado. Confira a digitação.', false); return; }
+        const cp = cpSnap.data();
+        if (!cp.active) { setMsg('⏸️ Este cupom está pausado.', false); return; }
+        if (Number(cp.usedCount || 0) >= Number(cp.maxUses || 1)) { setMsg('⚠️ Este cupom atingiu o limite máximo de usos.', false); return; }
+        if (Number(cp.expiresAt || 0) > 0 && Date.now() > Number(cp.expiresAt)) { setMsg('⏰ Este cupom já expirou.', false); return; }
+
+        const rid = `${fb.user.uid}_${code}`;
+        const redRef = doc(fb.db, 'coupon_redemptions', rid);
+        const redSnap = await getDoc(redRef).catch(() => null);
+        if (redSnap && redSnap.exists()) { setMsg('ℹ️ Você já resgatou este cupom nesta conta.', false); return; }
+
+        const durDays = Number(cp.durationDays || 0);
+        const planExpiresAt = durDays > 0 ? Date.now() + durDays * 86400000 : 0;
+        const batch = writeBatch(fb.db);
+        batch.set(redRef, {
+          uid: fb.user.uid,
+          email: fb.user.email || '',
+          code,
+          redeemedAt: Date.now(),
+        });
+        batch.update(cpRef, {
+          usedCount: Number(cp.usedCount || 0) + 1,
+          lastUsedAt: Date.now(),
+        });
+        batch.update(doc(fb.db, 'users', fb.user.uid), {
+          plan: cp.plan || 'pro',
+          planCycle: cp.planCycle || 'monthly',
+          planStatus: 'active',
+          planExpiresAt,
+          couponCode: code,
+          updatedAt: Date.now(),
+        });
+        await batch.commit();
+
+        if (fb.profile) {
+          fb.profile.plan = cp.plan || 'pro';
+          fb.profile.planCycle = cp.planCycle || 'monthly';
+          fb.profile.planStatus = 'active';
+          fb.profile.planExpiresAt = planExpiresAt;
+          fb.profile.couponCode = code;
+        }
+        fbRenderAuthUi();
+        const label = durDays > 0 ? `${durDays} dias de CertLegend Pro` : 'CertLegend VIP Vitalício';
+        setMsg(`🎉 Cupom ${code} ativado com sucesso! Você ganhou ${label}!`, true);
+        showToast(`🎉 Cupom ${code} ativado! ${label} liberado na sua conta.`);
+        const inp = document.getElementById('pro-coupon-input');
+        if (inp) inp.value = '';
+        openProModal();
+      } catch (err) {
+        setMsg(`⚠️ Não foi possível ativar o cupom: ${err.message}`, false);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ Ativar Cupom'; }
+      }
     }
 
     hydrateStaticArt();

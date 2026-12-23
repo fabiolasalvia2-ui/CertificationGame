@@ -90,6 +90,14 @@
     ],
     "rewrites": [
       {
+        "source": "/admin",
+        "destination": "/admin.html"
+      },
+      {
+        "source": "/admin/**",
+        "destination": "/admin.html"
+      },
+      {
         "source": "**",
         "destination": "/gail_empires_aoe_preview.html"
       }

@@ -6,24 +6,157 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function hasVerifiedEmail() {
+      return isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function userEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function isSuperAdmin() {
+      return hasVerifiedEmail() && userEmailLower() == 'fabiolasalvia2@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSuperAdmin() || (
+        hasVerifiedEmail()
+        && exists(/databases/$(database)/documents/admins/$(userEmailLower()))
+        && get(/databases/$(database)/documents/admins/$(userEmailLower())).data.active == true
+      );
+    }
+
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
     }
 
-    // Perfil privado e campanhas individuais por certificação (GAIL, Anthropic Claude, etc.)
-    // Cada comandante lê e grava exclusivamente a sua própria conta e campanha.
+    function couponDoc(code) {
+      return get(/databases/$(database)/documents/coupons/$(code));
+    }
+
+    function isCouponCurrentlyValid(c) {
+      return c.data.active == true
+        && c.data.usedCount < c.data.maxUses
+        && (c.data.expiresAt == 0 || request.time.toMillis() < c.data.expiresAt);
+    }
+
+    function isValidSelfCouponUpgrade(uid) {
+      let code = request.resource.data.couponCode;
+      let rid = uid + '_' + code;
+      let c = couponDoc(code);
+      let durDays = c.data.durationDays;
+      return isOwner(uid)
+        && code is string
+        && code.size() >= 3
+        && code.size() <= 32
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['plan', 'planCycle', 'planStatus', 'planExpiresAt', 'couponCode', 'updatedAt'])
+        && exists(/databases/$(database)/documents/coupons/$(code))
+        && isCouponCurrentlyValid(c)
+        && !exists(/databases/$(database)/documents/coupon_redemptions/$(rid))
+        && existsAfter(/databases/$(database)/documents/coupon_redemptions/$(rid))
+        && request.resource.data.plan == c.data.plan
+        && request.resource.data.planCycle == c.data.planCycle
+        && request.resource.data.planStatus == 'active'
+        && (
+          (durDays == 0 && request.resource.data.planExpiresAt == 0)
+          || (
+            durDays > 0
+            && request.resource.data.planExpiresAt is number
+            && request.resource.data.planExpiresAt > request.time.toMillis()
+            && request.resource.data.planExpiresAt <= request.time.toMillis() + durDays * 86400000 + 300000
+          )
+        );
+    }
+
+    // Lista dinâmica de administradores (gerenciada pelo Super Admin Fundador em /admin)
+    match /admins/{adminEmail} {
+      allow get: if isAdmin() || (isSignedIn() && request.auth.token.email != null && userEmailLower() == adminEmail);
+      allow list: if isAdmin();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    // Configuração global do CertLegend (modo de monetização, preços mensal/anual, banner global)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Perfis dos comandantes — proteção antifraude impede o jogador de alterar o próprio plano/role/bloqueio
     match /users/{uid} {
-      allow read, write: if isOwner(uid);
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isAdmin() || (
+        isOwner(uid)
+        && !request.resource.data.keys().hasAny([
+          'plan', 'planCycle', 'planStatus', 'planExpiresAt',
+          'unlockedTracks', 'role', 'blocked', 'adminNote', 'couponCode'
+        ])
+      );
+
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'plan', 'planCycle', 'planStatus', 'planExpiresAt',
+          'unlockedTracks', 'role', 'blocked', 'adminNote', 'couponCode'
+        ])
+      ) || isValidSelfCouponUpgrade(uid);
+
+      allow delete: if isAdmin();
 
       match /campaigns/{certId} {
-        allow read, write: if isOwner(uid);
+        allow read, write: if isOwner(uid) || isAdmin();
       }
     }
 
-    // Ranking Geral da Equipe: todos os usuários logados visualizam; cada um atualiza apenas o próprio card.
+    // Cupons e Vouchers VIP / B2B (jogadores só consultam código exato; nunca podem listar todos)
+    match /coupons/{code} {
+      allow get: if isSignedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && isCouponCurrentlyValid(resource)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount', 'lastUsedAt'])
+        && request.resource.data.usedCount == resource.data.usedCount + 1
+        && !exists(/databases/$(database)/documents/coupon_redemptions/$(request.auth.uid + '_' + code))
+        && existsAfter(/databases/$(database)/documents/coupon_redemptions/$(request.auth.uid + '_' + code))
+      );
+    }
+
+    // Registro imutável de resgates de cupom (evita uso duplo pelo mesmo jogador)
+    match /coupon_redemptions/{rid} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.code is string
+        && rid == (request.auth.uid + '_' + request.resource.data.code)
+        && exists(/databases/$(database)/documents/coupons/$(request.resource.data.code))
+        && isCouponCurrentlyValid(couponDoc(request.resource.data.code));
+      allow update, delete: if isAdmin();
+    }
+
+    // Central de questões reportadas pelos jogadores para curadoria no Admin
+    match /question_reports/{reportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.certId is string
+        && request.resource.data.questionId is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Log de auditoria administrativa
+    match /admin_audit/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Ranking Geral da Equipe
     match /leaderboard/{uid} {
       allow read: if isSignedIn();
-      allow create, update: if isOwner(uid)
+      allow create, update: if isAdmin() || (
+        isOwner(uid)
         && request.resource.data.uid == uid
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() <= 48
@@ -31,8 +164,9 @@ service cloud.firestore {
         && request.resource.data.bestScore1000 >= 0
         && request.resource.data.bestScore1000 <= 1000
         && request.resource.data.totalXp is number
-        && request.resource.data.totalXp >= 0;
-      allow delete: if isOwner(uid);
+        && request.resource.data.totalXp >= 0
+      );
+      allow delete: if isOwner(uid) || isAdmin();
     }
 
     // Salas Multiplayer ao Vivo em tempo real (PvP e Co-op) via Firestore
@@ -44,8 +178,7 @@ service cloud.firestore {
       allow update: if isSignedIn()
         && request.resource.data.code == resource.data.code
         && request.resource.data.hostId == resource.data.hostId;
-      allow delete: if isSignedIn()
-        && resource.data.hostId == request.auth.uid;
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.hostId == request.auth.uid);
     }
   }
 }
