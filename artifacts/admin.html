@@ -324,7 +324,7 @@
                 <input type="radio" name="accessMode" value="open" class="mt-1 accent-[#34d399]" />
                 <div>
                   <div class="font-extrabold text-[#86efac]">🟢 Lançamento Aberto (100% Grátis)</div>
-                  <div class="text-[#bfa984] mt-0.5">Todas as 12 trilhas e recursos liberados gratuitamente. Ideal para ganhar usuários agora.</div>
+                  <div class="text-[#bfa984] mt-0.5">Todas as 17 trilhas (AWS, Azure, Google Cloud &amp; Claude) liberadas gratuitamente. Ideal para ganhar usuários agora.</div>
                 </div>
               </label>
               <label class="cursor-pointer rounded-xl border border-[#4f3c1e] bg-[#140f0a] p-3.5 flex items-start gap-2.5 hover:border-[#fde047]">
@@ -699,7 +699,11 @@
     import {
       getAuth,
       GoogleAuthProvider,
+      browserLocalPersistence,
+      setPersistence,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signInWithEmailAndPassword,
       sendEmailVerification,
       signOut,
@@ -1070,7 +1074,7 @@ service cloud.firestore {
 
       const c = state.config;
       const modeDesc = {
-        open: '🟢 <strong>Lançamento Aberto</strong> — todas as 12 trilhas grátis enquanto você cresce a base.',
+        open: `🟢 <strong>Lançamento Aberto</strong> — todas as ${ALL_TRACKS.length} trilhas grátis enquanto você cresce a base.`,
         freemium: `🟡 <strong>Freemium Ativo</strong> — ${(c.freeTrackIds || []).length} trilha(s) grátis; restante exige CertLegend Pro.`,
         subscribers_only: '🔒 <strong>Beta Fechado</strong> — acesso restrito a assinantes Pro, cupons VIP e admins.',
       }[c.accessMode || 'open'];
@@ -1606,13 +1610,37 @@ service cloud.firestore {
       }
     };
 
-    // Auth flow
+    // Auth flow (mobile-safe: local persistence + redirect result + popup-to-redirect fallback)
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+    getRedirectResult(auth).catch((err) => {
+      if (err?.message) {
+        $('gate-error').textContent = err.message;
+        $('gate-error').classList.remove('hidden');
+      }
+    });
+
     $('btn-google-login').onclick = async () => {
       $('gate-error').classList.add('hidden');
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const t0 = Date.now();
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        await signInWithPopup(auth, provider);
       } catch (err) {
-        $('gate-error').textContent = err.message;
+        const code = err?.code || '';
+        const shouldRedirect = code === 'auth/popup-blocked'
+          || code === 'auth/operation-not-supported-in-this-environment'
+          || code === 'auth/cancelled-popup-request'
+          || (code === 'auth/popup-closed-by-user' && (Date.now() - t0) < 1200);
+        if (shouldRedirect) {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (rErr) {
+            err = rErr;
+          }
+        }
+        $('gate-error').textContent = err?.message || 'Erro ao autenticar com Google.';
         $('gate-error').classList.remove('hidden');
       }
     };

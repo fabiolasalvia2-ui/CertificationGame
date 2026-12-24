@@ -1,5 +1,5 @@
 // CertLegend — Service Worker (PWA + Offline Podcast Audio & HD WebP Art Cache)
-const CACHE_VERSION = 'certlegend-v2026-8';
+const CACHE_VERSION = 'certlegend-v2026-9';
 const AUDIO_CACHE = 'certgame-audio-v1';
 
 self.addEventListener('install', (event) => {
@@ -29,6 +29,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Never intercept Firebase Hosting reserved auth/init routes or Admin console
+  if (url.pathname.startsWith('/__/')) return;
   if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname === '/admin.html') return;
 
   // Cache-first for Mestre Orion MP3s, HD WebP artworks & icons so Podcast Mode & Arenas work instantly and offline!

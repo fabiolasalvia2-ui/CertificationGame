@@ -87,48 +87,123 @@
     },
     "trailer": {
       "id": "trailer",
-      "shortLabel": "📣 Trailer (43s)",
-      "title": "Trailer Oficial de Divulgação (43s)",
-      "badge": "📣 TRAILER OFICIAL DE DIVULGAÇÃO · 43s · 3D & NARRAÇÃO CINEMA",
-      "buttonLabel": "ASSISTIR TRAILER OFICIAL (43s)",
-      "subtitle": "Vídeo promocional completo com animação 3D, narração épica e apresentador — ideal para divulgar o jogo para a equipe.",
+      "shortLabel": "📣 Trailer (63s)",
+      "title": "Novo Trailer Oficial · CertLegend (63s)",
+      "badge": "📣 TRAILER OFICIAL · CERTLEGEND · 63s · NOVA TRILHA ORQUESTRAL",
+      "buttonLabel": "ASSISTIR NOVO TRAILER OFICIAL",
+      "subtitle": "Trailer oficial do CertLegend com nova trilha orquestral épica, animação 3D, os 4 provedores (AWS, Azure, Google Cloud & Claude) e Brasão da Coruja.",
       "videoPath": "/video/trailer_oficial.mp4",
-      "totalDurationSec": 43.2,
+      "totalDurationSec": 62.97,
       "acts": [
         {
-          "id": "t1",
-          "tag": "PORTAL DA TRANSFORMAÇÃO",
-          "headline": "ESTUDE JOGANDO · TORNE-SE UM MESTRE",
+          "id": "t0",
+          "tag": "ESTÚDIO",
+          "headline": "UMA PRODUÇÃO DE FABIO LASALVIA",
           "startSec": 0.0,
-          "endSec": 12.0
+          "endSec": 2.6
+        },
+        {
+          "id": "t1",
+          "tag": "PORTAL DO CONHECIMENTO",
+          "headline": "ESTUDE JOGANDO · DOMINE A NUVEM E A IA",
+          "startSec": 2.6,
+          "endSec": 12.5
         },
         {
           "id": "t2",
-          "tag": "BATALHA PELO CONHECIMENTO",
-          "headline": "CHEFES REAIS DE PROVA · EVOLUA SUA CIDADELA",
-          "startSec": 12.0,
-          "endSec": 20.3
+          "tag": "BATALHA REAL",
+          "headline": "MODO PROVA REAL · TUTOR IA MESTRE ORION",
+          "startSec": 12.5,
+          "endSec": 27.37
         },
         {
           "id": "t3",
-          "tag": "EQUIPE & TRILHAS DE CERTIFICAÇÕES",
-          "headline": "DESAFIE SEUS COLEGAS · CONQUISTE NOVOS REINOS",
-          "startSec": 20.3,
-          "endSec": 30.0
+          "tag": "17 TRILHAS OFICIAIS",
+          "headline": "AWS · AZURE · GOOGLE CLOUD · ANTHROPIC CLAUDE",
+          "startSec": 27.37,
+          "endSec": 45.81
         },
         {
           "id": "t4",
-          "tag": "MESTRE DO PORTAL",
-          "headline": "ESCOLHA SUA CLASSE · ENTRE NA ARENA",
-          "startSec": 30.0,
-          "endSec": 39.4
+          "tag": "A FORJA DO MESTRE",
+          "headline": "EVOLUA SEU AVATAR · CONQUISTE SEU BRASÃO",
+          "startSec": 45.81,
+          "endSec": 52.63
         },
         {
           "id": "t5",
           "tag": "CERTLEGEND",
-          "headline": "FORJE O SEU TÍTULO DE MESTRE",
-          "startSec": 39.4,
-          "endSec": 43.2
+          "headline": "FORJE O SEU TÍTULO DE MESTRE · CERTLEGEND.COM.BR",
+          "startSec": 52.63,
+          "endSec": 62.97
+        }
+      ]
+    },
+    "howto": {
+      "id": "howto",
+      "shortLabel": "🎓 Como Jogar (2min)",
+      "title": "Como Jogar o CertLegend · Guia com Mestre Orion",
+      "badge": "🎓 COMO JOGAR · MESTRE ORION EXPLICANDO CADA TELA (2 MIN)",
+      "buttonLabel": "ASSISTIR GUIA COMO JOGAR",
+      "subtitle": "Mestre Orion mostra passo a passo no canto da tela como escolher trilhas, estudar em PT, usar tradução EN/PT, Modo Prova Real, Plano por Data e Duelos.",
+      "videoPath": "/video/como_jogar.mp4",
+      "totalDurationSec": 129.83,
+      "acts": [
+        {
+          "id": "h1",
+          "tag": "PASSO 1/7",
+          "headline": "PORTAL E CONTA NA NUVEM",
+          "startSec": 0.45,
+          "endSec": 19.95
+        },
+        {
+          "id": "h2",
+          "tag": "PASSO 2/7",
+          "headline": "SALÃO DOS 17 REINOS",
+          "startSec": 19.95,
+          "endSec": 37.96
+        },
+        {
+          "id": "h3",
+          "tag": "PASSO 3/7",
+          "headline": "AULAS DO MESTRE ORION",
+          "startSec": 37.96,
+          "endSec": 54.42
+        },
+        {
+          "id": "h4",
+          "tag": "PASSO 4/7",
+          "headline": "ARENA, TRADUÇÃO EN/PT E TUTOR IA",
+          "startSec": 54.42,
+          "endSec": 75.22
+        },
+        {
+          "id": "h5",
+          "tag": "PASSO 5/7",
+          "headline": "MODO PROVA REAL",
+          "startSec": 75.22,
+          "endSec": 93.83
+        },
+        {
+          "id": "h6",
+          "tag": "PASSO 6/7",
+          "headline": "RADAR 0-1000 E PLANO DE ESTUDOS",
+          "startSec": 93.83,
+          "endSec": 110.34
+        },
+        {
+          "id": "h7",
+          "tag": "PASSO 7/7",
+          "headline": "DUELOS, RAIDS E CARTÃO LINKEDIN",
+          "startSec": 110.34,
+          "endSec": 126.04
+        },
+        {
+          "id": "h8",
+          "tag": "CERTLEGEND",
+          "headline": "FORJE O SEU TÍTULO DE MESTRE · CERTLEGEND.COM.BR",
+          "startSec": 126.04,
+          "endSec": 129.83
         }
       ]
     }

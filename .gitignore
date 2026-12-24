@@ -8,3 +8,5 @@ coverage/
 !.env.example
 *.zip
 .aistudio/
+media_inputs/howto_v1/
+media_inputs/trailer_v2/

@@ -410,8 +410,9 @@
         <button id="btn-mp" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#c4b5fd]" title="Arena Multijogador: PvP, Raid Cooperativa em Guilda e Rival IA">⚔️ Multijogador</button>
         <button id="btn-auth" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#93c5fd]" title="Entrar com Conta Google ou E-mail e Senha para salvar sua campanha na nuvem e entrar na Classificação da Equipe">🔑 Entrar</button>
         <button id="btn-pwa-install-top" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Instalar CertLegend como App">📲 App</button>
+        <button id="btn-top-howto" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#fde68a]" title="Assistir ao guia em vídeo: Como Jogar com Mestre Orion">🎓 Como Jogar</button>
         <button id="btn-fs" class="rts-btn px-2 py-1 rounded text-xs font-semibold" title="Modo Tela Cheia">⛶ Tela Cheia</button>
-        <button id="btn-dl" class="rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo para jogar fora do chat">⬇️ .html</button>
+        <button id="btn-dl" class="hidden rts-btn px-2 py-1 rounded text-xs font-semibold text-[#93c5fd]" title="Baixar arquivo offline">⬇️ .html</button>
       </div>
     </header>
 
@@ -527,10 +528,10 @@
               <span>🔥</span>
               <span>Introdução Completa</span>
             </button>
-            <!-- Shown ONLY when Official Trailer (43s) is opened from the Portal -->
+            <!-- Shown when Official Trailer or Como Jogar is opened from the Portal -->
             <button id="btn-intro-download" type="button" class="hidden px-4 py-2 rounded-full bg-[#0a0f18]/85 hover:bg-[#0d2219] border border-[#34d399]/80 text-xs sm:text-sm font-extrabold text-[#86efac] shadow-2xl backdrop-blur-sm flex items-center gap-1.5 transition hover:scale-105 cursor-pointer">
               <span>⬇️</span>
-              <span>Baixar Trailer</span>
+              <span id="btn-intro-download-label">Baixar Trailer</span>
             </button>
             <!-- Always-visible Clean Skip Button in Bottom-Right Corner -->
             <button id="btn-intro-skip" type="button" class="rts-btn-gold px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-black tracking-wide shadow-2xl flex items-center gap-1.5 hover:scale-105 transition-transform cursor-pointer">
@@ -564,12 +565,13 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <button id="btn-portal-rewatch-intro" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde68a]" title="Assistir à Abertura Completa da Forja (30s)">🔥 Abertura</button>
-              <button id="btn-portal-watch-trailer" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]" title="Assistir ou baixar o Trailer Oficial de Divulgação (43s)">📣 Trailer</button>
+              <button id="btn-portal-watch-trailer" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]" title="Assistir ou baixar o Novo Trailer Oficial do CertLegend">📣 Trailer</button>
+              <button id="btn-portal-howto" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#7dd3fc]" title="Assistir ao vídeo Como Jogar com o Mestre Orion explicando cada tela">🎓 Como Jogar</button>
               <button id="btn-portal-nav-welcome" type="button" class="rts-btn rts-btn-active px-2 py-1 rounded text-xs font-bold text-[#fde68a]">🏠 Início</button>
-              <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Trilhas (12)</button>
+              <button id="btn-portal-nav-trails" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]">🗺️ Trilhas (17)</button>
               <button id="btn-portal-podcast" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#86efac]" title="Modo Podcast do Mestre Orion — ouça aulas em sequência (com tela bloqueada)">🎧 Podcast</button>
-              <button id="btn-portal-daily" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fb923c]" title="Desafio Diário Global + Ofensiva de Dias Seguidos">🔥 Diário</button>
-              <button id="btn-portal-radar" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Ritmo e Missão Cirúrgica)">📊 Radar</button>
+              <button id="btn-portal-daily" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fb923c]" title="Desafio Diário Global + Missões da Semana + Ofensiva">🔥 Diário</button>
+              <button id="btn-portal-radar" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#38bdf8]" title="Radar de Prontidão (Nota 0–1000, Plano por Data e Missão Cirúrgica)">📊 Radar</button>
               <button id="btn-title-rank" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#fbbf24]">🏆 Ranking</button>
               <button id="btn-portal-top-mp" type="button" class="rts-btn px-2 py-1 rounded text-xs font-bold text-[#c4b5fd]">⚔️ Multi/Raid</button>
               <button id="btn-portal-pro-top" type="button" class="hidden rts-btn px-2 py-1 rounded text-xs font-bold text-[#fde047]" title="Assinar CertLegend Pro ou resgatar cupom">💎 Pro / Cupom</button>
@@ -595,41 +597,44 @@
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="px-2.5 py-0.5 rounded-full bg-[#2a1d0f] border border-[#f5c762]/80 text-[10px] font-extrabold tracking-widest gold-text">✦ PORTAL DAS CERTIFICAÇÕES ✦</span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd]">12 Trilhas · Expansível</span>
+                    <span id="portal-hero-tracks-pill" class="px-2 py-0.5 rounded-full bg-[#0e2033] border border-[#38bdf8]/60 text-[10px] font-bold text-[#93c5fd]">17 Trilhas · AWS, Azure, GCP &amp; Claude</span>
                   </div>
                   <div>
                     <h2 class="text-xl sm:text-2xl font-black gold-text leading-tight">Desperte o Conhecimento. Supere Cada Desafio. Forje seu Título de Mestre.</h2>
                     <p class="text-xs sm:text-sm text-[#d6c29f] mt-1.5 leading-relaxed">
-                      Cada conceito dominado fortalece sua cidadela e forja seu <strong>Brasão de Mestre Certificado</strong> — enfrentando chefes reais de prova com sua campanha salva 100% na nuvem.
+                      Cada conceito dominado fortalece sua cidadela e forja seu <strong>Brasão de Mestre Certificado</strong> — enfrentando chefes reais de prova com aulas do Mestre Orion, Modo Prova Real e campanha salva 100% na nuvem.
                     </p>
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div class="rounded-md bg-[#120e09]/90 border border-[#5a4321] p-2.5 space-y-1">
-                      <div class="font-extrabold text-[#fde68a]">⚔️ Chefes de Prova</div>
-                      <p class="text-[11px] text-[#bfa984] leading-snug">Batalhas baseadas nos pesos oficiais, aulas sem spoiler e revisão inteligente.</p>
+                      <div class="font-extrabold text-[#fde68a]">⚔️ Chefes &amp; Prova Real</div>
+                      <p class="text-[11px] text-[#bfa984] leading-snug">Batalhas por peso oficial, Modo Prova Real cronometrado e Tutor IA por alternativa.</p>
                     </div>
                     <div class="rounded-md bg-[#120e09]/90 border border-[#5a4321] p-2.5 space-y-1">
-                      <div class="font-extrabold text-[#93c5fd]">☁️ Campanha na Nuvem</div>
-                      <p class="text-[11px] text-[#bfa984] leading-snug">Cada jogador tem seu próprio progresso individual salvo em qualquer dispositivo.</p>
+                      <div class="font-extrabold text-[#93c5fd]">☁️ 4 Grandes Nuvens</div>
+                      <p class="text-[11px] text-[#bfa984] leading-snug">AWS, Microsoft Azure, Google Cloud e Anthropic Claude com progresso na nuvem.</p>
                     </div>
                     <div class="rounded-md bg-[#120e09]/90 border border-[#5a4321] p-2.5 space-y-1">
-                      <div class="font-extrabold text-[#c4b5fd]">🏆 Equipe ao Vivo</div>
-                      <p class="text-[11px] text-[#bfa984] leading-snug">Classificação compartilhada e salas multijogador em tempo real com colegas.</p>
+                      <div class="font-extrabold text-[#c4b5fd]">🏆 Duelos &amp; Raids</div>
+                      <p class="text-[11px] text-[#bfa984] leading-snug">Ranking ao vivo, Raids em Guilda e Links de Duelo para desafiar colegas.</p>
                     </div>
                   </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#4c3a1d]">
-                  <button id="btn-portal-watch-hero" type="button" class="rts-btn-gold px-3.5 py-2 rounded-md text-xs sm:text-sm font-extrabold tracking-wide shadow-lg flex items-center gap-1.5 cursor-pointer">
-                    <span>🔥</span>
-                    <span>Abertura Completa (30s)</span>
+                  <button id="btn-portal-watch-howto-hero" type="button" class="rts-btn-gold px-3.5 py-2 rounded-md text-xs sm:text-sm font-extrabold tracking-wide shadow-lg flex items-center gap-1.5 cursor-pointer" title="Assista ao Mestre Orion explicando cada tela e como conquistar sua certificação">
+                    <span>🎓</span>
+                    <span>Como Jogar (Vídeo)</span>
                   </button>
-                  <button id="btn-portal-watch-short" type="button" class="rts-btn px-3 py-2 rounded-md text-xs font-bold text-[#93c5fd] cursor-pointer" title="Assistir à vinheta rápida diária (6,5s)">
-                    ⚡ Curta (6,5s)
+                  <button id="btn-portal-watch-trailer-hero" type="button" class="rts-btn px-3 py-2 rounded-md text-xs font-bold text-[#c4b5fd] cursor-pointer" title="Assistir ou baixar o Novo Trailer Oficial do CertLegend">
+                    📣 Trailer Oficial
                   </button>
-                  <button id="btn-portal-watch-trailer-hero" type="button" class="rts-btn px-3 py-2 rounded-md text-xs font-bold text-[#c4b5fd] cursor-pointer" title="Assistir ou baixar o Trailer Oficial de Divulgação (43s)">
-                    📣 Trailer Oficial (43s)
+                  <button id="btn-portal-watch-hero" type="button" class="rts-btn px-3 py-2 rounded-md text-xs font-bold text-[#fde68a] cursor-pointer" title="Assistir à Abertura Completa da Forja (30s)">
+                    🔥 Abertura (30s)
+                  </button>
+                  <button id="btn-portal-watch-short" type="button" class="rts-btn px-2.5 py-2 rounded-md text-xs font-bold text-[#93c5fd] cursor-pointer" title="Assistir à vinheta rápida diária (6,5s)">
+                    ⚡ Curta
                   </button>
                   <button id="btn-portal-browse-trails" type="button" class="rts-btn px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold text-[#86efac] cursor-pointer">
                     🗺️ Ver Trilhas →
@@ -683,7 +688,7 @@
                   </div>
 
                   <div class="pt-2 border-t border-[#4c3a1d] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span class="text-[#bfa984]">12 trilhas · Google Cloud &amp; Anthropic</span>
+                    <span id="portal-guest-tracks-label" class="text-[#bfa984]">17 trilhas · AWS, Azure, Google Cloud &amp; Claude</span>
                     <button id="btn-portal-demo" type="button" class="text-[#93c5fd] hover:text-[#fde68a] hover:underline font-semibold cursor-pointer">Explorar trilhas sem conta →</button>
                   </div>
                 </div>
@@ -836,7 +841,7 @@
           </div>
           <!-- PORTAL LEGAL & LGPD FOOTER BAR -->
           <div class="shrink-0 px-3.5 py-1.5 border-t border-[#4c3a1d]/80 bg-[#0e0b08]/95 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#a89574]">
-            <span>CertLegend · Uma produção de Fabio Lasalvia · Plataforma independente de estudos (sem vínculo oficial com Google ou Anthropic)</span>
+            <span>CertLegend · Uma produção de Fabio Lasalvia · Plataforma independente de estudos (sem vínculo oficial com AWS, Microsoft, Google ou Anthropic)</span>
             <div class="flex flex-wrap items-center gap-2.5 font-semibold">
               <button type="button" data-open-legal="notice" class="hover:text-[#fde68a] underline decoration-[#6e5428] cursor-pointer">⚖️ Aviso Legal</button>
               <button type="button" data-open-legal="privacy" class="hover:text-[#fde68a] underline decoration-[#6e5428] cursor-pointer">🔒 Privacidade (LGPD)</button>
@@ -1598,7 +1603,7 @@
 
               <!-- Quick 1-Click Catalog Checklist (CDL & GAIL highlighted first!) -->
               <div class="space-y-1.5">
-                <div class="font-extrabold text-xs uppercase tracking-wider text-[#93c5fd]">📚 Marcar Rápido do Catálogo (Google Cloud &amp; Anthropic Claude)</div>
+                <div class="font-extrabold text-xs uppercase tracking-wider text-[#93c5fd]">📚 Marcar Rápido do Catálogo (AWS, Azure, Google Cloud &amp; Claude)</div>
                 <div id="certs-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
               </div>
             </div>
@@ -1721,7 +1726,7 @@
         </div>
       </div>
 
-      <!-- 1. MODO PODCAST DO MESTRE ORION (MEDIA SESSION + 12 PLAYLISTS + CASOS PCA) -->
+      <!-- 1. MODO PODCAST DO MESTRE ORION (MEDIA SESSION + 17 PLAYLISTS + CASOS PCA) -->
       <div id="podcast-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/86 backdrop-blur-[3px] p-2.5 sm:p-4">
         <div class="rts-panel era-glow max-w-3xl w-full max-h-[92vh] flex flex-col rounded-xl border-2 border-[#34d399] overflow-hidden shadow-2xl">
           <div class="rts-bar shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -1729,7 +1734,7 @@
               <span class="text-lg">🎧</span>
               <div class="min-w-0">
                 <div class="font-black text-sm gold-text truncate">MODO PODCAST · MESTRE ORION</div>
-                <div class="text-[11px] text-[#86efac] truncate">Funciona com tela bloqueada &amp; fone Bluetooth · 12 Trilhas Dubladas</div>
+                <div class="text-[11px] text-[#86efac] truncate">Tela bloqueada &amp; fone Bluetooth · 17 Trilhas (12 Estúdio + 5 Voz PT-BR)</div>
               </div>
             </div>
             <button id="btn-close-podcast" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
@@ -1755,7 +1760,7 @@
                 <div class="min-w-0 flex-1 space-y-0.5">
                   <div id="pod-now-badge" class="text-[10px] font-mono uppercase tracking-wider text-[#86efac] font-bold">MESTRE ORION · PRONTO</div>
                   <div id="pod-now-title" class="text-sm sm:text-base font-black text-[#fef3c7] leading-tight truncate">Escolha um episódio abaixo ou aperte Play</div>
-                  <div id="pod-now-rule" class="text-[11px] text-[#d6c29f] leading-snug line-clamp-2">Todas as 12 certificações dubladas em PT-BR para revisar no trânsito, academia ou caminhada.</div>
+                  <div id="pod-now-rule" class="text-[11px] text-[#d6c29f] leading-snug line-clamp-2">Todas as 17 certificações (AWS, Azure, Google Cloud &amp; Claude) em áudio PT-BR para revisar no trânsito, academia ou caminhada.</div>
                 </div>
               </div>
               <div class="space-y-1">
@@ -1958,7 +1963,7 @@
               <span class="text-lg">💎</span>
               <div>
                 <div class="font-black text-sm gold-text tracking-wide">CERTLEGEND PRO · ASSINATURA &amp; CUPONS</div>
-                <div id="pro-modal-subtitle" class="text-[11px] text-[#fde68a]">Desbloqueie todas as 12 trilhas Google Cloud &amp; Anthropic Claude, Podcast e Tutor IA</div>
+                <div id="pro-modal-subtitle" class="text-[11px] text-[#fde68a]">Desbloqueie todas as 17 trilhas AWS, Azure, Google Cloud &amp; Claude, Podcast e Tutor IA</div>
               </div>
             </div>
             <button id="btn-close-pro" type="button" class="rts-btn px-2.5 py-1 rounded text-xs font-bold">✕ Fechar</button>
@@ -1982,10 +1987,10 @@
                     <span class="text-[#bfa984]">/ mês</span>
                   </div>
                   <ul class="space-y-1 text-[11px] text-[#e5d5b7]">
-                    <li>✅ Todas as 12 trilhas (800 cenários oficiais)</li>
-                    <li>✅ Modo Podcast Mestre Orion (256 áudios + offline)</li>
-                    <li>✅ Tutor IA Mestre Orion Ao Vivo (Llama 3.3 70B)</li>
-                    <li>✅ Radar de Prontidão + Raids Co-op + Cartão LinkedIn</li>
+                    <li id="pro-feat-tracks">✅ Todas as 17 trilhas AWS, Azure, GCP &amp; Claude (1.100+ cenários)</li>
+                    <li>✅ Modo Podcast Mestre Orion (17 trilhas + modo offline)</li>
+                    <li>✅ Tutor IA Mestre Orion Ao Vivo (Llama 3.3 70B por alternativa)</li>
+                    <li>✅ Modo Prova Real + Radar &amp; Plano + Raids Co-op + Duelos</li>
                   </ul>
                 </div>
                 <button id="btn-pro-buy-monthly" type="button" class="rts-btn w-full py-2.5 rounded-lg text-xs font-extrabold text-[#93c5fd] border-[#38bdf8]">📅 Assinar Mensal</button>
@@ -2005,7 +2010,7 @@
                   <div id="pro-annual-equiv" class="text-[11px] font-bold text-[#86efac]">Equivale a R$ 19,92/mês</div>
                   <ul class="space-y-1 text-[11px] text-[#fef3c7]">
                     <li>👑 Tudo do Plano Mensal com desconto anual</li>
-                    <li>👑 Acesso garantido a novas trilhas futuras (AWS / Azure)</li>
+                    <li>👑 Acesso garantido a novas trilhas futuras (Kubernetes, DevOps, Security)</li>
                     <li>👑 Selo dourado Pro Anual no perfil</li>
                   </ul>
                 </div>
@@ -7989,7 +7994,10 @@ service cloud.firestore {
         'auth/invalid-email': 'Digite um endereço de e-mail válido.',
         'auth/too-many-requests': 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.',
         'auth/popup-closed-by-user': 'Janela do Google fechada antes de concluir o login.',
-        'auth/popup-blocked': 'O navegador bloqueou o popup do Google. Libere popups para este site e tente novamente.',
+        'auth/cancelled-popup-request': 'Outra janela de login já está em andamento.',
+        'auth/popup-blocked': 'O navegador bloqueou o popup do Google. Tentando login por redirecionamento...',
+        'auth/missing-initial-state': 'O navegador bloqueou o cookie temporário do login Google. Tente abrir no Chrome/Safari principal ou entre com E-mail e Senha.',
+        'auth/web-storage-unsupported': 'Armazenamento bloqueado no navegador (aba anônima restrita). Ative cookies ou tente em uma aba normal.',
         'auth/unauthorized-domain': 'Domínio não autorizado no Firebase Auth. Abra em https://certlegend.com.br ou adicione este domínio em Firebase Console → Authentication → Settings → Authorized domains.',
         'auth/operation-not-allowed': 'Método de login desativado no Firebase Console (Authentication → Sign-in method).',
         'auth/network-request-failed': 'Sem conexão com a internet para conectar ao servidor de contas.',
@@ -7999,19 +8007,25 @@ service cloud.firestore {
 
     function fbSetFeedback(msg, kind = 'error') {
       const el = document.getElementById('auth-feedback');
-      if (!el) return;
-      if (!msg) {
-        el.classList.add('hidden');
-        el.textContent = '';
-        return;
+      if (el) {
+        if (!msg) {
+          el.classList.add('hidden');
+          el.textContent = '';
+        } else {
+          el.classList.remove('hidden');
+          el.textContent = msg;
+          el.className = kind === 'ok'
+            ? 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#0d241b] border border-[#34d399] text-[#86efac]'
+            : kind === 'info'
+              ? 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#102033] border border-[#38bdf8] text-[#bae6fd]'
+              : 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#3b1219] border border-[#fb7185] text-[#fecdd3]';
+        }
       }
-      el.classList.remove('hidden');
-      el.textContent = msg;
-      el.className = kind === 'ok'
-        ? 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#0d241b] border border-[#34d399] text-[#86efac]'
-        : kind === 'info'
-          ? 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#102033] border border-[#38bdf8] text-[#bae6fd]'
-          : 'rounded px-2.5 py-1.5 text-[11px] font-semibold bg-[#3b1219] border border-[#fb7185] text-[#fecdd3]';
+      const modalHidden = document.getElementById('auth-modal')?.classList.contains('hidden');
+      if (msg && modalHidden && typeof showToast === 'function') {
+        const prefix = kind === 'error' ? '⚠️ ' : (kind === 'info' ? '🔑 ' : '');
+        showToast(`${prefix}${msg}`, kind === 'error' ? 6800 : 3800);
+      }
     }
 
     function fbSetFormMode(mode) {
@@ -8115,6 +8129,8 @@ service cloud.firestore {
 
     async function fbLoadUserCloudData(user) {
       if (!fb.db || !user) return;
+      if (fb._loadingUid === user.uid) return;
+      fb._loadingUid = user.uid;
       fb.syncState = 'saving';
       fbRenderAuthUi();
       try {
@@ -8270,6 +8286,8 @@ service cloud.firestore {
         fb.syncState = 'error';
         fbRenderAuthUi();
         showToast(`⚠️ Erro ao carregar campanha do Firestore: ${err.message}`);
+      } finally {
+        if (fb._loadingUid === user.uid) fb._loadingUid = null;
       }
     }
 
@@ -8281,7 +8299,7 @@ service cloud.firestore {
       const agg = fbAggregateMultiTrackStats();
       const certs = Array.isArray(fb.profile.earnedCertifications) ? fb.profile.earnedCertifications : [];
       const rankInfo = getCommanderRank(agg.totalMastered, agg.bestScore, Number(fb.profile.mpWins || 0), certs.length, agg.bestAge);
-      const compactCerts = certs.slice(0, 12).map(c => ({
+      const compactCerts = certs.slice(0, 20).map(c => ({
         id: String(c.id || '').slice(0, 32),
         code: String(c.code || 'CERT').slice(0, 14),
         title: String(c.title || '').slice(0, 80),
@@ -8645,7 +8663,7 @@ service cloud.firestore {
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono text-[#d6c29f] pt-1">
           <div>Projeto: <span class="text-[#fde68a] font-bold">${escHtml(proj)}</span></div>
-          <div>Hosting URL: <span class="text-[#93c5fd]">https://${escHtml(proj)}.web.app</span></div>
+          <div>Domínio Oficial: <span class="text-[#93c5fd]">https://certlegend.com.br</span></div>
           <div>Origem da Config: <span class="text-[#86efac]">${escHtml(fb.configSource)}</span></div>
           <div>Protocolo Atual: <span class="${protoOk ? 'text-[#86efac]' : 'text-[#fbbf24]'}">${escHtml(proto)} ${protoOk ? '(Google Login OK)' : '(Use HTTPS/localhost p/ Google)'}</span></div>
         </div>
@@ -8978,7 +8996,7 @@ service cloud.firestore {
 
     async function fbSignInGoogle() {
       if (!fb.ready || !fb.auth) {
-        fbSetFeedback('Serviço de conta ainda está inicializando ou sem conexão com a internet.', 'error');
+        fbSetFeedback('Serviço de conta ainda está inicializando ou sem conexão com a internet. Aguarde 2 segundos e tente novamente.', 'error');
         return;
       }
       if (window.location.protocol === 'file:') {
@@ -8986,13 +9004,41 @@ service cloud.firestore {
         return;
       }
       fbSetFeedback('Abrindo janela da Conta Google...', 'info');
+      const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = fb.authMod;
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const startedAt = Date.now();
       try {
-        const { GoogleAuthProvider, signInWithPopup } = fb.authMod;
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        await signInWithPopup(fb.auth, provider);
+        const cred = await signInWithPopup(fb.auth, provider);
+        try { sessionStorage.removeItem('cl_google_redirect_pending'); } catch {}
+        if (cred?.user) {
+          fb.user = cred.user;
+          try { localStorage.setItem('jdc_logged_in', '1'); } catch {}
+          if (typeof intro !== 'undefined' && intro.cinemaOpen) introExitCinema('trails');
+          fbLoadUserCloudData(cred.user);
+        }
         fbSetFeedback('✅ Autenticado com Google! Carregando sua campanha...', 'ok');
       } catch (err) {
+        const code = err?.code || '';
+        const elapsed = Date.now() - startedAt;
+        const isStandalone = Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator?.standalone);
+        const shouldRedirect = code === 'auth/popup-blocked'
+          || code === 'auth/operation-not-supported-in-this-environment'
+          || code === 'auth/cancelled-popup-request'
+          || (isStandalone && code === 'auth/popup-closed-by-user')
+          || (code === 'auth/popup-closed-by-user' && elapsed < 1200);
+        if (shouldRedirect && typeof signInWithRedirect === 'function') {
+          try {
+            try { sessionStorage.setItem('cl_google_redirect_pending', String(Date.now())); } catch {}
+            fbSetFeedback('Redirecionando para autenticar com sua Conta Google...', 'info');
+            await signInWithRedirect(fb.auth, provider);
+            return;
+          } catch (rErr) {
+            try { sessionStorage.removeItem('cl_google_redirect_pending'); } catch {}
+            fbSetFeedback(fbFriendlyAuthError(rErr), 'error');
+            return;
+          }
+        }
         fbSetFeedback(fbFriendlyAuthError(err), 'error');
       }
     }
@@ -9125,6 +9171,9 @@ service cloud.firestore {
         const { avatarWorkerUrl: _cfUrl, ...fbInitCfg } = fb.config || {};
         fb.app = existing.length ? existing[0] : appMod.initializeApp(fbInitCfg);
         fb.auth = authMod.getAuth(fb.app);
+        if (authMod.setPersistence && authMod.browserLocalPersistence) {
+          authMod.setPersistence(fb.auth, authMod.browserLocalPersistence).catch(() => {});
+        }
         fb.db = fsMod.getFirestore(fb.app);
         fb.authMod = authMod;
         fb.fs = fsMod;
@@ -9132,6 +9181,35 @@ service cloud.firestore {
         fb.initError = null;
         if (typeof fbLoadAppConfig === 'function') fbLoadAppConfig();
         fbRenderAuthUi();
+
+        // Resolve mobile Google redirect login (signInWithRedirect) cleanly on return
+        let pendingRedirectTs = 0;
+        try { pendingRedirectTs = Number(sessionStorage.getItem('cl_google_redirect_pending') || 0); } catch {}
+        if (typeof authMod.getRedirectResult === 'function') {
+          authMod.getRedirectResult(fb.auth)
+            .then((res) => {
+              if (res && res.user) {
+                try { sessionStorage.removeItem('cl_google_redirect_pending'); } catch {}
+                try { localStorage.setItem('jdc_logged_in', '1'); } catch {}
+                fb.user = res.user;
+                if (typeof intro !== 'undefined' && intro.cinemaOpen) introExitCinema('trails');
+                fbLoadUserCloudData(res.user);
+              } else if (pendingRedirectTs && (Date.now() - pendingRedirectTs) < 180000) {
+                setTimeout(() => {
+                  try { sessionStorage.removeItem('cl_google_redirect_pending'); } catch {}
+                  if (!fb.user && !fb.auth?.currentUser && typeof showToast === 'function') {
+                    showToast('⚠️ O navegador do celular bloqueou o retorno do Google. Dica: abra no Chrome/Safari principal ou entre com E-mail e Senha!', 7500);
+                  }
+                }, 1600);
+              }
+            })
+            .catch((rErr) => {
+              try { sessionStorage.removeItem('cl_google_redirect_pending'); } catch {}
+              if (rErr && rErr.code && rErr.code !== 'auth/no-auth-event') {
+                fbSetFeedback(fbFriendlyAuthError(rErr), 'error');
+              }
+            });
+        }
 
         // Load Firebase Analytics lazily & non-blockingly (safe even with ad-blockers)
         if (fb.config?.measurementId && (location.protocol === 'https:' || location.protocol === 'http:')) {
@@ -10351,7 +10429,7 @@ service cloud.firestore {
         });
         if (genRes.ok && genRes.dataUrl) {
           out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#0d241b] border border-[#34d399]/70 text-[#86efac]';
-          out.innerHTML = `<div class="flex items-center gap-2.5"><img src="${genRes.dataUrl}" alt="Teste FLUX.2" class="h-12 w-12 rounded-md border border-[#fde047] object-cover shrink-0" /><div>🟢 <strong>Sucesso total!</strong> Cloudflare Workers AI gerou imagem real com <code>${escHtml(genRes.model)}</code> (100% gratuito). Agora mande essa URL no chat para gravarmos como padrão para todos os jogadores!</div></div>`;
+          out.innerHTML = `<div class="flex items-center gap-2.5"><img src="${genRes.dataUrl}" alt="Teste FLUX.2" class="h-12 w-12 rounded-md border border-[#fde047] object-cover shrink-0" /><div>🟢 <strong>Sucesso total!</strong> Cloudflare Workers AI gerou imagem real com <code>${escHtml(genRes.model)}</code> (100% gratuito) e está ativo para todos os jogadores!</div></div>`;
         } else {
           out.className = 'rounded px-2.5 py-1.5 text-[11px] font-mono bg-[#2b1e0a] border border-[#f59e0b]/70 text-[#fde68a]';
           out.textContent = `⚠️ Health OK, mas geração retornou erro: ${genRes.detail}`;
@@ -11331,33 +11409,33 @@ service cloud.firestore {
         ctx.fillText('Cenários reais de exame · Revisão inteligente · Simulados oficiais', W / 2, 628);
         ctx.restore();
       }
-      // ACT 4 (15.5 – 20.0s): GOOGLE CLOUD & ANTHROPIC + EQUIPE AO VIVO
+      // ACT 4 (15.5 – 20.0s): 4 GRANDES NUVENS + EQUIPE AO VIVO
       else if (t < 20.0) {
         const dt = t - 15.5;
         const actA = mgClamp(mgEaseOutCubic(dt / 0.5) * (1 - mgEaseOutCubic((dt - 3.95) / 0.55)));
         const lx = 345, ly = 346, rx = 935, ry = 346;
         ctx.save(); ctx.globalAlpha = actA;
         drawGlow(lx, ly, 230, 'rgba(56,189,248,0.38)');
-        drawGlow(rx, ry, 230, 'rgba(234,118,72,0.36)');
+        drawGlow(rx, ry, 230, 'rgba(245,158,11,0.36)');
         mgDrawPortal(ctx, lx, ly, 146, t * 1.1, '#38bdf8', '#bae6fd', 0.9 * actA);
-        mgDrawPortal(ctx, rx, ry, 146, -t * 1.1, '#ea7648', '#fdd398', 0.9 * actA);
+        mgDrawPortal(ctx, rx, ry, 146, -t * 1.1, '#f59e0b', '#fde68a', 0.9 * actA);
         mgDrawPill(ctx, '✦ MÚLTIPLOS REINOS & DESAFIO EM EQUIPE ✦', W / 2, 74, 'rgba(28,19,10,0.9)', '#f5c762', '#fde68a', 17);
         ctx.fillStyle = '#fef3c7'; ctx.font = '900 42px system-ui, sans-serif';
-        ctx.fillText('12 TRILHAS · 100% NA NUVEM', W / 2, 130);
+        ctx.fillText(`${CERT_LIST.length} TRILHAS · 4 PROVEDORES`, W / 2, 130);
 
-        ctx.fillStyle = '#bae6fd'; ctx.font = '900 22px system-ui, sans-serif'; ctx.fillText('GOOGLE CLOUD', lx, ly - 12);
-        ctx.fillStyle = '#fde68a'; ctx.font = '700 16px system-ui, sans-serif'; ctx.fillText('7 CERTIFICAÇÕES', lx, ly + 16);
-        ctx.fillStyle = '#fdba74'; ctx.font = '900 22px system-ui, sans-serif'; ctx.fillText('ANTHROPIC CLAUDE', rx, ry - 12);
-        ctx.fillStyle = '#fde68a'; ctx.font = '700 16px system-ui, sans-serif'; ctx.fillText('5 CERTIFICAÇÕES', rx, ry + 16);
+        ctx.fillStyle = '#bae6fd'; ctx.font = '900 20px system-ui, sans-serif'; ctx.fillText('GOOGLE CLOUD & AZURE', lx, ly - 12);
+        ctx.fillStyle = '#fde68a'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('9 CERTIFICAÇÕES', lx, ly + 16);
+        ctx.fillStyle = '#fdba74'; ctx.font = '900 20px system-ui, sans-serif'; ctx.fillText('AWS & CLAUDE AI', rx, ry - 12);
+        ctx.fillStyle = '#fde68a'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('8 CERTIFICAÇÕES', rx, ry + 16);
 
-        ['GAIL', 'CDL', 'ACE', 'PCA', 'PMLE', 'PDE', 'PCSE'].forEach((code, i) => {
+        ['GAIL', 'CDL', 'ACE', 'PCA', 'PMLE', 'AZ-900', 'AI-900'].forEach((code, i) => {
           const ang = (i * (360 / 7) + dt * 36) * (Math.PI / 180);
           const isG = code === 'GAIL';
-          mgDrawPill(ctx, code, lx + Math.cos(ang) * 198, ly + Math.sin(ang) * 140, isG ? 'rgba(6,78,59,0.95)' : 'rgba(14,30,46,0.9)', isG ? '#34d399' : '#38bdf8', '#fef3c7', 15, 11, 4);
+          mgDrawPill(ctx, code, lx + Math.cos(ang) * 198, ly + Math.sin(ang) * 140, isG ? 'rgba(6,78,59,0.95)' : 'rgba(14,30,46,0.9)', isG ? '#34d399' : '#38bdf8', '#fef3c7', 14, 10, 4);
         });
-        ['CCAO-F', 'CCAR-F', 'CCAR-P', 'CCDV-F', 'CCDV-P'].forEach((code, i) => {
-          const ang = (i * (360 / 5) - dt * 36) * (Math.PI / 180);
-          mgDrawPill(ctx, code, rx + Math.cos(ang) * 202, ry + Math.sin(ang) * 140, 'rgba(44,20,12,0.92)', '#ea7648', '#fef3c7', 15, 11, 4);
+        ['CLF-C02', 'AIF-C01', 'SAA-C03', 'CCAO-F', 'CCAR-F', 'CCDV-F'].forEach((code, i) => {
+          const ang = (i * (360 / 6) - dt * 36) * (Math.PI / 180);
+          mgDrawPill(ctx, code, rx + Math.cos(ang) * 202, ry + Math.sin(ang) * 140, 'rgba(44,20,12,0.92)', '#f59e0b', '#fef3c7', 14, 10, 4);
         });
 
         const lb = mgEaseOutCubic(mgClamp(dt / 2.2));
@@ -11433,7 +11511,7 @@ service cloud.firestore {
       const overlay = document.getElementById('intro-cinema-overlay');
       if (overlay) overlay.classList.add('hidden');
       try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
-      portalShowStage(targetStage);
+      if (!state.started) portalShowStage(targetStage);
     }
 
     function introDetectLoggedIn() {
@@ -11454,6 +11532,7 @@ service cloud.firestore {
     function introSyncReelCoverUi() {
       const watchFullBtn = document.getElementById('btn-intro-watch-full');
       const dlBtn = document.getElementById('btn-intro-download');
+      const dlLabel = document.getElementById('btn-intro-download-label');
       const skipLabel = document.getElementById('btn-intro-skip-label');
       const unmuteBtn = document.getElementById('btn-intro-unmute');
 
@@ -11461,10 +11540,14 @@ service cloud.firestore {
         watchFullBtn.classList.toggle('hidden', intro.reelId !== 'short');
       }
       if (dlBtn) {
-        dlBtn.classList.toggle('hidden', intro.reelId !== 'trailer');
+        const downloadable = intro.reelId === 'trailer' || intro.reelId === 'howto';
+        dlBtn.classList.toggle('hidden', !downloadable);
+        if (dlLabel) dlLabel.textContent = intro.reelId === 'howto' ? 'Baixar Guia' : 'Baixar Trailer';
       }
       if (skipLabel) {
-        skipLabel.textContent = intro.reelId === 'trailer' ? 'Fechar Trailer' : 'Pular Introdução';
+        skipLabel.textContent = intro.reelId === 'trailer'
+          ? 'Fechar Trailer'
+          : (intro.reelId === 'howto' ? 'Fechar Guia' : 'Pular Introdução');
       }
       if (unmuteBtn) {
         unmuteBtn.classList.toggle('hidden', !(intro.cinemaOpen && intro.playing && intro.muted));
@@ -11523,31 +11606,32 @@ service cloud.firestore {
     }
 
     function introDownloadTrailer() {
-      const reel = introGetReel('trailer');
-      let href = intro.blobUrls.trailer || '';
-      if (!href && INTRO_VIDEOS_B64?.trailer && INTRO_VIDEOS_B64.trailer.length > 100) {
+      const targetId = intro.reelId === 'howto' ? 'howto' : 'trailer';
+      const reel = introGetReel(targetId);
+      let href = intro.blobUrls[targetId] || '';
+      if (!href && INTRO_VIDEOS_B64?.[targetId] && INTRO_VIDEOS_B64[targetId].length > 100) {
         try {
-          const bin = atob(INTRO_VIDEOS_B64.trailer);
+          const bin = atob(INTRO_VIDEOS_B64[targetId]);
           const bytes = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          intro.blobUrls.trailer = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
-          href = intro.blobUrls.trailer;
+          intro.blobUrls[targetId] = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+          href = intro.blobUrls[targetId];
         } catch {}
       }
       if (!href && reel?.videoPath && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
         href = reel.videoPath;
       }
       if (!href) {
-        showToast('⚠️ Abra pela versão web publicada para baixar o Trailer Oficial em HD (.mp4).');
+        showToast('⚠️ Abra pela versão web publicada (certlegend.com.br) para baixar o vídeo em HD (.mp4).');
         return;
       }
       const a = document.createElement('a');
       a.href = href;
-      a.download = 'CertLegend_Trailer_Oficial.mp4';
+      a.download = targetId === 'howto' ? 'CertLegend_Como_Jogar_Mestre_Orion.mp4' : 'CertLegend_Trailer_Oficial.mp4';
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('📣 Baixando Trailer Oficial (.mp4) para divulgação!');
+      showToast(targetId === 'howto' ? '🎓 Baixando Vídeo Guia Como Jogar (.mp4)!' : '📣 Baixando Novo Trailer Oficial do CertLegend (.mp4)!');
     }
 
     function introOpenCinema(autoPlay = true, reelId = null) {
@@ -11833,6 +11917,12 @@ service cloud.firestore {
       if (fA) { fA.textContent = `🟧 Anthropic (${aCount})`; fA.classList.toggle('rts-btn-active', portal.trailsFilter === 'anthropic'); }
       if (fAws) { fAws.textContent = `🟠 AWS (${awsCount})`; fAws.classList.toggle('rts-btn-active', portal.trailsFilter === 'aws'); }
       if (fAz) { fAz.textContent = `🔷 Azure (${azCount})`; fAz.classList.toggle('rts-btn-active', portal.trailsFilter === 'azure'); }
+      const navTrailsBtn = document.getElementById('btn-portal-nav-trails');
+      if (navTrailsBtn) navTrailsBtn.textContent = `🗺️ Trilhas (${CERT_LIST.length})`;
+      const heroPill = document.getElementById('portal-hero-tracks-pill');
+      if (heroPill) heroPill.textContent = `${CERT_LIST.length} Trilhas · AWS, Azure, GCP & Claude`;
+      const guestTracksLabel = document.getElementById('portal-guest-tracks-label');
+      if (guestTracksLabel) guestTracksLabel.textContent = `${CERT_LIST.length} trilhas · AWS, Azure, Google Cloud & Claude`;
       const topHubBtn = document.getElementById('btn-hub');
       if (topHubBtn) topHubBtn.textContent = `🌍 Reinos (${CERT_LIST.length})`;
       const goTrailsBtn = document.getElementById('btn-portal-go-trails');
@@ -12171,6 +12261,9 @@ service cloud.firestore {
     document.getElementById('btn-sum-back-portal')?.addEventListener('click', portalReturnFromGame);
     document.getElementById('btn-portal-rewatch-intro')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'long'); });
     document.getElementById('btn-portal-watch-trailer')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'trailer'); });
+    document.getElementById('btn-portal-howto')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'howto'); });
+    document.getElementById('btn-portal-watch-howto-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'howto'); });
+    document.getElementById('btn-top-howto')?.addEventListener('click', () => { sfxClick(); stopMasterVoice(); introOpenCinema(true, 'howto'); });
     document.getElementById('btn-portal-watch-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'long'); });
     document.getElementById('btn-portal-watch-short')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'short'); });
     document.getElementById('btn-portal-watch-trailer-hero')?.addEventListener('click', () => { sfxClick(); introOpenCinema(true, 'trailer'); });
@@ -12508,24 +12601,46 @@ service cloud.firestore {
       (pack.territories || []).forEach(t => {
         const b = (pack.briefings || {})[t.id];
         if (!b) return;
-        (b.lessons || []).forEach(les => {
-          if (!hasMasterAudio(les.audioId)) return;
+        (b.lessons || []).forEach((les, lIdx) => {
+          const hasMp3 = Boolean(les.audioId && hasMasterAudio(les.audioId));
+          const ttsBody = String(les.script || les.body || les.rule || '').replace(/[*_`#<>]/g, ' ').replace(/\s+/g, ' ').trim();
+          if (!hasMp3 && !ttsBody) return;
+          const epId = les.audioId || `${certId}_${t.id}_l${lIdx + 1}`;
           eps.push({
-            audioId: les.audioId,
+            audioId: epId,
             kind: 'lesson',
+            isTts: !hasMp3,
+            ttsText: hasMp3 ? '' : `${les.headline || t.name}. ${ttsBody}`,
             title: `${les.tabLabel || ''} · ${les.headline || t.name}`.replace(/^\s*·\s*/, ''),
-            sub: `Ilha 0${t.num} · ${t.name}`,
-            rule: les.rule || (les.script || '').slice(0, 160),
+            sub: `Ilha 0${t.num} · ${t.name}${hasMp3 ? '' : ' · 🗣️ Voz PT-BR'}`,
+            rule: les.rule || ttsBody.slice(0, 160),
           });
         });
-        if (podState.includeHints && b.hintAudioId && hasMasterAudio(b.hintAudioId)) {
-          eps.push({
-            audioId: b.hintAudioId,
-            kind: 'hint',
-            title: `Dica Tática · ${t.name}`,
-            sub: `Ilha 0${t.num} · Conselho sem spoiler`,
-            rule: 'Resumo tático relâmpago do Mestre Orion para eliminar pegadinhas na prova.',
-          });
+        if (podState.includeHints) {
+          if (b.hintAudioId && hasMasterAudio(b.hintAudioId)) {
+            eps.push({
+              audioId: b.hintAudioId,
+              kind: 'hint',
+              isTts: false,
+              ttsText: '',
+              title: `Dica Tática · ${t.name}`,
+              sub: `Ilha 0${t.num} · Conselho sem spoiler`,
+              rule: 'Resumo tático relâmpago do Mestre Orion para eliminar pegadinhas na prova.',
+            });
+          } else if (b.hintScript || b.hint) {
+            const hTxt = String(b.hintScript || b.hint || '').replace(/[*_`#<>]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (hTxt) {
+              eps.push({
+                audioId: b.hintAudioId || `${certId}_${t.id}_hint`,
+                kind: 'hint',
+                isTts: true,
+                ttsText: `Dica tática de ${t.name}. ${hTxt}`,
+                title: `Dica Tática · ${t.name}`,
+                sub: `Ilha 0${t.num} · Conselho sem spoiler · 🗣️ Voz PT-BR`,
+                rule: hTxt.slice(0, 160),
+              });
+            }
+          }
         }
       });
       if (certId === 'pca') {
@@ -12558,13 +12673,13 @@ service cloud.firestore {
       const heardCount = podState.episodes.filter(e => podState.heard[e.audioId]).length;
       if (pill) pill.textContent = `${heardCount}/${podState.episodes.length} ouvidas`;
       if (!podState.episodes.length) {
-        listEl.innerHTML = '<div class="p-3 text-center text-[#bfa984]">Nenhum episódio de áudio encontrado para esta trilha.</div>';
+        listEl.innerHTML = '<div class="p-3 text-center text-[#bfa984]">Nenhum episódio encontrado para esta trilha.</div>';
         return;
       }
       listEl.innerHTML = podState.episodes.map((ep, i) => {
         const isCur = i === podState.idx;
         const isHeard = Boolean(podState.heard[ep.audioId]);
-        const icon = ep.kind === 'case' ? '🏢' : ep.kind === 'hint' ? '💡' : '🎙️';
+        const icon = ep.kind === 'case' ? '🏢' : ep.kind === 'hint' ? '💡' : (ep.isTts ? '🗣️' : '🎙️');
         return `
           <button type="button" data-pod-idx="${i}" class="w-full text-left rounded-md px-2.5 py-2 flex items-center justify-between gap-2 border transition cursor-pointer ${isCur ? 'bg-[#2a1d11] border-[#34d399] ring-1 ring-[#34d399]/60' : 'bg-[#140e09]/90 border-[#4c3a1d] hover:border-[#b98a35]'}">
             <div class="flex items-center gap-2 min-w-0">
@@ -12588,6 +12703,16 @@ service cloud.firestore {
         podState.audio.src = '';
         podState.audio = null;
       }
+      if (podState.ttsTimer) {
+        clearInterval(podState.ttsTimer);
+        podState.ttsTimer = null;
+      }
+      if (podState.ttsUtter) {
+        podState.ttsUtter.onend = null;
+        podState.ttsUtter.onerror = null;
+        podState.ttsUtter = null;
+        try { window.speechSynthesis?.cancel(); } catch {}
+      }
       podState.playing = false;
       const playBtn = document.getElementById('pod-btn-play');
       if (playBtn) playBtn.textContent = '▶ TOCAR';
@@ -12597,24 +12722,87 @@ service cloud.firestore {
       if (!podState.episodes.length) return;
       const targetIdx = Math.max(0, Math.min(podState.episodes.length - 1, idx));
       const ep = podState.episodes[targetIdx];
-      const src = podAudioSrc(ep.audioId);
-      if (!src) { showToast('Áudio indisponível no modo arquivo local.'); return; }
+      const src = ep.isTts ? '' : podAudioSrc(ep.audioId);
+      const useTts = Boolean(ep.isTts || !src);
+
       stopMasterVoice();
       if (typeof stopBgm === 'function') stopBgm(0.15);
       podStopAudio();
       podState.idx = targetIdx;
-      const audio = new Audio(src);
-      audio.playbackRate = podState.speed;
-      podState.audio = audio;
-      podState.playing = true;
 
       const pack = getPackByCertId(podState.certId);
       document.getElementById('pod-now-badge').textContent = `${pack?.certCode || ''} · EPISÓDIO ${targetIdx + 1}/${podState.episodes.length} · ${ep.sub.toUpperCase()}`;
       document.getElementById('pod-now-title').textContent = ep.title;
       document.getElementById('pod-now-rule').textContent = ep.rule;
+      podUpdateMediaSession(ep);
+
+      if (useTts) {
+        if (!('speechSynthesis' in window) || !ep.ttsText) {
+          showToast('⚠️ Síntese de voz PT-BR indisponível neste navegador.');
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(ep.ttsText);
+        utter.lang = 'pt-BR';
+        utter.rate = Math.max(0.75, Math.min(1.6, Number(podState.speed || 1) * 1.05));
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const ptVoice = voices.find(v => /pt[-_]?br/i.test(v.lang) && /luciana|google|daniel|francisca|antonio/i.test(v.name))
+          || voices.find(v => /pt[-_]?br/i.test(v.lang))
+          || voices.find(v => /^pt/i.test(v.lang));
+        if (ptVoice) utter.voice = ptVoice;
+
+        podState.ttsUtter = utter;
+        podState.playing = true;
+        const estSec = Math.max(8, Math.round((ep.ttsText.split(/\s+/).length / 2.6) / Math.max(0.75, Number(podState.speed || 1))));
+        const tStart = Date.now();
+        document.getElementById('pod-btn-play').textContent = '⏸ PAUSAR';
+        document.getElementById('pod-orion-ring')?.classList.add('speaking-ring');
+        document.getElementById('pod-time-dur').textContent = podFmtTime(estSec);
+        document.getElementById('pod-time-cur').textContent = '0:00';
+        document.getElementById('pod-scrub-bar').style.width = '0%';
+        podRenderPlaylist();
+
+        podState.ttsTimer = setInterval(() => {
+          if (podState.ttsUtter !== utter || !podState.playing) return;
+          const elapsed = Math.min(estSec, (Date.now() - tStart) / 1000);
+          document.getElementById('pod-time-cur').textContent = podFmtTime(elapsed);
+          document.getElementById('pod-scrub-bar').style.width = `${Math.min(99, (elapsed / estSec) * 100).toFixed(1)}%`;
+        }, 300);
+
+        utter.onend = () => {
+          if (podState.ttsUtter !== utter) return;
+          if (podState.ttsTimer) { clearInterval(podState.ttsTimer); podState.ttsTimer = null; }
+          document.getElementById('pod-scrub-bar').style.width = '100%';
+          podState.heard[ep.audioId] = Date.now();
+          podSaveHeard();
+          if (podState.idx + 1 < podState.episodes.length) {
+            podPlayIndex(podState.idx + 1);
+          } else {
+            podStopAudio();
+            podRenderPlaylist();
+            showToast('🎉 Playlist concluída! Todas as aulas desta trilha foram revisadas.');
+            playOrionFxCue('fx_podcast_complete', 'Playlist Concluída', true);
+          }
+        };
+        utter.onerror = () => {
+          if (podState.ttsUtter !== utter) return;
+          podStopAudio();
+          podRenderPlaylist();
+        };
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(utter);
+        } catch {
+          podStopAudio();
+        }
+        return;
+      }
+
+      const audio = new Audio(src);
+      audio.playbackRate = podState.speed;
+      podState.audio = audio;
+      podState.playing = true;
       document.getElementById('pod-btn-play').textContent = '⏸ PAUSAR';
       document.getElementById('pod-orion-ring')?.classList.add('speaking-ring');
-      podUpdateMediaSession(ep);
       podRenderPlaylist();
 
       audio.addEventListener('timeupdate', () => {
@@ -12645,6 +12833,22 @@ service cloud.firestore {
       });
     }
     function podTogglePlay(forceState = null) {
+      if (podState.ttsUtter && 'speechSynthesis' in window) {
+        const wantPlay = forceState === null ? !podState.playing : Boolean(forceState);
+        if (wantPlay) {
+          try { window.speechSynthesis.resume(); } catch {}
+          podState.playing = true;
+          document.getElementById('pod-btn-play').textContent = '⏸ PAUSAR';
+          document.getElementById('pod-orion-ring')?.classList.add('speaking-ring');
+        } else {
+          try { window.speechSynthesis.pause(); } catch {}
+          podState.playing = false;
+          document.getElementById('pod-btn-play').textContent = '▶ TOCAR';
+          document.getElementById('pod-orion-ring')?.classList.remove('speaking-ring');
+        }
+        podRenderPlaylist();
+        return;
+      }
       if (!podState.audio) {
         podPlayIndex(podState.idx >= 0 ? podState.idx : 0);
         return;
@@ -13450,7 +13654,7 @@ service cloud.firestore {
       ctx.fillStyle = '#86efac';
       ctx.textAlign = 'right';
       ctx.font = '700 16px system-ui, sans-serif';
-      ctx.fillText('12 Certificações Google Cloud & Anthropic Claude · 100% Gamificado', W - 58, H - 46);
+      ctx.fillText(`${CERT_LIST.length} Certificações AWS, Azure, Google Cloud & Claude · 100% Gamificado`, W - 58, H - 46);
     }
     function openMasterCardModal(certId = null) {
       sfxClick();
@@ -13478,7 +13682,7 @@ service cloud.firestore {
       const cid = document.getElementById('card-track-select')?.value || activeCertId;
       const data = computeExamReadiness(cid);
       const certMeta = CERT_BY_ID[cid];
-      const txt = `🏆 Avançando na preparação para ${certMeta?.title || data?.pack?.certCode} (${data?.pack?.certCode}) no CertLegend!\n\n⚔️ Prontidão atual: ${data?.predictedScore || 750}/1000 · ${data?.totalSeen || 0}/${data?.totalQs || 60} cenários práticos treinados com o Mestre Orion!\n\nConheça e treine gratuitamente (Google Cloud & Anthropic Claude): https://certlegend.com.br\n\n#CertLegend #CloudComputing #GoogleCloud #Anthropic #Claude #Certificacao #IA`;
+      const txt = `🏆 Avançando na preparação para ${certMeta?.title || data?.pack?.certCode} (${data?.pack?.certCode}) no CertLegend!\n\n⚔️ Prontidão atual: ${data?.predictedScore || 750}/1000 · ${data?.totalSeen || 0}/${data?.totalQs || 60} cenários práticos treinados com o Mestre Orion!\n\nConheça e treine gratuitamente (AWS, Azure, Google Cloud & Anthropic Claude): https://certlegend.com.br\n\n#CertLegend #CloudComputing #AWS #Azure #GoogleCloud #Anthropic #Claude #Certificacao #IA`;
       mpCopyText(txt, '📋 Texto pronto para o LinkedIn copiado! Anexe o PNG baixado e publique.');
     }
 
@@ -13679,7 +13883,7 @@ service cloud.firestore {
       }
       const typed = window.prompt(
         '⚠️ EXCLUSÃO DEFINITIVA DE CONTA (LGPD)\n\n' +
-        'Isso apagará permanentemente sua conta, todas as 12 campanhas, avatar, certificações registradas e sua posição no ranking.\n\n' +
+        'Isso apagará permanentemente sua conta, todas as suas campanhas, avatar, certificações registradas e sua posição no ranking.\n\n' +
         'Para confirmar, digite EXCLUIR em maiúsculas:'
       );
       if (String(typed || '').trim().toUpperCase() !== 'EXCLUIR') {
@@ -13841,9 +14045,9 @@ service cloud.firestore {
             : `Válido até ${new Date(Number(fb.profile.planExpiresAt)).toLocaleDateString('pt-BR')}`;
           stEl.innerHTML = `<span class="font-extrabold text-[#86efac]">✅ CertLegend Pro Ativo (${fb.profile?.planCycle === 'annual' ? 'Anual' : (fb.profile?.planCycle === 'lifetime' ? 'VIP' : 'Mensal')})</span><span class="font-mono text-[#fde68a]">${expTxt}</span>`;
         } else if ((cfg.accessMode || 'open') === 'open') {
-          stEl.innerHTML = '<span class="font-bold text-[#86efac]">🟢 Modo Lançamento Aberto: todas as 12 trilhas estão 100% liberadas gratuitamente agora!</span><span class="text-[#bfa984]">Você também pode resgatar um cupom VIP abaixo.</span>';
+          stEl.innerHTML = `<span class="font-bold text-[#86efac]">🟢 Modo Lançamento Aberto: todas as ${CERT_LIST.length} trilhas estão 100% liberadas gratuitamente agora!</span><span class="text-[#bfa984]">Você também pode resgatar um cupom VIP abaixo.</span>`;
         } else {
-          stEl.innerHTML = '<span class="font-bold text-[#fde68a]">✨ Plano Atual: Grátis</span><span class="text-[#bfa984]">Escolha Mensal ou Anual abaixo para liberar todas as 12 trilhas!</span>';
+          stEl.innerHTML = `<span class="font-bold text-[#fde68a]">✨ Plano Atual: Grátis</span><span class="text-[#bfa984]">Escolha Mensal ou Anual abaixo para liberar todas as ${CERT_LIST.length} trilhas!</span>`;
         }
       }
 
