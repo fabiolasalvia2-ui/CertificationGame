@@ -9007,6 +9007,25 @@ service cloud.firestore {
       const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = fb.authMod;
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS/i.test(navigator.userAgent || '');
+      const isStandalone = Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator?.standalone);
+      const isSameOriginAuth = Boolean(fb.auth?.config?.authDomain && fb.auth.config.authDomain === window.location.hostname);
+
+      // On mobile browsers with same-origin authDomain (certlegend.com.br), signInWithRedirect is 100% immune
+      // to mobile popup blockers, lost window.opener across tabs/2FA, and third-party cookie partitioning!
+      if ((isMobile || isStandalone) && isSameOriginAuth && typeof signInWithRedirect === 'function') {
+        try {
+          try { sessionStorage.setItem('cl_google_redirect_pending', String(Date.now())); } catch {}
+          fbSetFeedback('Redirecionando para autenticar com sua Conta Google...', 'info');
+          await signInWithRedirect(fb.auth, provider);
+          return;
+        } catch (rErr) {
+          try { sessionStorage.removeItem('cl_google_redirect_pending'); } catch {}
+          fbSetFeedback(fbFriendlyAuthError(rErr), 'error');
+          return;
+        }
+      }
+
       const startedAt = Date.now();
       try {
         const cred = await signInWithPopup(fb.auth, provider);
@@ -9021,7 +9040,6 @@ service cloud.firestore {
       } catch (err) {
         const code = err?.code || '';
         const elapsed = Date.now() - startedAt;
-        const isStandalone = Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator?.standalone);
         const shouldRedirect = code === 'auth/popup-blocked'
           || code === 'auth/operation-not-supported-in-this-environment'
           || code === 'auth/cancelled-popup-request'
@@ -9169,6 +9187,11 @@ service cloud.firestore {
         ]);
         const existing = appMod.getApps ? appMod.getApps() : [];
         const { avatarWorkerUrl: _cfUrl, ...fbInitCfg } = fb.config || {};
+        if (window.location.hostname === 'jogodacertificacao.web.app' || window.location.hostname === 'jogodacertificacao.firebaseapp.com') {
+          fbInitCfg.authDomain = 'jogodacertificacao.firebaseapp.com';
+        } else if (window.location.hostname === 'certlegend.com.br') {
+          fbInitCfg.authDomain = 'certlegend.com.br';
+        }
         fb.app = existing.length ? existing[0] : appMod.initializeApp(fbInitCfg);
         fb.auth = authMod.getAuth(fb.app);
         if (authMod.setPersistence && authMod.browserLocalPersistence) {
@@ -11813,6 +11836,19 @@ service cloud.firestore {
     }
 
     function introInit() {
+      let returningFromOAuth = false;
+      try {
+        const ts = Number(sessionStorage.getItem('cl_google_redirect_pending') || 0);
+        returningFromOAuth = Boolean(ts && (Date.now() - ts) < 180000);
+      } catch {}
+      if (returningFromOAuth) {
+        intro.cinemaOpen = false;
+        document.getElementById('intro-cinema-overlay')?.classList.add('hidden');
+        if (typeof portalShowStage === 'function') portalShowStage('welcome');
+        if (typeof showToast === 'function') showToast('🔑 Concluindo login com sua Conta Google...', 5000);
+        return;
+      }
+
       intro.cinemaOpen = true;
       intro.blobUrls = {};
       intro.triedBlobs = {};

@@ -1,5 +1,5 @@
 // CertLegend — Service Worker (PWA + Offline Podcast Audio & HD WebP Art Cache)
-const CACHE_VERSION = 'certlegend-v2026-9';
+const CACHE_VERSION = 'certlegend-v2026-10';
 const AUDIO_CACHE = 'certgame-audio-v1';
 
 self.addEventListener('install', (event) => {

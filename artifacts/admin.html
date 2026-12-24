@@ -728,7 +728,9 @@
     const WORKER_URL = 'https://jogo-certificacao-avatar-ai.fabiolasalvia2.workers.dev';
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDMrapnzpNQZ_j9JTV2zXKWbyWfXFPJpLY",
-      authDomain: "jogodacertificacao.firebaseapp.com",
+      authDomain: (location.hostname === 'jogodacertificacao.web.app' || location.hostname === 'jogodacertificacao.firebaseapp.com')
+        ? "jogodacertificacao.firebaseapp.com"
+        : "certlegend.com.br",
       projectId: "jogodacertificacao",
       storageBucket: "jogodacertificacao.firebasestorage.app",
       messagingSenderId: "154195759239",
@@ -1623,6 +1625,17 @@ service cloud.firestore {
       $('gate-error').classList.add('hidden');
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS/i.test(navigator.userAgent || '');
+      if (isMobile && FIREBASE_CONFIG.authDomain === location.hostname) {
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (rErr) {
+          $('gate-error').textContent = rErr?.message || 'Erro ao autenticar com Google.';
+          $('gate-error').classList.remove('hidden');
+          return;
+        }
+      }
       const t0 = Date.now();
       try {
         await signInWithPopup(auth, provider);
